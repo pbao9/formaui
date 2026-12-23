@@ -1,272 +1,225 @@
 # Forma UI
 
-Forma UI is a collection of 65 React components and one hook built on shadcn/ui. It covers everyday form fields, dense tools such as a data table and a command menu, and a full set of translucent glass components for menus, pickers, dialogs and data display.
+**An open-source library of React components, blocks, and templates built on shadcn/ui.**
 
-Components are copied into your project with the shadcn CLI, so you own the source and can change anything. This repository holds that source, the registry the CLI installs from, and the documentation site where each component can be tried live.
+Preview every piece live at **[formaui.devro-tech.com](https://formaui.devro-tech.com)** and install the source directly into your project with the shadcn CLI — no runtime lock-in, full ownership of the code.
+
+[![Live Docs](https://img.shields.io/badge/Docs-formaui.devro--tech.com-black?style=flat-square)](https://formaui.devro-tech.com)
+[![Components](https://img.shields.io/badge/Components-150-blue?style=flat-square)](https://formaui.devro-tech.com/components)
+[![Blocks](https://img.shields.io/badge/Blocks-21-violet?style=flat-square)](https://formaui.devro-tech.com/blocks)
+[![Hooks](https://img.shields.io/badge/Hooks-6-emerald?style=flat-square)](https://formaui.devro-tech.com/components)
+[![License: MIT](https://img.shields.io/badge/License-MIT-gray?style=flat-square)](LICENSE)
 
 ![Forma UI homepage](docs/screenshots/home.jpg)
 
-- Light and dark themes, using your shadcn/ui color variables.
-- Keyboard support, described on each component's docs page.
-- Glass surfaces turn solid when the system asks for reduced transparency.
-- Works in shadcn projects based on Radix or Base UI.
+## Highlights
 
-Stack: Next.js App Router, React, TypeScript, Tailwind CSS v4, shadcn/ui, Radix UI, Motion, Lucide and Fumadocs (core and MDX, with a custom interface).
+- **150 Components** — core UI, rich form controls, data tables, Kanban & Gantt, kinetic text, Bayer-dither charts, AI chat primitives, business suites (ERP, CRM, HR, LMS, Billing), and a full frosted-glass design system.
+- **21 Blocks** — production-ready page shells, sidebars, headers, auth flows, marketing sections, dashboards, and AI chat screens.
+- **6 Hooks** — lightweight React utilities for clipboard, debouncing, hotkeys, local storage, media queries, and outside clicks.
+- **Templates** — complete multi-section pages and starter kits built from Forma UI blocks *(coming soon)*.
+- **Copy-and-own via shadcn CLI** — installs directly into `components/forma-ui`, automatically pulling npm dependencies, base shadcn/ui primitives, and glass CSS utilities.
+- **Accessible & theme-ready** — light/dark modes driven by shadcn/ui CSS variables, full keyboard navigation, and automatic solid fallbacks for `prefers-reduced-transparency`.
 
-## Screenshots
+## Preview
 
 <table>
-<tr>
-<td width="50%"><img src="docs/screenshots/select.jpg" alt="Select with search and groups"><br><b>Select</b></td>
-<td width="50%"><img src="docs/screenshots/command-menu.jpg" alt="Command Menu"><br><b>Command Menu</b></td>
-</tr>
-<tr>
-<td width="50%"><img src="docs/screenshots/glass-dialog.jpg" alt="Glass Dialog"><br><b>Glass Dialog</b></td>
-<td width="50%"><img src="docs/screenshots/glass-mentions.jpg" alt="Glass Mentions suggesting people after typing @"><br><b>Glass Mentions</b></td>
-</tr>
-<tr>
-<td width="50%"><img src="docs/screenshots/glass-autocomplete.jpg" alt="Glass Autocomplete"><br><b>Glass Autocomplete</b></td>
-<td width="50%"><img src="docs/screenshots/glass-tree-select.jpg" alt="Glass Tree Select with several items checked"><br><b>Glass Tree Select</b></td>
-</tr>
-<tr>
-<td width="50%"><img src="docs/screenshots/glass-timeline.jpg" alt="Glass Timeline"><br><b>Glass Timeline</b></td>
-<td width="50%"><img src="docs/screenshots/glass-dock-dark.jpg" alt="Glass Dock in the dark theme"><br><b>Glass Dock</b></td>
-</tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/components.png" alt="Forma UI Components Catalog"><br><b>Components Catalog</b></td>
+    <td width="50%"><img src="docs/screenshots/blocks.png" alt="Forma UI Blocks Catalog"><br><b>Blocks Catalog</b></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/select.jpg" alt="Select with search and groups"><br><b>Select</b></td>
+    <td width="50%"><img src="docs/screenshots/command-menu.jpg" alt="Command Menu"><br><b>Command Menu</b></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/glass-dialog.jpg" alt="Glass Dialog"><br><b>Glass Dialog</b></td>
+    <td width="50%"><img src="docs/screenshots/glass-dock-dark.jpg" alt="Glass Dock in dark theme"><br><b>Glass Dock</b></td>
+  </tr>
 </table>
 
 ![Interactive Data Table with filters, sorting and row selection](docs/screenshots/data-table.jpg)
 
-## Components
+## Quick Start
 
-### Form Components
+Forma UI requires **React 19**, **Tailwind CSS v4**, and an initialized **shadcn/ui** project.
 
-Fields and controls for everything people fill in, choose or send.
-
-| Name | What it is |
-| --- | --- |
-| [Button](content/docs/components/button.mdx) | Six variants, four sizes and a loading state that keeps its width. |
-| [Label](content/docs/components/label.mdx) | A form label with a required mark and room for a hint. |
-| [Input](content/docs/components/input.mdx) | A text field with space for icons or units, and a reveal button for passwords. |
-| [Textarea](content/docs/components/textarea.mdx) | A multi-line field that grows with its text and can count characters. |
-| [Rich Textarea](content/docs/components/rich-textarea.mdx) | A formatted text field built on Lexical that reads and writes Markdown. |
-| [Checkbox](content/docs/components/checkbox.mdx) | On, off or partly on, for lists where several answers fit. |
-| [Radio Group](content/docs/components/radio-group.mdx) | Pick one of a few options, as simple dots or full cards. |
-| [Switch](content/docs/components/switch.mdx) | Turn a setting on or off with immediate effect. |
-| [Select](content/docs/components/select.mdx) | Choose one option from a list, with groups, search and a side to open on. |
-| [Slider](content/docs/components/slider.mdx) | Choose a number or a range by dragging or with the keyboard. |
-| [File Upload](content/docs/components/file-upload.mdx) | Drag and drop with type and size checks, progress, cancel and retry. |
-
-### Components
-
-The everyday pieces for showing content, status and location.
-
-| Name | What it is |
-| --- | --- |
-| [Badge](content/docs/components/badge.mdx) | A small label for status or category. |
-| [Avatar](content/docs/components/avatar.mdx) | A person’s photo or initials, alone or in an overlapping group. |
-| [Alert](content/docs/components/alert.mdx) | A message in the page about something the reader should know. |
-| [Progress](content/docs/components/progress.mdx) | How far along a task is, or that it is still running. |
-| [Skeleton](content/docs/components/skeleton.mdx) | A placeholder in the shape of content that is loading. |
-| [Tabs](content/docs/components/tabs.mdx) | Switch between related views in the same place. |
-| [Accordion](content/docs/components/accordion.mdx) | Questions or sections that open to show their content. |
-| [Tooltip](content/docs/components/tooltip.mdx) | A short name or shortcut that appears on hover and focus. |
-| [Dropdown Menu](content/docs/components/dropdown-menu.mdx) | A list of actions behind a button. |
-| [Context Menu](content/docs/components/context-menu.mdx) | Actions for an item, opened by right-click or a long press. |
-| [Breadcrumb](content/docs/components/breadcrumb.mdx) | Where a page sits, with links back up the path. |
-| [Pagination](content/docs/components/pagination.mdx) | Page buttons that keep the same width as you move through them. |
-| [Bento Grid](content/docs/components/bento-grid.mdx) | A grid of mixed-size tiles that reflows to fit its container. |
-
-### Animated Components
-
-Components where movement carries part of the meaning.
-
-| Name | What it is |
-| --- | --- |
-| [Animated Card](content/docs/components/animated-card.mdx) | A card that tilts toward the pointer, with layers that separate in depth. |
-| [Gooey Notification](content/docs/components/gooey-notification.mdx) | A drop of color that splits off a card, then pulls it back in when time is up. |
-
-### Interactive Components
-
-Dense, keyboard-friendly tools for working with data and commands.
-
-| Name | What it is |
-| --- | --- |
-| [Interactive Data Table](content/docs/components/data-table.mdx) | Pinned columns, header filters, sorting, selection, row menus and paging on any array of rows. |
-| [Command Menu](content/docs/components/command-menu.mdx) | A keyboard-first command list with nested submenus, inline or in a dialog. |
-
-### Glass Components
-
-Translucent surfaces for things that float above content.
-
-| Name | What it is |
-| --- | --- |
-| [Glass Card](content/docs/components/glass-card.mdx) | A frosted surface that lifts on hover and carries a highlight under the pointer. |
-| [Glass Navigation](content/docs/components/glass-navigation.mdx) | A floating navigation bar with a sliding highlight and a menu for small screens. |
-| [Glass Dialog](content/docs/components/glass-dialog.mdx) | A modal on heavily frosted glass over a dimmed page. |
-| [Glass Popover](content/docs/components/glass-popover.mdx) | A floating panel that grows out of its trigger. |
-| [Glass Button](content/docs/components/glass-button.mdx) | A pill button in regular, prominent and clear finishes. |
-| [Glass Dock](content/docs/components/glass-dock.mdx) | A row of app icons that swell as the pointer passes over them. |
-| [Glass Notification](content/docs/components/glass-notification.mdx) | Notifications in eight positions and three stack styles, with a countdown that pauses on hover. |
-| [Glass Command Menu](content/docs/components/glass-command-menu.mdx) | A search palette on frosted glass, opened from anywhere with a shortcut. |
-| [Glass Steps](content/docs/components/glass-steps.mdx) | Shows how far someone is through a fixed sequence. |
-| [Glass Anchor](content/docs/components/glass-anchor.mdx) | A section list that follows the scroll position. |
-| [Glass Menu](content/docs/components/glass-menu.mdx) | A vertical menu with groups and submenus that unfold in place. |
-| [Glass Float Button](content/docs/components/glass-float-button.mdx) | One floating button, or one that opens a short stack of actions. |
-| [Glass Splitter](content/docs/components/glass-splitter.mdx) | Two panels with a divider people can drag. |
-
-### Glass Inputs
-
-Pickers and fields that open translucent panels over the page.
-
-| Name | What it is |
-| --- | --- |
-| [Glass Segmented](content/docs/components/glass-segmented.mdx) | Two to five choices side by side, with a thumb that slides to the current one. |
-| [Glass Rate](content/docs/components/glass-rate.mdx) | A star rating with half steps, clearing and a read-only mode. |
-| [Glass Input Number](content/docs/components/glass-input-number.mdx) | A number field with step buttons, limits and fixed decimals. |
-| [Glass Calendar](content/docs/components/glass-calendar.mdx) | A month grid with keyboard navigation, disabled days and event markers. |
-| [Glass Date Picker](content/docs/components/glass-date-picker.mdx) | Choose one date or a range from a calendar that floats over the page. |
-| [Glass Time Picker](content/docs/components/glass-time-picker.mdx) | Hour and minute columns in a 12 or 24 hour clock. |
-| [Glass Color Picker](content/docs/components/glass-color-picker.mdx) | Pick a color by eye, by hex value or from your own swatches. |
-| [Glass Cascader](content/docs/components/glass-cascader.mdx) | Narrow down nested options one column at a time. |
-| [Glass Autocomplete](content/docs/components/glass-autocomplete.mdx) | A text field that suggests answers and still accepts anything typed. |
-| [Glass Mentions](content/docs/components/glass-mentions.mdx) | A text area that suggests people or topics right where you type @ or #. |
-| [Glass Tree Select](content/docs/components/glass-tree-select.mdx) | A field that opens a tree to choose one item or check several. |
-| [Glass Transfer](content/docs/components/glass-transfer.mdx) | Move items between two searchable lists. |
-
-### Glass Data Display
-
-Records, numbers, trees and pictures on a frosted surface.
-
-| Name | What it is |
-| --- | --- |
-| [Glass Timeline](content/docs/components/glass-timeline.mdx) | Events in order, on one side or alternating around a line. |
-| [Glass Statistic](content/docs/components/glass-statistic.mdx) | A headline number that counts to its new value. |
-| [Glass Descriptions](content/docs/components/glass-descriptions.mdx) | Labels and values for the details of one record. |
-| [Glass Tag](content/docs/components/glass-tag.mdx) | Small labels with a status dot, a remove button or a checked state. |
-| [Glass Tree](content/docs/components/glass-tree.mdx) | Nested items to browse, select or check. |
-| [Glass Carousel](content/docs/components/glass-carousel.mdx) | Slides to swipe through, with glass controls and optional autoplay. |
-| [Glass Image](content/docs/components/glass-image.mdx) | Thumbnails that open a viewer with zoom, rotation and paging. |
-
-### Glass Feedback
-
-Panels that ask, guide, wait or report an outcome.
-
-| Name | What it is |
-| --- | --- |
-| [Glass Drawer](content/docs/components/glass-drawer.mdx) | A panel that slides in from any edge. |
-| [Glass Popconfirm](content/docs/components/glass-popconfirm.mdx) | A quick “are you sure?” next to the button that asked. |
-| [Glass Result](content/docs/components/glass-result.mdx) | The outcome of a task, or what to do when there is nothing to show. |
-| [Glass Spin](content/docs/components/glass-spin.mdx) | A loading indicator, alone or over content that blurs while it waits. |
-| [Glass Tour](content/docs/components/glass-tour.mdx) | Points out parts of the page one at a time. |
-
-### Hooks
-
-Small pieces of behaviour without any interface attached.
-
-| Name | What it is |
-| --- | --- |
-| [useCopyToClipboard](content/docs/components/use-copy-to-clipboard.mdx) | Copy text and get a copied flag that resets itself. |
-
-## Local setup
-
-Requires Node.js 22.15 or newer and pnpm.
+### 1. Initialize shadcn/ui
 
 ```bash
-gh repo clone pbao9/formaui
+pnpm dlx shadcn@latest init
+```
+
+### 2. Configure the `@forma` registry *(recommended)*
+
+Add Forma UI to your `components.json`:
+
+```json
+{
+  "registries": {
+    "@forma": "https://formaui.devro-tech.com/r/{name}.json"
+  }
+}
+```
+
+### 3. Install any component, block, or hook
+
+```bash
+# Using the @forma namespace
+pnpm dlx shadcn@latest add @forma/glass-dock
+pnpm dlx shadcn@latest add @forma/dashboard-shell
+pnpm dlx shadcn@latest add @forma/use-hotkeys
+
+# Or directly via URL
+pnpm dlx shadcn@latest add https://formaui.devro-tech.com/r/data-table.json
+```
+
+The CLI writes the source into `components/forma-ui`, installs required packages, pulls any referenced shadcn/ui primitives, and appends glass utilities to your global CSS when needed.
+
+### Install with an AI agent (MCP)
+
+With `@forma` in your `components.json`, connect the shadcn MCP server:
+
+```bash
+pnpm dlx shadcn@latest mcp init --client claude
+```
+
+Restart Claude Code, check the connection with `/mcp`, then ask for what you need, such as "Add the glass dock from @forma". Cursor, VS Code, Codex and OpenCode are covered in the [MCP guide](https://formaui.devro-tech.com/docs/mcp).
+
+---
+
+## Library Catalog
+
+### Components (150)
+
+| Category | Count | Included Items |
+| --- | :---: | --- |
+| **Form Components** | 19 | `button`, `label`, `input`, `textarea`, `rich-textarea`, `checkbox`, `radio-group`, `switch`, `select`, `slider`, `file-upload`, `calendar`, `date-picker`, `date-range-picker`, `time-picker`, `otp-input`, `multi-select`, `tag-input`, `signature-pad` |
+| **Core UI** | 15 | `badge`, `avatar`, `alert`, `progress`, `skeleton`, `tabs`, `accordion`, `tooltip`, `dropdown-menu`, `context-menu`, `breadcrumb`, `pagination`, `bento-grid`, `code-block`, `empty-state` |
+| **Interactive** | 6 | `data-table`, `command-menu`, `gantt`, `kanban`, `list`, `table` |
+| **Animated** | 12 | `animated-card`, `gooey-notification`, `thinking-orbs`, `gooey`, `voice-visualizer`, `voice-ring`, `distortion-waves`, `bot-avatars`, `metal-surface`, `image-generation`, `border-beam`, `grain-gradient` |
+| **Text Animations** | 7 | `token-stream`, `shimmer-text`, `gradient-text`, `decode-text`, `word-rotate`, `number-ticker`, `typewriter` |
+| **Glass Components** | 13 | `glass-card`, `glass-navigation`, `glass-dialog`, `glass-popover`, `glass-button`, `glass-dock`, `glass-notification`, `glass-command-menu`, `glass-steps`, `glass-anchor`, `glass-menu`, `glass-float-button`, `glass-splitter` |
+| **Glass Inputs** | 12 | `glass-segmented`, `glass-rate`, `glass-input-number`, `glass-calendar`, `glass-date-picker`, `glass-time-picker`, `glass-color-picker`, `glass-cascader`, `glass-autocomplete`, `glass-mentions`, `glass-tree-select`, `glass-transfer` |
+| **Glass Data Display** | 7 | `glass-timeline`, `glass-statistic`, `glass-descriptions`, `glass-tag`, `glass-tree`, `glass-carousel`, `glass-image` |
+| **Glass Feedback** | 5 | `glass-drawer`, `glass-popconfirm`, `glass-result`, `glass-spin`, `glass-tour` |
+| **Glass AI Elements** | 5 | `glass-message`, `glass-prompt-input`, `glass-reasoning`, `glass-tool-call`, `glass-sources` |
+| **AI & Chat** | 10 | `chat-message`, `chat-composer`, `chat-thinking`, `chat-tool-call`, `chat-sources`, `agent-plan`, `model-selector`, `diff-viewer`, `prompt-suggestions`, `token-meter` |
+| **Charts & Visualization** | 14 | `dither-donut-chart`, `dither-bar-chart`, `dither-line-chart`, `dither-pie-chart`, `dither-heatmap`, `dither-radar-chart`, `contribution-heatmap`, `funnel-chart`, `area-trend-card`, `goal-rings`, `eval-score`, `flow-sankey`, `sparkline`, `gauge-chart` |
+| **ERP & Operations** | 5 | `approval-flow`, `invoice-summary`, `inventory-level-card`, `audit-log-viewer`, `budget-tracker` |
+| **CRM & Sales** | 6 | `deal-pipeline-bar`, `lead-score-card`, `customer-activity-feed`, `account-health-card`, `sales-quota-card`, `email-template` |
+| **HRM & HRIS** | 5 | `org-chart-tree`, `leave-request-card`, `attendance-clock`, `payslip-summary`, `performance-review-card` |
+| **LMS & Learning** | 5 | `course-progress-card`, `curriculum-outline`, `quiz-question-card`, `gradebook-summary`, `certificate-card` |
+| **Billing & Fintech** | 4 | `subscription-plan-card`, `payment-method-card`, `transaction-ledger`, `credit-usage-card` |
+
+Browse live interactive previews and props tables at [/components](https://formaui.devro-tech.com/components) and [/docs](https://formaui.devro-tech.com/docs).
+
+### Blocks (21)
+
+Complete sections and application layouts with responsive previews (desktop, tablet, mobile) and single-command installation.
+
+| Category | Blocks |
+| --- | --- |
+| **Application Shells** | `dashboard-shell` |
+| **Sidebars** | `app-sidebar`, `workspace-sidebar` |
+| **Headers** | `dashboard-header`, `marketing-navbar` |
+| **Mobile Navigation** | `bottom-navigation` |
+| **Floating UI** | `notification-center`, `support-chat` |
+| **Marketing** | `saas-hero`, `pricing-cards`, `faq-section` |
+| **Footers** | `multi-column-footer` |
+| **Dashboard** | `kpi-cards`, `revenue-analytics`, `billing-settings` |
+| **Authentication** | `login-form`, `signup-form`, `otp-verification` |
+| **AI Applications** | `ai-chat`, `glass-ai-chat`, `chat-screen` |
+
+Browse all blocks at [/blocks](https://formaui.devro-tech.com/blocks).
+
+### Hooks (6)
+
+`use-copy-to-clipboard` · `use-debounce` · `use-hotkeys` · `use-local-storage` · `use-media-query` · `use-click-outside`
+
+### Templates *(Coming Soon)*
+
+Full-page templates and starter projects composed from Forma UI components and blocks are on the roadmap at [/templates](https://formaui.devro-tech.com/templates). Have a template in mind? [Suggest one on GitHub](https://github.com/pbao9/formaui/issues).
+
+---
+
+## Tech Stack
+
+- **Framework:** Next.js App Router (static export) & React 19
+- **Styling:** Tailwind CSS v4, shadcn/ui, Radix UI
+- **Motion & Icons:** Motion, Lucide React
+- **Specialized:** TanStack Table, dnd-kit, Lexical, cmdk, Shiki
+- **Docs:** Fumadocs Core & MDX
+
+## Local Development
+
+Requires **Node.js 22.15+** and **pnpm**.
+
+```bash
+git clone https://github.com/pbao9/formaui.git
 cd formaui
 pnpm install
 cp .env.example .env.local
 pnpm dev
 ```
 
-Open http://localhost:3000.
+Open [http://localhost:3000](http://localhost:3000).
 
-## Commands
+### Scripts
 
-| Command | What it does |
+| Command | Description |
 | --- | --- |
-| `pnpm dev` | Starts the development server |
-| `pnpm build` | Builds the registry, then the production site |
-| `pnpm start` | Serves the production build |
-| `pnpm registry:build` | Syncs the glass utilities into `registry.json` and writes `public/r` |
-| `pnpm registry:check` | Checks metadata, imports, demos, docs pages, built files and lunar dates |
-| `pnpm typecheck` | Generates route types and runs TypeScript |
-| `pnpm lint` | Runs ESLint |
+| `pnpm dev` | Start the local development server |
+| `pnpm build` | Build the shadcn registry and static Next.js output (`./out`) |
+| `pnpm registry:build` | Sync glass CSS utilities into `registry.json` and generate `public/r/*.json` |
+| `pnpm registry:check` | Validate registry metadata, imports, demos, docs pages, and generated JSON |
+| `pnpm typecheck` | Run Next.js typegen and TypeScript check |
+| `pnpm lint` | Run ESLint |
 
-## Structure
+### Project Structure
 
-```
-registry.json            Metadata for every published item
-registry/default/        Source of truth for what users install
-  components/<name>/     Component and its demo
-  blocks/<category>/<name>/  Block and its demo
-  blocks/shared/         Files several blocks bundle
-  hooks/<name>/          Hook and its demo
-  styles/glass.css       Glass utilities, shared by the site and the registry
-content/docs/            Guides and component docs (MDX)
-content/blocks/          Block docs (MDX)
-app/(site)/              Homepage, catalog and docs
-app/preview/[name]/      Isolated page loaded by each live preview
-components/              Interface of the documentation site
-lib/                     Registry access, navigation and site settings
-public/r/                Generated registry JSON
-docs/screenshots/        Images used in this README
+```text
+registry.json                 Metadata for every published item
+registry/default/             Source of truth installed by the CLI
+  components/<name>/          Component source & demo.tsx
+  blocks/<category>/<name>/   Block source & demo.tsx
+  blocks/shared/              Shared files bundled across blocks
+  hooks/<name>/               Hook source & demo.tsx
+  styles/glass.css            Glass utilities shared by the site and registry
+content/docs/                 Guides and component documentation (MDX)
+content/blocks/               Block documentation (MDX)
+app/(site)/                   Homepage, catalogs, docs, and templates
+app/preview/[name]/           Isolated live preview routes
+public/r/                     Generated shadcn registry JSON
 ```
 
-## Add a component
+## Contributing
 
-1. Create `registry/default/components/<name>/<name>.tsx`. Import only npm packages and `@/components/ui/*`, so the file works after it is copied. To build on another Forma UI component, import it from `@/components/forma-ui/<name>`, list its file in the item's `files` and add the path to `tsconfig.json`.
-2. Add `demo.tsx` next to it with a default export that shows the component working.
-3. Add an entry to `registry.json` with a name, title, description, type, categories, dependencies, registry dependencies and files. Set the target to `@components/forma-ui/<name>.tsx`. Don't write `css` for glass utilities, because the build fills it in.
-4. Register the demo in `components/component-preview/demos.ts`.
-5. Write `content/docs/components/<name>.mdx`. Set `previewHeight` and `related` in the frontmatter.
-6. Run `pnpm registry:build && pnpm registry:check && pnpm typecheck && pnpm lint`.
+To add a new component or block:
 
-The first category of an item decides where it appears. Categories are defined in `lib/registry/index.ts`.
-
-## Blocks
-
-Blocks are whole sections and page frames, listed at `/blocks`. Each has a preview at three widths, an install command, its source and a props table at `/blocks/<name>`. `/blocks/<category>` filters the catalog.
-
-| Category | Blocks |
-| --- | --- |
-| Application Shells | `dashboard-shell` |
-| Sidebars | `app-sidebar`, `workspace-sidebar` |
-| Headers | `dashboard-header`, `marketing-navbar` |
-| Mobile Navigation | `bottom-navigation` |
-| Floating UI | `notification-center`, `support-chat` |
-| Marketing | `saas-hero`, `pricing-cards` |
-| Footers | `multi-column-footer` |
-| Dashboard | `kpi-cards`, `revenue-analytics` |
-| Authentication | `login-form` |
-| AI Applications | `ai-chat` |
-
-To add one, follow the steps for a component with these differences:
-
-- Put it in `registry/default/blocks/<category>/<name>/`.
-- Set the type to `registry:block`. The first category must be one of `blockCategories` in `lib/registry/index.ts`.
-- List every Forma UI file that the block or its demo imports in `files`, so the preview works after one command.
-- Write the docs in `content/blocks/<name>.mdx`.
-- Take data and callbacks through props. Mock data belongs in `demo.tsx`.
-
-## Registry
-
-`pnpm registry:build` runs `shadcn build`, which reads `registry.json` and writes one JSON file per item to `public/r`. Commit the result. To install from a local server:
+1. Create the source and `demo.tsx` under `registry/default/components/<name>/` (or `registry/default/blocks/<category>/<name>/`).
+2. Add the item entry to `registry.json` with its category, dependencies, and target path (`@components/forma-ui/<name>.tsx`).
+3. Register the demo in `components/component-preview/demos.ts`.
+4. Add its documentation page in `content/docs/components/<name>.mdx` (or `content/blocks/<name>.mdx`).
+5. Verify everything passes:
 
 ```bash
-pnpm dlx shadcn@latest add http://localhost:3000/r/glass-dock.json
+pnpm registry:build && pnpm registry:check && pnpm typecheck && pnpm lint
 ```
 
-## Deploy
+## Deployment
 
-The site is static apart from the Next.js runtime and needs no database. On Vercel, import the repository and keep the default build command, `pnpm build`. Elsewhere, run `pnpm build` and `pnpm start`.
+The site exports statically to `./out` and deploys directly to **Cloudflare Workers** (via `wrangler.json`) or any static host:
 
-Set these variables before building:
+```bash
+pnpm build
+npx wrangler deploy
+```
 
-- `NEXT_PUBLIC_SITE_URL`: public address of the site. It appears in every install command.
-- `NEXT_PUBLIC_GITHUB_URL`: address of the repository.
+Environment variables:
 
-Registry files must be publicly reachable at `/r/<name>.json`.
+- `NEXT_PUBLIC_SITE_URL` — Public site URL used in install commands (defaults to `https://formaui.devro-tech.com`).
+- `NEXT_PUBLIC_GITHUB_URL` — Repository URL (defaults to `https://github.com/pbao9/formaui`).
 
 ## License
 
