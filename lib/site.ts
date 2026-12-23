@@ -3,7 +3,7 @@ export const site = {
   description:
     "Open-source React components built on shadcn/ui. Preview them live, then install the source into your own project.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://formaui.devro-tech.com").replace(/\/$/, ""),
-  github: process.env.NEXT_PUBLIC_GITHUB_URL ?? "https://github.com/devrosoftware/formaui",
+  github: process.env.NEXT_PUBLIC_GITHUB_URL ?? "https://github.com/pbao9/formaui",
 }
 
 export const mainNavigation = [
