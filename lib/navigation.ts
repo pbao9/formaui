@@ -10,6 +10,7 @@ const guides: NavigationSection = {
   links: [
     { label: "Getting Started", href: "/docs" },
     { label: "Installation", href: "/docs/installation" },
+    { label: "MCP", href: "/docs/mcp" },
     { label: "Foundations", href: "/docs/foundations" },
   ],
 }

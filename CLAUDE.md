@@ -32,5 +32,6 @@ Commands and the steps for adding a component are in README.md. This file record
 - `DashboardShell` imports no other block. Slots take a node or a function of the shell state, so any sidebar or header fits.
 - `MarketingNavbar` panels are opaque, because they sit inside the glass bar and could only blur the bar itself.
 - Block thumbnails are iframes scaled down from 1280 pixels, because blocks use media queries that would otherwise see the catalog's width.
+- Agents install through the shadcn MCP server, which already searches any registry listed in `components.json`. There is no server of our own, because the site is a static export and hosting one would need a Worker.
 - TypeScript stays on 6.0 and ESLint on 9 until `eslint-config-next` supports newer majors.
 - No code comments. Put reasoning here or in commit messages.

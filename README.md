@@ -19,6 +19,7 @@ Preview every piece live at **[formaui.devro-tech.com](https://formaui.devro-tec
 - **6 Hooks** — lightweight React utilities for clipboard, debouncing, hotkeys, local storage, media queries, and outside clicks.
 - **Templates** — complete multi-section pages and starter kits built from Forma UI blocks *(coming soon)*.
 - **Copy-and-own via shadcn CLI** — installs directly into `components/forma-ui`, automatically pulling npm dependencies, base shadcn/ui primitives, and glass CSS utilities.
+- **Installable by AI agents** — Claude Code, Cursor, VS Code, Codex, and OpenCode can search and install items through the shadcn MCP server. See the [MCP guide](https://formaui.devro-tech.com/docs/mcp).
 - **Accessible & theme-ready** — light/dark modes driven by shadcn/ui CSS variables, full keyboard navigation, and automatic solid fallbacks for `prefers-reduced-transparency`.
 
 ## Preview

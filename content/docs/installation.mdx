@@ -30,12 +30,12 @@ Open the component’s page, copy the source at the end into your project, and i
 
 ## Use a namespace
 
-To shorten the commands, register Forma UI in `components.json`. Replace the domain with the one that serves this site.
+To shorten the commands, register Forma UI in `components.json`.
 
 ```json title="components.json"
 {
   "registries": {
-    "@forma": "https://your-domain.com/r/{name}.json"
+    "@forma": "https://formaui.devro-tech.com/r/{name}.json"
   }
 }
 ```
@@ -43,3 +43,7 @@ To shorten the commands, register Forma UI in `components.json`. Replace the dom
 ```bash
 pnpm dlx shadcn@latest add @forma/glass-dock
 ```
+
+## Install with an agent
+
+Claude Code, Cursor and other agents can search and install Forma UI for you. See [MCP](/docs/mcp).

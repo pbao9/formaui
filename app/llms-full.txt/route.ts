@@ -30,6 +30,8 @@ export function GET() {
     `npx shadcn@latest add ${site.url}/r/<name>.json`,
     "```",
     "",
+    `To search and install through the shadcn MCP server, add \`"@forma": "${site.url}/r/{name}.json"\` under \`registries\` in \`components.json\`, then run \`npx shadcn@latest mcp init --client claude\`. Setup for other clients: ${site.url}/docs/mcp`,
+    "",
     "## Guides",
     "",
   ]
