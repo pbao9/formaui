@@ -1,0 +1,71 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glass-dialog",
+  "title": "Glass Dialog",
+  "description": "A modal on heavily frosted glass over a dimmed page.",
+  "dependencies": [
+    "cn",
+    "lucide-react",
+    "motion",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/glass-dialog/glass-dialog.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { X } from \"lucide-react\"\nimport { AnimatePresence, motion } from \"motion/react\"\nimport { Dialog } from \"radix-ui\"\n\nconst MotionOverlay = motion.create(Dialog.Overlay)\nconst MotionContent = motion.create(Dialog.Content)\n\nconst OpenContext = React.createContext(false)\n\nexport type GlassDialogProps = {\n  open?: boolean\n  defaultOpen?: boolean\n  onOpenChange?: (open: boolean) => void\n  children?: React.ReactNode\n}\n\nexport function GlassDialog({\n  open: controlledOpen,\n  defaultOpen = false,\n  onOpenChange,\n  children,\n}: GlassDialogProps) {\n  const [internalOpen, setInternalOpen] = React.useState(defaultOpen)\n  const open = controlledOpen ?? internalOpen\n\n  return (\n    <OpenContext value={open}>\n      <Dialog.Root\n        open={open}\n        onOpenChange={(next) => {\n          setInternalOpen(next)\n          onOpenChange?.(next)\n        }}\n      >\n        {children}\n      </Dialog.Root>\n    </OpenContext>\n  )\n}\n\nexport const GlassDialogTrigger = Dialog.Trigger\nexport const GlassDialogClose = Dialog.Close\n\nexport type GlassDialogContentProps = Omit<\n  React.ComponentProps<typeof MotionContent>,\n  \"asChild\" | \"children\" | \"forceMount\"\n> & {\n  children?: React.ReactNode\n  showClose?: boolean\n}\n\nexport function GlassDialogContent({\n  className,\n  children,\n  showClose = true,\n  ...props\n}: GlassDialogContentProps) {\n  const open = React.useContext(OpenContext)\n\n  return (\n    <AnimatePresence>\n      {open && (\n        <Dialog.Portal forceMount>\n          <MotionOverlay\n            forceMount\n            className=\"glass-overlay fixed inset-0 z-50\"\n            initial={{ opacity: 0 }}\n            animate={{ opacity: 1 }}\n            exit={{ opacity: 0 }}\n            transition={{ duration: 0.18 }}\n          />\n          <div className=\"pointer-events-none fixed inset-0 z-50 grid place-items-center p-4\">\n            <MotionContent\n              forceMount\n              {...props}\n              data-slot=\"glass-dialog-content\"\n              className={cn(\n                \"glass glass-strong pointer-events-auto relative max-h-full w-full max-w-md overflow-y-auto rounded-[1.75rem] p-6 text-foreground outline-none\",\n                className\n              )}\n              initial={{ opacity: 0, scale: 0.94, y: 12 }}\n              animate={{ opacity: 1, scale: 1, y: 0 }}\n              exit={{ opacity: 0, scale: 0.97, y: 6, transition: { duration: 0.14 } }}\n              transition={{ type: \"spring\", stiffness: 420, damping: 34 }}\n            >\n              {children}\n              {showClose && (\n                <Dialog.Close\n                  aria-label=\"Close\"\n                  className=\"glass-hover absolute top-4 right-4 grid size-9 place-items-center rounded-full\"\n                >\n                  <X className=\"size-4\" />\n                </Dialog.Close>\n              )}\n            </MotionContent>\n          </div>\n        </Dialog.Portal>\n      )}\n    </AnimatePresence>\n  )\n}\n\nexport function GlassDialogTitle({\n  className,\n  ...props\n}: React.ComponentProps<typeof Dialog.Title>) {\n  return <Dialog.Title className={cn(\"pr-10 text-xl font-semibold\", className)} {...props} />\n}\n\nexport function GlassDialogDescription({\n  className,\n  ...props\n}: React.ComponentProps<typeof Dialog.Description>) {\n  return (\n    <Dialog.Description\n      className={cn(\"mt-2 text-sm leading-6 text-foreground/80\", className)}\n      {...props}\n    />\n  )\n}\n\nexport function GlassDialogFooter({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      className={cn(\"mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end\", className)}\n      {...props}\n    />\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/glass-dialog.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    },
+    "@utility glass-strong": {
+      "--glass-blur": "36px"
+    },
+    "@utility glass-overlay": {
+      "background-color": "oklch(0.25 0.03 260 / 0.28)",
+      "&:is(.dark *)": {
+        "background-color": "oklch(0.08 0.01 260 / 0.55)"
+      }
+    },
+    "@utility glass-hover": {
+      "transition": "background-color 160ms ease",
+      "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+        "background-color": "oklch(0.35 0.03 260 / 0.09)"
+      },
+      "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+        "background-color": "oklch(1 0 0 / 0.11)"
+      }
+    }
+  },
+  "categories": [
+    "glass"
+  ],
+  "type": "registry:component"
+}

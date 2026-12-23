@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slider",
+  "title": "Slider",
+  "description": "Choose a number or a range by dragging or with the keyboard.",
+  "dependencies": [
+    "cn",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/slider/slider.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { Slider as SliderPrimitive } from \"radix-ui\"\n\nexport type SliderProps = Omit<\n  React.ComponentProps<typeof SliderPrimitive.Root>,\n  \"children\" | \"asChild\"\n> & {\n  thumbLabels: string[]\n  formatValue?: (value: number) => string\n}\n\nexport function Slider({\n  className,\n  thumbLabels,\n  formatValue = String,\n  value,\n  defaultValue,\n  min = 0,\n  onValueChange,\n  ...props\n}: SliderProps) {\n  const [internalValue, setInternalValue] = React.useState(\n    defaultValue ?? thumbLabels.map(() => min)\n  )\n  const current = value ?? internalValue\n\n  return (\n    <SliderPrimitive.Root\n      data-slot=\"slider\"\n      min={min}\n      value={current}\n      onValueChange={(next) => {\n        setInternalValue(next)\n        onValueChange?.(next)\n      }}\n      className={cn(\n        \"relative flex h-6 w-full cursor-pointer touch-none items-center select-none data-disabled:cursor-not-allowed data-disabled:opacity-50\",\n        className\n      )}\n      {...props}\n    >\n      <SliderPrimitive.Track className=\"relative h-1.5 grow overflow-hidden rounded-full bg-foreground/15\">\n        <SliderPrimitive.Range className=\"absolute h-full bg-primary\" />\n      </SliderPrimitive.Track>\n      {current.map((thumbValue, index) => (\n        <SliderPrimitive.Thumb\n          key={index}\n          aria-label={thumbLabels[index]}\n          aria-valuetext={formatValue(thumbValue)}\n          className=\"group/thumb relative block size-5 rounded-full border border-black/10 bg-white shadow-[0_1px_4px_oklch(0_0_0/0.3)] transition-[scale] duration-150 after:absolute after:-inset-3 hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-115 motion-reduce:transition-none\"\n        >\n          <span\n            aria-hidden\n            className=\"pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 rounded-md bg-foreground px-2 py-1 text-xs font-medium whitespace-nowrap text-background tabular-nums opacity-0 transition-opacity group-hover/thumb:opacity-100 group-focus-visible/thumb:opacity-100 group-active/thumb:opacity-100\"\n          >\n            {formatValue(thumbValue)}\n          </span>\n        </SliderPrimitive.Thumb>\n      ))}\n    </SliderPrimitive.Root>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/slider.tsx"
+    }
+  ],
+  "categories": [
+    "forms"
+  ],
+  "type": "registry:component"
+}

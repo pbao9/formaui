@@ -1,0 +1,67 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glass-time-picker",
+  "title": "Glass Time Picker",
+  "description": "Hour and minute columns in a 12 or 24 hour clock.",
+  "dependencies": [
+    "cn",
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/glass-time-picker/glass-time-picker.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { Clock } from \"lucide-react\"\nimport { Popover, RadioGroup } from \"radix-ui\"\n\nexport type GlassTimePickerProps = {\n  value?: string\n  defaultValue?: string\n  onValueChange?: (value: string) => void\n  minuteStep?: number\n  hourCycle?: 12 | 24\n  placeholder?: string\n  disabled?: boolean\n  id?: string\n  name?: string\n  className?: string\n  \"aria-label\"?: string\n  \"aria-labelledby\"?: string\n}\n\nconst pad = (value: number) => String(value).padStart(2, \"0\")\n\nfunction TimeColumn({\n  label,\n  options,\n  value,\n  onChange,\n}: {\n  label: string\n  options: { value: string; label: string }[]\n  value: string\n  onChange: (value: string) => void\n}) {\n  const column = React.useRef<HTMLDivElement>(null)\n\n  React.useEffect(() => {\n    const chosen = column.current?.querySelector<HTMLElement>(\"[data-state=checked]\")\n    if (column.current && chosen) {\n      column.current.scrollTop = chosen.offsetTop - column.current.clientHeight / 2 + 18\n    }\n  }, [value])\n\n  return (\n    <RadioGroup.Root\n      ref={column}\n      aria-label={label}\n      value={value}\n      onValueChange={onChange}\n      className=\"relative h-56 w-16 overflow-y-auto overscroll-contain p-1 [scrollbar-width:none]\"\n    >\n      {options.map((option) => (\n        <RadioGroup.Item\n          key={option.value}\n          value={option.value}\n          className=\"glass-hover block h-9 w-full rounded-lg text-sm tabular-nums data-[state=checked]:bg-primary data-[state=checked]:font-semibold data-[state=checked]:text-primary-foreground\"\n        >\n          {option.label}\n        </RadioGroup.Item>\n      ))}\n    </RadioGroup.Root>\n  )\n}\n\nexport function GlassTimePicker({\n  value,\n  defaultValue = \"\",\n  onValueChange,\n  minuteStep = 5,\n  hourCycle = 24,\n  placeholder = \"Choose a time\",\n  disabled,\n  name,\n  className,\n  ...props\n}: GlassTimePickerProps) {\n  const [internalValue, setInternalValue] = React.useState(defaultValue)\n  const current = value ?? internalValue\n  const [hour = \"\", minute = \"\"] = current.split(\":\")\n  const afternoon = Number(hour) >= 12\n\n  const change = (nextHour: string, nextMinute: string) => {\n    const next = `${nextHour || \"00\"}:${nextMinute || \"00\"}`\n    setInternalValue(next)\n    onValueChange?.(next)\n  }\n\n  const hourLabel = (index: number) => pad(hourCycle === 12 ? index % 12 || 12 : index)\n  const hours = Array.from({ length: hourCycle }, (_, index) => {\n    const actual = hourCycle === 12 && afternoon ? index + 12 : index\n    return { value: pad(actual), label: hourLabel(actual) }\n  })\n  const minutes = Array.from({ length: Math.ceil(60 / minuteStep) }, (_, index) => {\n    const label = pad(index * minuteStep)\n    return { value: label, label }\n  })\n  const text =\n    current &&\n    `${hourLabel(Number(hour))}:${minute}${hourCycle === 12 ? (afternoon ? \" PM\" : \" AM\") : \"\"}`\n\n  return (\n    <Popover.Root>\n      <Popover.Trigger\n        data-slot=\"glass-time-picker\"\n        role=\"combobox\"\n        disabled={disabled}\n        className={cn(\n          \"glass glass-soft flex h-11 w-full items-center gap-2.5 rounded-xl px-3.5 text-sm text-foreground disabled:opacity-50\",\n          className\n        )}\n        {...props}\n      >\n        <Clock className=\"size-4 shrink-0\" aria-hidden />\n        <span className={cn(\"tabular-nums\", !text && \"text-foreground/75\")}>\n          {text || placeholder}\n        </span>\n      </Popover.Trigger>\n      {name && <input type=\"hidden\" name={name} value={current} disabled={disabled} />}\n      <Popover.Portal>\n        <Popover.Content\n          align=\"start\"\n          sideOffset={8}\n          collisionPadding={12}\n          aria-label={placeholder}\n          className=\"glass glass-strong z-50 flex origin-(--radix-popover-content-transform-origin) divide-x divide-foreground/15 overflow-hidden rounded-2xl p-1 text-foreground outline-none data-[state=open]:animate-in data-[state=open]:duration-150 data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 motion-reduce:animate-none\"\n        >\n          <TimeColumn\n            label=\"Hour\"\n            options={hours}\n            value={hour}\n            onChange={(next) => change(next, minute)}\n          />\n          <TimeColumn\n            label=\"Minute\"\n            options={minutes}\n            value={minute}\n            onChange={(next) => change(hour, next)}\n          />\n          {hourCycle === 12 && (\n            <TimeColumn\n              label=\"Period\"\n              options={[\n                { value: \"AM\", label: \"AM\" },\n                { value: \"PM\", label: \"PM\" },\n              ]}\n              value={current && (afternoon ? \"PM\" : \"AM\")}\n              onChange={(next) =>\n                change(pad((Number(hour) % 12) + (next === \"PM\" ? 12 : 0)), minute)\n              }\n            />\n          )}\n        </Popover.Content>\n      </Popover.Portal>\n    </Popover.Root>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/glass-time-picker.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    },
+    "@utility glass-strong": {
+      "--glass-blur": "36px"
+    },
+    "@utility glass-soft": {
+      "--glass-blur": "12px"
+    },
+    "@utility glass-hover": {
+      "transition": "background-color 160ms ease",
+      "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+        "background-color": "oklch(0.35 0.03 260 / 0.09)"
+      },
+      "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+        "background-color": "oklch(1 0 0 / 0.11)"
+      }
+    }
+  },
+  "categories": [
+    "glass-inputs"
+  ],
+  "type": "registry:component"
+}

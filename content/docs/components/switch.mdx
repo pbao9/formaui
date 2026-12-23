@@ -1,0 +1,39 @@
+---
+title: Switch
+description: "Turn a setting on or off with immediate effect."
+previewHeight: 380
+related: ["checkbox", "slider"]
+---
+
+## Usage
+
+```tsx
+import { Switch } from "@/components/forma-ui/switch"
+
+<label className="flex items-center justify-between">
+  Quiet hours
+  <Switch checked={quiet} onCheckedChange={setQuiet} />
+</label>
+```
+
+Use a switch when the change applies straight away, and a checkbox when it waits for a Save button.
+
+## API
+
+### Switch
+
+Accepts every prop of Radix `Switch.Root`.
+
+<PropsTable
+  of="Switch"
+  rows={[
+    { name: "checked", type: "boolean", description: "Controlled state." },
+    { name: "defaultChecked", type: "boolean", default: "false", description: "Initial state when uncontrolled." },
+    { name: "onCheckedChange", type: "(checked: boolean) => void", description: "Called when it changes." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+Exposed as a switch with an on or off state. Space and Enter toggle it. It needs a label.

@@ -1,0 +1,38 @@
+---
+title: Glass Timeline
+description: "Events in order, on one side or alternating around a line."
+previewHeight: 560
+related: ["glass-steps", "glass-card"]
+---
+
+## Usage
+
+```tsx
+import { GlassTimeline } from "@/components/forma-ui/glass-timeline"
+
+<GlassTimeline
+  items={[
+    { time: "08:10", title: "Picked up", tone: "success" },
+    { time: "17:30", title: "Out for delivery", pending: true },
+  ]}
+/>
+```
+
+The alternating layout falls back to one side on narrow containers. Mark something still happening with `pending`.
+
+## API
+
+### GlassTimeline
+
+<PropsTable
+  of="GlassTimeline"
+  rows={[
+    { name: "items", type: "GlassTimelineItem[]", default: "Required", description: "Each has a title and optional time, description, icon, tone and pending." },
+    { name: "layout", type: "\"start\" | \"alternate\"", default: "\"start\"", description: "Side the text sits on." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+An ordered list. Colors aren’t announced, so put the meaning in the text too.

@@ -1,0 +1,42 @@
+---
+title: Glass Color Picker
+description: "Pick a color by eye, by hex value or from your own swatches."
+previewHeight: 560
+related: ["slider", "glass-popover"]
+---
+
+## Usage
+
+```tsx
+import { GlassColorPicker } from "@/components/forma-ui/glass-color-picker"
+
+<GlassColorPicker
+  label="Cover color"
+  value={color}
+  onValueChange={setColor}
+  presets={["#3462e0", "#e0563f"]}
+/>
+```
+
+Values are six digit hex strings. Three digit input is expanded. Transparency isn’t supported.
+
+## API
+
+### GlassColorPicker
+
+<PropsTable
+  of="GlassColorPicker"
+  rows={[
+    { name: "value", type: "string", description: "Controlled value." },
+    { name: "defaultValue", type: "string", default: "\"#3462e0\"", description: "Initial value when uncontrolled." },
+    { name: "onValueChange", type: "(value: string) => void", description: "Called when the value changes." },
+    { name: "presets", type: "string[]", description: "Hex colors offered as swatches." },
+    { name: "label", type: "string", default: "\"Color\"", description: "Accessible name." },
+    { name: "disabled", type: "boolean", default: "false", description: "Turns the picker off." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+Arrow keys move the color point by 1%, or 10% with Shift. The hue bar is a Radix slider.

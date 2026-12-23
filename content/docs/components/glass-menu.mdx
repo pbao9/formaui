@@ -1,0 +1,48 @@
+---
+title: Glass Menu
+description: "A vertical menu with groups and submenus that unfold in place."
+previewHeight: 600
+related: ["glass-navigation", "glass-tree"]
+---
+
+## Usage
+
+```tsx
+import { GlassMenu } from "@/components/forma-ui/glass-menu"
+
+<GlassMenu
+  aria-label="Store"
+  value={page}
+  onValueChange={setPage}
+  groups={[
+    {
+      label: "Manage",
+      items: [
+        { id: "orders", label: "Orders", children: [{ id: "open", label: "Open" }] },
+        { id: "customers", label: "Customers", href: "/customers" },
+      ],
+    },
+  ]}
+/>
+```
+
+Submenus that contain the current item start open. Items with an `href` render as links.
+
+## API
+
+### GlassMenu
+
+<PropsTable
+  of="GlassMenu"
+  rows={[
+    { name: "groups", type: "GlassMenuGroup[]", default: "Required", description: "Items under an optional label. Items accept icon, badge, href, disabled and children." },
+    { name: "value", type: "string", description: "Controlled value." },
+    { name: "defaultValue", type: "string", default: "None", description: "Initial value when uncontrolled." },
+    { name: "onValueChange", type: "(value: string) => void", description: "Called when the value changes." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+A navigation landmark with ordinary links and buttons. Submenu buttons expose their state through `aria-expanded`.

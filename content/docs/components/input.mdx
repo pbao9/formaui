@@ -1,0 +1,38 @@
+---
+title: Input
+description: "A text field with space for icons or units, and a reveal button for passwords."
+previewHeight: 460
+related: ["label", "textarea", "select"]
+---
+
+## Usage
+
+```tsx
+import { Input } from "@/components/forma-ui/input"
+
+<Input type="email" leading={<Mail />} aria-invalid={invalid} />
+<Input type="password" />
+<Input leading="https://" trailing=".com" />
+```
+
+`className` styles the frame and `inputClassName` styles the field inside it.
+
+## API
+
+### Input
+
+Also accepts every prop of an `input`.
+
+<PropsTable
+  of="Input"
+  rows={[
+    { name: "leading", type: "ReactNode", description: "Icon or text before the value." },
+    { name: "trailing", type: "ReactNode", description: "Icon or text after the value." },
+    { name: "inputClassName", type: "string", description: "Classes for the inner field." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+Connect a label with `id` and `htmlFor`, and point `aria-describedby` at the error message. `aria-invalid` turns the frame red. The reveal button reports whether the password is shown.

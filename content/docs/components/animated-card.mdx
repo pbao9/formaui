@@ -1,0 +1,51 @@
+---
+title: Animated Card
+description: "A card that tilts toward the pointer, with layers that separate in depth."
+previewHeight: 500
+related: ["glass-card", "bento-grid"]
+---
+
+## Usage
+
+```tsx
+import { AnimatedCard, AnimatedCardLayer } from "@/components/forma-ui/animated-card"
+
+<AnimatedCard maxTilt={12}>
+  <AnimatedCardLayer depth={40}>
+    <h3>Closest to you</h3>
+  </AnimatedCardLayer>
+  <p>Resting on the card</p>
+</AnimatedCard>
+```
+
+Layers only separate when every element between them and the card keeps `transform-style: preserve-3d`. An ancestor with `overflow: hidden` flattens them.
+
+## API
+
+### AnimatedCard
+
+Also accepts every prop of a Motion `div`.
+
+<PropsTable
+  of="AnimatedCard"
+  rows={[
+    { name: "maxTilt", type: "number", default: "9", description: "Largest rotation in degrees, reached at the card’s edge." },
+    { name: "glare", type: "boolean", default: "true", description: "Shows a soft light under the pointer." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+### AnimatedCardLayer
+
+Also accepts every prop of a `div`.
+
+<PropsTable
+  of="AnimatedCardLayer"
+  rows={[
+    { name: "depth", type: "number", default: "24", description: "Distance in pixels the layer floats above the card." },
+  ]}
+/>
+
+## Accessibility
+
+The tilt is decoration and responds only to a mouse or pen. It turns off when the visitor prefers reduced motion. The card adds no role of its own, so wrap it in a link or button when the whole surface is clickable.

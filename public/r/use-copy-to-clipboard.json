@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-copy-to-clipboard",
+  "title": "useCopyToClipboard",
+  "description": "Copy text and get a copied flag that resets itself.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/hooks/use-copy-to-clipboard/use-copy-to-clipboard.ts",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport function useCopyToClipboard(resetAfter = 1800) {\n  const [copied, setCopied] = React.useState(false)\n  const timer = React.useRef<ReturnType<typeof setTimeout>>(undefined)\n\n  React.useEffect(() => () => clearTimeout(timer.current), [])\n\n  const copy = React.useCallback(\n    async (text: string) => {\n      try {\n        await navigator.clipboard.writeText(text)\n      } catch {\n        return false\n      }\n      clearTimeout(timer.current)\n      setCopied(true)\n      timer.current = setTimeout(() => setCopied(false), resetAfter)\n      return true\n    },\n    [resetAfter]\n  )\n\n  return { copied, copy }\n}\n",
+      "type": "registry:hook",
+      "target": "@hooks/use-copy-to-clipboard.ts"
+    }
+  ],
+  "categories": [
+    "hooks"
+  ],
+  "type": "registry:hook"
+}

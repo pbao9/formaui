@@ -1,0 +1,57 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glass-color-picker",
+  "title": "Glass Color Picker",
+  "description": "Pick a color by eye, by hex value or from your own swatches.",
+  "dependencies": [
+    "cn",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/glass-color-picker/glass-color-picker.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { Popover, Slider } from \"radix-ui\"\n\ntype Hsv = { h: number; s: number; v: number }\n\nconst clamp = (value: number) => Math.min(1, Math.max(0, value))\n\nfunction parseHex(text: string) {\n  const digits = text.trim().replace(/^#/, \"\").toLowerCase()\n  if (!/^([\\da-f]{3}|[\\da-f]{6})$/.test(digits)) return null\n  return `#${digits.length === 3 ? digits.replace(/./g, \"$&$&\") : digits}`\n}\n\nfunction hexToHsv(hex: string): Hsv {\n  const [r, g, b] = [1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16) / 255)\n  const v = Math.max(r, g, b)\n  const range = v - Math.min(r, g, b)\n  if (!range) return { h: 0, s: 0, v }\n  const sector =\n    v === r ? ((g - b) / range + 6) % 6 : v === g ? (b - r) / range + 2 : (r - g) / range + 4\n  return { h: sector * 60, s: range / v, v }\n}\n\nfunction hsvToHex({ h, s, v }: Hsv) {\n  const channel = (offset: number) => {\n    const k = (offset + h / 60) % 6\n    const level = v - v * s * clamp(Math.min(k, 4 - k))\n    return Math.round(level * 255)\n      .toString(16)\n      .padStart(2, \"0\")\n  }\n  return `#${channel(5)}${channel(3)}${channel(1)}`\n}\n\nexport type GlassColorPickerProps = {\n  value?: string\n  defaultValue?: string\n  onValueChange?: (value: string) => void\n  presets?: string[]\n  label?: string\n  disabled?: boolean\n  className?: string\n}\n\nexport function GlassColorPicker({\n  value,\n  defaultValue = \"#3462e0\",\n  onValueChange,\n  presets = [],\n  label = \"Color\",\n  disabled,\n  className,\n}: GlassColorPickerProps) {\n  const [internalValue, setInternalValue] = React.useState(defaultValue)\n  const current = parseHex(value ?? internalValue) ?? \"#000000\"\n  const [picked, setPicked] = React.useState(() => hexToHsv(current))\n  const [draft, setDraft] = React.useState<string | null>(null)\n  const hsv = hsvToHex(picked) === current ? picked : hexToHsv(current)\n\n  const change = (next: Hsv) => {\n    const hex = hsvToHex(next)\n    setPicked(next)\n    setDraft(null)\n    if (hex === current) return\n    setInternalValue(hex)\n    onValueChange?.(hex)\n  }\n\n  const pickAt = (event: React.PointerEvent<HTMLElement>) => {\n    const bounds = event.currentTarget.getBoundingClientRect()\n    change({\n      h: hsv.h,\n      s: clamp((event.clientX - bounds.left) / bounds.width),\n      v: 1 - clamp((event.clientY - bounds.top) / bounds.height),\n    })\n  }\n\n  return (\n    <Popover.Root>\n      <Popover.Trigger\n        data-slot=\"glass-color-picker\"\n        aria-label={`${label}, ${current}`}\n        disabled={disabled}\n        className={cn(\n          \"glass glass-soft inline-flex h-11 items-center gap-2.5 rounded-xl pr-4 pl-2 text-sm text-foreground disabled:opacity-50\",\n          className\n        )}\n      >\n        <span\n          className=\"size-7 rounded-lg ring-1 ring-foreground/20 ring-inset\"\n          style={{ backgroundColor: current }}\n        />\n        <span className=\"font-mono uppercase\">{current}</span>\n      </Popover.Trigger>\n      <Popover.Portal>\n        <Popover.Content\n          sideOffset={8}\n          collisionPadding={12}\n          aria-label={label}\n          className=\"glass glass-strong z-50 w-64 origin-(--radix-popover-content-transform-origin) space-y-3 rounded-3xl p-3 text-foreground outline-none data-[state=open]:animate-in data-[state=open]:duration-150 data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 motion-reduce:animate-none\"\n        >\n          <div\n            role=\"slider\"\n            tabIndex={0}\n            aria-label=\"Saturation and brightness\"\n            aria-valuenow={Math.round(hsv.s * 100)}\n            aria-valuetext={`Saturation ${Math.round(hsv.s * 100)}%, brightness ${Math.round(hsv.v * 100)}%`}\n            onPointerDown={(event) => {\n              event.currentTarget.setPointerCapture(event.pointerId)\n              pickAt(event)\n            }}\n            onPointerMove={(event) => {\n              if (event.currentTarget.hasPointerCapture(event.pointerId)) pickAt(event)\n            }}\n            onKeyDown={(event) => {\n              const step = event.shiftKey ? 0.1 : 0.01\n              const offset = {\n                ArrowLeft: [-step, 0],\n                ArrowRight: [step, 0],\n                ArrowUp: [0, step],\n                ArrowDown: [0, -step],\n              }[event.key]\n              if (!offset) return\n              event.preventDefault()\n              change({ h: hsv.h, s: clamp(hsv.s + offset[0]), v: clamp(hsv.v + offset[1]) })\n            }}\n            className=\"relative h-36 cursor-crosshair touch-none rounded-2xl\"\n            style={{\n              background: `linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, hsl(${hsv.h} 100% 50%))`,\n            }}\n          >\n            <span\n              className=\"pointer-events-none absolute size-5 -translate-1/2 rounded-full border-2 border-white shadow-[0_0_0_1px_rgb(0_0_0/0.4)]\"\n              style={{\n                left: `${hsv.s * 100}%`,\n                top: `${(1 - hsv.v) * 100}%`,\n                backgroundColor: current,\n              }}\n            />\n          </div>\n          <Slider.Root\n            min={0}\n            max={359}\n            value={[Math.min(359, Math.round(hsv.h))]}\n            onValueChange={([h]) => change({ ...hsv, h })}\n            className=\"relative flex h-5 touch-none items-center\"\n          >\n            <Slider.Track className=\"h-3 grow rounded-full bg-[linear-gradient(to_right,red,yellow,lime,cyan,blue,magenta,red)]\" />\n            <Slider.Thumb\n              aria-label=\"Hue\"\n              className=\"block size-5 rounded-full border-2 border-white shadow-[0_0_0_1px_rgb(0_0_0/0.4)]\"\n              style={{ backgroundColor: `hsl(${hsv.h} 100% 50%)` }}\n            />\n          </Slider.Root>\n          <input\n            aria-label=\"Hex value\"\n            spellCheck={false}\n            value={draft ?? current}\n            onChange={(event) => {\n              const hex = parseHex(event.target.value)\n              if (hex && event.target.value.replace(\"#\", \"\").length === 6) change(hexToHsv(hex))\n              else setDraft(event.target.value)\n            }}\n            onBlur={() => {\n              const hex = draft && parseHex(draft)\n              if (hex) change(hexToHsv(hex))\n              setDraft(null)\n            }}\n            className=\"h-9 w-full rounded-xl bg-foreground/8 px-3 font-mono text-base uppercase sm:text-sm\"\n          />\n          {presets.length > 0 && (\n            <div role=\"group\" aria-label=\"Presets\" className=\"flex flex-wrap gap-2\">\n              {presets.map((preset) => (\n                <button\n                  key={preset}\n                  type=\"button\"\n                  aria-label={preset}\n                  aria-pressed={parseHex(preset) === current}\n                  onClick={() => change(hexToHsv(parseHex(preset) ?? \"#000000\"))}\n                  className=\"size-7 rounded-lg ring-1 ring-foreground/20 ring-inset aria-pressed:ring-2 aria-pressed:ring-foreground\"\n                  style={{ backgroundColor: preset }}\n                />\n              ))}\n            </div>\n          )}\n        </Popover.Content>\n      </Popover.Portal>\n    </Popover.Root>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/glass-color-picker.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    },
+    "@utility glass-strong": {
+      "--glass-blur": "36px"
+    },
+    "@utility glass-soft": {
+      "--glass-blur": "12px"
+    }
+  },
+  "categories": [
+    "glass-inputs"
+  ],
+  "type": "registry:component"
+}

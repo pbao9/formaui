@@ -1,0 +1,67 @@
+import assert from "node:assert/strict"
+import { existsSync, readFileSync } from "node:fs"
+import { builtinModules } from "node:module"
+
+const read = (path) => JSON.parse(readFileSync(path, "utf8"))
+const registry = read("registry.json")
+const names = registry.items.map((item) => item.name)
+
+assert.equal(new Set(names).size, names.length, "duplicate item names")
+
+for (const item of registry.items) {
+  const fail = (message) => `${item.name}: ${message}`
+  for (const field of ["title", "description", "type", "files", "categories"]) {
+    assert.ok(item[field]?.length, fail(`missing ${field}`))
+  }
+
+  const built = read(`public/r/${item.name}.json`)
+  const packages = new Set()
+  const uiImports = new Set()
+  const bundled = item.files.map((file) => file.target.replace(/^@(.*)\.tsx?$/, "@/$1"))
+
+  for (const [index, file] of item.files.entries()) {
+    const source = readFileSync(file.path, "utf8")
+    assert.equal(
+      built.files[index].content,
+      source,
+      fail("public/r is out of date, run registry:build")
+    )
+    assert.doesNotMatch(
+      source,
+      /<[A-Z][\w.]*[^<>]*\sasChild[\s>]/,
+      fail("uses asChild in JSX, which the CLI rewrites in Base UI projects")
+    )
+    for (const [, specifier] of source.matchAll(/from "([^"]+)"/g)) {
+      if (bundled.includes(specifier)) continue
+      if (specifier.startsWith("@/components/ui/")) uiImports.add(specifier.split("/").at(-1))
+      else if (specifier.startsWith("@/") || specifier.startsWith(".")) {
+        assert.fail(fail(`imports ${specifier}, which the CLI would not install`))
+      } else if (!builtinModules.includes(specifier)) {
+        packages.add(
+          specifier
+            .split("/")
+            .slice(0, specifier.startsWith("@") ? 2 : 1)
+            .join("/")
+        )
+      }
+    }
+  }
+  packages.delete("react")
+  packages.delete("react-dom")
+
+  assert.deepEqual(
+    [...packages].sort(),
+    [...item.dependencies].sort(),
+    fail("dependencies differ from imports")
+  )
+  assert.deepEqual(
+    [...uiImports].sort(),
+    [...item.registryDependencies].sort(),
+    fail("registryDependencies differ from imports")
+  )
+  assert.deepEqual(built.css, item.css, fail("css is out of date"))
+  assert.ok(existsSync(item.files[0].path.replace(/[^/]+$/, "demo.tsx")), fail("missing demo.tsx"))
+  assert.ok(existsSync(`content/docs/components/${item.name}.mdx`), fail("missing docs page"))
+}
+
+console.log(`${names.length} registry items are complete and up to date.`)

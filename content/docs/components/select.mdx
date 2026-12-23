@@ -1,0 +1,123 @@
+---
+title: Select
+description: "Choose one option from a list, with groups, search and a side to open on."
+previewHeight: 680
+related: ["avatar", "radio-group", "dropdown-menu"]
+---
+
+## Usage
+
+```tsx
+import { Select } from "@/components/forma-ui/select"
+
+<label htmlFor="office">Office</label>
+<Select
+  id="office"
+  placeholder="Choose a city"
+  groups={[
+    { label: "Asia", options: [{ value: "tokyo", label: "Tokyo" }] },
+    { label: "Europe", options: [{ value: "berlin", label: "Berlin" }] },
+  ]}
+  onValueChange={setOffice}
+/>
+```
+
+## Side and alignment
+
+`side` picks where the list opens and `align` lines it up with the field.
+
+```tsx
+<Select side="right" align="start" groups={cities} />
+```
+
+If there is no room on that side, the list opens on the opposite one. A list set to `left` or `right` opens below when neither side is wide enough, as on most phones.
+
+## Search a team
+
+`SelectSearch` adds a search field and a second line per option. Start from your own data, such as this `team.json`:
+
+```json
+[
+  {
+    "id": "mem_01",
+    "fullname": "Nguyễn Thùy Linh",
+    "username": "thuylinh",
+    "team": "Design",
+    "email": "thuylinh@example.com",
+    "phone": null,
+    "avatar": "/avatars/thuylinh.svg"
+  },
+  {
+    "id": "mem_03",
+    "fullname": "Aiko Mori",
+    "username": "aikomori",
+    "team": "Design",
+    "email": null,
+    "phone": "+1 555 010 0003",
+    "avatar": null
+  }
+]
+```
+
+Then turn each person into an option:
+
+```tsx
+import { Avatar } from "@/components/forma-ui/avatar"
+import { SelectSearch } from "@/components/forma-ui/select-search"
+import members from "./team.json"
+
+const options = members.map((member) => ({
+  value: member.id,
+  label: member.fullname,
+  description: `@${member.username} · ${member.email ?? member.phone}`,
+  keywords: [member.email, member.phone].filter((keyword) => keyword != null),
+  icon: <Avatar aria-hidden name={member.fullname} src={member.avatar ?? undefined} size="sm" />,
+}))
+
+<SelectSearch
+  aria-label="Assignee"
+  groups={[{ label: "Design", options }]}
+  searchPlaceholder="Name, @username, email or phone"
+  onValueChange={setAssignee}
+/>
+```
+
+Search looks at the label, description, group label and `keywords`, and ignores accents, so “duc” finds “Đức”. Avatar is a separate component, so install it too if you use this example.
+
+## API
+
+### Select
+
+Also accepts every prop of Radix `Select.Root`.
+
+<PropsTable
+  of="Select"
+  rows={[
+    { name: "groups", type: "SelectGroup[]", default: "Required", description: "Options with an optional label per group. Each option has a value, label and optional icon and disabled." },
+    { name: "value", type: "string", description: "Controlled value." },
+    { name: "defaultValue", type: "string", description: "Initial value when uncontrolled." },
+    { name: "onValueChange", type: "(value: string) => void", description: "Called when the choice changes." },
+    { name: "placeholder", type: "string", default: "\"Choose an option\"", description: "Shown before a choice is made." },
+    { name: "side", type: "\"top\" | \"right\" | \"bottom\" | \"left\"", default: "\"bottom\"", description: "Side of the field the list opens on." },
+    { name: "align", type: "\"start\" | \"center\" | \"end\"", default: "\"start\"", description: "How the list lines up with the field." },
+    { name: "name", type: "string", description: "Submits the value with a form." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+### SelectSearch
+
+Takes `value`, `defaultValue`, `onValueChange`, `placeholder`, `side`, `align`, `name`, `disabled` and `className` like Select, plus these.
+
+<PropsTable
+  of="SelectSearch"
+  rows={[
+    { name: "groups", type: "SelectSearchGroup[]", default: "Required", description: "Same as Select. Options also accept a description and keywords." },
+    { name: "searchPlaceholder", type: "string", default: "\"Search\"", description: "Names the search field." },
+    { name: "emptyMessage", type: "string", default: "\"No matches.\"", description: "Shown when nothing matches." },
+  ]}
+/>
+
+## Accessibility
+
+Arrow keys move through options and typing jumps to a match. In `SelectSearch`, focus moves to the search field on open and returns to the field on close. Connect a label through `id`, or pass `aria-label`.

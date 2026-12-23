@@ -1,0 +1,48 @@
+---
+title: Glass Input Number
+description: "A number field with step buttons, limits and fixed decimals."
+previewHeight: 460
+related: ["input", "slider"]
+---
+
+## Usage
+
+```tsx
+import { GlassInputNumber } from "@/components/forma-ui/glass-input-number"
+
+<GlassInputNumber
+  aria-label="Budget"
+  min={0}
+  step={5}
+  precision={2}
+  prefix="$"
+  value={budget}
+  onValueChange={setBudget}
+/>
+```
+
+Typing is free until the field loses focus or Enter is pressed. The number is then limited to the range and rounded.
+
+## API
+
+### GlassInputNumber
+
+<PropsTable
+  of="GlassInputNumber"
+  rows={[
+    { name: "value", type: "number | null", description: "Controlled value." },
+    { name: "defaultValue", type: "number | null", default: "null", description: "Initial value when uncontrolled." },
+    { name: "onValueChange", type: "(value: number | null) => void", description: "Called when the value changes." },
+    { name: "min", type: "number", description: "Lowest number." },
+    { name: "max", type: "number", description: "Highest number." },
+    { name: "step", type: "number", default: "1", description: "Change per press." },
+    { name: "precision", type: "number", description: "Fixed number of decimals." },
+    { name: "prefix", type: "ReactNode", description: "Shown before the number." },
+    { name: "suffix", type: "ReactNode", description: "Shown after the number." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+The field is a `spinbutton`. Up and Down change it by one step, and holding Shift by ten.

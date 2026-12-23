@@ -1,0 +1,42 @@
+---
+title: Glass Tour
+description: "Points out parts of the page one at a time."
+previewHeight: 560
+related: ["glass-popover", "tooltip"]
+---
+
+## Usage
+
+```tsx
+import { GlassTour } from "@/components/forma-ui/glass-tour"
+
+<GlassTour
+  open={open}
+  onOpenChange={setOpen}
+  steps={[
+    { target: "#brush", title: "Pick a brush", description: "Hold to change its size." },
+    { target: "#share", title: "Share a copy" },
+  ]}
+/>
+```
+
+`target` is a CSS selector. The page scrolls to it, and the highlight follows if it moves. A step whose target is missing shows in the middle of the window.
+
+## API
+
+### GlassTour
+
+<PropsTable
+  of="GlassTour"
+  rows={[
+    { name: "steps", type: "GlassTourStep[]", default: "Required", description: "Each has a target, title and optional description and side." },
+    { name: "open", type: "boolean", default: "Required", description: "Whether the tour is running." },
+    { name: "onOpenChange", type: "(open: boolean) => void", default: "Required", description: "Called when it ends." },
+    { name: "onFinish", type: "() => void", description: "Called when the last step is completed." },
+    { name: "padding", type: "number", default: "8", description: "Space around the highlighted element." },
+  ]}
+/>
+
+## Accessibility
+
+Every step is a dialog that takes focus. Escape ends the tour.

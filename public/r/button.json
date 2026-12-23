@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "title": "Button",
+  "description": "Six variants, four sizes and a loading state that keeps its width.",
+  "dependencies": [
+    "class-variance-authority",
+    "cn",
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/button/button.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { cn } from \"cn\"\nimport { LoaderCircle } from \"lucide-react\"\nimport { Slot } from \"radix-ui\"\n\nexport const buttonVariants = cva(\n  \"relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg font-medium whitespace-nowrap transition-[background-color,border-color,color,scale,filter] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.97] active:brightness-95 disabled:pointer-events-none disabled:opacity-50 aria-busy:cursor-progress aria-busy:active:scale-100 aria-busy:active:brightness-100 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0\",\n  {\n    variants: {\n      variant: {\n        solid: \"bg-primary text-primary-foreground hover:bg-primary/90\",\n        gradient:\n          \"bg-linear-to-b from-[color-mix(in_oklab,var(--primary)_86%,white)] to-[color-mix(in_oklab,var(--primary)_84%,black)] text-primary-foreground shadow-[inset_0_1px_0_oklch(1_0_0/0.3),inset_0_0_0_1px_oklch(0_0_0/0.12),0_1px_2px_oklch(0_0_0/0.2)] hover:brightness-92\",\n        soft: \"bg-primary/12 text-primary hover:bg-primary/18\",\n        outline: \"border border-input bg-card text-card-foreground hover:bg-accent\",\n        ghost: \"text-foreground hover:bg-foreground/8\",\n        danger:\n          \"bg-red-700 text-white hover:bg-red-800 dark:bg-red-700 dark:hover:bg-red-600\",\n      },\n      size: {\n        sm: \"h-9 px-3.5 text-sm\",\n        default: \"h-11 px-5 text-sm\",\n        lg: \"h-13 px-7 text-base\",\n        icon: \"size-11\",\n      },\n    },\n    defaultVariants: { variant: \"solid\", size: \"default\" },\n  }\n)\n\nexport type ButtonProps = React.ComponentProps<\"button\"> &\n  VariantProps<typeof buttonVariants> & {\n    asChild?: boolean\n    loading?: boolean\n  }\n\nexport function Button({\n  className,\n  variant,\n  size,\n  asChild = false,\n  loading = false,\n  children,\n  onClick,\n  ...props\n}: ButtonProps) {\n  const classes = cn(buttonVariants({ variant, size }), className)\n\n  if (asChild) {\n    return (\n      <Slot.Root data-slot=\"button\" className={classes} onClick={onClick} {...props}>\n        {children}\n      </Slot.Root>\n    )\n  }\n\n  return (\n    <button\n      type=\"button\"\n      data-slot=\"button\"\n      aria-busy={loading || undefined}\n      aria-disabled={loading || undefined}\n      className={classes}\n      onClick={loading ? (event) => event.preventDefault() : onClick}\n      {...props}\n    >\n      {loading && (\n        <span className=\"absolute inset-0 grid place-items-center\">\n          <LoaderCircle className=\"animate-spin\" aria-hidden />\n        </span>\n      )}\n      <span className={cn(\"inline-flex items-center gap-2\", loading && \"opacity-0\")}>\n        {children}\n      </span>\n    </button>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/button.tsx"
+    }
+  ],
+  "categories": [
+    "forms"
+  ],
+  "type": "registry:component"
+}

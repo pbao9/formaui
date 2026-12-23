@@ -1,0 +1,46 @@
+---
+title: Glass Popconfirm
+description: "A quick “are you sure?” next to the button that asked."
+previewHeight: 460
+related: ["glass-popover", "glass-dialog"]
+---
+
+## Usage
+
+```tsx
+import { GlassPopconfirm } from "@/components/forma-ui/glass-popconfirm"
+
+<GlassPopconfirm
+  title="Delete this album?"
+  confirmLabel="Delete"
+  tone="danger"
+  onConfirm={() => deleteAlbum(id)}
+>
+  Delete
+</GlassPopconfirm>
+```
+
+Return a promise from `onConfirm` to show a spinner until it settles. If it rejects, the question stays open. Handle the error inside `onConfirm`.
+
+## API
+
+### GlassPopconfirm
+
+<PropsTable
+  of="GlassPopconfirm"
+  rows={[
+    { name: "title", type: "string", default: "Required", description: "The question." },
+    { name: "description", type: "string", description: "What will happen." },
+    { name: "onConfirm", type: "() => void | Promise<void>", default: "Required", description: "Called when confirmed." },
+    { name: "onCancel", type: "() => void", description: "Called when dismissed." },
+    { name: "confirmLabel", type: "string", default: "\"Confirm\"", description: "Text of the confirm button." },
+    { name: "cancelLabel", type: "string", default: "\"Cancel\"", description: "Text of the cancel button." },
+    { name: "tone", type: "\"default\" | \"danger\"", default: "\"default\"", description: "Use danger for things that can’t be undone." },
+    { name: "side", type: "\"top\" | \"right\" | \"bottom\" | \"left\"", default: "\"top\"", description: "Preferred side." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+An alert dialog named by its title. Focus starts on Cancel, so Enter can’t confirm by accident.

@@ -1,0 +1,47 @@
+---
+title: Glass Cascader
+description: "Narrow down nested options one column at a time."
+previewHeight: 500
+related: ["select", "glass-tree"]
+---
+
+## Usage
+
+```tsx
+import { GlassCascader } from "@/components/forma-ui/glass-cascader"
+
+<GlassCascader
+  aria-label="District"
+  options={[
+    {
+      value: "vietnam",
+      label: "Vietnam",
+      children: [{ value: "hanoi", label: "Hanoi" }],
+    },
+  ]}
+  onValueChange={(value, path) => save(value)}
+/>
+```
+
+The value is the full path, such as `["vietnam", "hanoi"]`. Only options without children can be chosen.
+
+## API
+
+### GlassCascader
+
+<PropsTable
+  of="GlassCascader"
+  rows={[
+    { name: "options", type: "GlassCascaderOption[]", default: "Required", description: "Nested options with value, label, disabled and children." },
+    { name: "value", type: "string[]", description: "Controlled value." },
+    { name: "defaultValue", type: "string[]", default: "[]", description: "Initial value when uncontrolled." },
+    { name: "onValueChange", type: "(value: string[]) => void", description: "Called when the value changes." },
+    { name: "placeholder", type: "string", default: "\"Choose an option\"", description: "Shown when empty." },
+    { name: "separator", type: "string", default: "\" / \"", description: "Text between levels in the field." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+Up and Down move within a column, Right opens the next one and Left goes back.

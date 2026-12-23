@@ -1,0 +1,63 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glass-input-number",
+  "title": "Glass Input Number",
+  "description": "A number field with step buttons, limits and fixed decimals.",
+  "dependencies": [
+    "cn",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/glass-input-number/glass-input-number.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { Minus, Plus } from \"lucide-react\"\n\nexport type GlassInputNumberProps = Omit<\n  React.ComponentProps<\"input\">,\n  \"value\" | \"defaultValue\" | \"onChange\" | \"min\" | \"max\" | \"step\" | \"prefix\" | \"type\"\n> & {\n  value?: number | null\n  defaultValue?: number | null\n  onValueChange?: (value: number | null) => void\n  min?: number\n  max?: number\n  step?: number\n  precision?: number\n  prefix?: React.ReactNode\n  suffix?: React.ReactNode\n}\n\nconst decimalsOf = (value: number) => String(value).split(\".\")[1]?.length ?? 0\n\nexport function GlassInputNumber({\n  value,\n  defaultValue = null,\n  onValueChange,\n  min = -Infinity,\n  max = Infinity,\n  step = 1,\n  precision,\n  prefix,\n  suffix,\n  disabled,\n  className,\n  onBlur,\n  onKeyDown,\n  ...props\n}: GlassInputNumberProps) {\n  const [internalValue, setInternalValue] = React.useState(defaultValue)\n  const [draft, setDraft] = React.useState<string | null>(null)\n  const current = value === undefined ? internalValue : value\n  const format = (next: number | null) =>\n    next === null ? \"\" : precision === undefined ? String(next) : next.toFixed(precision)\n\n  const commit = (next: number | null) => {\n    const digits = precision ?? Math.max(decimalsOf(step), decimalsOf(next ?? 0))\n    const result =\n      next === null\n        ? null\n        : Number(Math.min(max, Math.max(min, next)).toFixed(Math.min(digits, 20)))\n    setDraft(null)\n    if (result === current) return\n    setInternalValue(result)\n    onValueChange?.(result)\n  }\n\n  const parseDraft = () => {\n    if (draft === null) return current\n    if (!draft.trim()) return null\n    const parsed = Number(draft.replace(\",\", \".\"))\n    return Number.isFinite(parsed) ? parsed : current\n  }\n\n  const move = (offset: number) => commit((parseDraft() ?? 0) + offset)\n\n  const buttonClass =\n    \"glass-hover grid h-full w-11 shrink-0 place-items-center disabled:pointer-events-none disabled:opacity-40\"\n\n  return (\n    <div\n      data-slot=\"glass-input-number\"\n      className={cn(\n        \"glass glass-soft flex h-11 w-full items-center overflow-hidden rounded-xl text-foreground has-[input:focus-visible]:outline-1 has-[input:focus-visible]:-outline-offset-1 has-[input:focus-visible]:outline-ring\",\n        disabled && \"opacity-50\",\n        className\n      )}\n    >\n      <button\n        type=\"button\"\n        tabIndex={-1}\n        aria-label=\"Decrease\"\n        disabled={disabled || (current !== null && current <= min)}\n        onClick={() => move(-step)}\n        className={buttonClass}\n      >\n        <Minus className=\"size-4\" />\n      </button>\n      <div className=\"flex min-w-0 flex-1 items-center justify-center gap-1 text-sm\">\n        {prefix}\n        <input\n          {...props}\n          type=\"text\"\n          inputMode=\"decimal\"\n          role=\"spinbutton\"\n          autoComplete=\"off\"\n          disabled={disabled}\n          aria-valuenow={current ?? undefined}\n          aria-valuemin={Number.isFinite(min) ? min : undefined}\n          aria-valuemax={Number.isFinite(max) ? max : undefined}\n          value={draft ?? format(current)}\n          onChange={(event) => setDraft(event.target.value)}\n          onBlur={(event) => {\n            commit(parseDraft())\n            onBlur?.(event)\n          }}\n          onKeyDown={(event) => {\n            onKeyDown?.(event)\n            const direction = { ArrowUp: 1, ArrowDown: -1 }[event.key]\n            if (direction) {\n              event.preventDefault()\n              move(direction * step * (event.shiftKey ? 10 : 1))\n            }\n            if (event.key === \"Enter\") commit(parseDraft())\n          }}\n          className=\"field-sizing-content min-w-8 bg-transparent text-center text-base font-medium tabular-nums outline-none sm:text-sm\"\n        />\n        {suffix}\n      </div>\n      <button\n        type=\"button\"\n        tabIndex={-1}\n        aria-label=\"Increase\"\n        disabled={disabled || (current !== null && current >= max)}\n        onClick={() => move(step)}\n        className={buttonClass}\n      >\n        <Plus className=\"size-4\" />\n      </button>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/glass-input-number.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    },
+    "@utility glass-soft": {
+      "--glass-blur": "12px"
+    },
+    "@utility glass-hover": {
+      "transition": "background-color 160ms ease",
+      "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+        "background-color": "oklch(0.35 0.03 260 / 0.09)"
+      },
+      "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+        "background-color": "oklch(1 0 0 / 0.11)"
+      }
+    }
+  },
+  "categories": [
+    "glass-inputs"
+  ],
+  "type": "registry:component"
+}

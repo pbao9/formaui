@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glass-descriptions",
+  "title": "Glass Descriptions",
+  "description": "Labels and values for the details of one record.",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/glass-descriptions/glass-descriptions.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\nconst columnClasses = {\n  1: \"\",\n  2: \"@md:grid-cols-2\",\n  3: \"@md:grid-cols-2 @2xl:grid-cols-3\",\n  4: \"@md:grid-cols-2 @3xl:grid-cols-4\",\n}\n\nexport type GlassDescriptionItem = {\n  label: string\n  value: React.ReactNode\n  wide?: boolean\n}\n\nexport type GlassDescriptionsProps = Omit<React.ComponentProps<\"section\">, \"children\" | \"title\"> & {\n  items: GlassDescriptionItem[]\n  title?: string\n  actions?: React.ReactNode\n  columns?: keyof typeof columnClasses\n  layout?: \"stacked\" | \"inline\"\n}\n\nexport function GlassDescriptions({\n  items,\n  title,\n  actions,\n  columns = 2,\n  layout = \"stacked\",\n  className,\n  ...props\n}: GlassDescriptionsProps) {\n  const titleId = React.useId()\n\n  return (\n    <section\n      data-slot=\"glass-descriptions\"\n      aria-labelledby={title ? titleId : undefined}\n      className={cn(\"glass @container w-full rounded-3xl p-6 text-foreground\", className)}\n      {...props}\n    >\n      {(title || actions) && (\n        <div className=\"mb-4 flex items-center justify-between gap-4\">\n          <h3 id={titleId} className=\"text-lg font-semibold\">\n            {title}\n          </h3>\n          {actions}\n        </div>\n      )}\n      <dl className={cn(\"grid gap-x-8 text-sm\", columnClasses[columns])}>\n        {items.map((item) => (\n          <div\n            key={item.label}\n            className={cn(\n              \"min-w-0 border-t border-foreground/12 py-3\",\n              layout === \"inline\" && \"flex justify-between gap-4\",\n              item.wide && \"col-span-full\"\n            )}\n          >\n            <dt className=\"text-foreground/75\">{item.label}</dt>\n            <dd className={cn(\"font-medium wrap-break-word\", layout === \"inline\" && \"text-right\")}>\n              {item.value}\n            </dd>\n          </div>\n        ))}\n      </dl>\n    </section>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/glass-descriptions.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    }
+  },
+  "categories": [
+    "glass-display"
+  ],
+  "type": "registry:component"
+}

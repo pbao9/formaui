@@ -1,0 +1,30 @@
+---
+title: Getting Started
+description: Forma UI is a set of React components you copy into your project and change as you like.
+---
+
+There is no `forma-ui` package to install. Each component is a file in a [shadcn registry](https://ui.shadcn.com/docs/registry). The shadcn CLI writes that file into your repository, and from then on it belongs to you.
+
+## Add your first component
+
+You need a React project with Tailwind CSS v4 and a `components.json` file. If you don’t have one yet, follow [Installation](/docs/installation) first.
+
+<InstallationCommand name="glass-button" />
+
+Then import it from where the CLI put it:
+
+```tsx title="app/page.tsx"
+import { GlassButton } from "@/components/forma-ui/glass-button"
+
+export default function Page() {
+  return <GlassButton variant="prominent">Follow</GlassButton>
+}
+```
+
+## What comes with each component
+
+Every component page has a live preview you can resize and switch between light and dark, the full source, an install command and a table of props. Components read the standard shadcn theme variables, so they follow the colours you already use.
+
+## Updating
+
+Running the same command again fetches the current version and asks before replacing a file you have changed. Commit first, then review the diff.

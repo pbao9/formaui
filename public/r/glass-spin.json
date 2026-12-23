@@ -1,0 +1,53 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glass-spin",
+  "title": "Glass Spin",
+  "description": "A loading indicator, alone or over content that blurs while it waits.",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/glass-spin/glass-spin.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\nconst sizes = { sm: \"size-4 border-2\", default: \"size-7 border-3\", lg: \"size-10 border-4\" }\n\nexport type GlassSpinProps = React.ComponentProps<\"div\"> & {\n  spinning?: boolean\n  label?: string\n  showLabel?: boolean\n  size?: keyof typeof sizes\n  delay?: number\n}\n\nexport function GlassSpin({\n  spinning = true,\n  label = \"Loading\",\n  showLabel = false,\n  size = \"default\",\n  delay = 0,\n  className,\n  children,\n  ...props\n}: GlassSpinProps) {\n  const [elapsed, setElapsed] = React.useState(false)\n  const visible = spinning && (delay === 0 || elapsed)\n\n  React.useEffect(() => {\n    if (!spinning || !delay) return\n    const timer = setTimeout(() => setElapsed(true), delay)\n    return () => {\n      clearTimeout(timer)\n      setElapsed(false)\n    }\n  }, [spinning, delay])\n\n  const indicator = (\n    <span className=\"glass glass-soft inline-flex items-center gap-3 rounded-full p-3 text-sm font-medium text-foreground\">\n      <span\n        aria-hidden\n        className={cn(\n          \"animate-spin rounded-full border-foreground/20 border-t-primary motion-reduce:[animation-duration:3s]!\",\n          sizes[size]\n        )}\n      />\n      <span className={showLabel ? \"pr-2\" : \"sr-only\"}>{label}</span>\n    </span>\n  )\n\n  if (!children) {\n    return (\n      <div data-slot=\"glass-spin\" role=\"status\" className={className} {...props}>\n        {visible && indicator}\n      </div>\n    )\n  }\n\n  return (\n    <div\n      data-slot=\"glass-spin\"\n      aria-busy={spinning}\n      className={cn(\"relative\", className)}\n      {...props}\n    >\n      <div\n        inert={visible}\n        className={cn(\n          \"transition-[filter,opacity] duration-200\",\n          visible && \"opacity-60 blur-[3px]\"\n        )}\n      >\n        {children}\n      </div>\n      <div role=\"status\" className=\"pointer-events-none absolute inset-0 grid place-items-center\">\n        {visible && indicator}\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/glass-spin.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    },
+    "@utility glass-soft": {
+      "--glass-blur": "12px"
+    }
+  },
+  "categories": [
+    "glass-feedback"
+  ],
+  "type": "registry:component"
+}

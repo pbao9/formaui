@@ -1,0 +1,42 @@
+---
+title: Tabs
+description: "Switch between related views in the same place."
+previewHeight: 420
+related: ["accordion", "breadcrumb"]
+---
+
+## Usage
+
+```tsx
+import { Tabs } from "@/components/forma-ui/tabs"
+
+<Tabs
+  label="Account"
+  variant="line"
+  items={[
+    { value: "profile", label: "Profile", content: <Profile /> },
+    { value: "billing", label: "Billing", content: <Billing /> },
+  ]}
+/>
+```
+
+## API
+
+### Tabs
+
+<PropsTable
+  of="Tabs"
+  rows={[
+    { name: "items", type: "TabItem[]", default: "Required", description: "Each tab has a value, label, content and optional icon and disabled." },
+    { name: "label", type: "string", default: "Required", description: "Accessible name of the tab list." },
+    { name: "variant", type: "\"pill\" | \"line\"", default: "\"pill\"", description: "Look of the tab list." },
+    { name: "value", type: "string", description: "Controlled tab." },
+    { name: "defaultValue", type: "string", default: "First tab", description: "Initial tab when uncontrolled." },
+    { name: "onValueChange", type: "(value: string) => void", description: "Called when the tab changes." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+Arrow keys move between tabs and Tab moves into the content. On narrow screens the list scrolls sideways.

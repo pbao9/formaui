@@ -1,0 +1,39 @@
+---
+title: Glass Spin
+description: "A loading indicator, alone or over content that blurs while it waits."
+previewHeight: 460
+related: ["skeleton", "progress"]
+---
+
+## Usage
+
+```tsx
+import { GlassSpin } from "@/components/forma-ui/glass-spin"
+
+<GlassSpin spinning={loading} delay={200} label="Updating forecast">
+  <Forecast />
+</GlassSpin>
+```
+
+Use `delay` to avoid a flash when loading is quick. For a first load with no content yet, use Skeleton.
+
+## API
+
+### GlassSpin
+
+<PropsTable
+  of="GlassSpin"
+  rows={[
+    { name: "spinning", type: "boolean", default: "true", description: "Whether it is loading." },
+    { name: "label", type: "string", default: "\"Loading\"", description: "Announced text." },
+    { name: "showLabel", type: "boolean", default: "false", description: "Shows the label next to the indicator." },
+    { name: "size", type: "\"sm\" | \"default\" | \"lg\"", default: "\"default\"", description: "Indicator size." },
+    { name: "delay", type: "number", default: "0", description: "Milliseconds to wait before showing." },
+    { name: "children", type: "ReactNode", description: "Content to blur." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+The label is announced as a status. Blurred content can’t be focused until loading ends.

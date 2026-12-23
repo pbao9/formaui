@@ -1,0 +1,60 @@
+---
+title: Glass Drawer
+description: "A panel that slides in from any edge."
+previewHeight: 620
+related: ["glass-dialog", "glass-popover"]
+---
+
+## Usage
+
+```tsx
+import {
+  GlassDrawer,
+  GlassDrawerClose,
+  GlassDrawerContent,
+  GlassDrawerTrigger,
+} from "@/components/forma-ui/glass-drawer"
+
+<GlassDrawer>
+  <GlassDrawerTrigger>Filters</GlassDrawerTrigger>
+  <GlassDrawerContent
+    side="right"
+    title="Filters"
+    footer={<GlassDrawerClose>Done</GlassDrawerClose>}
+  >
+    <FilterForm />
+  </GlassDrawerContent>
+</GlassDrawer>
+```
+
+The title and footer stay in place while the content scrolls.
+
+## API
+
+### GlassDrawer
+
+<PropsTable
+  of="GlassDrawer"
+  rows={[
+    { name: "open", type: "boolean", description: "Controls the drawer." },
+    { name: "defaultOpen", type: "boolean", default: "false", description: "Initial state when uncontrolled." },
+    { name: "onOpenChange", type: "(open: boolean) => void", description: "Called when it opens or closes." },
+  ]}
+/>
+
+### GlassDrawerContent
+
+<PropsTable
+  of="GlassDrawerContent"
+  rows={[
+    { name: "title", type: "string", default: "Required", description: "Heading and accessible name." },
+    { name: "description", type: "string", description: "Text below the heading." },
+    { name: "side", type: "\"left\" | \"right\" | \"top\" | \"bottom\"", default: "\"right\"", description: "Edge it slides from." },
+    { name: "footer", type: "ReactNode", description: "Actions at the bottom." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+Built on Radix Dialog. Focus stays inside, Escape closes it and focus returns to the trigger.

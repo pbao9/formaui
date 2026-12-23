@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bento-grid",
+  "title": "Bento Grid",
+  "description": "A grid of mixed-size tiles that reflows to fit its container.",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/bento-grid/bento-grid.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\nconst columnSpans = {\n  1: \"\",\n  2: \"@lg:col-span-2\",\n  3: \"@lg:col-span-2 @4xl:col-span-3\",\n  4: \"@lg:col-span-2 @4xl:col-span-4\",\n} as const\n\nconst rowSpans = {\n  1: \"\",\n  2: \"@lg:row-span-2\",\n} as const\n\nexport function BentoGrid({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div className=\"@container w-full\">\n      <div\n        data-slot=\"bento-grid\"\n        className={cn(\n          \"grid auto-rows-[minmax(11rem,auto)] grid-cols-1 gap-3 @lg:grid-cols-2 @4xl:grid-cols-4\",\n          className\n        )}\n        {...props}\n      />\n    </div>\n  )\n}\n\nexport type BentoItemProps = Omit<React.ComponentProps<\"article\">, \"title\"> & {\n  title?: React.ReactNode\n  description?: React.ReactNode\n  icon?: React.ReactNode\n  href?: string\n  colSpan?: keyof typeof columnSpans\n  rowSpan?: keyof typeof rowSpans\n}\n\nexport function BentoItem({\n  title,\n  description,\n  icon,\n  href,\n  colSpan = 1,\n  rowSpan = 1,\n  className,\n  children,\n  ...props\n}: BentoItemProps) {\n  return (\n    <article\n      data-slot=\"bento-item\"\n      className={cn(\n        \"group/bento relative flex min-w-0 flex-col overflow-hidden rounded-2xl border bg-card text-card-foreground transition-colors\",\n        href && \"has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-ring hover:border-foreground/25\",\n        columnSpans[colSpan],\n        rowSpans[rowSpan],\n        className\n      )}\n      {...props}\n    >\n      {children && <div className=\"relative min-h-0 flex-1\">{children}</div>}\n      {(title || description || icon) && (\n        <div className={cn(\"flex flex-col gap-1 p-5\", !children && \"mt-auto\")}>\n          {icon && (\n            <span className=\"mb-2 text-muted-foreground [&_svg]:size-5\" aria-hidden>\n              {icon}\n            </span>\n          )}\n          {title && (\n            <h3 className=\"font-medium\">\n              {href ? (\n                <a href={href} className=\"outline-none after:absolute after:inset-0\">\n                  {title}\n                </a>\n              ) : (\n                title\n              )}\n            </h3>\n          )}\n          {description && (\n            <p className=\"text-sm leading-6 text-pretty text-muted-foreground\">{description}</p>\n          )}\n        </div>\n      )}\n    </article>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/bento-grid.tsx"
+    }
+  ],
+  "categories": [
+    "components"
+  ],
+  "type": "registry:component"
+}

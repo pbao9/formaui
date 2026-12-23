@@ -1,0 +1,49 @@
+---
+title: Glass Card
+description: "A frosted surface that lifts on hover and carries a highlight under the pointer."
+previewHeight: 440
+related: ["animated-card", "glass-popover"]
+---
+
+## Usage
+
+```tsx
+import {
+  GlassCard,
+  GlassCardDescription,
+  GlassCardHeader,
+  GlassCardTitle,
+} from "@/components/forma-ui/glass-card"
+
+<GlassCard>
+  <GlassCardHeader>
+    <GlassCardTitle>Slow Tide</GlassCardTitle>
+    <GlassCardDescription>Hollow Coast</GlassCardDescription>
+  </GlassCardHeader>
+</GlassCard>
+```
+
+Glass needs something behind it. Place the card over a photo, a colour field or scrolling content. On a flat background an ordinary card is easier to read and cheaper to draw.
+
+## API
+
+### GlassCard
+
+Also accepts every prop of a Motion `div`.
+
+<PropsTable
+  of="GlassCard"
+  rows={[
+    { name: "interactive", type: "boolean", default: "true", description: "Lifts on hover and shows a highlight under the pointer." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+### Parts
+
+`GlassCardHeader`, `GlassCardTitle`, `GlassCardDescription`, `GlassCardContent` and `GlassCardFooter` accept the props of the element they render.
+
+
+## Accessibility
+
+The surface turns opaque when the browser has no `backdrop-filter` or when the visitor prefers reduced transparency.

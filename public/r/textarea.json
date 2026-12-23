@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea",
+  "title": "Textarea",
+  "description": "A multi-line field that grows with its text and can count characters.",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/textarea/textarea.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\nexport type TextareaProps = React.ComponentProps<\"textarea\"> & {\n  showCount?: boolean\n}\n\nexport function Textarea({\n  className,\n  showCount = false,\n  value,\n  defaultValue,\n  maxLength,\n  onChange,\n  ...props\n}: TextareaProps) {\n  const [typedLength, setTypedLength] = React.useState(String(defaultValue ?? \"\").length)\n  const length = value === undefined ? typedLength : String(value).length\n\n  return (\n    <div data-slot=\"textarea\" className=\"w-full\">\n      <textarea\n        value={value}\n        defaultValue={defaultValue}\n        maxLength={maxLength}\n        onChange={(event) => {\n          setTypedLength(event.target.value.length)\n          onChange?.(event)\n        }}\n        className={cn(\n          \"block field-sizing-content max-h-80 min-h-24 w-full resize-y rounded-lg border border-input bg-card px-3 py-2.5 text-base leading-6 text-card-foreground outline-none transition-colors hover:border-foreground/35 placeholder:text-muted-foreground focus-visible:border-ring disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-red-600 sm:text-sm dark:aria-invalid:border-red-400\",\n          className\n        )}\n        {...props}\n      />\n      {showCount && (\n        <p className=\"mt-1.5 text-right text-xs text-muted-foreground tabular-nums\">\n          {length}\n          {maxLength !== undefined && ` / ${maxLength}`}\n          <span className=\"sr-only\"> characters</span>\n        </p>\n      )}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/textarea.tsx"
+    }
+  ],
+  "categories": [
+    "forms"
+  ],
+  "type": "registry:component"
+}

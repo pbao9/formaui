@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox",
+  "title": "Checkbox",
+  "description": "On, off or partly on, for lists where several answers fit.",
+  "dependencies": [
+    "cn",
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/checkbox/checkbox.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { Check, Minus } from \"lucide-react\"\nimport { Checkbox as CheckboxPrimitive } from \"radix-ui\"\n\nconst sizes = {\n  sm: \"size-4 after:-inset-3 [&_svg]:size-3\",\n  default: \"size-5 after:-inset-2.5 [&_svg]:size-3.5\",\n  lg: \"size-6 after:-inset-2 [&_svg]:size-4\",\n  xl: \"size-7 after:-inset-1.5 [&_svg]:size-5\",\n}\n\nconst radii = {\n  none: \"rounded-none\",\n  sm: \"rounded-[15%]\",\n  md: \"rounded-[28%]\",\n  lg: \"rounded-[38%]\",\n  full: \"rounded-full\",\n}\n\nexport type CheckboxProps = React.ComponentProps<typeof CheckboxPrimitive.Root> & {\n  size?: keyof typeof sizes\n  radius?: keyof typeof radii\n}\n\nexport function Checkbox({ className, size = \"default\", radius = \"md\", ...props }: CheckboxProps) {\n  return (\n    <CheckboxPrimitive.Root\n      data-slot=\"checkbox\"\n      className={cn(\n        \"group/checkbox peer relative grid shrink-0 cursor-pointer place-items-center border border-foreground/45 bg-card text-primary-foreground transition-colors after:absolute hover:border-foreground/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-red-600 data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary\",\n        sizes[size],\n        radii[radius],\n        className\n      )}\n      {...props}\n    >\n      <CheckboxPrimitive.Indicator className=\"animate-in duration-150 zoom-in-50 motion-reduce:animate-none\">\n        <Check className=\"hidden group-data-[state=checked]/checkbox:block\" strokeWidth={3} />\n        <Minus className=\"hidden group-data-[state=indeterminate]/checkbox:block\" strokeWidth={3} />\n      </CheckboxPrimitive.Indicator>\n    </CheckboxPrimitive.Root>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/checkbox.tsx"
+    }
+  ],
+  "categories": [
+    "forms"
+  ],
+  "type": "registry:component"
+}

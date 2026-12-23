@@ -1,0 +1,106 @@
+---
+title: Glass Notification
+description: "Notifications in eight positions and three stack styles, with a countdown that pauses on hover."
+previewHeight: 440
+inlinePreview: true
+related: ["gooey-notification", "glass-dialog"]
+---
+
+## Usage
+
+```tsx
+import {
+  GlassNotificationProvider,
+  useGlassNotifications,
+} from "@/components/forma-ui/glass-notification"
+
+function ArchiveButton() {
+  const { notify } = useGlassNotifications()
+  return (
+    <button
+      onClick={() =>
+        notify({
+          tone: "success",
+          title: "Conversation archived",
+          action: { label: "Undo", onClick: restore },
+        })
+      }
+    >
+      Archive
+    </button>
+  )
+}
+```
+
+Put one `GlassNotificationProvider` near the root of your app. Notifications render in `document.body`, so no parent can clip or cover them.
+
+## Position
+
+Set `position` on the provider, and override it for a single notification when it belongs elsewhere. Each position keeps its own stack and its own `limit`.
+
+```tsx
+<GlassNotificationProvider position="top-right">{children}</GlassNotificationProvider>
+
+notify({ title: "New message", position: "bottom-left" })
+```
+
+Notifications enter from the nearest edge, can be swiped back towards it, and fade in place when their time is up.
+
+## Stack
+
+| Value | Look |
+| --- | --- |
+| `list` | A column with every notification readable |
+| `pile` | The newest in front, older ones peeking out behind it |
+| `fan` | Like `pile`, with older ones rotated like a hand of cards |
+
+`pile` and `fan` open into a list on hover, focus or tap.
+
+## Duration
+
+`duration` on the provider applies to every notification, and `notify` can override it. `showProgress` draws the time left along the bottom edge.
+
+```tsx
+<GlassNotificationProvider duration={8000} showProgress>
+  {children}
+</GlassNotificationProvider>
+
+notify({ title: "Saved", duration: 2000 })
+notify({ title: "Update required", duration: Infinity })
+```
+
+## API
+
+### GlassNotificationProvider
+
+<PropsTable
+  of="GlassNotificationProvider"
+  rows={[
+    { name: "position", type: "\"top-left\" | \"top-center\" | \"top-right\" | \"left-center\" | \"right-center\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\"", default: "\"bottom-right\"", description: "Where notifications appear." },
+    { name: "stack", type: "\"list\" | \"pile\" | \"fan\"", default: "\"list\"", description: "How several notifications are arranged." },
+    { name: "duration", type: "number", default: "5000", description: "Milliseconds on screen. Pass Infinity to keep them." },
+    { name: "showProgress", type: "boolean", default: "false", description: "Shows the time left as a bar." },
+    { name: "limit", type: "number", default: "3", description: "How many notifications are visible in each position. The oldest leaves first." },
+    { name: "className", type: "string", description: "Classes for the stack in every position." },
+  ]}
+/>
+
+### notify
+
+Returns an id for `dismiss`.
+
+<PropsTable
+  of="notify"
+  rows={[
+    { name: "title", type: "string", default: "Required", description: "What happened." },
+    { name: "description", type: "string", description: "Detail or next step." },
+    { name: "tone", type: "\"info\" | \"success\" | \"error\"", default: "\"info\"", description: "Icon and urgency." },
+    { name: "duration", type: "number", default: "Provider duration", description: "Milliseconds on screen. Pass Infinity to keep it." },
+    { name: "position", type: "GlassNotificationPosition", default: "Provider position", description: "Where this notification appears." },
+    { name: "action", type: "{ label: string; onClick: () => void }", description: "One follow-up action." },
+  ]}
+/>
+
+## Accessibility
+
+Errors are announced immediately and other tones politely. Timers pause while the stack is hovered or focused, then continue with the time that was left. Swiping is optional, because every notification has a dismiss button.

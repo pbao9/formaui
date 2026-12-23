@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input",
+  "title": "Input",
+  "description": "A text field with space for icons or units, and a reveal button for passwords.",
+  "dependencies": [
+    "cn",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/input/input.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { Eye, EyeOff } from \"lucide-react\"\n\nexport type InputProps = React.ComponentProps<\"input\"> & {\n  leading?: React.ReactNode\n  trailing?: React.ReactNode\n  inputClassName?: string\n}\n\nexport function Input({\n  className,\n  inputClassName,\n  leading,\n  trailing,\n  type = \"text\",\n  ...props\n}: InputProps) {\n  const [revealed, setRevealed] = React.useState(false)\n  const isPassword = type === \"password\"\n\n  return (\n    <div\n      data-slot=\"input\"\n      className={cn(\n        \"flex h-11 w-full min-w-0 items-center gap-2 rounded-lg border border-input bg-card px-3 text-card-foreground transition-colors hover:border-foreground/35 focus-within:border-ring has-[input:disabled]:opacity-50 has-[input[aria-invalid=true]]:border-red-600 dark:has-[input[aria-invalid=true]]:border-red-400 [&_svg]:size-4 [&_svg]:shrink-0\",\n        className\n      )}\n    >\n      {leading && (\n        <span className=\"flex shrink-0 items-center text-sm text-muted-foreground\">{leading}</span>\n      )}\n      <input\n        type={isPassword && revealed ? \"text\" : type}\n        className={cn(\n          \"h-full min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed sm:text-sm [&::-webkit-search-cancel-button]:hidden\",\n          inputClassName\n        )}\n        {...props}\n      />\n      {trailing && (\n        <span className=\"flex shrink-0 items-center text-sm text-muted-foreground\">{trailing}</span>\n      )}\n      {isPassword && (\n        <button\n          type=\"button\"\n          aria-label=\"Show password\"\n          aria-pressed={revealed}\n          disabled={props.disabled}\n          onClick={() => setRevealed(!revealed)}\n          className=\"-mr-1.5 grid size-8 shrink-0 place-items-center rounded-md text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring\"\n        >\n          {revealed ? <EyeOff /> : <Eye />}\n        </button>\n      )}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/input.tsx"
+    }
+  ],
+  "categories": [
+    "forms"
+  ],
+  "type": "registry:component"
+}

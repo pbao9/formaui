@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "breadcrumb",
+  "title": "Breadcrumb",
+  "description": "Where a page sits, with links back up the path.",
+  "dependencies": [
+    "cn",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/breadcrumb/breadcrumb.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { ChevronRight, Ellipsis } from \"lucide-react\"\n\nexport type BreadcrumbItem = {\n  label: string\n  href: string\n}\n\nexport type BreadcrumbProps = Omit<React.ComponentProps<\"nav\">, \"children\"> & {\n  items: BreadcrumbItem[]\n  maxItems?: number\n  linkComponent?: React.ElementType\n}\n\nexport function Breadcrumb({\n  items,\n  maxItems = 4,\n  linkComponent: Link = \"a\",\n  className,\n  \"aria-label\": ariaLabel = \"Breadcrumb\",\n  ...props\n}: BreadcrumbProps) {\n  const [expanded, setExpanded] = React.useState(false)\n  const collapsed = !expanded && items.length > maxItems\n  const visible = collapsed ? [items[0], ...items.slice(-(maxItems - 1))] : items\n\n  return (\n    <nav data-slot=\"breadcrumb\" aria-label={ariaLabel} className={className} {...props}>\n      <ol className=\"flex flex-wrap items-center gap-x-1 gap-y-1 text-sm text-muted-foreground\">\n        {visible.map((item, index) => {\n          const isLast = index === visible.length - 1\n          return (\n            <React.Fragment key={item.href}>\n              <li>\n                <Link\n                  href={item.href}\n                  aria-current={isLast ? \"page\" : undefined}\n                  className={cn(\n                    \"rounded-md px-1.5 py-1 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring\",\n                    isLast && \"font-medium text-foreground\"\n                  )}\n                >\n                  {item.label}\n                </Link>\n              </li>\n              {!isLast && (\n                <li aria-hidden>\n                  <ChevronRight className=\"size-3.5\" />\n                </li>\n              )}\n              {collapsed && index === 0 && (\n                <>\n                  <li>\n                    <button\n                      type=\"button\"\n                      aria-label=\"Show the full path\"\n                      onClick={() => setExpanded(true)}\n                      className=\"grid size-7 cursor-pointer place-items-center rounded-md hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring\"\n                    >\n                      <Ellipsis className=\"size-4\" />\n                    </button>\n                  </li>\n                  <li aria-hidden>\n                    <ChevronRight className=\"size-3.5\" />\n                  </li>\n                </>\n              )}\n            </React.Fragment>\n          )\n        })}\n      </ol>\n    </nav>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/breadcrumb.tsx"
+    }
+  ],
+  "categories": [
+    "components"
+  ],
+  "type": "registry:component"
+}

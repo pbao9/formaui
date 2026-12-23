@@ -1,0 +1,59 @@
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/components/forma-ui/glass-calendar": [
+        "./registry/default/components/glass-calendar/glass-calendar"
+      ],
+      "@/components/forma-ui/glass-tree": [
+        "./registry/default/components/glass-tree/glass-tree"
+      ],
+      "@/components/forma-ui/avatar": [
+        "./registry/default/components/avatar/avatar"
+      ],
+      "@/components/forma-ui/select": [
+        "./registry/default/components/select/select"
+      ],
+      "@/components/forma-ui/checkbox": [
+        "./registry/default/components/checkbox/checkbox"
+      ],
+      "@/components/forma-ui/context-menu": [
+        "./registry/default/components/context-menu/context-menu"
+      ],
+      "@/*": [
+        "./*"
+      ]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}

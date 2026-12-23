@@ -1,0 +1,48 @@
+---
+title: Dropdown Menu
+description: "A list of actions behind a button."
+previewHeight: 420
+related: ["context-menu", "select", "command-menu"]
+---
+
+## Usage
+
+```tsx
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/forma-ui/dropdown-menu"
+
+<DropdownMenu>
+  <DropdownMenuTrigger>Page options</DropdownMenuTrigger>
+  <DropdownMenuContent align="start">
+    <DropdownMenuItem shortcut="R" onSelect={rename}>Rename</DropdownMenuItem>
+    <DropdownMenuItem tone="danger" onSelect={remove}>Delete</DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>
+```
+
+## API
+
+### DropdownMenuItem
+
+Also accepts every prop of Radix `DropdownMenu.Item`.
+
+<PropsTable
+  of="DropdownMenuItem"
+  rows={[
+    { name: "onSelect", type: "(event) => void", description: "Runs the action and closes the menu." },
+    { name: "shortcut", type: "string", description: "Keys to display. It does not register them." },
+    { name: "tone", type: "\"default\" | \"danger\"", default: "\"default\"", description: "Marks destructive actions." },
+  ]}
+/>
+
+### Parts
+
+`DropdownMenuContent`, `DropdownMenuCheckboxItem`, `DropdownMenuLabel`, `DropdownMenuSeparator` and `DropdownMenuGroup` accept the props of their Radix counterparts.
+
+## Accessibility
+
+Arrow keys move, Enter chooses, typing jumps to an item and Escape closes the menu and returns focus to the button.

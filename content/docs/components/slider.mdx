@@ -1,0 +1,48 @@
+---
+title: Slider
+description: "Choose a number or a range by dragging or with the keyboard."
+previewHeight: 360
+related: ["input", "switch"]
+---
+
+## Usage
+
+```tsx
+import { Slider } from "@/components/forma-ui/slider"
+
+<Slider
+  thumbLabels={["Lowest price", "Highest price"]}
+  formatValue={(value) => `€${value}`}
+  min={20}
+  max={400}
+  value={price}
+  onValueChange={setPrice}
+/>
+```
+
+One label creates one thumb, and two labels create a range.
+
+## API
+
+### Slider
+
+Also accepts every prop of Radix `Slider.Root`.
+
+<PropsTable
+  of="Slider"
+  rows={[
+    { name: "thumbLabels", type: "string[]", default: "Required", description: "Accessible name of each thumb." },
+    { name: "formatValue", type: "(value: number) => string", default: "String", description: "Formats the value in the bubble and for screen readers." },
+    { name: "value", type: "number[]", description: "Controlled values, one per thumb." },
+    { name: "defaultValue", type: "number[]", description: "Initial values when uncontrolled." },
+    { name: "onValueChange", type: "(value: number[]) => void", description: "Called while dragging." },
+    { name: "min", type: "number", default: "0", description: "Lowest value." },
+    { name: "max", type: "number", default: "100", description: "Highest value." },
+    { name: "step", type: "number", default: "1", description: "Distance between values." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+Arrow keys move by one step, Page Up and Page Down by ten, Home and End jump to the limits.

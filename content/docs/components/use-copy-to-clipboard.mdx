@@ -1,0 +1,43 @@
+---
+title: useCopyToClipboard
+description: "Copy text and get a copied flag that resets itself."
+previewHeight: 280
+related: ["glass-notification"]
+---
+
+## Usage
+
+```tsx
+import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard"
+
+const { copied, copy } = useCopyToClipboard()
+
+<button onClick={() => copy(address)}>{copied ? "Copied" : "Copy"}</button>
+```
+
+Browsers only allow clipboard access on HTTPS and localhost. `copy` resolves to `false` when access is refused, so you can offer another way to get the text.
+
+## API
+
+### useCopyToClipboard
+
+<PropsTable
+  of="useCopyToClipboard"
+  rows={[
+    { name: "resetAfter", type: "number", default: "1800", description: "Milliseconds until copied returns to false." },
+  ]}
+/>
+
+### Return value
+
+<PropsTable
+  of="Return value"
+  rows={[
+    { name: "copied", type: "boolean", default: "false", description: "True for a moment after a successful copy." },
+    { name: "copy", type: "(text: string) => Promise<boolean>", description: "Copies the text and resolves to whether it worked." },
+  ]}
+/>
+
+## Accessibility
+
+Change the visible label as well as the icon, so the confirmation reaches everyone.

@@ -1,0 +1,223 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "../registry/default/styles/glass.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-display: var(--font-funnel-display);
+  --font-sans: var(--font-funnel-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-cobalt: var(--cobalt);
+  --color-marigold: var(--marigold);
+  --color-coral: var(--coral);
+  --color-jade: var(--jade);
+  --color-ink: var(--ink);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --animate-assemble: assemble 900ms cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@keyframes assemble {
+  from {
+    transform: scale(0.2) rotate(-90deg);
+    opacity: 0;
+  }
+}
+
+:root {
+  color-scheme: light;
+  --radius: 0.75rem;
+  --background: oklch(0.965 0.006 250);
+  --foreground: oklch(0.24 0.02 262);
+  --card: oklch(0.99 0.003 250);
+  --card-foreground: oklch(0.24 0.02 262);
+  --popover: oklch(0.99 0.003 250);
+  --popover-foreground: oklch(0.24 0.02 262);
+  --primary: oklch(0.5 0.23 264);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.92 0.009 252);
+  --secondary-foreground: oklch(0.24 0.02 262);
+  --muted: oklch(0.935 0.008 252);
+  --muted-foreground: oklch(0.46 0.022 260);
+  --accent: oklch(0.92 0.012 255);
+  --accent-foreground: oklch(0.24 0.02 262);
+  --destructive: oklch(0.54 0.21 27);
+  --border: oklch(0.875 0.01 254);
+  --input: oklch(0.83 0.013 254);
+  --ring: oklch(0.55 0.2 264);
+  --cobalt: oklch(0.53 0.24 264);
+  --marigold: oklch(0.82 0.17 78);
+  --coral: oklch(0.68 0.2 27);
+  --jade: oklch(0.7 0.14 165);
+  --ink: oklch(0.24 0.02 262);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.215 0.013 260);
+  --foreground: oklch(0.955 0.005 250);
+  --card: oklch(0.25 0.014 260);
+  --card-foreground: oklch(0.955 0.005 250);
+  --popover: oklch(0.27 0.014 260);
+  --popover-foreground: oklch(0.955 0.005 250);
+  --primary: oklch(0.72 0.15 262);
+  --primary-foreground: oklch(0.19 0.03 262);
+  --secondary: oklch(0.31 0.015 260);
+  --secondary-foreground: oklch(0.955 0.005 250);
+  --muted: oklch(0.285 0.014 260);
+  --muted-foreground: oklch(0.79 0.014 255);
+  --accent: oklch(0.32 0.018 260);
+  --accent-foreground: oklch(0.955 0.005 250);
+  --destructive: oklch(0.72 0.17 25);
+  --border: oklch(1 0 0 / 0.11);
+  --input: oklch(1 0 0 / 0.17);
+  --ring: oklch(0.72 0.15 262);
+  --cobalt: oklch(0.55 0.22 264);
+  --marigold: oklch(0.78 0.16 76);
+  --coral: oklch(0.63 0.19 27);
+  --jade: oklch(0.62 0.12 165);
+  --ink: oklch(0.34 0.02 262);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/60;
+  }
+  html {
+    scroll-padding-top: 7rem;
+  }
+  body {
+    @apply bg-background font-sans text-foreground;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-balance;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+}
+
+@layer base {
+  :root {
+    --scrollbar-thumb: color-mix(in oklab, var(--foreground) 26%, transparent);
+    --scrollbar-thumb-hover: color-mix(in oklab, var(--foreground) 48%, transparent);
+  }
+  .dark {
+    --scrollbar-thumb: color-mix(in oklab, var(--foreground) 24%, transparent);
+    --scrollbar-thumb-hover: color-mix(in oklab, var(--foreground) 46%, transparent);
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  html::-webkit-scrollbar {
+    width: 14px;
+  }
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    min-width: 40px;
+    min-height: 40px;
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background-color: var(--scrollbar-thumb);
+    background-clip: padding-box;
+  }
+  html::-webkit-scrollbar-thumb {
+    border-width: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    border-width: 2px;
+    background-color: var(--scrollbar-thumb-hover);
+  }
+  html::-webkit-scrollbar-thumb:hover {
+    border-width: 3px;
+  }
+  ::-webkit-scrollbar-thumb:active {
+    background-color: var(--primary);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--scrollbar-thumb) transparent;
+    }
+  }
+}
+
+@layer components {
+  .shiki,
+  .shiki span {
+    color: var(--shiki-light);
+  }
+  .dark .shiki,
+  .dark .shiki span {
+    color: var(--shiki-dark);
+  }
+  .shiki {
+    background: transparent !important;
+  }
+  .prose-forma {
+    @apply text-[1.0625rem] leading-7;
+  }
+  .prose-forma > * + * {
+    @apply mt-5;
+  }
+  .prose-forma h2 {
+    @apply mt-14 text-2xl font-semibold tracking-tight;
+  }
+  .prose-forma h3 {
+    @apply mt-9 text-lg font-semibold;
+  }
+  .prose-forma :is(p, ul, ol) {
+    @apply max-w-[68ch] text-pretty;
+  }
+  .prose-forma ul {
+    @apply list-disc space-y-1.5 pl-5 marker:text-muted-foreground;
+  }
+  .prose-forma ol {
+    @apply list-decimal space-y-1.5 pl-5 marker:text-muted-foreground;
+  }
+  .prose-forma :is(p, li, td) a {
+    @apply font-medium text-primary underline decoration-primary/35 underline-offset-4 hover:decoration-primary;
+  }
+  .prose-forma :is(p, li, td) code {
+    @apply rounded-md bg-muted px-1.5 py-0.5 font-mono text-[0.86em];
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

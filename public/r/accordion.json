@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accordion",
+  "title": "Accordion",
+  "description": "Questions or sections that open to show their content.",
+  "dependencies": [
+    "cn",
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/accordion/accordion.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { Plus } from \"lucide-react\"\nimport { Accordion as AccordionPrimitive } from \"radix-ui\"\n\nexport type AccordionItem = {\n  value: string\n  title: React.ReactNode\n  content: React.ReactNode\n  disabled?: boolean\n}\n\nexport type AccordionProps = {\n  items: AccordionItem[]\n  multiple?: boolean\n  defaultValue?: string[]\n  className?: string\n}\n\nexport function Accordion({\n  items,\n  multiple = false,\n  defaultValue = [],\n  className,\n}: AccordionProps) {\n  const children = items.map((item) => (\n    <AccordionPrimitive.Item key={item.value} value={item.value} disabled={item.disabled}>\n      <AccordionPrimitive.Header>\n        <AccordionPrimitive.Trigger className=\"group/trigger flex w-full cursor-pointer items-center justify-between gap-6 rounded-md py-4 text-left font-medium hover:text-foreground/75 focus-visible:outline-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50\">\n          {item.title}\n          <Plus\n            aria-hidden\n            className=\"size-4.5 shrink-0 transition-transform duration-200 group-data-[state=open]/trigger:rotate-45 motion-reduce:transition-none\"\n          />\n        </AccordionPrimitive.Trigger>\n      </AccordionPrimitive.Header>\n      <AccordionPrimitive.Content className=\"overflow-hidden data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down motion-reduce:animate-none\">\n        <div className=\"max-w-[65ch] pb-5 leading-7 text-muted-foreground\">{item.content}</div>\n      </AccordionPrimitive.Content>\n    </AccordionPrimitive.Item>\n  ))\n  const classes = cn(\"w-full divide-y border-y\", className)\n\n  return multiple ? (\n    <AccordionPrimitive.Root\n      data-slot=\"accordion\"\n      type=\"multiple\"\n      defaultValue={defaultValue}\n      className={classes}\n    >\n      {children}\n    </AccordionPrimitive.Root>\n  ) : (\n    <AccordionPrimitive.Root\n      data-slot=\"accordion\"\n      type=\"single\"\n      collapsible\n      defaultValue={defaultValue[0]}\n      className={classes}\n    >\n      {children}\n    </AccordionPrimitive.Root>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/accordion.tsx"
+    }
+  ],
+  "categories": [
+    "components"
+  ],
+  "type": "registry:component"
+}

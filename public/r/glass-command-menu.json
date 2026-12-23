@@ -1,0 +1,72 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glass-command-menu",
+  "title": "Glass Command Menu",
+  "description": "A search palette on frosted glass, opened from anywhere with a shortcut.",
+  "dependencies": [
+    "cmdk",
+    "cn",
+    "lucide-react",
+    "motion",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/glass-command-menu/glass-command-menu.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { Command, defaultFilter } from \"cmdk\"\nimport { Search } from \"lucide-react\"\nimport { AnimatePresence, motion } from \"motion/react\"\nimport { Dialog } from \"radix-ui\"\n\nconst MotionOverlay = motion.create(Dialog.Overlay)\nconst MotionContent = motion.create(Dialog.Content)\n\nconst matchKeywords = (_: string, search: string, keywords: string[] = []) =>\n  defaultFilter(keywords.join(\" \"), search)\n\nexport type GlassCommandItem = {\n  id: string\n  label: string\n  description?: string\n  icon?: React.ReactNode\n  keywords?: string[]\n  onSelect?: () => void\n}\n\nexport type GlassCommandGroup = {\n  heading: string\n  items: GlassCommandItem[]\n}\n\nexport type GlassCommandMenuProps = {\n  open: boolean\n  onOpenChange: (open: boolean) => void\n  groups: GlassCommandGroup[]\n  onSelect?: (item: GlassCommandItem) => void\n  hotkey?: string | null\n  label?: string\n  placeholder?: string\n  emptyMessage?: string\n  footer?: React.ReactNode\n  className?: string\n}\n\nexport function GlassCommandMenu({\n  open,\n  onOpenChange,\n  groups,\n  onSelect,\n  hotkey = \"k\",\n  label = \"Search\",\n  placeholder = \"Search\",\n  emptyMessage = \"Nothing found. Try a shorter word.\",\n  footer,\n  className,\n}: GlassCommandMenuProps) {\n  const openerRef = React.useRef<HTMLElement | null>(null)\n\n  React.useEffect(() => {\n    if (!hotkey) return\n    const handleKeyDown = (event: KeyboardEvent) => {\n      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === hotkey) {\n        event.preventDefault()\n        onOpenChange(!open)\n      }\n    }\n    window.addEventListener(\"keydown\", handleKeyDown)\n    return () => window.removeEventListener(\"keydown\", handleKeyDown)\n  }, [hotkey, open, onOpenChange])\n\n  return (\n    <Dialog.Root open={open} onOpenChange={onOpenChange}>\n      <AnimatePresence>\n        {open && (\n          <Dialog.Portal forceMount>\n            <MotionOverlay\n              forceMount\n              className=\"glass-overlay fixed inset-0 z-50\"\n              initial={{ opacity: 0 }}\n              animate={{ opacity: 1 }}\n              exit={{ opacity: 0 }}\n              transition={{ duration: 0.16 }}\n            />\n            <div className=\"pointer-events-none fixed inset-0 z-50 flex items-start justify-center px-4 pt-[14vh]\">\n              <MotionContent\n                forceMount\n                aria-describedby={undefined}\n                onOpenAutoFocus={() => {\n                  openerRef.current = document.activeElement as HTMLElement | null\n                }}\n                onCloseAutoFocus={(event) => {\n                  event.preventDefault()\n                  openerRef.current?.focus()\n                }}\n\n                data-slot=\"glass-command-menu\"\n                className={cn(\n                  \"glass glass-strong pointer-events-auto w-full max-w-xl overflow-hidden rounded-3xl text-foreground outline-none\",\n                  className\n                )}\n                initial={{ opacity: 0, scale: 0.96, y: -10 }}\n                animate={{ opacity: 1, scale: 1, y: 0 }}\n                exit={{ opacity: 0, scale: 0.98, y: -6, transition: { duration: 0.14 } }}\n                transition={{ type: \"spring\", stiffness: 480, damping: 36 }}\n              >\n                <Dialog.Title className=\"sr-only\">{label}</Dialog.Title>\n                <Command loop filter={matchKeywords} label={label}>\n                  <div className=\"flex h-15 items-center gap-3 border-b border-foreground/10 px-5\">\n                    <Search className=\"size-5 shrink-0\" aria-hidden />\n                    <Command.Input\n                      placeholder={placeholder}\n                      className=\"h-full min-w-0 flex-1 bg-transparent text-lg outline-none placeholder:text-foreground/75\"\n                    />\n                  </div>\n                  <Command.List className=\"max-h-[min(24rem,55vh)] scroll-py-2 overflow-y-auto overscroll-contain p-2\">\n                    <Command.Empty className=\"py-12 text-center text-sm\">\n                      {emptyMessage}\n                    </Command.Empty>\n                    {groups.map((group) => (\n                      <Command.Group\n                        key={group.heading}\n                        heading={group.heading}\n                        className=\"[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-2 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:text-foreground/75\"\n                      >\n                        {group.items.map((item) => (\n                          <Command.Item\n                            key={item.id}\n                            value={item.id}\n                            keywords={[item.label, ...(item.keywords ?? [])]}\n                            onSelect={() => {\n                              onOpenChange(false)\n                              item.onSelect?.()\n                              onSelect?.(item)\n                            }}\n                            className=\"glass-hover flex cursor-default items-center gap-3 rounded-2xl px-3 py-2.5 [&_svg]:size-4.5 [&_svg]:shrink-0\"\n                          >\n                            {item.icon}\n                            <span className=\"min-w-0 flex-1\">\n                              <span className=\"block truncate text-sm font-medium\">\n                                {item.label}\n                              </span>\n                              {item.description && (\n                                <span className=\"block truncate text-sm text-foreground/75\">\n                                  {item.description}\n                                </span>\n                              )}\n                            </span>\n                          </Command.Item>\n                        ))}\n                      </Command.Group>\n                    ))}\n                  </Command.List>\n                </Command>\n                {footer && (\n                  <div className=\"border-t border-foreground/10 px-5 py-3 text-xs\">{footer}</div>\n                )}\n              </MotionContent>\n            </div>\n          </Dialog.Portal>\n        )}\n      </AnimatePresence>\n    </Dialog.Root>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/glass-command-menu.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    },
+    "@utility glass-strong": {
+      "--glass-blur": "36px"
+    },
+    "@utility glass-overlay": {
+      "background-color": "oklch(0.25 0.03 260 / 0.28)",
+      "&:is(.dark *)": {
+        "background-color": "oklch(0.08 0.01 260 / 0.55)"
+      }
+    },
+    "@utility glass-hover": {
+      "transition": "background-color 160ms ease",
+      "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+        "background-color": "oklch(0.35 0.03 260 / 0.09)"
+      },
+      "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+        "background-color": "oklch(1 0 0 / 0.11)"
+      }
+    }
+  },
+  "categories": [
+    "glass"
+  ],
+  "type": "registry:component"
+}

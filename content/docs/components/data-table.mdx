@@ -1,0 +1,168 @@
+---
+title: Interactive Data Table
+description: "Pinned columns, header filters, sorting, selection, row menus and paging on any array of rows."
+previewHeight: 680
+related: ["context-menu", "checkbox", "pagination", "command-menu"]
+---
+
+## Usage
+
+```tsx
+import { DataTable, type DataTableColumn } from "@/components/forma-ui/data-table"
+
+const columns: DataTableColumn<Invoice>[] = [
+  { id: "number", header: "Invoice", value: (row) => row.number, hideable: false },
+  { id: "due", header: "Due", value: (row) => row.due, align: "end" },
+  {
+    id: "total",
+    header: "Total",
+    align: "end",
+    value: (row) => row.total,
+    cell: (row) => currency.format(row.total),
+  },
+]
+
+<DataTable
+  caption="Open invoices"
+  data={invoices}
+  columns={columns}
+  getRowId={(row) => row.id}
+  selectionActions={(rows, clear) => <button onClick={() => pay(rows).then(clear)}>Pay</button>}
+/>
+```
+
+`value` drives sorting and filtering, and `cell` only changes what is shown. Define `columns` outside the component or memoize it so rows aren’t recalculated on every render.
+
+All rows are processed in the browser. That is comfortable for a few thousand rows. Beyond that, sort and paginate on the server.
+
+## Variants
+
+`variant` sets the lines and surface, and `density` sets the row height. They combine freely.
+
+```tsx
+<DataTable variant="striped" density="compact" {...props} />
+```
+
+- `lines` separates rows with a rule.
+- `striped` shades every second row.
+- `grid` also draws lines between columns.
+- `plain` removes the frame, for tables that sit directly on the page.
+
+## Pinned columns and header
+
+Pin a column to either side and it stays in view while the rest scrolls. Pinned columns move to their edge, and the checkbox column joins them when anything is pinned to the start.
+
+```tsx
+const columns: DataTableColumn<Invoice>[] = [
+  { id: "number", header: "Invoice", value: (row) => row.number, pin: "start", width: 120 },
+  { id: "customer", header: "Customer", value: (row) => row.customer, width: 220 },
+  { id: "total", header: "Total", value: (row) => row.total, pin: "end", width: 110 },
+]
+
+<DataTable columns={columns} maxHeight={420} pageSize={50} {...props} />
+```
+
+Pinned columns need a fixed width, 160 pixels unless you set `width`, and longer text is cut with an ellipsis. In containers narrower than 512 pixels, end columns scroll with the rest to leave room. With `maxHeight`, rows scroll under the header.
+
+## Header filters
+
+Add `filter` to a column to put a filter in its header. Filters on several columns combine.
+
+```tsx
+{ id: "customer", header: "Customer", value: (row) => row.customer, filter: "text" }
+{ id: "status", header: "Status", value: (row) => row.status, filter: "select" }
+{ id: "total", header: "Total", value: (row) => row.total, filter: "number" }
+{ id: "due", header: "Due", value: (row) => row.due, filter: "date" }
+```
+
+`select` lists every distinct value in the data with checkboxes. `number` and `date` take a range that includes both ends, and `date` expects `value` to return a `Date`. Set `filterLayout="row"` to show the filters in a second header row instead of behind an icon.
+
+## Row menu
+
+`rowMenu` returns the items shown when someone right-clicks a row or presses and holds it. Build them from the [context menu](/docs/components/context-menu), which installs with the table.
+
+```tsx
+import { ContextMenuItem } from "@/components/forma-ui/context-menu"
+
+<DataTable
+  rowMenu={(row) => (
+    <>
+      <ContextMenuItem onSelect={() => open(row)}>Open</ContextMenuItem>
+      <ContextMenuItem tone="danger" onSelect={() => remove(row)}>Delete</ContextMenuItem>
+    </>
+  )}
+  {...props}
+/>
+```
+
+The menu acts on the row under the pointer, whatever is selected. Offer the same actions somewhere visible too, since nothing on screen hints at the menu.
+
+## Styling rows and cells
+
+```tsx
+<DataTable
+  rowClassName={(row) => (row.overdue ? "[--row:var(--color-red-50)]" : undefined)}
+  columns={[
+    {
+      id: "total",
+      header: "Total",
+      value: (row) => row.total,
+      headerClassName: "text-primary",
+      cellClassName: (row) => (row.total < 0 ? "text-red-700" : undefined),
+    },
+  ]}
+  {...props}
+/>
+```
+
+Change a row’s background through `--row` and keep the color opaque, so content doesn’t show through pinned cells.
+
+## API
+
+### DataTable
+
+<PropsTable
+  of="DataTable"
+  rows={[
+    { name: "data", type: "Row[]", default: "Required", description: "Rows to show." },
+    { name: "columns", type: "DataTableColumn<Row>[]", default: "Required", description: "Column definitions, described below." },
+    { name: "getRowId", type: "(row: Row) => string", default: "Required", description: "Returns a unique, stable id." },
+    { name: "caption", type: "string", default: "Required", description: "Names the table for screen readers." },
+    { name: "variant", type: "\"lines\" | \"striped\" | \"grid\" | \"plain\"", default: "\"lines\"", description: "Lines and surface." },
+    { name: "density", type: "\"compact\" | \"default\" | \"comfortable\"", default: "\"default\"", description: "Row height." },
+    { name: "filterLayout", type: "\"popover\" | \"row\"", default: "\"popover\"", description: "Filters behind an icon or in a second header row." },
+    { name: "maxHeight", type: "number | string", description: "Scrolls rows under a fixed header." },
+    { name: "rowClassName", type: "(row) => string", description: "Classes for a row." },
+    { name: "pageSize", type: "number", default: "8", description: "Rows per page." },
+    { name: "selectable", type: "boolean", default: "true", description: "Shows the checkbox column." },
+    { name: "rowMenu", type: "(row) => ReactNode", description: "Context menu items for a row." },
+    { name: "selectionActions", type: "(rows, clear) => ReactNode", description: "Controls shown while rows are selected." },
+    { name: "searchPlaceholder", type: "string", default: "\"Filter rows\"", description: "Label of the filter field." },
+    { name: "emptyMessage", type: "string", default: "\"No rows match this filter.\"", description: "Shown when nothing matches." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+### DataTableColumn
+
+<PropsTable
+  of="DataTableColumn"
+  rows={[
+    { name: "id", type: "string", default: "Required", description: "Unique column id." },
+    { name: "header", type: "string", default: "Required", description: "Column heading." },
+    { name: "value", type: "(row) => string | number | Date | null", default: "Required", description: "Value used to sort and filter." },
+    { name: "cell", type: "(row) => ReactNode", description: "Custom cell content." },
+    { name: "sortable", type: "boolean", default: "true", description: "Lets visitors sort by this column." },
+    { name: "hideable", type: "boolean", default: "true", description: "Lists the column in the Columns menu." },
+    { name: "align", type: "\"start\" | \"end\"", default: "\"start\"", description: "Use end for numbers." },
+    { name: "filter", type: "\"text\" | \"select\" | \"number\" | \"date\"", description: "Adds a filter to the header." },
+    { name: "pin", type: "\"start\" | \"end\"", description: "Keeps the column in view while scrolling sideways." },
+    { name: "width", type: "number", default: "160 when pinned", description: "Fixed width in pixels." },
+    { name: "headerClassName", type: "string", description: "Classes for the heading cell." },
+    { name: "cellClassName", type: "string | (row) => string", description: "Classes for the body cells." },
+  ]}
+/>
+
+## Accessibility
+
+This is a real `table` with a caption and column headers. Sort state is exposed through `aria-sort`, the row count and selection are announced when they change, and wide tables scroll inside a focusable region. With `rowMenu`, Shift+F10 or the Menu key on Windows and Linux opens the menu from a row’s checkbox, or from the row itself when `selectable` is off.

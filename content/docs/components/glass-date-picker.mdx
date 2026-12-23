@@ -1,0 +1,56 @@
+---
+title: Glass Date Picker
+description: "Choose one date or a range from a calendar that floats over the page."
+previewHeight: 600
+related: ["glass-calendar", "glass-time-picker"]
+---
+
+## Usage
+
+```tsx
+import { GlassDatePicker, GlassDateRangePicker } from "@/components/forma-ui/glass-date-picker"
+
+<GlassDatePicker aria-label="Departure" value={date} onValueChange={setDate} />
+
+<GlassDateRangePicker
+  aria-label="Stay"
+  value={range}
+  onValueChange={setRange}
+  presets={[{ label: "Weekend", value: { from: friday, to: sunday } }]}
+/>
+```
+
+A range is reported once both ends are chosen. The ends can be picked in either order.
+
+## API
+
+### GlassDatePicker
+
+<PropsTable
+  of="GlassDatePicker"
+  rows={[
+    { name: "value", type: "Date | null", description: "Controlled value." },
+    { name: "defaultValue", type: "Date | null", default: "null", description: "Initial value when uncontrolled." },
+    { name: "onValueChange", type: "(value: Date | null) => void", description: "Called when the value changes." },
+    { name: "presets", type: "{ label, value }[]", description: "Shortcuts below the calendar." },
+    { name: "clearable", type: "boolean", default: "true", description: "Shows a clear button." },
+    { name: "placeholder", type: "string", default: "\"Choose a date\"", description: "Shown when empty." },
+    { name: "min, max, isDateDisabled, weekStartsOn, locale", type: "", description: "Passed to GlassCalendar." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+### GlassDateRangePicker
+
+<PropsTable
+  of="GlassDateRangePicker"
+  rows={[
+    { name: "value", type: "{ from: Date; to: Date | null } | null", description: "Controlled range." },
+    { name: "onValueChange", type: "(value: GlassDateRange | null) => void", description: "Called with a complete range, or null when cleared." },
+    { name: "placeholder", type: "string", default: "\"Choose dates\"", description: "Shown when empty." },
+  ]}
+/>
+
+## Accessibility
+
+Focus moves to the current day on open and returns to the field on close.

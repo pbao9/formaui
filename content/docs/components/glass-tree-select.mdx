@@ -1,0 +1,47 @@
+---
+title: Glass Tree Select
+description: "A field that opens a tree to choose one item or check several."
+previewHeight: 600
+related: ["glass-tree", "glass-cascader"]
+---
+
+## Usage
+
+```tsx
+import { GlassTreeSelect } from "@/components/forma-ui/glass-tree-select"
+
+<GlassTreeSelect
+  aria-label="Teams to notify"
+  checkable
+  value={teams}
+  onValueChange={setTeams}
+  nodes={[
+    { id: "harbour", label: "Harbour", children: [{ id: "pilots", label: "Pilots" }] },
+  ]}
+/>
+```
+
+The value is always an array of ids. Without `checkable` it holds one id and the panel closes after a choice. With it, the value lists only items without children, as in Glass Tree.
+
+## API
+
+### GlassTreeSelect
+
+<PropsTable
+  of="GlassTreeSelect"
+  rows={[
+    { name: "nodes", type: "GlassTreeNode[]", default: "Required", description: "Each has a unique id, label and optional icon, disabled and children." },
+    { name: "value", type: "string[]", description: "Controlled value." },
+    { name: "defaultValue", type: "string[]", default: "[]", description: "Initial value when uncontrolled." },
+    { name: "onValueChange", type: "(value: string[]) => void", description: "Called when the value changes." },
+    { name: "checkable", type: "boolean", default: "false", description: "Allows several items, with checkboxes." },
+    { name: "defaultExpanded", type: "string[]", default: "[]", description: "Ids open at first, besides the parents of the current value." },
+    { name: "placeholder", type: "string", default: "\"Choose an item\"", description: "Shown when empty, and names the panel." },
+    { name: "name", type: "string", description: "Submits one form value per chosen id." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+Focus moves into the tree on open and returns to the field on close. Right opens an item, Left closes it, Enter or Space chooses, and typing a letter jumps to a match.

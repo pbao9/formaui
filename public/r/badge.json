@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge",
+  "title": "Badge",
+  "description": "A small label for status or category.",
+  "dependencies": [
+    "class-variance-authority",
+    "cn"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/badge/badge.tsx",
+      "content": "import * as React from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { cn } from \"cn\"\n\nexport const badgeVariants = cva(\n  \"inline-flex h-6 w-fit shrink-0 items-center gap-1.5 rounded-full px-2.5 text-xs font-medium whitespace-nowrap [&_svg]:size-3\",\n  {\n    variants: {\n      tone: {\n        neutral: \"bg-foreground/9 text-foreground\",\n        info: \"bg-sky-100 text-sky-900 dark:bg-sky-400/18 dark:text-sky-200\",\n        success: \"bg-emerald-100 text-emerald-900 dark:bg-emerald-400/18 dark:text-emerald-200\",\n        warning: \"bg-amber-100 text-amber-950 dark:bg-amber-400/18 dark:text-amber-200\",\n        danger: \"bg-red-100 text-red-900 dark:bg-red-400/18 dark:text-red-200\",\n      },\n    },\n    defaultVariants: { tone: \"neutral\" },\n  }\n)\n\nexport type BadgeProps = React.ComponentProps<\"span\"> &\n  VariantProps<typeof badgeVariants> & {\n    dot?: boolean\n  }\n\nexport function Badge({ className, tone, dot = false, children, ...props }: BadgeProps) {\n  return (\n    <span data-slot=\"badge\" className={cn(badgeVariants({ tone }), className)} {...props}>\n      {dot && <span aria-hidden className=\"size-1.5 rounded-full bg-current\" />}\n      {children}\n    </span>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/badge.tsx"
+    }
+  ],
+  "categories": [
+    "components"
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,43 @@
+---
+title: Glass Transfer
+description: "Move items between two searchable lists."
+previewHeight: 780
+related: ["checkbox", "glass-tree"]
+---
+
+## Usage
+
+```tsx
+import { GlassTransfer } from "@/components/forma-ui/glass-transfer"
+
+<GlassTransfer
+  items={permissions}
+  titles={["Permissions", "Granted"]}
+  value={granted}
+  onValueChange={setGranted}
+/>
+```
+
+`value` holds the ids in the second list, in the order they were added. Lists stack on narrow containers.
+
+## API
+
+### GlassTransfer
+
+<PropsTable
+  of="GlassTransfer"
+  rows={[
+    { name: "items", type: "GlassTransferItem[]", default: "Required", description: "Each has an id, label and optional description and disabled." },
+    { name: "value", type: "string[]", description: "Controlled value." },
+    { name: "defaultValue", type: "string[]", default: "[]", description: "Initial value when uncontrolled." },
+    { name: "onValueChange", type: "(value: string[]) => void", description: "Called when the value changes." },
+    { name: "titles", type: "[string, string]", default: "[\"Available\", \"Chosen\"]", description: "Names of the lists." },
+    { name: "searchable", type: "boolean", default: "true", description: "Shows a search field per list." },
+    { name: "emptyMessage", type: "string", default: "\"Nothing here.\"", description: "Shown when a list has no rows." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+Rows are labelled checkboxes, and the move buttons name the list they move to.

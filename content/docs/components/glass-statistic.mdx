@@ -1,0 +1,41 @@
+---
+title: Glass Statistic
+description: "A headline number that counts to its new value."
+previewHeight: 440
+related: ["glass-descriptions", "progress"]
+---
+
+## Usage
+
+```tsx
+import { GlassStatistic } from "@/components/forma-ui/glass-statistic"
+
+<GlassStatistic label="Revenue" prefix="$" value={18420} change={12.4} />
+<GlassStatistic label="Refund rate" suffix="%" value={1.8} change={-0.4} invertChange />
+```
+
+Set `invertChange` when a lower number is better, so a drop is shown as good.
+
+## API
+
+### GlassStatistic
+
+<PropsTable
+  of="GlassStatistic"
+  rows={[
+    { name: "label", type: "string", default: "Required", description: "What the number measures." },
+    { name: "value", type: "number", default: "Required", description: "The number." },
+    { name: "prefix", type: "ReactNode", description: "Shown before the number." },
+    { name: "suffix", type: "ReactNode", description: "Shown after the number." },
+    { name: "format", type: "Intl.NumberFormatOptions", description: "Formatting, such as decimals or compact notation." },
+    { name: "locale", type: "string", default: "\"en\"", description: "Language of the formatting." },
+    { name: "change", type: "number", description: "Change in percent." },
+    { name: "changeLabel", type: "string", description: "Text after the change." },
+    { name: "invertChange", type: "boolean", default: "false", description: "Treats a decrease as good." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+Screen readers get the final number, not the counting. It doesn’t count when reduced motion is preferred.

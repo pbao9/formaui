@@ -1,0 +1,46 @@
+---
+title: Glass Tag
+description: "Small labels with a status dot, a remove button or a checked state."
+previewHeight: 420
+related: ["badge", "glass-segmented"]
+---
+
+## Usage
+
+```tsx
+import { GlassCheckableTag, GlassTag } from "@/components/forma-ui/glass-tag"
+
+<GlassTag tone="success">Live</GlassTag>
+<GlassTag onRemove={() => remove("oslo")}>Oslo</GlassTag>
+<GlassCheckableTag checked={jazz} onCheckedChange={setJazz}>Jazz</GlassCheckableTag>
+```
+
+## API
+
+### GlassTag
+
+<PropsTable
+  of="GlassTag"
+  rows={[
+    { name: "children", type: "string", default: "Required", description: "Text of the tag." },
+    { name: "tone", type: "\"default\" | \"primary\" | \"success\" | \"warning\" | \"danger\"", description: "Adds a colored dot." },
+    { name: "icon", type: "ReactNode", description: "Shown before the text." },
+    { name: "onRemove", type: "() => void", description: "Adds a remove button." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+### GlassCheckableTag
+
+<PropsTable
+  of="GlassCheckableTag"
+  rows={[
+    { name: "checked", type: "boolean", default: "Required", description: "Whether it is on." },
+    { name: "onCheckedChange", type: "(checked: boolean) => void", default: "Required", description: "Called when it is pressed." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+Checkable tags are toggle buttons with `aria-pressed`. Remove buttons include the name of the tag.

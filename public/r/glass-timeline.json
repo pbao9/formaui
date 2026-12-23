@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glass-timeline",
+  "title": "Glass Timeline",
+  "description": "Events in order, on one side or alternating around a line.",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/glass-timeline/glass-timeline.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\nconst tones = {\n  default: \"bg-foreground/70\",\n  primary: \"bg-primary\",\n  success: \"bg-emerald-500\",\n  warning: \"bg-amber-500\",\n  danger: \"bg-red-600\",\n}\n\nexport type GlassTimelineItem = {\n  title: string\n  time?: string\n  description?: React.ReactNode\n  icon?: React.ReactNode\n  tone?: keyof typeof tones\n  pending?: boolean\n}\n\nexport type GlassTimelineProps = Omit<React.ComponentProps<\"div\">, \"children\"> & {\n  items: GlassTimelineItem[]\n  layout?: \"start\" | \"alternate\"\n}\n\nexport function GlassTimeline({\n  items,\n  layout = \"start\",\n  className,\n  ...props\n}: GlassTimelineProps) {\n  const alternate = layout === \"alternate\"\n\n  return (\n    <div\n      data-slot=\"glass-timeline\"\n      className={cn(\"glass @container w-full rounded-3xl p-6 text-foreground\", className)}\n      {...props}\n    >\n      <ol>\n        {items.map((item, index) => (\n          <li\n            key={`${item.title}-${index}`}\n            className={cn(\n              \"relative pb-6 pl-10 last:pb-0\",\n              alternate && \"@lg:w-1/2\",\n              alternate &&\n                (index % 2 ? \"@lg:ml-[50%]\" : \"@lg:-left-0 @lg:pr-10 @lg:pl-0 @lg:text-right\")\n            )}\n          >\n            {index < items.length - 1 && (\n              <span\n                aria-hidden\n                className={cn(\n                  \"absolute top-7 -bottom-1 left-2.75 border-l-2 border-foreground/20\",\n                  items[index + 1].pending && \"border-dashed\",\n                  alternate && !(index % 2) && \"@lg:right-[-1px] @lg:left-auto\",\n                  alternate && index % 2 && \"@lg:left-[-1px]\"\n                )}\n              />\n            )}\n            <span\n              aria-hidden\n              className={cn(\n                \"absolute top-0 left-0 grid size-6 place-items-center\",\n                alternate && (index % 2 ? \"@lg:-left-3\" : \"@lg:-right-3 @lg:left-auto\")\n              )}\n            >\n              {item.icon ? (\n                <span className=\"grid place-items-center [&_svg]:size-5\">{item.icon}</span>\n              ) : (\n                <span\n                  className={cn(\n                    \"size-3 rounded-full\",\n                    tones[item.tone ?? \"default\"],\n                    item.pending && \"animate-pulse motion-reduce:animate-none\"\n                  )}\n                />\n              )}\n            </span>\n            {item.time && (\n              <p className=\"text-xs leading-6 text-foreground/80 tabular-nums\">{item.time}</p>\n            )}\n            <p className=\"text-sm leading-6 font-semibold\">{item.title}</p>\n            {item.description && (\n              <div className=\"text-sm leading-6 text-foreground/85\">{item.description}</div>\n            )}\n          </li>\n        ))}\n      </ol>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/glass-timeline.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    }
+  },
+  "categories": [
+    "glass-display"
+  ],
+  "type": "registry:component"
+}

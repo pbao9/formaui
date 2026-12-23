@@ -1,0 +1,61 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glass-navigation",
+  "title": "Glass Navigation",
+  "description": "A floating navigation bar with a sliding highlight and a menu for small screens.",
+  "dependencies": [
+    "cn",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/glass-navigation/glass-navigation.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { Menu, X } from \"lucide-react\"\nimport { AnimatePresence, motion } from \"motion/react\"\n\nexport type GlassNavigationItem = {\n  label: string\n  href: string\n}\n\nexport type GlassNavigationProps = Omit<React.ComponentProps<\"nav\">, \"children\"> & {\n  items: GlassNavigationItem[]\n  activeHref?: string\n  brand?: React.ReactNode\n  actions?: React.ReactNode\n  linkComponent?: React.ElementType\n  onNavigate?: (item: GlassNavigationItem, event: React.MouseEvent) => void\n}\n\nexport function GlassNavigation({\n  items,\n  activeHref,\n  brand,\n  actions,\n  linkComponent: Link = \"a\",\n  onNavigate,\n  className,\n  \"aria-label\": ariaLabel = \"Main\",\n  ...props\n}: GlassNavigationProps) {\n  const [open, setOpen] = React.useState(false)\n  const [hovered, setHovered] = React.useState<string | null>(null)\n  const id = React.useId()\n  const highlighted = hovered ?? activeHref\n\n  return (\n    <nav\n      data-slot=\"glass-navigation\"\n      aria-label={ariaLabel}\n      className={cn(\"relative w-full\", className)}\n      onKeyDown={(event) => {\n        if (event.key === \"Escape\") setOpen(false)\n      }}\n      {...props}\n    >\n      <div className=\"glass flex h-14 items-center gap-2 rounded-full pr-2 pl-5 text-foreground\">\n        {brand}\n        <ul className=\"ml-3 hidden items-center md:flex\" onPointerLeave={() => setHovered(null)}>\n          {items.map((item) => (\n            <li key={item.href}>\n              <Link\n                href={item.href}\n                aria-current={item.href === activeHref ? \"page\" : undefined}\n                onPointerEnter={() => setHovered(item.href)}\n                onClick={(event: React.MouseEvent) => onNavigate?.(item, event)}\n                className=\"relative block rounded-full px-3.5 py-2 text-sm font-medium\"\n              >\n                {highlighted === item.href && (\n                  <motion.span\n                    layoutId={`${id}-highlight`}\n                    className=\"absolute inset-0 rounded-full bg-foreground/10\"\n                    transition={{ type: \"spring\", stiffness: 480, damping: 38 }}\n                  />\n                )}\n                <span className=\"relative\">{item.label}</span>\n              </Link>\n            </li>\n          ))}\n        </ul>\n        <div className=\"ml-auto flex items-center gap-1\">\n          {actions}\n          <button\n            type=\"button\"\n            aria-expanded={open}\n            aria-controls={`${id}-menu`}\n            aria-label={open ? \"Close menu\" : \"Open menu\"}\n            onClick={() => setOpen(!open)}\n            className=\"glass-hover grid size-10 place-items-center rounded-full md:hidden\"\n          >\n            {open ? <X className=\"size-5\" /> : <Menu className=\"size-5\" />}\n          </button>\n        </div>\n      </div>\n      <AnimatePresence>\n        {open && (\n          <motion.ul\n            id={`${id}-menu`}\n            initial={{ opacity: 0, y: -8, scale: 0.98 }}\n            animate={{ opacity: 1, y: 0, scale: 1 }}\n            exit={{ opacity: 0, y: -8, scale: 0.98 }}\n            transition={{ duration: 0.18, ease: \"easeOut\" }}\n            className=\"glass absolute inset-x-0 top-full z-10 mt-2 origin-top rounded-3xl p-2 text-foreground md:hidden\"\n          >\n            {items.map((item) => (\n              <li key={item.href}>\n                <Link\n                  href={item.href}\n                  aria-current={item.href === activeHref ? \"page\" : undefined}\n                  onClick={(event: React.MouseEvent) => {\n                    setOpen(false)\n                    onNavigate?.(item, event)\n                  }}\n                  className={cn(\n                    \"glass-hover block rounded-2xl px-4 py-3 font-medium\",\n                    item.href === activeHref && \"bg-foreground/10\"\n                  )}\n                >\n                  {item.label}\n                </Link>\n              </li>\n            ))}\n          </motion.ul>\n        )}\n      </AnimatePresence>\n    </nav>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/glass-navigation.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    },
+    "@utility glass-hover": {
+      "transition": "background-color 160ms ease",
+      "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+        "background-color": "oklch(0.35 0.03 260 / 0.09)"
+      },
+      "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+        "background-color": "oklch(1 0 0 / 0.11)"
+      }
+    }
+  },
+  "categories": [
+    "glass"
+  ],
+  "type": "registry:component"
+}

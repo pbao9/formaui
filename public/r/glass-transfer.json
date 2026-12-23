@@ -1,0 +1,70 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glass-transfer",
+  "title": "Glass Transfer",
+  "description": "Move items between two searchable lists.",
+  "dependencies": [
+    "cn",
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/glass-transfer/glass-transfer.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { ChevronLeft, ChevronRight, Search } from \"lucide-react\"\n\nimport { Checkbox } from \"@/components/forma-ui/checkbox\"\n\nexport type GlassTransferItem = {\n  id: string\n  label: string\n  description?: string\n  disabled?: boolean\n}\n\nexport type GlassTransferProps = {\n  items: GlassTransferItem[]\n  value?: string[]\n  defaultValue?: string[]\n  onValueChange?: (value: string[]) => void\n  titles?: [string, string]\n  searchable?: boolean\n  emptyMessage?: string\n  className?: string\n}\n\nfunction TransferList({\n  title,\n  items,\n  checked,\n  onCheck,\n  searchable,\n  emptyMessage,\n}: {\n  title: string\n  items: GlassTransferItem[]\n  checked: string[]\n  onCheck: (ids: string[], on: boolean) => void\n  searchable: boolean\n  emptyMessage: string\n}) {\n  const [query, setQuery] = React.useState(\"\")\n  const visible = items.filter((item) =>\n    `${item.label} ${item.description ?? \"\"}`.toLowerCase().includes(query.trim().toLowerCase())\n  )\n  const enabled = visible.filter((item) => !item.disabled).map((item) => item.id)\n  const checkedCount = enabled.filter((id) => checked.includes(id)).length\n\n  return (\n    <section\n      aria-label={title}\n      className=\"glass flex h-72 min-w-0 flex-none flex-col @md:flex-1 overflow-hidden rounded-2xl\"\n    >\n      <label className=\"flex h-12 shrink-0 cursor-pointer items-center gap-3 border-b border-foreground/12 px-4 text-sm font-medium\">\n        <Checkbox\n          size=\"sm\"\n          className=\"after:hidden\"\n          disabled={!enabled.length}\n          checked={\n            enabled.length > 0 && checkedCount === enabled.length\n              ? true\n              : checkedCount > 0 && \"indeterminate\"\n          }\n          onCheckedChange={(on) => onCheck(enabled, on === true)}\n        />\n        {title}\n        <span className=\"ml-auto font-normal text-foreground/75 tabular-nums\">\n          {checkedCount > 0 && `${checkedCount}/`}\n          {items.length}\n        </span>\n      </label>\n      {searchable && (\n        <div className=\"flex h-10 shrink-0 items-center gap-2 border-b border-foreground/12 px-4\">\n          <Search className=\"size-4\" aria-hidden />\n          <input\n            type=\"search\"\n            aria-label={`Search ${title}`}\n            placeholder=\"Search\"\n            value={query}\n            onChange={(event) => setQuery(event.target.value)}\n            className=\"min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-foreground/70 sm:text-sm\"\n          />\n        </div>\n      )}\n      <ul className=\"min-h-0 flex-1 overflow-y-auto p-1\">\n        {visible.map((item) => (\n          <li key={item.id}>\n            <label\n              className={cn(\n                \"flex min-h-9 items-center gap-3 rounded-xl px-3 py-1.5 text-sm\",\n                item.disabled ? \"opacity-50\" : \"glass-hover cursor-pointer\"\n              )}\n            >\n              <Checkbox\n                size=\"sm\"\n                className=\"after:hidden\"\n                disabled={item.disabled}\n                checked={checked.includes(item.id)}\n                onCheckedChange={(on) => onCheck([item.id], on === true)}\n              />\n              <span className=\"min-w-0\">\n                <span className=\"block truncate\">{item.label}</span>\n                {item.description && (\n                  <span className=\"block truncate text-xs text-foreground/75\">\n                    {item.description}\n                  </span>\n                )}\n              </span>\n            </label>\n          </li>\n        ))}\n        {!visible.length && (\n          <li className=\"px-4 py-10 text-center text-sm text-foreground/75\">{emptyMessage}</li>\n        )}\n      </ul>\n    </section>\n  )\n}\n\nexport function GlassTransfer({\n  items,\n  value,\n  defaultValue = [],\n  onValueChange,\n  titles = [\"Available\", \"Chosen\"],\n  searchable = true,\n  emptyMessage = \"Nothing here.\",\n  className,\n}: GlassTransferProps) {\n  const [internalValue, setInternalValue] = React.useState(defaultValue)\n  const [checked, setChecked] = React.useState<string[]>([])\n  const current = value ?? internalValue\n  const source = items.filter((item) => !current.includes(item.id))\n  const target = current.flatMap((id) => items.find((item) => item.id === id) ?? [])\n  const checkedSource = source.filter((item) => checked.includes(item.id)).map((item) => item.id)\n  const checkedTarget = target.filter((item) => checked.includes(item.id)).map((item) => item.id)\n\n  const change = (next: string[], moved: string[]) => {\n    setInternalValue(next)\n    onValueChange?.(next)\n    setChecked((ids) => ids.filter((id) => !moved.includes(id)))\n  }\n\n  const handleCheck = (ids: string[], on: boolean) =>\n    setChecked((entries) => {\n      const rest = entries.filter((id) => !ids.includes(id))\n      return on ? [...rest, ...ids] : rest\n    })\n\n  const listProps = { checked, onCheck: handleCheck, searchable, emptyMessage }\n  const buttonClass =\n    \"glass glass-soft grid size-10 place-items-center rounded-full disabled:opacity-45\"\n\n  return (\n    <div data-slot=\"glass-transfer\" className={cn(\"@container w-full text-foreground\", className)}>\n      <div className=\"flex flex-col items-stretch gap-3 @md:flex-row @md:items-center\">\n        <TransferList title={titles[0]} items={source} {...listProps} />\n        <div className=\"flex justify-center gap-2 @md:flex-col [&_svg]:rotate-90 @md:[&_svg]:rotate-0\">\n          <button\n            type=\"button\"\n            aria-label={`Move to ${titles[1]}`}\n            disabled={!checkedSource.length}\n            onClick={() => change([...current, ...checkedSource], checkedSource)}\n            className={buttonClass}\n          >\n            <ChevronRight className=\"size-4\" />\n          </button>\n          <button\n            type=\"button\"\n            aria-label={`Move to ${titles[0]}`}\n            disabled={!checkedTarget.length}\n            onClick={() =>\n              change(\n                current.filter((id) => !checkedTarget.includes(id)),\n                checkedTarget\n              )\n            }\n            className={buttonClass}\n          >\n            <ChevronLeft className=\"size-4\" />\n          </button>\n        </div>\n        <TransferList title={titles[1]} items={target} {...listProps} />\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/glass-transfer.tsx"
+    },
+    {
+      "path": "registry/default/components/checkbox/checkbox.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { Check, Minus } from \"lucide-react\"\nimport { Checkbox as CheckboxPrimitive } from \"radix-ui\"\n\nconst sizes = {\n  sm: \"size-4 after:-inset-3 [&_svg]:size-3\",\n  default: \"size-5 after:-inset-2.5 [&_svg]:size-3.5\",\n  lg: \"size-6 after:-inset-2 [&_svg]:size-4\",\n  xl: \"size-7 after:-inset-1.5 [&_svg]:size-5\",\n}\n\nconst radii = {\n  none: \"rounded-none\",\n  sm: \"rounded-[15%]\",\n  md: \"rounded-[28%]\",\n  lg: \"rounded-[38%]\",\n  full: \"rounded-full\",\n}\n\nexport type CheckboxProps = React.ComponentProps<typeof CheckboxPrimitive.Root> & {\n  size?: keyof typeof sizes\n  radius?: keyof typeof radii\n}\n\nexport function Checkbox({ className, size = \"default\", radius = \"md\", ...props }: CheckboxProps) {\n  return (\n    <CheckboxPrimitive.Root\n      data-slot=\"checkbox\"\n      className={cn(\n        \"group/checkbox peer relative grid shrink-0 cursor-pointer place-items-center border border-foreground/45 bg-card text-primary-foreground transition-colors after:absolute hover:border-foreground/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-red-600 data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary\",\n        sizes[size],\n        radii[radius],\n        className\n      )}\n      {...props}\n    >\n      <CheckboxPrimitive.Indicator className=\"animate-in duration-150 zoom-in-50 motion-reduce:animate-none\">\n        <Check className=\"hidden group-data-[state=checked]/checkbox:block\" strokeWidth={3} />\n        <Minus className=\"hidden group-data-[state=indeterminate]/checkbox:block\" strokeWidth={3} />\n      </CheckboxPrimitive.Indicator>\n    </CheckboxPrimitive.Root>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/checkbox.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    },
+    "@utility glass-soft": {
+      "--glass-blur": "12px"
+    },
+    "@utility glass-hover": {
+      "transition": "background-color 160ms ease",
+      "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+        "background-color": "oklch(0.35 0.03 260 / 0.09)"
+      },
+      "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+        "background-color": "oklch(1 0 0 / 0.11)"
+      }
+    }
+  },
+  "categories": [
+    "glass-inputs"
+  ],
+  "type": "registry:component"
+}

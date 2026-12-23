@@ -1,0 +1,2806 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "forma-ui",
+  "homepage": "http://localhost:3000",
+  "items": [
+    {
+      "name": "button",
+      "type": "registry:component",
+      "title": "Button",
+      "description": "Six variants, four sizes and a loading state that keeps its width.",
+      "dependencies": [
+        "class-variance-authority",
+        "cn",
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/button/button.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:component",
+      "title": "Label",
+      "description": "A form label with a required mark and room for a hint.",
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/label/label.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/label.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:component",
+      "title": "Input",
+      "description": "A text field with space for icons or units, and a reveal button for passwords.",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/input/input.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:component",
+      "title": "Textarea",
+      "description": "A multi-line field that grows with its text and can count characters.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/textarea/textarea.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/textarea.tsx"
+        }
+      ]
+    },
+    {
+      "name": "rich-textarea",
+      "type": "registry:component",
+      "title": "Rich Textarea",
+      "description": "A formatted text field built on Lexical that reads and writes Markdown.",
+      "dependencies": [
+        "@lexical/code-core",
+        "@lexical/extension",
+        "@lexical/history",
+        "@lexical/link",
+        "@lexical/list",
+        "@lexical/markdown",
+        "@lexical/react",
+        "@lexical/rich-text",
+        "@lexical/selection",
+        "cn",
+        "lexical",
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/rich-textarea/rich-textarea.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/rich-textarea.tsx"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:component",
+      "title": "Checkbox",
+      "description": "On, off or partly on, for lists where several answers fit.",
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/checkbox/checkbox.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/checkbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:component",
+      "title": "Radio Group",
+      "description": "Pick one of a few options, as simple dots or full cards.",
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/radio-group/radio-group.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/radio-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:component",
+      "title": "Switch",
+      "description": "Turn a setting on or off with immediate effect.",
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/switch/switch.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/switch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:component",
+      "title": "Select",
+      "description": "Choose one option from a list, with groups, search and a side to open on.",
+      "dependencies": [
+        "cmdk",
+        "cn",
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/select/select.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/select.tsx"
+        },
+        {
+          "path": "registry/default/components/select/select-search.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/select-search.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:component",
+      "title": "Slider",
+      "description": "Choose a number or a range by dragging or with the keyboard.",
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/slider/slider.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/slider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "file-upload",
+      "type": "registry:component",
+      "title": "File Upload",
+      "description": "Drag and drop with type and size checks, progress, cancel and retry.",
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/file-upload/file-upload.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/file-upload.tsx"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:component",
+      "title": "Badge",
+      "description": "A small label for status or category.",
+      "dependencies": [
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "components"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/badge/badge.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/badge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:component",
+      "title": "Avatar",
+      "description": "A person’s photo or initials, alone or in an overlapping group.",
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "components"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/avatar/avatar.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/avatar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:component",
+      "title": "Alert",
+      "description": "A message in the page about something the reader should know.",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "components"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/alert/alert.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/alert.tsx"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:component",
+      "title": "Progress",
+      "description": "How far along a task is, or that it is still running.",
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "components"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/progress/progress.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/progress.tsx"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:component",
+      "title": "Skeleton",
+      "description": "A placeholder in the shape of content that is loading.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "components"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/skeleton/skeleton.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/skeleton.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:component",
+      "title": "Tabs",
+      "description": "Switch between related views in the same place.",
+      "dependencies": [
+        "cn",
+        "motion",
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "components"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/tabs/tabs.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/tabs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:component",
+      "title": "Accordion",
+      "description": "Questions or sections that open to show their content.",
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "components"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/accordion/accordion.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/accordion.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:component",
+      "title": "Tooltip",
+      "description": "A short name or shortcut that appears on hover and focus.",
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "components"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/tooltip/tooltip.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/tooltip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:component",
+      "title": "Dropdown Menu",
+      "description": "A list of actions behind a button.",
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "components"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/dropdown-menu/dropdown-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/dropdown-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:component",
+      "title": "Context Menu",
+      "description": "Actions for an item, opened by right-click or a long press.",
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "components"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/context-menu/context-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/context-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:component",
+      "title": "Breadcrumb",
+      "description": "Where a page sits, with links back up the path.",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "components"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/breadcrumb/breadcrumb.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/breadcrumb.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:component",
+      "title": "Pagination",
+      "description": "Page buttons that keep the same width as you move through them.",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "components"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/pagination/pagination.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/pagination.tsx"
+        }
+      ]
+    },
+    {
+      "name": "animated-card",
+      "type": "registry:component",
+      "title": "Animated Card",
+      "description": "A card that tilts toward the pointer, with layers that separate in depth.",
+      "dependencies": [
+        "cn",
+        "motion"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "animated"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/animated-card/animated-card.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/animated-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bento-grid",
+      "type": "registry:component",
+      "title": "Bento Grid",
+      "description": "A grid of mixed-size tiles that reflows to fit its container.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "components"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/bento-grid/bento-grid.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/bento-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:component",
+      "title": "Interactive Data Table",
+      "description": "Pinned columns, header filters, sorting, selection, row menus and paging on any array of rows.",
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "button",
+        "input"
+      ],
+      "categories": [
+        "interactive"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/data-table/data-table.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/data-table.tsx"
+        },
+        {
+          "path": "registry/default/components/checkbox/checkbox.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/checkbox.tsx"
+        },
+        {
+          "path": "registry/default/components/context-menu/context-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/context-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "command-menu",
+      "type": "registry:component",
+      "title": "Command Menu",
+      "description": "A keyboard-first command list with nested submenus, inline or in a dialog.",
+      "dependencies": [
+        "cmdk",
+        "cn",
+        "lucide-react",
+        "motion",
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "interactive"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/command-menu/command-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/command-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "gooey-notification",
+      "type": "registry:component",
+      "title": "Gooey Notification",
+      "description": "A drop of color that splits off a card, then pulls it back in when time is up.",
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "animated"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/gooey-notification/gooey-notification.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/gooey-notification.tsx"
+        }
+      ]
+    },
+    {
+      "name": "glass-card",
+      "type": "registry:component",
+      "title": "Glass Card",
+      "description": "A frosted surface that lifts on hover and carries a highlight under the pointer.",
+      "dependencies": [
+        "cn",
+        "motion"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "glass"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/glass-card/glass-card.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/glass-card.tsx"
+        }
+      ],
+      "css": {
+        "@utility glass": {
+          "--glass-solid": "oklch(0.985 0.003 250)",
+          "--glass-tint": "oklch(1 0 0 / 0.66)",
+          "--glass-edge": "oklch(1 0 0 / 0.7)",
+          "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+          "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+          "background-color": "var(--glass-solid)",
+          "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+          "&:is(.dark *)": {
+            "--glass-solid": "oklch(0.27 0.014 260)",
+            "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+            "--glass-edge": "oklch(1 0 0 / 0.16)",
+            "--glass-rim": "oklch(0 0 0 / 0.4)",
+            "--glass-shade": "oklch(0 0 0 / 0.5)"
+          },
+          "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+            "background-color": "var(--glass-tint)",
+            "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+            "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+          },
+          "@media (prefers-reduced-transparency: reduce)": {
+            "background-color": "var(--glass-solid)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          }
+        }
+      }
+    },
+    {
+      "name": "glass-navigation",
+      "type": "registry:component",
+      "title": "Glass Navigation",
+      "description": "A floating navigation bar with a sliding highlight and a menu for small screens.",
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "glass"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/glass-navigation/glass-navigation.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/glass-navigation.tsx"
+        }
+      ],
+      "css": {
+        "@utility glass": {
+          "--glass-solid": "oklch(0.985 0.003 250)",
+          "--glass-tint": "oklch(1 0 0 / 0.66)",
+          "--glass-edge": "oklch(1 0 0 / 0.7)",
+          "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+          "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+          "background-color": "var(--glass-solid)",
+          "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+          "&:is(.dark *)": {
+            "--glass-solid": "oklch(0.27 0.014 260)",
+            "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+            "--glass-edge": "oklch(1 0 0 / 0.16)",
+            "--glass-rim": "oklch(0 0 0 / 0.4)",
+            "--glass-shade": "oklch(0 0 0 / 0.5)"
+          },
+          "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+            "background-color": "var(--glass-tint)",
+            "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+            "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+          },
+          "@media (prefers-reduced-transparency: reduce)": {
+            "background-color": "var(--glass-solid)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          }
+        },
+        "@utility glass-hover": {
+          "transition": "background-color 160ms ease",
+          "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+            "background-color": "oklch(0.35 0.03 260 / 0.09)"
+          },
+          "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+            "background-color": "oklch(1 0 0 / 0.11)"
+          }
+        }
+      }
+    },
+    {
+      "name": "glass-dialog",
+      "type": "registry:component",
+      "title": "Glass Dialog",
+      "description": "A modal on heavily frosted glass over a dimmed page.",
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "motion",
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "glass"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/glass-dialog/glass-dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/glass-dialog.tsx"
+        }
+      ],
+      "css": {
+        "@utility glass": {
+          "--glass-solid": "oklch(0.985 0.003 250)",
+          "--glass-tint": "oklch(1 0 0 / 0.66)",
+          "--glass-edge": "oklch(1 0 0 / 0.7)",
+          "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+          "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+          "background-color": "var(--glass-solid)",
+          "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+          "&:is(.dark *)": {
+            "--glass-solid": "oklch(0.27 0.014 260)",
+            "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+            "--glass-edge": "oklch(1 0 0 / 0.16)",
+            "--glass-rim": "oklch(0 0 0 / 0.4)",
+            "--glass-shade": "oklch(0 0 0 / 0.5)"
+          },
+          "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+            "background-color": "var(--glass-tint)",
+            "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+            "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+          },
+          "@media (prefers-reduced-transparency: reduce)": {
+            "background-color": "var(--glass-solid)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          }
+        },
+        "@utility glass-strong": {
+          "--glass-blur": "36px"
+        },
+        "@utility glass-overlay": {
+          "background-color": "oklch(0.25 0.03 260 / 0.28)",
+          "&:is(.dark *)": {
+            "background-color": "oklch(0.08 0.01 260 / 0.55)"
+          }
+        },
+        "@utility glass-hover": {
+          "transition": "background-color 160ms ease",
+          "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+            "background-color": "oklch(0.35 0.03 260 / 0.09)"
+          },
+          "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+            "background-color": "oklch(1 0 0 / 0.11)"
+          }
+        }
+      }
+    },
+    {
+      "name": "glass-popover",
+      "type": "registry:component",
+      "title": "Glass Popover",
+      "description": "A floating panel that grows out of its trigger.",
+      "dependencies": [
+        "cn",
+        "motion",
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "glass"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/glass-popover/glass-popover.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/glass-popover.tsx"
+        }
+      ],
+      "css": {
+        "@utility glass": {
+          "--glass-solid": "oklch(0.985 0.003 250)",
+          "--glass-tint": "oklch(1 0 0 / 0.66)",
+          "--glass-edge": "oklch(1 0 0 / 0.7)",
+          "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+          "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+          "background-color": "var(--glass-solid)",
+          "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+          "&:is(.dark *)": {
+            "--glass-solid": "oklch(0.27 0.014 260)",
+            "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+            "--glass-edge": "oklch(1 0 0 / 0.16)",
+            "--glass-rim": "oklch(0 0 0 / 0.4)",
+            "--glass-shade": "oklch(0 0 0 / 0.5)"
+          },
+          "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+            "background-color": "var(--glass-tint)",
+            "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+            "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+          },
+          "@media (prefers-reduced-transparency: reduce)": {
+            "background-color": "var(--glass-solid)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          }
+        }
+      }
+    },
+    {
+      "name": "glass-button",
+      "type": "registry:component",
+      "title": "Glass Button",
+      "description": "A pill button in regular, prominent and clear finishes.",
+      "dependencies": [
+        "class-variance-authority",
+        "cn",
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "glass"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/glass-button/glass-button.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/glass-button.tsx"
+        }
+      ],
+      "css": {
+        "@utility glass": {
+          "--glass-solid": "oklch(0.985 0.003 250)",
+          "--glass-tint": "oklch(1 0 0 / 0.66)",
+          "--glass-edge": "oklch(1 0 0 / 0.7)",
+          "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+          "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+          "background-color": "var(--glass-solid)",
+          "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+          "&:is(.dark *)": {
+            "--glass-solid": "oklch(0.27 0.014 260)",
+            "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+            "--glass-edge": "oklch(1 0 0 / 0.16)",
+            "--glass-rim": "oklch(0 0 0 / 0.4)",
+            "--glass-shade": "oklch(0 0 0 / 0.5)"
+          },
+          "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+            "background-color": "var(--glass-tint)",
+            "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+            "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+          },
+          "@media (prefers-reduced-transparency: reduce)": {
+            "background-color": "var(--glass-solid)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          }
+        },
+        "@utility glass-soft": {
+          "--glass-blur": "12px"
+        }
+      }
+    },
+    {
+      "name": "glass-dock",
+      "type": "registry:component",
+      "title": "Glass Dock",
+      "description": "A row of app icons that swell as the pointer passes over them.",
+      "dependencies": [
+        "cn",
+        "motion"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "glass"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/glass-dock/glass-dock.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/glass-dock.tsx"
+        }
+      ],
+      "css": {
+        "@utility glass": {
+          "--glass-solid": "oklch(0.985 0.003 250)",
+          "--glass-tint": "oklch(1 0 0 / 0.66)",
+          "--glass-edge": "oklch(1 0 0 / 0.7)",
+          "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+          "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+          "background-color": "var(--glass-solid)",
+          "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+          "&:is(.dark *)": {
+            "--glass-solid": "oklch(0.27 0.014 260)",
+            "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+            "--glass-edge": "oklch(1 0 0 / 0.16)",
+            "--glass-rim": "oklch(0 0 0 / 0.4)",
+            "--glass-shade": "oklch(0 0 0 / 0.5)"
+          },
+          "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+            "background-color": "var(--glass-tint)",
+            "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+            "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+          },
+          "@media (prefers-reduced-transparency: reduce)": {
+            "background-color": "var(--glass-solid)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          }
+        }
+      }
+    },
+    {
+      "name": "glass-notification",
+      "type": "registry:component",
+      "title": "Glass Notification",
+      "description": "Notifications in eight positions and three stack styles, with a countdown that pauses on hover.",
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "glass"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/glass-notification/glass-notification.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/glass-notification.tsx"
+        }
+      ],
+      "css": {
+        "@utility glass": {
+          "--glass-solid": "oklch(0.985 0.003 250)",
+          "--glass-tint": "oklch(1 0 0 / 0.66)",
+          "--glass-edge": "oklch(1 0 0 / 0.7)",
+          "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+          "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+          "background-color": "var(--glass-solid)",
+          "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+          "&:is(.dark *)": {
+            "--glass-solid": "oklch(0.27 0.014 260)",
+            "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+            "--glass-edge": "oklch(1 0 0 / 0.16)",
+            "--glass-rim": "oklch(0 0 0 / 0.4)",
+            "--glass-shade": "oklch(0 0 0 / 0.5)"
+          },
+          "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+            "background-color": "var(--glass-tint)",
+            "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+            "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+          },
+          "@media (prefers-reduced-transparency: reduce)": {
+            "background-color": "var(--glass-solid)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          }
+        },
+        "@utility glass-hover": {
+          "transition": "background-color 160ms ease",
+          "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+            "background-color": "oklch(0.35 0.03 260 / 0.09)"
+          },
+          "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+            "background-color": "oklch(1 0 0 / 0.11)"
+          }
+        }
+      }
+    },
+    {
+      "name": "glass-command-menu",
+      "type": "registry:component",
+      "title": "Glass Command Menu",
+      "description": "A search palette on frosted glass, opened from anywhere with a shortcut.",
+      "dependencies": [
+        "cmdk",
+        "cn",
+        "lucide-react",
+        "motion",
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "glass"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/glass-command-menu/glass-command-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/glass-command-menu.tsx"
+        }
+      ],
+      "css": {
+        "@utility glass": {
+          "--glass-solid": "oklch(0.985 0.003 250)",
+          "--glass-tint": "oklch(1 0 0 / 0.66)",
+          "--glass-edge": "oklch(1 0 0 / 0.7)",
+          "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+          "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+          "background-color": "var(--glass-solid)",
+          "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+          "&:is(.dark *)": {
+            "--glass-solid": "oklch(0.27 0.014 260)",
+            "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+            "--glass-edge": "oklch(1 0 0 / 0.16)",
+            "--glass-rim": "oklch(0 0 0 / 0.4)",
+            "--glass-shade": "oklch(0 0 0 / 0.5)"
+          },
+          "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+            "background-color": "var(--glass-tint)",
+            "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+            "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+          },
+          "@media (prefers-reduced-transparency: reduce)": {
+            "background-color": "var(--glass-solid)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          }
+        },
+        "@utility glass-strong": {
+          "--glass-blur": "36px"
+        },
+        "@utility glass-overlay": {
+          "background-color": "oklch(0.25 0.03 260 / 0.28)",
+          "&:is(.dark *)": {
+            "background-color": "oklch(0.08 0.01 260 / 0.55)"
+          }
+        },
+        "@utility glass-hover": {
+          "transition": "background-color 160ms ease",
+          "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+            "background-color": "oklch(0.35 0.03 260 / 0.09)"
+          },
+          "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+            "background-color": "oklch(1 0 0 / 0.11)"
+          }
+        }
+      }
+    },
+    {
+      "name": "glass-segmented",
+      "type": "registry:component",
+      "title": "Glass Segmented",
+      "description": "Two to five choices side by side, with a thumb that slides to the current one.",
+      "dependencies": [
+        "cn",
+        "motion",
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "glass-inputs"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/glass-segmented/glass-segmented.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/glass-segmented.tsx"
+        }
+      ],
+      "css": {
+        "@utility glass": {
+          "--glass-solid": "oklch(0.985 0.003 250)",
+          "--glass-tint": "oklch(1 0 0 / 0.66)",
+          "--glass-edge": "oklch(1 0 0 / 0.7)",
+          "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+          "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+          "background-color": "var(--glass-solid)",
+          "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+          "&:is(.dark *)": {
+            "--glass-solid": "oklch(0.27 0.014 260)",
+            "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+            "--glass-edge": "oklch(1 0 0 / 0.16)",
+            "--glass-rim": "oklch(0 0 0 / 0.4)",
+            "--glass-shade": "oklch(0 0 0 / 0.5)"
+          },
+          "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+            "background-color": "var(--glass-tint)",
+            "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+            "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+          },
+          "@media (prefers-reduced-transparency: reduce)": {
+            "background-color": "var(--glass-solid)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          }
+        },
+        "@utility glass-soft": {
+          "--glass-blur": "12px"
+        }
+      }
+    },
+    {
+      "name": "glass-rate",
+      "type": "registry:component",
+      "title": "Glass Rate",
+      "description": "A star rating with half steps, clearing and a read-only mode.",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "glass-inputs"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/glass-rate/glass-rate.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/glass-rate.tsx"
+        }
+      ],
+      "css": {
+        "@utility glass": {
+          "--glass-solid": "oklch(0.985 0.003 250)",
+          "--glass-tint": "oklch(1 0 0 / 0.66)",
+          "--glass-edge": "oklch(1 0 0 / 0.7)",
+          "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+          "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+          "background-color": "var(--glass-solid)",
+          "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+          "&:is(.dark *)": {
+            "--glass-solid": "oklch(0.27 0.014 260)",
+            "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+            "--glass-edge": "oklch(1 0 0 / 0.16)",
+            "--glass-rim": "oklch(0 0 0 / 0.4)",
+            "--glass-shade": "oklch(0 0 0 / 0.5)"
+          },
+          "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+            "background-color": "var(--glass-tint)",
+            "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+            "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+          },
+          "@media (prefers-reduced-transparency: reduce)": {
+            "background-color": "var(--glass-solid)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          }
+        },
+        "@utility glass-soft": {
+          "--glass-blur": "12px"
+        }
+      }
+    },
+    {
+      "name": "glass-input-number",
+      "type": "registry:component",
+      "title": "Glass Input Number",
+      "description": "A number field with step buttons, limits and fixed decimals.",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "glass-inputs"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/glass-input-number/glass-input-number.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/glass-input-number.tsx"
+        }
+      ],
+      "css": {
+        "@utility glass": {
+          "--glass-solid": "oklch(0.985 0.003 250)",
+          "--glass-tint": "oklch(1 0 0 / 0.66)",
+          "--glass-edge": "oklch(1 0 0 / 0.7)",
+          "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+          "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+          "background-color": "var(--glass-solid)",
+          "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+          "&:is(.dark *)": {
+            "--glass-solid": "oklch(0.27 0.014 260)",
+            "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+            "--glass-edge": "oklch(1 0 0 / 0.16)",
+            "--glass-rim": "oklch(0 0 0 / 0.4)",
+            "--glass-shade": "oklch(0 0 0 / 0.5)"
+          },
+          "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+            "background-color": "var(--glass-tint)",
+            "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+            "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+          },
+          "@media (prefers-reduced-transparency: reduce)": {
+            "background-color": "var(--glass-solid)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          }
+        },
+        "@utility glass-soft": {
+          "--glass-blur": "12px"
+        },
+        "@utility glass-hover": {
+          "transition": "background-color 160ms ease",
+          "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+            "background-color": "oklch(0.35 0.03 260 / 0.09)"
+          },
+          "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+            "background-color": "oklch(1 0 0 / 0.11)"
+          }
+        }
+      }
+    },
+    {
+      "name": "glass-calendar",
+      "type": "registry:component",
+      "title": "Glass Calendar",
+      "description": "A month grid with keyboard navigation, disabled days and event markers.",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "glass-inputs"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/glass-calendar/glass-calendar.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/glass-calendar.tsx"
+        }
+      ],
+      "css": {
+        "@utility glass": {
+          "--glass-solid": "oklch(0.985 0.003 250)",
+          "--glass-tint": "oklch(1 0 0 / 0.66)",
+          "--glass-edge": "oklch(1 0 0 / 0.7)",
+          "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+          "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+          "background-color": "var(--glass-solid)",
+          "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+          "&:is(.dark *)": {
+            "--glass-solid": "oklch(0.27 0.014 260)",
+            "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+            "--glass-edge": "oklch(1 0 0 / 0.16)",
+            "--glass-rim": "oklch(0 0 0 / 0.4)",
+            "--glass-shade": "oklch(0 0 0 / 0.5)"
+          },
+          "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+            "background-color": "var(--glass-tint)",
+            "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+            "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+          },
+          "@media (prefers-reduced-transparency: reduce)": {
+            "background-color": "var(--glass-solid)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          }
+        },
+        "@utility glass-hover": {
+          "transition": "background-color 160ms ease",
+          "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+            "background-color": "oklch(0.35 0.03 260 / 0.09)"
+          },
+          "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+            "background-color": "oklch(1 0 0 / 0.11)"
+          }
+        }
+      }
+    },
+    {
+      "name": "glass-date-picker",
+      "type": "registry:component",
+      "title": "Glass Date Picker",
+      "description": "Choose one date or a range from a calendar that floats over the page.",
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "glass-inputs"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/glass-date-picker/glass-date-picker.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/glass-date-picker.tsx"
+        },
+        {
+          "path": "registry/default/components/glass-calendar/glass-calendar.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/glass-calendar.tsx"
+        }
+      ],
+      "css": {
+        "@utility glass": {
+          "--glass-solid": "oklch(0.985 0.003 250)",
+          "--glass-tint": "oklch(1 0 0 / 0.66)",
+          "--glass-edge": "oklch(1 0 0 / 0.7)",
+          "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+          "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+          "background-color": "var(--glass-solid)",
+          "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+          "&:is(.dark *)": {
+            "--glass-solid": "oklch(0.27 0.014 260)",
+            "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+            "--glass-edge": "oklch(1 0 0 / 0.16)",
+            "--glass-rim": "oklch(0 0 0 / 0.4)",
+            "--glass-shade": "oklch(0 0 0 / 0.5)"
+          },
+          "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+            "background-color": "var(--glass-tint)",
+            "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+            "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+          },
+          "@media (prefers-reduced-transparency: reduce)": {
+            "background-color": "var(--glass-solid)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          }
+        },
+        "@utility glass-strong": {
+          "--glass-blur": "36px"
+        },
+        "@utility glass-soft": {
+          "--glass-blur": "12px"
+        },
+        "@utility glass-hover": {
+          "transition": "background-color 160ms ease",
+          "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+            "background-color": "oklch(0.35 0.03 260 / 0.09)"
+          },
+          "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+            "background-color": "oklch(1 0 0 / 0.11)"
+          }
+        }
+      }
+    },
+    {
+      "name": "glass-time-picker",
+      "type": "registry:component",
+      "title": "Glass Time Picker",
+      "description": "Hour and minute columns in a 12 or 24 hour clock.",
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "glass-inputs"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/glass-time-picker/glass-time-picker.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/glass-time-picker.tsx"
+        }
+      ],
+      "css": {
+        "@utility glass": {
+          "--glass-solid": "oklch(0.985 0.003 250)",
+          "--glass-tint": "oklch(1 0 0 / 0.66)",
+          "--glass-edge": "oklch(1 0 0 / 0.7)",
+          "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+          "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+          "background-color": "var(--glass-solid)",
+          "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+          "&:is(.dark *)": {
+            "--glass-solid": "oklch(0.27 0.014 260)",
+            "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+            "--glass-edge": "oklch(1 0 0 / 0.16)",
+            "--glass-rim": "oklch(0 0 0 / 0.4)",
+            "--glass-shade": "oklch(0 0 0 / 0.5)"
+          },
+          "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+            "background-color": "var(--glass-tint)",
+            "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+            "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+          },
+          "@media (prefers-reduced-transparency: reduce)": {
+            "background-color": "var(--glass-solid)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          }
+        },
+        "@utility glass-strong": {
+          "--glass-blur": "36px"
+        },
+        "@utility glass-soft": {
+          "--glass-blur": "12px"
+        },
+        "@utility glass-hover": {
+          "transition": "background-color 160ms ease",
+          "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+            "background-color": "oklch(0.35 0.03 260 / 0.09)"
+          },
+          "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+            "background-color": "oklch(1 0 0 / 0.11)"
+          }
+        }
+      }
+    },
+    {
+      "name": "glass-color-picker",
+      "type": "registry:component",
+      "title": "Glass Color Picker",
+      "description": "Pick a color by eye, by hex value or from your own swatches.",
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "glass-inputs"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/glass-color-picker/glass-color-picker.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/glass-color-picker.tsx"
+        }
+      ],
+      "css": {
+        "@utility glass": {
+          "--glass-solid": "oklch(0.985 0.003 250)",
+          "--glass-tint": "oklch(1 0 0 / 0.66)",
+          "--glass-edge": "oklch(1 0 0 / 0.7)",
+          "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+          "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+          "background-color": "var(--glass-solid)",
+          "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+          "&:is(.dark *)": {
+            "--glass-solid": "oklch(0.27 0.014 260)",
+            "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+            "--glass-edge": "oklch(1 0 0 / 0.16)",
+            "--glass-rim": "oklch(0 0 0 / 0.4)",
+            "--glass-shade": "oklch(0 0 0 / 0.5)"
+          },
+          "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+            "background-color": "var(--glass-tint)",
+            "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+            "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+          },
+          "@media (prefers-reduced-transparency: reduce)": {
+            "background-color": "var(--glass-solid)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          }
+        },
+        "@utility glass-strong": {
+          "--glass-blur": "36px"
+        },
+        "@utility glass-soft": {
+          "--glass-blur": "12px"
+        }
+      }
+    },
+    {
+      "name": "glass-cascader",
+      "type": "registry:component",
+      "title": "Glass Cascader",
+      "description": "Narrow down nested options one column at a time.",
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "glass-inputs"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/glass-cascader/glass-cascader.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/glass-cascader.tsx"
+        }
+      ],
+      "css": {
+        "@utility glass": {
+          "--glass-solid": "oklch(0.985 0.003 250)",
+          "--glass-tint": "oklch(1 0 0 / 0.66)",
+          "--glass-edge": "oklch(1 0 0 / 0.7)",
+          "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+          "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+          "background-color": "var(--glass-solid)",
+          "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+          "&:is(.dark *)": {
+            "--glass-solid": "oklch(0.27 0.014 260)",
+            "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+            "--glass-edge": "oklch(1 0 0 / 0.16)",
+            "--glass-rim": "oklch(0 0 0 / 0.4)",
+            "--glass-shade": "oklch(0 0 0 / 0.5)"
+          },
+          "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+            "background-color": "var(--glass-tint)",
+            "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+            "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+          },
+          "@media (prefers-reduced-transparency: reduce)": {
+            "background-color": "var(--glass-solid)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          }
+        },
+        "@utility glass-strong": {
+          "--glass-blur": "36px"
+        },
+        "@utility glass-soft": {
+          "--glass-blur": "12px"
+        },
+        "@utility glass-hover": {
+          "transition": "background-color 160ms ease",
+          "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+            "background-color": "oklch(0.35 0.03 260 / 0.09)"
+          },
+          "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+            "background-color": "oklch(1 0 0 / 0.11)"
+          }
+        }
+      }
+    },
+    {
+      "name": "glass-autocomplete",
+      "type": "registry:component",
+      "title": "Glass Autocomplete",
+      "description": "A text field that suggests answers and still accepts anything typed.",
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "glass-inputs"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/glass-autocomplete/glass-autocomplete.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/glass-autocomplete.tsx"
+        }
+      ],
+      "css": {
+        "@utility glass": {
+          "--glass-solid": "oklch(0.985 0.003 250)",
+          "--glass-tint": "oklch(1 0 0 / 0.66)",
+          "--glass-edge": "oklch(1 0 0 / 0.7)",
+          "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+          "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+          "background-color": "var(--glass-solid)",
+          "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+          "&:is(.dark *)": {
+            "--glass-solid": "oklch(0.27 0.014 260)",
+            "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+            "--glass-edge": "oklch(1 0 0 / 0.16)",
+            "--glass-rim": "oklch(0 0 0 / 0.4)",
+            "--glass-shade": "oklch(0 0 0 / 0.5)"
+          },
+          "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+            "background-color": "var(--glass-tint)",
+            "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+            "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+          },
+          "@media (prefers-reduced-transparency: reduce)": {
+            "background-color": "var(--glass-solid)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          }
+        },
+        "@utility glass-strong": {
+          "--glass-blur": "36px"
+        },
+        "@utility glass-soft": {
+          "--glass-blur": "12px"
+        },
+        "@utility glass-hover": {
+          "transition": "background-color 160ms ease",
+          "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+            "background-color": "oklch(0.35 0.03 260 / 0.09)"
+          },
+          "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+            "background-color": "oklch(1 0 0 / 0.11)"
+          }
+        }
+      }
+    },
+    {
+      "name": "glass-mentions",
+      "type": "registry:component",
+      "title": "Glass Mentions",
+      "description": "A text area that suggests people or topics right where you type @ or #.",
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "glass-inputs"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/glass-mentions/glass-mentions.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/glass-mentions.tsx"
+        }
+      ],
+      "css": {
+        "@utility glass": {
+          "--glass-solid": "oklch(0.985 0.003 250)",
+          "--glass-tint": "oklch(1 0 0 / 0.66)",
+          "--glass-edge": "oklch(1 0 0 / 0.7)",
+          "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+          "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+          "background-color": "var(--glass-solid)",
+          "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+          "&:is(.dark *)": {
+            "--glass-solid": "oklch(0.27 0.014 260)",
+            "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+            "--glass-edge": "oklch(1 0 0 / 0.16)",
+            "--glass-rim": "oklch(0 0 0 / 0.4)",
+            "--glass-shade": "oklch(0 0 0 / 0.5)"
+          },
+          "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+            "background-color": "var(--glass-tint)",
+            "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+            "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+          },
+          "@media (prefers-reduced-transparency: reduce)": {
+            "background-color": "var(--glass-solid)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          }
+        },
+        "@utility glass-strong": {
+          "--glass-blur": "36px"
+        },
+        "@utility glass-soft": {
+          "--glass-blur": "12px"
+        },
+        "@utility glass-hover": {
+          "transition": "background-color 160ms ease",
+          "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+            "background-color": "oklch(0.35 0.03 260 / 0.09)"
+          },
+          "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+            "background-color": "oklch(1 0 0 / 0.11)"
+          }
+        }
+      }
+    },
+    {
+      "name": "glass-tree-select",
+      "type": "registry:component",
+      "title": "Glass Tree Select",
+      "description": "A field that opens a tree to choose one item or check several.",
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "glass-inputs"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/glass-tree-select/glass-tree-select.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/glass-tree-select.tsx"
+        },
+        {
+          "path": "registry/default/components/glass-tree/glass-tree.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/glass-tree.tsx"
+        },
+        {
+          "path": "registry/default/components/checkbox/checkbox.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/checkbox.tsx"
+        }
+      ],
+      "css": {
+        "@utility glass": {
+          "--glass-solid": "oklch(0.985 0.003 250)",
+          "--glass-tint": "oklch(1 0 0 / 0.66)",
+          "--glass-edge": "oklch(1 0 0 / 0.7)",
+          "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+          "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+          "background-color": "var(--glass-solid)",
+          "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+          "&:is(.dark *)": {
+            "--glass-solid": "oklch(0.27 0.014 260)",
+            "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+            "--glass-edge": "oklch(1 0 0 / 0.16)",
+            "--glass-rim": "oklch(0 0 0 / 0.4)",
+            "--glass-shade": "oklch(0 0 0 / 0.5)"
+          },
+          "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+            "background-color": "var(--glass-tint)",
+            "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+            "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+          },
+          "@media (prefers-reduced-transparency: reduce)": {
+            "background-color": "var(--glass-solid)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          }
+        },
+        "@utility glass-strong": {
+          "--glass-blur": "36px"
+        },
+        "@utility glass-soft": {
+          "--glass-blur": "12px"
+        },
+        "@utility glass-hover": {
+          "transition": "background-color 160ms ease",
+          "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+            "background-color": "oklch(0.35 0.03 260 / 0.09)"
+          },
+          "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+            "background-color": "oklch(1 0 0 / 0.11)"
+          }
+        }
+      }
+    },
+    {
+      "name": "glass-transfer",
+      "type": "registry:component",
+      "title": "Glass Transfer",
+      "description": "Move items between two searchable lists.",
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "glass-inputs"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/glass-transfer/glass-transfer.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/glass-transfer.tsx"
+        },
+        {
+          "path": "registry/default/components/checkbox/checkbox.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/checkbox.tsx"
+        }
+      ],
+      "css": {
+        "@utility glass": {
+          "--glass-solid": "oklch(0.985 0.003 250)",
+          "--glass-tint": "oklch(1 0 0 / 0.66)",
+          "--glass-edge": "oklch(1 0 0 / 0.7)",
+          "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+          "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+          "background-color": "var(--glass-solid)",
+          "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+          "&:is(.dark *)": {
+            "--glass-solid": "oklch(0.27 0.014 260)",
+            "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+            "--glass-edge": "oklch(1 0 0 / 0.16)",
+            "--glass-rim": "oklch(0 0 0 / 0.4)",
+            "--glass-shade": "oklch(0 0 0 / 0.5)"
+          },
+          "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+            "background-color": "var(--glass-tint)",
+            "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+            "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+          },
+          "@media (prefers-reduced-transparency: reduce)": {
+            "background-color": "var(--glass-solid)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          }
+        },
+        "@utility glass-soft": {
+          "--glass-blur": "12px"
+        },
+        "@utility glass-hover": {
+          "transition": "background-color 160ms ease",
+          "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+            "background-color": "oklch(0.35 0.03 260 / 0.09)"
+          },
+          "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+            "background-color": "oklch(1 0 0 / 0.11)"
+          }
+        }
+      }
+    },
+    {
+      "name": "glass-steps",
+      "type": "registry:component",
+      "title": "Glass Steps",
+      "description": "Shows how far someone is through a fixed sequence.",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "glass"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/glass-steps/glass-steps.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/glass-steps.tsx"
+        }
+      ],
+      "css": {
+        "@utility glass": {
+          "--glass-solid": "oklch(0.985 0.003 250)",
+          "--glass-tint": "oklch(1 0 0 / 0.66)",
+          "--glass-edge": "oklch(1 0 0 / 0.7)",
+          "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+          "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+          "background-color": "var(--glass-solid)",
+          "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+          "&:is(.dark *)": {
+            "--glass-solid": "oklch(0.27 0.014 260)",
+            "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+            "--glass-edge": "oklch(1 0 0 / 0.16)",
+            "--glass-rim": "oklch(0 0 0 / 0.4)",
+            "--glass-shade": "oklch(0 0 0 / 0.5)"
+          },
+          "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+            "background-color": "var(--glass-tint)",
+            "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+            "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+          },
+          "@media (prefers-reduced-transparency: reduce)": {
+            "background-color": "var(--glass-solid)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          }
+        }
+      }
+    },
+    {
+      "name": "glass-anchor",
+      "type": "registry:component",
+      "title": "Glass Anchor",
+      "description": "A section list that follows the scroll position.",
+      "dependencies": [
+        "cn",
+        "motion"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "glass"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/glass-anchor/glass-anchor.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/glass-anchor.tsx"
+        }
+      ],
+      "css": {
+        "@utility glass": {
+          "--glass-solid": "oklch(0.985 0.003 250)",
+          "--glass-tint": "oklch(1 0 0 / 0.66)",
+          "--glass-edge": "oklch(1 0 0 / 0.7)",
+          "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+          "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+          "background-color": "var(--glass-solid)",
+          "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+          "&:is(.dark *)": {
+            "--glass-solid": "oklch(0.27 0.014 260)",
+            "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+            "--glass-edge": "oklch(1 0 0 / 0.16)",
+            "--glass-rim": "oklch(0 0 0 / 0.4)",
+            "--glass-shade": "oklch(0 0 0 / 0.5)"
+          },
+          "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+            "background-color": "var(--glass-tint)",
+            "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+            "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+          },
+          "@media (prefers-reduced-transparency: reduce)": {
+            "background-color": "var(--glass-solid)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          }
+        }
+      }
+    },
+    {
+      "name": "glass-menu",
+      "type": "registry:component",
+      "title": "Glass Menu",
+      "description": "A vertical menu with groups and submenus that unfold in place.",
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "glass"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/glass-menu/glass-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/glass-menu.tsx"
+        }
+      ],
+      "css": {
+        "@utility glass": {
+          "--glass-solid": "oklch(0.985 0.003 250)",
+          "--glass-tint": "oklch(1 0 0 / 0.66)",
+          "--glass-edge": "oklch(1 0 0 / 0.7)",
+          "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+          "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+          "background-color": "var(--glass-solid)",
+          "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+          "&:is(.dark *)": {
+            "--glass-solid": "oklch(0.27 0.014 260)",
+            "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+            "--glass-edge": "oklch(1 0 0 / 0.16)",
+            "--glass-rim": "oklch(0 0 0 / 0.4)",
+            "--glass-shade": "oklch(0 0 0 / 0.5)"
+          },
+          "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+            "background-color": "var(--glass-tint)",
+            "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+            "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+          },
+          "@media (prefers-reduced-transparency: reduce)": {
+            "background-color": "var(--glass-solid)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          }
+        },
+        "@utility glass-hover": {
+          "transition": "background-color 160ms ease",
+          "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+            "background-color": "oklch(0.35 0.03 260 / 0.09)"
+          },
+          "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+            "background-color": "oklch(1 0 0 / 0.11)"
+          }
+        }
+      }
+    },
+    {
+      "name": "glass-float-button",
+      "type": "registry:component",
+      "title": "Glass Float Button",
+      "description": "One floating button, or one that opens a short stack of actions.",
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "glass"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/glass-float-button/glass-float-button.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/glass-float-button.tsx"
+        }
+      ],
+      "css": {
+        "@utility glass": {
+          "--glass-solid": "oklch(0.985 0.003 250)",
+          "--glass-tint": "oklch(1 0 0 / 0.66)",
+          "--glass-edge": "oklch(1 0 0 / 0.7)",
+          "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+          "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+          "background-color": "var(--glass-solid)",
+          "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+          "&:is(.dark *)": {
+            "--glass-solid": "oklch(0.27 0.014 260)",
+            "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+            "--glass-edge": "oklch(1 0 0 / 0.16)",
+            "--glass-rim": "oklch(0 0 0 / 0.4)",
+            "--glass-shade": "oklch(0 0 0 / 0.5)"
+          },
+          "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+            "background-color": "var(--glass-tint)",
+            "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+            "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+          },
+          "@media (prefers-reduced-transparency: reduce)": {
+            "background-color": "var(--glass-solid)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          }
+        }
+      }
+    },
+    {
+      "name": "glass-splitter",
+      "type": "registry:component",
+      "title": "Glass Splitter",
+      "description": "Two panels with a divider people can drag.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "glass"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/glass-splitter/glass-splitter.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/glass-splitter.tsx"
+        }
+      ],
+      "css": {
+        "@utility glass": {
+          "--glass-solid": "oklch(0.985 0.003 250)",
+          "--glass-tint": "oklch(1 0 0 / 0.66)",
+          "--glass-edge": "oklch(1 0 0 / 0.7)",
+          "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+          "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+          "background-color": "var(--glass-solid)",
+          "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+          "&:is(.dark *)": {
+            "--glass-solid": "oklch(0.27 0.014 260)",
+            "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+            "--glass-edge": "oklch(1 0 0 / 0.16)",
+            "--glass-rim": "oklch(0 0 0 / 0.4)",
+            "--glass-shade": "oklch(0 0 0 / 0.5)"
+          },
+          "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+            "background-color": "var(--glass-tint)",
+            "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+            "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+          },
+          "@media (prefers-reduced-transparency: reduce)": {
+            "background-color": "var(--glass-solid)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          }
+        }
+      }
+    },
+    {
+      "name": "glass-timeline",
+      "type": "registry:component",
+      "title": "Glass Timeline",
+      "description": "Events in order, on one side or alternating around a line.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "glass-display"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/glass-timeline/glass-timeline.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/glass-timeline.tsx"
+        }
+      ],
+      "css": {
+        "@utility glass": {
+          "--glass-solid": "oklch(0.985 0.003 250)",
+          "--glass-tint": "oklch(1 0 0 / 0.66)",
+          "--glass-edge": "oklch(1 0 0 / 0.7)",
+          "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+          "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+          "background-color": "var(--glass-solid)",
+          "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+          "&:is(.dark *)": {
+            "--glass-solid": "oklch(0.27 0.014 260)",
+            "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+            "--glass-edge": "oklch(1 0 0 / 0.16)",
+            "--glass-rim": "oklch(0 0 0 / 0.4)",
+            "--glass-shade": "oklch(0 0 0 / 0.5)"
+          },
+          "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+            "background-color": "var(--glass-tint)",
+            "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+            "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+          },
+          "@media (prefers-reduced-transparency: reduce)": {
+            "background-color": "var(--glass-solid)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          }
+        }
+      }
+    },
+    {
+      "name": "glass-statistic",
+      "type": "registry:component",
+      "title": "Glass Statistic",
+      "description": "A headline number that counts to its new value.",
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "glass-display"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/glass-statistic/glass-statistic.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/glass-statistic.tsx"
+        }
+      ],
+      "css": {
+        "@utility glass": {
+          "--glass-solid": "oklch(0.985 0.003 250)",
+          "--glass-tint": "oklch(1 0 0 / 0.66)",
+          "--glass-edge": "oklch(1 0 0 / 0.7)",
+          "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+          "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+          "background-color": "var(--glass-solid)",
+          "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+          "&:is(.dark *)": {
+            "--glass-solid": "oklch(0.27 0.014 260)",
+            "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+            "--glass-edge": "oklch(1 0 0 / 0.16)",
+            "--glass-rim": "oklch(0 0 0 / 0.4)",
+            "--glass-shade": "oklch(0 0 0 / 0.5)"
+          },
+          "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+            "background-color": "var(--glass-tint)",
+            "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+            "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+          },
+          "@media (prefers-reduced-transparency: reduce)": {
+            "background-color": "var(--glass-solid)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          }
+        }
+      }
+    },
+    {
+      "name": "glass-descriptions",
+      "type": "registry:component",
+      "title": "Glass Descriptions",
+      "description": "Labels and values for the details of one record.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "glass-display"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/glass-descriptions/glass-descriptions.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/glass-descriptions.tsx"
+        }
+      ],
+      "css": {
+        "@utility glass": {
+          "--glass-solid": "oklch(0.985 0.003 250)",
+          "--glass-tint": "oklch(1 0 0 / 0.66)",
+          "--glass-edge": "oklch(1 0 0 / 0.7)",
+          "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+          "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+          "background-color": "var(--glass-solid)",
+          "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+          "&:is(.dark *)": {
+            "--glass-solid": "oklch(0.27 0.014 260)",
+            "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+            "--glass-edge": "oklch(1 0 0 / 0.16)",
+            "--glass-rim": "oklch(0 0 0 / 0.4)",
+            "--glass-shade": "oklch(0 0 0 / 0.5)"
+          },
+          "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+            "background-color": "var(--glass-tint)",
+            "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+            "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+          },
+          "@media (prefers-reduced-transparency: reduce)": {
+            "background-color": "var(--glass-solid)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          }
+        }
+      }
+    },
+    {
+      "name": "glass-tag",
+      "type": "registry:component",
+      "title": "Glass Tag",
+      "description": "Small labels with a status dot, a remove button or a checked state.",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "glass-display"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/glass-tag/glass-tag.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/glass-tag.tsx"
+        }
+      ],
+      "css": {
+        "@utility glass": {
+          "--glass-solid": "oklch(0.985 0.003 250)",
+          "--glass-tint": "oklch(1 0 0 / 0.66)",
+          "--glass-edge": "oklch(1 0 0 / 0.7)",
+          "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+          "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+          "background-color": "var(--glass-solid)",
+          "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+          "&:is(.dark *)": {
+            "--glass-solid": "oklch(0.27 0.014 260)",
+            "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+            "--glass-edge": "oklch(1 0 0 / 0.16)",
+            "--glass-rim": "oklch(0 0 0 / 0.4)",
+            "--glass-shade": "oklch(0 0 0 / 0.5)"
+          },
+          "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+            "background-color": "var(--glass-tint)",
+            "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+            "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+          },
+          "@media (prefers-reduced-transparency: reduce)": {
+            "background-color": "var(--glass-solid)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          }
+        },
+        "@utility glass-soft": {
+          "--glass-blur": "12px"
+        },
+        "@utility glass-hover": {
+          "transition": "background-color 160ms ease",
+          "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+            "background-color": "oklch(0.35 0.03 260 / 0.09)"
+          },
+          "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+            "background-color": "oklch(1 0 0 / 0.11)"
+          }
+        }
+      }
+    },
+    {
+      "name": "glass-tree",
+      "type": "registry:component",
+      "title": "Glass Tree",
+      "description": "Nested items to browse, select or check.",
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "glass-display"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/glass-tree/glass-tree.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/glass-tree.tsx"
+        },
+        {
+          "path": "registry/default/components/checkbox/checkbox.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/checkbox.tsx"
+        }
+      ],
+      "css": {
+        "@utility glass": {
+          "--glass-solid": "oklch(0.985 0.003 250)",
+          "--glass-tint": "oklch(1 0 0 / 0.66)",
+          "--glass-edge": "oklch(1 0 0 / 0.7)",
+          "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+          "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+          "background-color": "var(--glass-solid)",
+          "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+          "&:is(.dark *)": {
+            "--glass-solid": "oklch(0.27 0.014 260)",
+            "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+            "--glass-edge": "oklch(1 0 0 / 0.16)",
+            "--glass-rim": "oklch(0 0 0 / 0.4)",
+            "--glass-shade": "oklch(0 0 0 / 0.5)"
+          },
+          "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+            "background-color": "var(--glass-tint)",
+            "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+            "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+          },
+          "@media (prefers-reduced-transparency: reduce)": {
+            "background-color": "var(--glass-solid)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          }
+        },
+        "@utility glass-hover": {
+          "transition": "background-color 160ms ease",
+          "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+            "background-color": "oklch(0.35 0.03 260 / 0.09)"
+          },
+          "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+            "background-color": "oklch(1 0 0 / 0.11)"
+          }
+        }
+      }
+    },
+    {
+      "name": "glass-carousel",
+      "type": "registry:component",
+      "title": "Glass Carousel",
+      "description": "Slides to swipe through, with glass controls and optional autoplay.",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "glass-display"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/glass-carousel/glass-carousel.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/glass-carousel.tsx"
+        }
+      ],
+      "css": {
+        "@utility glass": {
+          "--glass-solid": "oklch(0.985 0.003 250)",
+          "--glass-tint": "oklch(1 0 0 / 0.66)",
+          "--glass-edge": "oklch(1 0 0 / 0.7)",
+          "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+          "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+          "background-color": "var(--glass-solid)",
+          "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+          "&:is(.dark *)": {
+            "--glass-solid": "oklch(0.27 0.014 260)",
+            "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+            "--glass-edge": "oklch(1 0 0 / 0.16)",
+            "--glass-rim": "oklch(0 0 0 / 0.4)",
+            "--glass-shade": "oklch(0 0 0 / 0.5)"
+          },
+          "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+            "background-color": "var(--glass-tint)",
+            "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+            "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+          },
+          "@media (prefers-reduced-transparency: reduce)": {
+            "background-color": "var(--glass-solid)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          }
+        },
+        "@utility glass-soft": {
+          "--glass-blur": "12px"
+        },
+        "@utility glass-hover": {
+          "transition": "background-color 160ms ease",
+          "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+            "background-color": "oklch(0.35 0.03 260 / 0.09)"
+          },
+          "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+            "background-color": "oklch(1 0 0 / 0.11)"
+          }
+        }
+      }
+    },
+    {
+      "name": "glass-image",
+      "type": "registry:component",
+      "title": "Glass Image",
+      "description": "Thumbnails that open a viewer with zoom, rotation and paging.",
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "motion",
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "glass-display"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/glass-image/glass-image.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/glass-image.tsx"
+        }
+      ],
+      "css": {
+        "@utility glass": {
+          "--glass-solid": "oklch(0.985 0.003 250)",
+          "--glass-tint": "oklch(1 0 0 / 0.66)",
+          "--glass-edge": "oklch(1 0 0 / 0.7)",
+          "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+          "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+          "background-color": "var(--glass-solid)",
+          "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+          "&:is(.dark *)": {
+            "--glass-solid": "oklch(0.27 0.014 260)",
+            "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+            "--glass-edge": "oklch(1 0 0 / 0.16)",
+            "--glass-rim": "oklch(0 0 0 / 0.4)",
+            "--glass-shade": "oklch(0 0 0 / 0.5)"
+          },
+          "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+            "background-color": "var(--glass-tint)",
+            "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+            "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+          },
+          "@media (prefers-reduced-transparency: reduce)": {
+            "background-color": "var(--glass-solid)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          }
+        },
+        "@utility glass-soft": {
+          "--glass-blur": "12px"
+        },
+        "@utility glass-hover": {
+          "transition": "background-color 160ms ease",
+          "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+            "background-color": "oklch(0.35 0.03 260 / 0.09)"
+          },
+          "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+            "background-color": "oklch(1 0 0 / 0.11)"
+          }
+        }
+      }
+    },
+    {
+      "name": "glass-drawer",
+      "type": "registry:component",
+      "title": "Glass Drawer",
+      "description": "A panel that slides in from any edge.",
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "motion",
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "glass-feedback"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/glass-drawer/glass-drawer.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/glass-drawer.tsx"
+        }
+      ],
+      "css": {
+        "@utility glass": {
+          "--glass-solid": "oklch(0.985 0.003 250)",
+          "--glass-tint": "oklch(1 0 0 / 0.66)",
+          "--glass-edge": "oklch(1 0 0 / 0.7)",
+          "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+          "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+          "background-color": "var(--glass-solid)",
+          "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+          "&:is(.dark *)": {
+            "--glass-solid": "oklch(0.27 0.014 260)",
+            "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+            "--glass-edge": "oklch(1 0 0 / 0.16)",
+            "--glass-rim": "oklch(0 0 0 / 0.4)",
+            "--glass-shade": "oklch(0 0 0 / 0.5)"
+          },
+          "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+            "background-color": "var(--glass-tint)",
+            "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+            "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+          },
+          "@media (prefers-reduced-transparency: reduce)": {
+            "background-color": "var(--glass-solid)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          }
+        },
+        "@utility glass-strong": {
+          "--glass-blur": "36px"
+        },
+        "@utility glass-overlay": {
+          "background-color": "oklch(0.25 0.03 260 / 0.28)",
+          "&:is(.dark *)": {
+            "background-color": "oklch(0.08 0.01 260 / 0.55)"
+          }
+        },
+        "@utility glass-hover": {
+          "transition": "background-color 160ms ease",
+          "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+            "background-color": "oklch(0.35 0.03 260 / 0.09)"
+          },
+          "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+            "background-color": "oklch(1 0 0 / 0.11)"
+          }
+        }
+      }
+    },
+    {
+      "name": "glass-popconfirm",
+      "type": "registry:component",
+      "title": "Glass Popconfirm",
+      "description": "A quick “are you sure?” next to the button that asked.",
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "glass-feedback"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/glass-popconfirm/glass-popconfirm.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/glass-popconfirm.tsx"
+        }
+      ],
+      "css": {
+        "@utility glass": {
+          "--glass-solid": "oklch(0.985 0.003 250)",
+          "--glass-tint": "oklch(1 0 0 / 0.66)",
+          "--glass-edge": "oklch(1 0 0 / 0.7)",
+          "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+          "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+          "background-color": "var(--glass-solid)",
+          "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+          "&:is(.dark *)": {
+            "--glass-solid": "oklch(0.27 0.014 260)",
+            "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+            "--glass-edge": "oklch(1 0 0 / 0.16)",
+            "--glass-rim": "oklch(0 0 0 / 0.4)",
+            "--glass-shade": "oklch(0 0 0 / 0.5)"
+          },
+          "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+            "background-color": "var(--glass-tint)",
+            "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+            "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+          },
+          "@media (prefers-reduced-transparency: reduce)": {
+            "background-color": "var(--glass-solid)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          }
+        },
+        "@utility glass-strong": {
+          "--glass-blur": "36px"
+        },
+        "@utility glass-hover": {
+          "transition": "background-color 160ms ease",
+          "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+            "background-color": "oklch(0.35 0.03 260 / 0.09)"
+          },
+          "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+            "background-color": "oklch(1 0 0 / 0.11)"
+          }
+        }
+      }
+    },
+    {
+      "name": "glass-result",
+      "type": "registry:component",
+      "title": "Glass Result",
+      "description": "The outcome of a task, or what to do when there is nothing to show.",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "glass-feedback"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/glass-result/glass-result.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/glass-result.tsx"
+        }
+      ],
+      "css": {
+        "@utility glass": {
+          "--glass-solid": "oklch(0.985 0.003 250)",
+          "--glass-tint": "oklch(1 0 0 / 0.66)",
+          "--glass-edge": "oklch(1 0 0 / 0.7)",
+          "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+          "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+          "background-color": "var(--glass-solid)",
+          "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+          "&:is(.dark *)": {
+            "--glass-solid": "oklch(0.27 0.014 260)",
+            "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+            "--glass-edge": "oklch(1 0 0 / 0.16)",
+            "--glass-rim": "oklch(0 0 0 / 0.4)",
+            "--glass-shade": "oklch(0 0 0 / 0.5)"
+          },
+          "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+            "background-color": "var(--glass-tint)",
+            "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+            "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+          },
+          "@media (prefers-reduced-transparency: reduce)": {
+            "background-color": "var(--glass-solid)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          }
+        }
+      }
+    },
+    {
+      "name": "glass-spin",
+      "type": "registry:component",
+      "title": "Glass Spin",
+      "description": "A loading indicator, alone or over content that blurs while it waits.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "glass-feedback"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/glass-spin/glass-spin.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/glass-spin.tsx"
+        }
+      ],
+      "css": {
+        "@utility glass": {
+          "--glass-solid": "oklch(0.985 0.003 250)",
+          "--glass-tint": "oklch(1 0 0 / 0.66)",
+          "--glass-edge": "oklch(1 0 0 / 0.7)",
+          "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+          "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+          "background-color": "var(--glass-solid)",
+          "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+          "&:is(.dark *)": {
+            "--glass-solid": "oklch(0.27 0.014 260)",
+            "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+            "--glass-edge": "oklch(1 0 0 / 0.16)",
+            "--glass-rim": "oklch(0 0 0 / 0.4)",
+            "--glass-shade": "oklch(0 0 0 / 0.5)"
+          },
+          "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+            "background-color": "var(--glass-tint)",
+            "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+            "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+          },
+          "@media (prefers-reduced-transparency: reduce)": {
+            "background-color": "var(--glass-solid)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          }
+        },
+        "@utility glass-soft": {
+          "--glass-blur": "12px"
+        }
+      }
+    },
+    {
+      "name": "glass-tour",
+      "type": "registry:component",
+      "title": "Glass Tour",
+      "description": "Points out parts of the page one at a time.",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "glass-feedback"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/glass-tour/glass-tour.tsx",
+          "type": "registry:component",
+          "target": "@components/forma-ui/glass-tour.tsx"
+        }
+      ],
+      "css": {
+        "@utility glass": {
+          "--glass-solid": "oklch(0.985 0.003 250)",
+          "--glass-tint": "oklch(1 0 0 / 0.66)",
+          "--glass-edge": "oklch(1 0 0 / 0.7)",
+          "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+          "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+          "background-color": "var(--glass-solid)",
+          "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+          "&:is(.dark *)": {
+            "--glass-solid": "oklch(0.27 0.014 260)",
+            "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+            "--glass-edge": "oklch(1 0 0 / 0.16)",
+            "--glass-rim": "oklch(0 0 0 / 0.4)",
+            "--glass-shade": "oklch(0 0 0 / 0.5)"
+          },
+          "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+            "background-color": "var(--glass-tint)",
+            "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+            "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+          },
+          "@media (prefers-reduced-transparency: reduce)": {
+            "background-color": "var(--glass-solid)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          }
+        },
+        "@utility glass-strong": {
+          "--glass-blur": "36px"
+        },
+        "@utility glass-hover": {
+          "transition": "background-color 160ms ease",
+          "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+            "background-color": "oklch(0.35 0.03 260 / 0.09)"
+          },
+          "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+            "background-color": "oklch(1 0 0 / 0.11)"
+          }
+        }
+      }
+    },
+    {
+      "name": "use-copy-to-clipboard",
+      "type": "registry:hook",
+      "title": "useCopyToClipboard",
+      "description": "Copy text and get a copied flag that resets itself.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "categories": [
+        "hooks"
+      ],
+      "files": [
+        {
+          "path": "registry/default/hooks/use-copy-to-clipboard/use-copy-to-clipboard.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-copy-to-clipboard.ts"
+        }
+      ]
+    }
+  ]
+}

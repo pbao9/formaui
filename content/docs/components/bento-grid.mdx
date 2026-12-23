@@ -1,0 +1,49 @@
+---
+title: Bento Grid
+description: "A grid of mixed-size tiles that reflows to fit its container."
+previewHeight: 760
+related: ["animated-card", "glass-card"]
+---
+
+## Usage
+
+```tsx
+import { BentoGrid, BentoItem } from "@/components/forma-ui/bento-grid"
+
+<BentoGrid>
+  <BentoItem colSpan={2} rowSpan={2} title="Coverage" description="Every region we ship to.">
+    <Map />
+  </BentoItem>
+  <BentoItem title="Pricing" description="Plans and limits" href="/pricing" />
+</BentoGrid>
+```
+
+The grid measures its container, not the window. It shows one column when narrow, two from 32rem and four from 56rem, so it also works inside a sidebar layout.
+
+## API
+
+### BentoGrid
+
+Accepts every prop of a `div`.
+
+
+### BentoItem
+
+Also accepts every prop of an `article`.
+
+<PropsTable
+  of="BentoItem"
+  rows={[
+    { name: "title", type: "ReactNode", description: "Heading of the tile." },
+    { name: "description", type: "ReactNode", description: "Supporting text under the title." },
+    { name: "icon", type: "ReactNode", description: "Shown above the title and hidden from screen readers." },
+    { name: "href", type: "string", description: "Makes the whole tile a link." },
+    { name: "colSpan", type: "1 | 2 | 3 | 4", default: "1", description: "Columns the tile covers when there is room." },
+    { name: "rowSpan", type: "1 | 2", default: "1", description: "Rows the tile covers when there is room." },
+    { name: "children", type: "ReactNode", description: "Media or content that fills the space above the text." },
+  ]}
+/>
+
+## Accessibility
+
+Tiles are `article` elements with an `h3`, so they appear in the heading outline. With `href`, only the title is a link in the accessibility tree while the whole tile stays clickable. Avoid other interactive elements inside a linked tile.

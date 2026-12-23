@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "context-menu",
+  "title": "Context Menu",
+  "description": "Actions for an item, opened by right-click or a long press.",
+  "dependencies": [
+    "cn",
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/context-menu/context-menu.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { Check } from \"lucide-react\"\nimport { ContextMenu as ContextMenuPrimitive } from \"radix-ui\"\n\nconst itemClass =\n  \"relative flex min-h-9 cursor-default items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-sm outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-accent data-highlighted:text-accent-foreground [&_svg]:size-4 [&_svg]:shrink-0\"\n\nexport const ContextMenu = ContextMenuPrimitive.Root\nexport const ContextMenuTrigger = ContextMenuPrimitive.Trigger\nexport const ContextMenuGroup = ContextMenuPrimitive.Group\n\nexport function ContextMenuContent({\n  className,\n  ...props\n}: React.ComponentProps<typeof ContextMenuPrimitive.Content>) {\n  return (\n    <ContextMenuPrimitive.Portal>\n      <ContextMenuPrimitive.Content\n        data-slot=\"context-menu-content\"\n        collisionPadding={12}\n        className={cn(\n          \"z-50 max-h-(--radix-context-menu-content-available-height) min-w-52 origin-(--radix-context-menu-content-transform-origin) overflow-y-auto rounded-xl border bg-popover p-1 text-popover-foreground shadow-lg data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 motion-reduce:animate-none\",\n          className\n        )}\n        {...props}\n      />\n    </ContextMenuPrimitive.Portal>\n  )\n}\n\nexport type ContextMenuItemProps = React.ComponentProps<typeof ContextMenuPrimitive.Item> & {\n  shortcut?: string\n  tone?: \"default\" | \"danger\"\n}\n\nexport function ContextMenuItem({\n  className,\n  children,\n  shortcut,\n  tone = \"default\",\n  ...props\n}: ContextMenuItemProps) {\n  return (\n    <ContextMenuPrimitive.Item\n      className={cn(\n        itemClass,\n        tone === \"danger\" &&\n          \"text-red-700 data-highlighted:bg-red-500/12 data-highlighted:text-red-800 dark:text-red-300 dark:data-highlighted:text-red-200\",\n        className\n      )}\n      {...props}\n    >\n      {children}\n      {shortcut && <kbd className=\"ml-auto pl-6 font-sans text-xs opacity-75\">{shortcut}</kbd>}\n    </ContextMenuPrimitive.Item>\n  )\n}\n\nexport function ContextMenuCheckboxItem({\n  className,\n  children,\n  ...props\n}: React.ComponentProps<typeof ContextMenuPrimitive.CheckboxItem>) {\n  return (\n    <ContextMenuPrimitive.CheckboxItem className={cn(itemClass, \"pr-9\", className)} {...props}>\n      {children}\n      <ContextMenuPrimitive.ItemIndicator className=\"absolute right-2.5\">\n        <Check />\n      </ContextMenuPrimitive.ItemIndicator>\n    </ContextMenuPrimitive.CheckboxItem>\n  )\n}\n\nexport function ContextMenuLabel({\n  className,\n  ...props\n}: React.ComponentProps<typeof ContextMenuPrimitive.Label>) {\n  return (\n    <ContextMenuPrimitive.Label\n      className={cn(\"px-2.5 pt-2 pb-1 text-xs text-muted-foreground\", className)}\n      {...props}\n    />\n  )\n}\n\nexport function ContextMenuSeparator({\n  className,\n  ...props\n}: React.ComponentProps<typeof ContextMenuPrimitive.Separator>) {\n  return (\n    <ContextMenuPrimitive.Separator\n      className={cn(\"-mx-1 my-1 h-px bg-border\", className)}\n      {...props}\n    />\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/context-menu.tsx"
+    }
+  ],
+  "categories": [
+    "components"
+  ],
+  "type": "registry:component"
+}

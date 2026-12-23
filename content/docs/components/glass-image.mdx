@@ -1,0 +1,39 @@
+---
+title: Glass Image
+description: "Thumbnails that open a viewer with zoom, rotation and paging."
+previewHeight: 560
+related: ["glass-carousel", "glass-dialog"]
+---
+
+## Usage
+
+```tsx
+import { GlassImage } from "@/components/forma-ui/glass-image"
+
+<GlassImage
+  imageClassName="h-32 w-48"
+  images={[
+    { src: "/dunes.jpg", thumbnail: "/dunes-small.jpg", alt: "Dunes" },
+    { src: "/harbor.jpg", alt: "Harbor" },
+  ]}
+/>
+```
+
+Double-click to zoom, then drag to look around.
+
+## API
+
+### GlassImage
+
+<PropsTable
+  of="GlassImage"
+  rows={[
+    { name: "images", type: "GlassImageItem[]", default: "Required", description: "Each has a unique src, an alt and an optional thumbnail." },
+    { name: "imageClassName", type: "string", description: "Classes for each thumbnail, usually its size." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+The viewer is a dialog named after the image. Left and Right change the image, plus and minus zoom, and Escape closes.

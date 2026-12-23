@@ -1,0 +1,42 @@
+---
+title: Glass Result
+description: "The outcome of a task, or what to do when there is nothing to show."
+previewHeight: 540
+related: ["alert", "glass-dialog"]
+---
+
+## Usage
+
+```tsx
+import { GlassResult } from "@/components/forma-ui/glass-result"
+
+<GlassResult
+  status="success"
+  title="Your order is on its way"
+  description="We’ll email you the tracking link."
+  actions={<Button>View order</Button>}
+/>
+```
+
+It covers both Result and Empty from Ant Design. Use the `empty` status for lists without content.
+
+## API
+
+### GlassResult
+
+<PropsTable
+  of="GlassResult"
+  rows={[
+    { name: "title", type: "string", default: "Required", description: "What happened." },
+    { name: "description", type: "ReactNode", description: "What it means or what comes next." },
+    { name: "status", type: "\"success\" | \"error\" | \"warning\" | \"info\" | \"empty\"", default: "\"info\"", description: "Icon and color." },
+    { name: "icon", type: "ReactNode", description: "Replaces the icon." },
+    { name: "actions", type: "ReactNode", description: "Buttons below the text." },
+    { name: "children", type: "ReactNode", description: "Extra details." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+The icon is decorative, so say the outcome in the title.

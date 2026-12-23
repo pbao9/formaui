@@ -1,0 +1,40 @@
+---
+title: Alert
+description: "A message in the page about something the reader should know."
+previewHeight: 520
+related: ["glass-notification", "badge"]
+---
+
+## Usage
+
+```tsx
+import { Alert } from "@/components/forma-ui/alert"
+
+<Alert tone="danger" title="The card was declined" action={<button>Use another card</button>}>
+  No money was taken.
+</Alert>
+```
+
+An alert stays in the page next to what it’s about. For brief confirmations, use [Glass Notification](/docs/components/glass-notification).
+
+## API
+
+### Alert
+
+Also accepts every prop of a `div`.
+
+<PropsTable
+  of="Alert"
+  rows={[
+    { name: "title", type: "ReactNode", default: "Required", description: "The message in one line." },
+    { name: "children", type: "ReactNode", description: "Detail or next step." },
+    { name: "tone", type: "\"info\" | \"success\" | \"warning\" | \"danger\"", default: "\"info\"", description: "Icon, colour and urgency." },
+    { name: "action", type: "ReactNode", description: "Button or link under the text." },
+    { name: "onDismiss", type: "() => void", description: "Shows a dismiss button." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+The danger tone interrupts screen readers when it appears. Other tones wait their turn.

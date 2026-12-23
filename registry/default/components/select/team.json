@@ -1,0 +1,110 @@
+[
+  {
+    "id": "mem_01",
+    "fullname": "Nguyễn Thùy Linh",
+    "username": "thuylinh",
+    "team": "Design",
+    "email": "thuylinh@example.com",
+    "phone": null,
+    "avatar": "/avatars/thuylinh.svg"
+  },
+  {
+    "id": "mem_02",
+    "fullname": "Jonas Weber",
+    "username": "jonasw",
+    "team": "Design",
+    "email": "jonasw@example.com",
+    "phone": "+1 555 010 0002",
+    "avatar": "/avatars/jonasw.svg"
+  },
+  {
+    "id": "mem_03",
+    "fullname": "Aiko Mori",
+    "username": "aikomori",
+    "team": "Design",
+    "email": null,
+    "phone": "+1 555 010 0003",
+    "avatar": null
+  },
+  {
+    "id": "mem_04",
+    "fullname": "Tomás Reyes",
+    "username": "treyes",
+    "team": "Design",
+    "email": "treyes@example.com",
+    "phone": null,
+    "avatar": null
+  },
+  {
+    "id": "mem_05",
+    "fullname": "Trần Minh Đức",
+    "username": "minhduc",
+    "team": "Engineering",
+    "email": "minhduc@example.com",
+    "phone": "+1 555 010 0005",
+    "avatar": "/avatars/minhduc.svg"
+  },
+  {
+    "id": "mem_06",
+    "fullname": "Sara Lindqvist",
+    "username": "saralind",
+    "team": "Engineering",
+    "email": null,
+    "phone": "+1 555 010 0006",
+    "avatar": "/avatars/saralind.svg"
+  },
+  {
+    "id": "mem_07",
+    "fullname": "Leo Martins",
+    "username": "leom",
+    "team": "Engineering",
+    "email": "leom@example.com",
+    "phone": null,
+    "avatar": null
+  },
+  {
+    "id": "mem_08",
+    "fullname": "Priya Raman",
+    "username": "priyar",
+    "team": "Engineering",
+    "email": "priyar@example.com",
+    "phone": null,
+    "avatar": "/avatars/priyar.svg"
+  },
+  {
+    "id": "mem_09",
+    "fullname": "Phạm Bảo Châu",
+    "username": "baochau",
+    "team": "Support",
+    "email": null,
+    "phone": "+1 555 010 0009",
+    "avatar": "/avatars/baochau.svg"
+  },
+  {
+    "id": "mem_10",
+    "fullname": "Noah Okafor",
+    "username": "nokafor",
+    "team": "Support",
+    "email": "nokafor@example.com",
+    "phone": "+1 555 010 0010",
+    "avatar": "/avatars/nokafor.svg"
+  },
+  {
+    "id": "mem_11",
+    "fullname": "Clara Dubois",
+    "username": "clarad",
+    "team": "Support",
+    "email": "clarad@example.com",
+    "phone": null,
+    "avatar": null
+  },
+  {
+    "id": "mem_12",
+    "fullname": "Yusuf Demir",
+    "username": "yusufd",
+    "team": "Support",
+    "email": null,
+    "phone": "+1 555 010 0012",
+    "avatar": null
+  }
+]

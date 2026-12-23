@@ -1,0 +1,52 @@
+---
+title: Glass Mentions
+description: "A text area that suggests people or topics right where you type @ or #."
+previewHeight: 560
+related: ["textarea", "glass-autocomplete"]
+---
+
+## Usage
+
+```tsx
+import { GlassMentions } from "@/components/forma-ui/glass-mentions"
+
+<GlassMentions
+  aria-label="Note"
+  triggers={{
+    "@": [{ value: "mai", label: "Mai Đặng", description: "Harbour team" }],
+    "#": [{ value: "pier-repairs" }],
+  }}
+/>
+```
+
+The field is a native `textarea` and its value is plain text, such as `Thanks @mai `. Undo works as usual after a suggestion is inserted.
+
+## API
+
+### GlassMentions
+
+Accepts the props of a native `textarea`, plus:
+
+<PropsTable
+  of="GlassMentions"
+  rows={[
+    { name: "triggers", type: "Record<string, GlassMentionOption[]>", default: "Required", description: "Options for each trigger, which is a single character." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+### GlassMentionOption
+
+<PropsTable
+  of="GlassMentionOption"
+  rows={[
+    { name: "value", type: "string", default: "Required", description: "Text inserted after the trigger. Avoid spaces." },
+    { name: "label", type: "string", description: "Name shown in the list. Defaults to the value." },
+    { name: "description", type: "string", description: "Second line in the list." },
+    { name: "icon", type: "ReactNode", description: "Shown before the label." },
+  ]}
+/>
+
+## Accessibility
+
+Focus stays in the text. While suggestions are open, Up and Down move through them, Enter or Tab inserts one and Escape closes the list. The number of suggestions is announced.

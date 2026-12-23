@@ -1,0 +1,51 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glass-steps",
+  "title": "Glass Steps",
+  "description": "Shows how far someone is through a fixed sequence.",
+  "dependencies": [
+    "cn",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/glass-steps/glass-steps.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\nimport { Check, X } from \"lucide-react\"\n\nexport type GlassStep = {\n  title: string\n  description?: string\n  icon?: React.ReactNode\n}\n\nexport type GlassStepsProps = Omit<React.ComponentProps<\"nav\">, \"children\"> & {\n  steps: GlassStep[]\n  current: number\n  status?: \"process\" | \"error\"\n  orientation?: \"horizontal\" | \"vertical\"\n  onStepClick?: (index: number) => void\n}\n\nexport function GlassSteps({\n  steps,\n  current,\n  status = \"process\",\n  orientation = \"horizontal\",\n  onStepClick,\n  className,\n  ...props\n}: GlassStepsProps) {\n  const horizontal = orientation === \"horizontal\"\n\n  return (\n    <nav\n      data-slot=\"glass-steps\"\n      aria-label=\"Progress\"\n      className={cn(\"glass @container w-full rounded-3xl p-5 text-foreground\", className)}\n      {...props}\n    >\n      <ol className={cn(\"flex flex-col\", horizontal && \"@xl:flex-row\")}>\n        {steps.map((step, index) => {\n          const done = index < current\n          const active = index === current\n          const failed = active && status === \"error\"\n          const Wrapper = onStepClick ? \"button\" : \"div\"\n          return (\n            <li\n              key={step.title}\n              aria-current={active ? \"step\" : undefined}\n              className={cn(\n                \"relative pb-5 last:pb-0\",\n                horizontal && \"@xl:flex-1 @xl:pb-0 @xl:last:flex-none\"\n              )}\n            >\n              {index < steps.length - 1 && (\n                <span\n                  aria-hidden\n                  className={cn(\n                    \"absolute top-10 bottom-1 left-4 w-0.5 rounded-full\",\n                    horizontal &&\n                      \"@xl:top-4 @xl:right-2 @xl:bottom-auto @xl:left-11 @xl:h-0.5 @xl:w-auto\",\n                    done ? \"bg-primary\" : \"bg-foreground/20\"\n                  )}\n                />\n              )}\n              <Wrapper\n                {...(onStepClick && {\n                  type: \"button\" as const,\n                  onClick: () => onStepClick(index),\n                })}\n                className={cn(\n                  \"flex w-full gap-3 rounded-xl text-left\",\n                  horizontal && \"@xl:w-auto @xl:flex-col @xl:pr-4\"\n                )}\n              >\n                <span\n                  className={cn(\n                    \"relative grid size-8.5 shrink-0 place-items-center rounded-full text-sm font-semibold tabular-nums [&_svg]:size-4\",\n                    failed\n                      ? \"bg-red-700 text-white\"\n                      : done || active\n                        ? \"bg-primary text-primary-foreground\"\n                        : \"bg-foreground/12\"\n                  )}\n                >\n                  {failed ? <X /> : done ? <Check strokeWidth={3} /> : (step.icon ?? index + 1)}\n                </span>\n                <span className=\"min-w-0 pt-1.5\">\n                  <span className={cn(\"block text-sm\", active ? \"font-semibold\" : \"font-medium\")}>\n                    {step.title}\n                    <span className=\"sr-only\">\n                      {failed ? \", failed\" : done ? \", completed\" : \"\"}\n                    </span>\n                  </span>\n                  {step.description && (\n                    <span className=\"block text-xs leading-5 text-foreground/80\">\n                      {step.description}\n                    </span>\n                  )}\n                </span>\n              </Wrapper>\n            </li>\n          )\n        })}\n      </ol>\n    </nav>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/glass-steps.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    }
+  },
+  "categories": [
+    "glass"
+  ],
+  "type": "registry:component"
+}

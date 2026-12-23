@@ -1,0 +1,80 @@
+---
+title: Command Menu
+description: "A keyboard-first command list with nested submenus, inline or in a dialog."
+previewHeight: 560
+related: ["glass-command-menu", "data-table"]
+---
+
+## Usage
+
+```tsx
+import { CommandMenuDialog, type CommandMenuGroup } from "@/components/forma-ui/command-menu"
+
+const groups: CommandMenuGroup[] = [
+  {
+    heading: "Project",
+    items: [
+      { id: "new", label: "New project", onSelect: createProject },
+      {
+        id: "assign",
+        label: "Assign to",
+        children: [{ items: people.map((person) => ({ id: person.id, label: person.name })) }],
+      },
+    ],
+  },
+]
+
+<CommandMenuDialog open={open} onOpenChange={setOpen} groups={groups} />
+```
+
+Give an item `children` to open a submenu instead of running it. Use `CommandMenu` for the same list without a dialog.
+
+## API
+
+### CommandMenu
+
+<PropsTable
+  of="CommandMenu"
+  rows={[
+    { name: "groups", type: "CommandMenuGroup[]", default: "Required", description: "Commands, grouped under optional headings." },
+    { name: "onSelect", type: "(item) => void", description: "Called after an item’s own onSelect." },
+    { name: "label", type: "string", default: "\"Command menu\"", description: "Accessible name." },
+    { name: "placeholder", type: "string", default: "\"Type a command\"", description: "Placeholder of the search field." },
+    { name: "emptyMessage", type: "string", default: "\"No matching commands.\"", description: "Shown when nothing matches." },
+    { name: "autoFocus", type: "boolean", default: "false", description: "Focuses the search field on mount." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+### CommandMenuDialog
+
+Takes every `CommandMenu` prop as well.
+
+<PropsTable
+  of="CommandMenuDialog"
+  rows={[
+    { name: "open", type: "boolean", default: "Required", description: "Whether the dialog is open." },
+    { name: "onOpenChange", type: "(open: boolean) => void", default: "Required", description: "Called when it should open or close." },
+    { name: "hotkey", type: "string", default: "\"k\"", description: "Key that toggles the dialog with ⌘ or Ctrl." },
+  ]}
+/>
+
+### CommandMenuItem
+
+<PropsTable
+  of="CommandMenuItem"
+  rows={[
+    { name: "id", type: "string", default: "Required", description: "Unique id." },
+    { name: "label", type: "string", default: "Required", description: "Visible text, also used for matching." },
+    { name: "icon", type: "ReactNode", description: "Shown before the label." },
+    { name: "shortcut", type: "string[]", description: "Keys to display. It does not register them." },
+    { name: "keywords", type: "string[]", description: "Extra words that match this item." },
+    { name: "disabled", type: "boolean", default: "false", description: "Dims the item and skips it." },
+    { name: "children", type: "CommandMenuGroup[]", description: "Submenu content." },
+    { name: "onSelect", type: "() => void", description: "Runs the command." },
+  ]}
+/>
+
+## Accessibility
+
+Arrow keys move, Enter runs, and Backspace in an empty field leaves a submenu. The list is a combobox and listbox from cmdk. The dialog traps focus and returns it to the element that opened it.

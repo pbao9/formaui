@@ -1,0 +1,52 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glass-statistic",
+  "title": "Glass Statistic",
+  "description": "A headline number that counts to its new value.",
+  "dependencies": [
+    "cn",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/glass-statistic/glass-statistic.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { TrendingDown, TrendingUp } from \"lucide-react\"\nimport { animate, motion, useMotionValue, useReducedMotion, useTransform } from \"motion/react\"\n\nexport type GlassStatisticProps = Omit<React.ComponentProps<\"div\">, \"children\" | \"prefix\"> & {\n  label: string\n  value: number\n  prefix?: React.ReactNode\n  suffix?: React.ReactNode\n  format?: Intl.NumberFormatOptions\n  locale?: string\n  change?: number\n  changeLabel?: string\n  invertChange?: boolean\n}\n\nexport function GlassStatistic({\n  label,\n  value,\n  prefix,\n  suffix,\n  format,\n  locale = \"en\",\n  change,\n  changeLabel,\n  invertChange = false,\n  className,\n  ...props\n}: GlassStatisticProps) {\n  const reducedMotion = useReducedMotion()\n  const shown = useMotionValue(value)\n  const formatter = new Intl.NumberFormat(locale, format)\n  const text = useTransform(shown, (current) => formatter.format(current))\n  const TrendIcon = change && change < 0 ? TrendingDown : TrendingUp\n  const good = (change ?? 0) >= 0 !== invertChange\n\n  React.useEffect(() => {\n    const controls = animate(shown, value, {\n      duration: reducedMotion ? 0 : 0.7,\n      ease: [0.2, 0.8, 0.2, 1],\n    })\n    return () => controls.stop()\n  }, [shown, value, reducedMotion])\n\n  return (\n    <div\n      data-slot=\"glass-statistic\"\n      className={cn(\"glass min-w-0 rounded-3xl p-5 text-foreground\", className)}\n      {...props}\n    >\n      <p className=\"text-sm text-foreground/80\">{label}</p>\n      <p className=\"mt-1 flex items-baseline gap-1 text-3xl font-semibold tracking-tight tabular-nums\">\n        {prefix}\n        <motion.span aria-hidden>{text}</motion.span>\n        <span className=\"sr-only\">{formatter.format(value)}</span>\n        {suffix && <span className=\"text-lg font-medium\">{suffix}</span>}\n      </p>\n      {change !== undefined && (\n        <p className=\"mt-2 flex items-center gap-1.5 text-sm\">\n          <span\n            className={cn(\n              \"inline-flex items-center gap-1 font-medium tabular-nums\",\n              good ? \"text-emerald-800 dark:text-emerald-300\" : \"text-red-800 dark:text-red-300\"\n            )}\n          >\n            <TrendIcon className=\"size-4\" aria-hidden />\n            {change > 0 && \"+\"}\n            {change}%\n          </span>\n          {changeLabel}\n        </p>\n      )}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/glass-statistic.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    }
+  },
+  "categories": [
+    "glass-display"
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glass-tree",
+  "title": "Glass Tree",
+  "description": "Nested items to browse, select or check.",
+  "dependencies": [
+    "cn",
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/glass-tree/glass-tree.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { ChevronRight } from \"lucide-react\"\n\nimport { Checkbox } from \"@/components/forma-ui/checkbox\"\n\nexport type GlassTreeNode = {\n  id: string\n  label: string\n  icon?: React.ReactNode\n  disabled?: boolean\n  children?: GlassTreeNode[]\n}\n\nexport type GlassTreeProps = {\n  nodes: GlassTreeNode[]\n  label: string\n  defaultExpanded?: string[]\n  selected?: string | null\n  defaultSelected?: string | null\n  onSelectedChange?: (id: string) => void\n  checkable?: boolean\n  checked?: string[]\n  defaultChecked?: string[]\n  onCheckedChange?: (ids: string[]) => void\n  bare?: boolean\n  className?: string\n}\n\ntype Row = { node: GlassTreeNode; depth: number; parent?: string; position: number; count: number }\n\nconst leavesOf = (node: GlassTreeNode): GlassTreeNode[] =>\n  node.disabled ? [] : node.children?.length ? node.children.flatMap(leavesOf) : [node]\n\nfunction flatten(\n  nodes: GlassTreeNode[],\n  expanded: ReadonlySet<string>,\n  depth = 0,\n  parent?: string\n): Row[] {\n  return nodes.flatMap((node, index) => [\n    { node, depth, parent, position: index + 1, count: nodes.length },\n    ...(node.children && expanded.has(node.id)\n      ? flatten(node.children, expanded, depth + 1, node.id)\n      : []),\n  ])\n}\n\nexport function GlassTree({\n  nodes,\n  label,\n  defaultExpanded = [],\n  selected,\n  defaultSelected = null,\n  onSelectedChange,\n  checkable = false,\n  checked,\n  defaultChecked = [],\n  onCheckedChange,\n  bare = false,\n  className,\n}: GlassTreeProps) {\n  const root = React.useRef<HTMLUListElement>(null)\n  const [expanded, setExpanded] = React.useState<ReadonlySet<string>>(new Set(defaultExpanded))\n  const [internalSelected, setInternalSelected] = React.useState(defaultSelected)\n  const [internalChecked, setInternalChecked] = React.useState(defaultChecked)\n  const [focused, setFocused] = React.useState<string | null>(null)\n  const currentSelected = selected === undefined ? internalSelected : selected\n  const currentChecked = new Set(checked ?? internalChecked)\n  const rows = flatten(nodes, expanded)\n  const tabStop =\n    rows.find((row) => row.node.id === focused) ??\n    rows.find((row) => row.node.id === currentSelected) ??\n    rows[0]\n\n  const setOpen = (id: string, open: boolean) => {\n    const next = new Set(expanded)\n    if (open) next.add(id)\n    else next.delete(id)\n    setExpanded(next)\n  }\n\n  const checkStateOf = (node: GlassTreeNode) => {\n    const leaves = leavesOf(node)\n    const count = leaves.filter((leaf) => currentChecked.has(leaf.id)).length\n    if (count === 0) return false\n    return count === leaves.length ? true : (\"indeterminate\" as const)\n  }\n\n  const activate = (node: GlassTreeNode) => {\n    if (node.disabled) return\n    if (checkable) {\n      const leaves = leavesOf(node).map((leaf) => leaf.id)\n      const next = new Set(currentChecked)\n      const on = checkStateOf(node) !== true\n      leaves.forEach((id) => (on ? next.add(id) : next.delete(id)))\n      setInternalChecked([...next])\n      onCheckedChange?.([...next])\n      return\n    }\n    setInternalSelected(node.id)\n    onSelectedChange?.(node.id)\n  }\n\n  const focusRow = (id: string | undefined) => {\n    if (!id) return\n    root.current?.querySelector<HTMLElement>(`[data-node=\"${CSS.escape(id)}\"]`)?.focus()\n  }\n\n  const handleKeyDown = (event: React.KeyboardEvent, row: Row) => {\n    const { node, parent } = row\n    const index = rows.findIndex((entry) => entry.node.id === node.id)\n    const open = expanded.has(node.id)\n    const action = {\n      ArrowDown: () => focusRow(rows[index + 1]?.node.id),\n      ArrowUp: () => focusRow(rows[index - 1]?.node.id),\n      Home: () => focusRow(rows[0].node.id),\n      End: () => focusRow(rows.at(-1)?.node.id),\n      ArrowRight: () => {\n        if (!node.children) return\n        if (open) focusRow(node.children[0]?.id)\n        else setOpen(node.id, true)\n      },\n      ArrowLeft: () => {\n        if (node.children && open) setOpen(node.id, false)\n        else focusRow(parent)\n      },\n      Enter: () => activate(node),\n      \" \": () => activate(node),\n    }[event.key]\n    if (action) {\n      event.preventDefault()\n      action()\n      return\n    }\n    if (event.key.length !== 1 || event.metaKey || event.ctrlKey || event.altKey) return\n    const match = [...rows.slice(index + 1), ...rows.slice(0, index)].find((entry) =>\n      entry.node.label.toLowerCase().startsWith(event.key.toLowerCase())\n    )\n    focusRow(match?.node.id)\n  }\n\n  return (\n    <ul\n      ref={root}\n      role=\"tree\"\n      aria-label={label}\n      data-slot=\"glass-tree\"\n      className={cn(\n        \"w-full text-sm text-foreground\",\n        !bare && \"glass rounded-3xl p-2.5\",\n        className\n      )}\n    >\n      {rows.map((row) => {\n        const { node, depth } = row\n        const open = node.children ? expanded.has(node.id) : undefined\n        const checkState = checkable ? checkStateOf(node) : undefined\n        const isSelected = !checkable && node.id === currentSelected\n        return (\n          <li\n            key={node.id}\n            role=\"treeitem\"\n            data-node={node.id}\n            tabIndex={node.id === tabStop?.node.id ? 0 : -1}\n            aria-level={depth + 1}\n            aria-posinset={row.position}\n            aria-setsize={row.count}\n            aria-expanded={open}\n            aria-selected={checkable ? undefined : isSelected}\n            aria-checked={\n              checkState === undefined\n                ? undefined\n                : checkState === \"indeterminate\"\n                  ? \"mixed\"\n                  : checkState\n            }\n            aria-disabled={node.disabled || undefined}\n            onFocus={() => setFocused(node.id)}\n            onKeyDown={(event) => handleKeyDown(event, row)}\n            onClick={() => activate(node)}\n            style={{ paddingLeft: 6 + depth * 20 }}\n            className={cn(\n              \"flex min-h-9 cursor-pointer items-center gap-2 rounded-xl pr-3 select-none [&>svg]:size-4 [&>svg]:shrink-0\",\n              isSelected ? \"bg-primary text-primary-foreground\" : \"glass-hover\",\n              node.disabled && \"cursor-not-allowed opacity-50\"\n            )}\n          >\n            <span\n              aria-hidden\n              onClick={(event) => {\n                if (!node.children) return\n                event.stopPropagation()\n                setOpen(node.id, !open)\n              }}\n              className=\"grid size-7 shrink-0 place-items-center rounded-lg\"\n            >\n              {node.children && (\n                <ChevronRight className={cn(\"size-4 transition-transform\", open && \"rotate-90\")} />\n              )}\n            </span>\n            {checkable && (\n              <Checkbox\n                aria-hidden\n                tabIndex={-1}\n                size=\"sm\"\n                checked={checkState}\n                disabled={node.disabled}\n                className=\"pointer-events-none after:hidden\"\n              />\n            )}\n            {node.icon}\n            <span className=\"truncate\">{node.label}</span>\n          </li>\n        )\n      })}\n    </ul>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/glass-tree.tsx"
+    },
+    {
+      "path": "registry/default/components/checkbox/checkbox.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { Check, Minus } from \"lucide-react\"\nimport { Checkbox as CheckboxPrimitive } from \"radix-ui\"\n\nconst sizes = {\n  sm: \"size-4 after:-inset-3 [&_svg]:size-3\",\n  default: \"size-5 after:-inset-2.5 [&_svg]:size-3.5\",\n  lg: \"size-6 after:-inset-2 [&_svg]:size-4\",\n  xl: \"size-7 after:-inset-1.5 [&_svg]:size-5\",\n}\n\nconst radii = {\n  none: \"rounded-none\",\n  sm: \"rounded-[15%]\",\n  md: \"rounded-[28%]\",\n  lg: \"rounded-[38%]\",\n  full: \"rounded-full\",\n}\n\nexport type CheckboxProps = React.ComponentProps<typeof CheckboxPrimitive.Root> & {\n  size?: keyof typeof sizes\n  radius?: keyof typeof radii\n}\n\nexport function Checkbox({ className, size = \"default\", radius = \"md\", ...props }: CheckboxProps) {\n  return (\n    <CheckboxPrimitive.Root\n      data-slot=\"checkbox\"\n      className={cn(\n        \"group/checkbox peer relative grid shrink-0 cursor-pointer place-items-center border border-foreground/45 bg-card text-primary-foreground transition-colors after:absolute hover:border-foreground/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-red-600 data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary\",\n        sizes[size],\n        radii[radius],\n        className\n      )}\n      {...props}\n    >\n      <CheckboxPrimitive.Indicator className=\"animate-in duration-150 zoom-in-50 motion-reduce:animate-none\">\n        <Check className=\"hidden group-data-[state=checked]/checkbox:block\" strokeWidth={3} />\n        <Minus className=\"hidden group-data-[state=indeterminate]/checkbox:block\" strokeWidth={3} />\n      </CheckboxPrimitive.Indicator>\n    </CheckboxPrimitive.Root>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/checkbox.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    },
+    "@utility glass-hover": {
+      "transition": "background-color 160ms ease",
+      "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+        "background-color": "oklch(0.35 0.03 260 / 0.09)"
+      },
+      "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+        "background-color": "oklch(1 0 0 / 0.11)"
+      }
+    }
+  },
+  "categories": [
+    "glass-display"
+  ],
+  "type": "registry:component"
+}

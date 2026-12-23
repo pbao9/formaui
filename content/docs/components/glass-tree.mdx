@@ -1,0 +1,49 @@
+---
+title: Glass Tree
+description: "Nested items to browse, select or check."
+previewHeight: 560
+related: ["glass-cascader", "accordion"]
+---
+
+## Usage
+
+```tsx
+import { GlassTree } from "@/components/forma-ui/glass-tree"
+
+<GlassTree
+  label="Files"
+  checkable
+  checked={shared}
+  onCheckedChange={setShared}
+  defaultExpanded={["brand"]}
+  nodes={[{ id: "brand", label: "Brand", children: [{ id: "logo", label: "Logo.svg" }] }]}
+/>
+```
+
+With `checkable`, checking a parent checks everything below it. `checked` lists only items without children, and a parent’s state is worked out from them.
+
+## API
+
+### GlassTree
+
+<PropsTable
+  of="GlassTree"
+  rows={[
+    { name: "nodes", type: "GlassTreeNode[]", default: "Required", description: "Each has a unique id, label and optional icon, disabled and children." },
+    { name: "label", type: "string", default: "Required", description: "Accessible name." },
+    { name: "defaultExpanded", type: "string[]", default: "[]", description: "Ids open at first." },
+    { name: "selected", type: "string | null", description: "Controlled selection." },
+    { name: "defaultSelected", type: "string | null", default: "null", description: "Initial selection." },
+    { name: "onSelectedChange", type: "(id: string) => void", description: "Called when an item is selected." },
+    { name: "checkable", type: "boolean", default: "false", description: "Shows checkboxes instead of a single selection." },
+    { name: "checked", type: "string[]", description: "Controlled checked ids." },
+    { name: "defaultChecked", type: "string[]", default: "[]", description: "Initially checked ids." },
+    { name: "onCheckedChange", type: "(ids: string[]) => void", description: "Called when checks change." },
+    { name: "bare", type: "boolean", default: "false", description: "Drops the glass surface, for use inside another panel." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+Follows the ARIA tree pattern. Right opens or goes in, Left closes or goes out, Enter or Space chooses, and typing a letter jumps to a match.

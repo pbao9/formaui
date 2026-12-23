@@ -1,0 +1,39 @@
+---
+title: Accordion
+description: "Questions or sections that open to show their content."
+previewHeight: 460
+related: ["tabs"]
+---
+
+## Usage
+
+```tsx
+import { Accordion } from "@/components/forma-ui/accordion"
+
+<Accordion
+  items={[
+    { value: "pets", title: "Are dogs welcome?", content: "In the garden rooms, yes." },
+    { value: "late", title: "What if I arrive late?", content: "We send a door code." },
+  ]}
+/>
+```
+
+The opening animation comes from `tw-animate-css`, which the shadcn setup installs. Without it, sections open instantly.
+
+## API
+
+### Accordion
+
+<PropsTable
+  of="Accordion"
+  rows={[
+    { name: "items", type: "AccordionItem[]", default: "Required", description: "Each item has a value, title, content and optional disabled." },
+    { name: "multiple", type: "boolean", default: "false", description: "Lets several sections stay open." },
+    { name: "defaultValue", type: "string[]", default: "[]", description: "Sections open at first." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+Each title is a button inside a heading and reports whether its section is open.

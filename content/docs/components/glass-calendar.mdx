@@ -1,0 +1,48 @@
+---
+title: Glass Calendar
+description: "A month grid with keyboard navigation, disabled days and event markers."
+previewHeight: 580
+related: ["glass-date-picker", "glass-time-picker"]
+---
+
+## Usage
+
+```tsx
+import { GlassCalendar } from "@/components/forma-ui/glass-calendar"
+
+<GlassCalendar
+  value={date}
+  onValueChange={setDate}
+  isDateDisabled={(day) => day.getDay() === 0}
+  renderDay={(day) => hasEvent(day) && <span className="size-1 rounded-full bg-current" />}
+/>
+```
+
+Month and weekday names come from `Intl`, so any `locale` works without extra files. Pass `value` and `rangeEnd` together to draw a range.
+
+## API
+
+### GlassCalendar
+
+<PropsTable
+  of="GlassCalendar"
+  rows={[
+    { name: "value", type: "Date | null", description: "Controlled value." },
+    { name: "defaultValue", type: "Date | null", default: "null", description: "Initial value when uncontrolled." },
+    { name: "onValueChange", type: "(value: Date | null) => void", description: "Called when the value changes." },
+    { name: "rangeEnd", type: "Date | null", description: "Last day of a range that starts at value." },
+    { name: "defaultMonth", type: "Date", description: "Month shown first." },
+    { name: "min", type: "Date", description: "First day that can be chosen." },
+    { name: "max", type: "Date", description: "Last day that can be chosen." },
+    { name: "isDateDisabled", type: "(date: Date) => boolean", description: "Turns off single days." },
+    { name: "renderDay", type: "(date: Date) => ReactNode", description: "Content under the day number." },
+    { name: "weekStartsOn", type: "0–6", default: "1", description: "First weekday, where 0 is Sunday." },
+    { name: "locale", type: "string", default: "\"en\"", description: "Language of the names." },
+    { name: "bare", type: "boolean", default: "false", description: "Drops the glass surface, for use inside another panel." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+Arrow keys move by day and week, Page Up and Page Down by month, and Shift with those by year. Each day is announced with its full date.

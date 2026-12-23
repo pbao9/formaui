@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radio-group",
+  "title": "Radio Group",
+  "description": "Pick one of a few options, as simple dots or full cards.",
+  "dependencies": [
+    "cn",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/radio-group/radio-group.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { RadioGroup as RadioGroupPrimitive } from \"radix-ui\"\n\nconst indicatorClass =\n  \"relative grid size-5 shrink-0 place-items-center rounded-full border border-foreground/45 bg-card transition-colors\"\n\nconst dot = (\n  <RadioGroupPrimitive.Indicator className=\"size-2 animate-in rounded-full bg-primary-foreground duration-150 zoom-in-50 motion-reduce:animate-none\" />\n)\n\nexport function RadioGroup({\n  className,\n  ...props\n}: React.ComponentProps<typeof RadioGroupPrimitive.Root>) {\n  return (\n    <RadioGroupPrimitive.Root\n      data-slot=\"radio-group\"\n      className={cn(\"grid gap-3\", className)}\n      {...props}\n    />\n  )\n}\n\nexport function RadioGroupItem({\n  className,\n  ...props\n}: React.ComponentProps<typeof RadioGroupPrimitive.Item>) {\n  return (\n    <RadioGroupPrimitive.Item\n      data-slot=\"radio-group-item\"\n      className={cn(\n        indicatorClass,\n        \"cursor-pointer after:absolute after:-inset-2.5 hover:border-foreground/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:border-primary data-[state=checked]:bg-primary\",\n        className\n      )}\n      {...props}\n    >\n      {dot}\n    </RadioGroupPrimitive.Item>\n  )\n}\n\nexport type RadioGroupCardProps = Omit<\n  React.ComponentProps<typeof RadioGroupPrimitive.Item>,\n  \"title\" | \"children\"\n> & {\n  title: React.ReactNode\n  description?: React.ReactNode\n  aside?: React.ReactNode\n}\n\nexport function RadioGroupCard({\n  title,\n  description,\n  aside,\n  className,\n  ...props\n}: RadioGroupCardProps) {\n  return (\n    <RadioGroupPrimitive.Item\n      data-slot=\"radio-group-card\"\n      className={cn(\n        \"group/radio flex cursor-pointer items-start gap-3 rounded-xl border border-input bg-card p-4 text-left text-sm text-card-foreground transition-colors hover:border-foreground/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:border-primary data-[state=checked]:bg-primary/6\",\n        className\n      )}\n      {...props}\n    >\n      <span\n        className={cn(\n          indicatorClass,\n          \"group-data-[state=checked]/radio:border-primary group-data-[state=checked]/radio:bg-primary\"\n        )}\n      >\n        {dot}\n      </span>\n      <span className=\"min-w-0 flex-1\">\n        <span className=\"block font-medium\">{title}</span>\n        {description && <span className=\"mt-0.5 block text-muted-foreground\">{description}</span>}\n      </span>\n      {aside && <span className=\"font-medium tabular-nums\">{aside}</span>}\n    </RadioGroupPrimitive.Item>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/radio-group.tsx"
+    }
+  ],
+  "categories": [
+    "forms"
+  ],
+  "type": "registry:component"
+}

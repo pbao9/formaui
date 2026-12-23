@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "animated-card",
+  "title": "Animated Card",
+  "description": "A card that tilts toward the pointer, with layers that separate in depth.",
+  "dependencies": [
+    "cn",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/animated-card/animated-card.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport {\n  motion,\n  useMotionTemplate,\n  useMotionValue,\n  useReducedMotion,\n  useSpring,\n  useTransform,\n  type HTMLMotionProps,\n} from \"motion/react\"\n\nconst spring = { stiffness: 260, damping: 24, mass: 0.6 }\n\nexport type AnimatedCardProps = Omit<HTMLMotionProps<\"div\">, \"children\"> & {\n  children?: React.ReactNode\n  maxTilt?: number\n  glare?: boolean\n}\n\nexport function AnimatedCard({\n  children,\n  className,\n  maxTilt = 9,\n  glare = true,\n  style,\n  onPointerMove,\n  onPointerLeave,\n  ...props\n}: AnimatedCardProps) {\n  const reducedMotion = useReducedMotion()\n  const x = useMotionValue(0.5)\n  const y = useMotionValue(0.5)\n  const active = useMotionValue(0)\n\n  const rotateX = useSpring(useTransform(y, [0, 1], [maxTilt, -maxTilt]), spring)\n  const rotateY = useSpring(useTransform(x, [0, 1], [-maxTilt, maxTilt]), spring)\n  const glareOpacity = useSpring(active, spring)\n  const glareX = useTransform(x, (value) => `${value * 100}%`)\n  const glareY = useTransform(y, (value) => `${value * 100}%`)\n  const glareBackground = useMotionTemplate`radial-gradient(22rem circle at ${glareX} ${glareY}, color-mix(in oklab, currentColor 13%, transparent), transparent 65%)`\n\n  return (\n    <motion.div\n      data-slot=\"animated-card\"\n      className={cn(\n        \"relative rounded-2xl border bg-card p-6 text-card-foreground shadow-sm [transform-style:preserve-3d]\",\n        className\n      )}\n      style={{ transformPerspective: 900, rotateX, rotateY, ...style }}\n      onPointerMove={(event) => {\n        onPointerMove?.(event)\n        if (reducedMotion || event.pointerType === \"touch\") return\n        const bounds = event.currentTarget.getBoundingClientRect()\n        x.set((event.clientX - bounds.left) / bounds.width)\n        y.set((event.clientY - bounds.top) / bounds.height)\n        active.set(1)\n      }}\n      onPointerLeave={(event) => {\n        onPointerLeave?.(event)\n        x.set(0.5)\n        y.set(0.5)\n        active.set(0)\n      }}\n      {...props}\n    >\n      {children}\n      {glare && (\n        <motion.div\n          aria-hidden\n          className=\"pointer-events-none absolute inset-0 rounded-[inherit]\"\n          style={{ opacity: glareOpacity, background: glareBackground }}\n        />\n      )}\n    </motion.div>\n  )\n}\n\nexport type AnimatedCardLayerProps = React.ComponentProps<\"div\"> & {\n  depth?: number\n}\n\nexport function AnimatedCardLayer({ depth = 24, style, ...props }: AnimatedCardLayerProps) {\n  return (\n    <div\n      data-slot=\"animated-card-layer\"\n      style={{ transform: `translateZ(${depth}px)`, ...style }}\n      {...props}\n    />\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/animated-card.tsx"
+    }
+  ],
+  "categories": [
+    "animated"
+  ],
+  "type": "registry:component"
+}

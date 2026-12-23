@@ -1,0 +1,62 @@
+@utility glass {
+  --glass-solid: oklch(0.985 0.003 250);
+  --glass-tint: oklch(1 0 0 / 0.66);
+  --glass-edge: oklch(1 0 0 / 0.7);
+  --glass-rim: oklch(0.3 0.03 260 / 0.1);
+  --glass-shade: oklch(0.3 0.04 260 / 0.14);
+  background-color: var(--glass-solid);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-edge),
+    inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent),
+    0 0 0 1px var(--glass-rim),
+    0 1px 2px var(--glass-rim),
+    0 12px 32px -8px var(--glass-shade);
+  &:is(.dark *) {
+    --glass-solid: oklch(0.27 0.014 260);
+    --glass-tint: oklch(0.23 0.014 260 / 0.7);
+    --glass-edge: oklch(1 0 0 / 0.16);
+    --glass-rim: oklch(0 0 0 / 0.4);
+    --glass-shade: oklch(0 0 0 / 0.5);
+  }
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    background-color: var(--glass-tint);
+    -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(170%);
+    backdrop-filter: blur(var(--glass-blur, 20px)) saturate(170%);
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: var(--glass-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@utility glass-strong {
+  --glass-blur: 36px;
+}
+
+@utility glass-soft {
+  --glass-blur: 12px;
+}
+
+@utility glass-overlay {
+  background-color: oklch(0.25 0.03 260 / 0.28);
+  &:is(.dark *) {
+    background-color: oklch(0.08 0.01 260 / 0.55);
+  }
+}
+
+@utility glass-hover {
+  transition: background-color 160ms ease;
+  &:hover,
+  &:focus-visible,
+  &[data-highlighted],
+  &[data-selected="true"] {
+    background-color: oklch(0.35 0.03 260 / 0.09);
+  }
+  &:is(.dark *):hover,
+  &:is(.dark *):focus-visible,
+  &:is(.dark *)[data-highlighted],
+  &:is(.dark *)[data-selected="true"] {
+    background-color: oklch(1 0 0 / 0.11);
+  }
+}

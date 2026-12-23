@@ -1,0 +1,46 @@
+---
+title: Glass Splitter
+description: "Two panels with a divider people can drag."
+previewHeight: 460
+related: ["bento-grid", "glass-card"]
+---
+
+## Usage
+
+```tsx
+import { GlassSplitter } from "@/components/forma-ui/glass-splitter"
+
+<GlassSplitter
+  className="h-96"
+  defaultSize={35}
+  min={25}
+  max={60}
+  start={<Inbox />}
+  end={<Letter />}
+/>
+```
+
+Sizes are percentages of the first panel. Double-click the divider to reset it. Nest splitters for more than two panels.
+
+## API
+
+### GlassSplitter
+
+<PropsTable
+  of="GlassSplitter"
+  rows={[
+    { name: "start", type: "ReactNode", default: "Required", description: "First panel." },
+    { name: "end", type: "ReactNode", default: "Required", description: "Second panel." },
+    { name: "orientation", type: "\"horizontal\" | \"vertical\"", default: "\"horizontal\"", description: "Direction the panels sit in." },
+    { name: "defaultSize", type: "number", default: "50", description: "Initial size of the first panel." },
+    { name: "min", type: "number", default: "20", description: "Smallest size." },
+    { name: "max", type: "number", default: "80", description: "Largest size." },
+    { name: "onSizeChange", type: "(size: number) => void", description: "Called while resizing." },
+    { name: "label", type: "string", default: "\"Resize panels\"", description: "Accessible name of the divider." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+The divider is a focusable `separator`. Arrow keys resize by 5%, Home and End go to the limits.

@@ -1,0 +1,54 @@
+---
+title: Foundations
+description: The colour, glass and motion rules shared by every component.
+---
+
+## Colour
+
+Components use the shadcn/ui variables: `background`, `foreground`, `card`, `primary`, `muted`, `border` and `ring`. They hold no colours of their own, so changing your theme changes them too. The cobalt, marigold, coral and jade shapes on this site belong to the site, not to the components.
+
+## Glass
+
+Glass components share one set of Tailwind utilities. The CLI adds them for you.
+
+- `glass` is the base surface: a translucent tint, blur, a lit top edge and a soft shadow.
+- `glass-strong` raises the blur for dialogs and palettes.
+- `glass-soft` lowers it for small controls.
+- `glass-overlay` dims the page behind a modal without blurring it.
+- `glass-hover` is the highlight for controls that sit on glass.
+
+```tsx
+<div className="glass glass-strong rounded-3xl p-6">Floating panel</div>
+```
+
+Adjust the material by setting its variables on an element or a parent:
+
+```css title="globals.css"
+.my-panel {
+  --glass-blur: 28px;
+}
+```
+
+### Where to use it
+
+Reserve glass for things that float: navigation, menus, dialogs and notifications. Keep long text and code on solid surfaces. Don’t put glass on glass, because the inner layer can only blur the outer one.
+
+### When it can’t be used
+
+The base colour is opaque. Translucency is added only when the browser supports `backdrop-filter`, and removed again when the visitor prefers reduced transparency.
+
+### The stylesheet
+
+The complete file is in the repository at `registry/default/styles/glass.css`.
+
+## Motion
+
+Movement answers something the visitor did: a dialog opens, a highlight slides to the hovered link, a file joins a list. Springs are quick and barely overshoot. Only loading indicators loop. Tilt and magnification turn off when the visitor prefers reduced motion.
+
+To apply that preference to every Motion component in your app, wrap it once:
+
+```tsx
+import { MotionConfig } from "motion/react"
+
+<MotionConfig reducedMotion="user">{children}</MotionConfig>
+```

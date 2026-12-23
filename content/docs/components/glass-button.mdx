@@ -1,0 +1,40 @@
+---
+title: Glass Button
+description: "A pill button in regular, prominent and clear finishes."
+previewHeight: 360
+related: ["glass-card", "glass-dock"]
+---
+
+## Usage
+
+```tsx
+import { GlassButton } from "@/components/forma-ui/glass-button"
+
+<GlassButton variant="prominent">Follow</GlassButton>
+<GlassButton>Share</GlassButton>
+<GlassButton size="icon" aria-label="Like">
+  <Heart />
+</GlassButton>
+```
+
+Use `prominent` for the one main action in a view and `clear` for buttons that already sit on glass, where a second blurred layer has nothing to blur.
+
+## API
+
+### GlassButton
+
+Also accepts every prop of a `button`.
+
+<PropsTable
+  of="GlassButton"
+  rows={[
+    { name: "variant", type: "\"regular\" | \"prominent\" | \"clear\"", default: "\"regular\"", description: "Finish of the button." },
+    { name: "size", type: "\"sm\" | \"default\" | \"lg\" | \"icon\"", default: "\"default\"", description: "Height and padding." },
+    { name: "asChild", type: "boolean", default: "false", description: "Applies the styles to the child element, such as a link." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+Renders a `button` with `type="button"`. Icon-only buttons need an `aria-label`. The default and icon sizes are 44 pixels tall.

@@ -1,0 +1,50 @@
+---
+title: Context Menu
+description: "Actions for an item, opened by right-click or a long press."
+previewHeight: 460
+related: ["dropdown-menu", "data-table"]
+---
+
+## Usage
+
+```tsx
+import {
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuTrigger,
+} from "@/components/forma-ui/context-menu"
+
+<ContextMenu>
+  <ContextMenuTrigger tabIndex={0} className="block">Quarterly report</ContextMenuTrigger>
+  <ContextMenuContent>
+    <ContextMenuItem shortcut="R" onSelect={rename}>Rename</ContextMenuItem>
+    <ContextMenuItem tone="danger" onSelect={remove}>Delete</ContextMenuItem>
+  </ContextMenuContent>
+</ContextMenu>
+```
+
+The trigger is a `span`, so give it a display class when it wraps a larger area. For menus on table rows, use `rowMenu` on the [data table](/docs/components/data-table).
+
+## API
+
+### ContextMenuItem
+
+Also accepts every prop of Radix `ContextMenu.Item`.
+
+<PropsTable
+  of="ContextMenuItem"
+  rows={[
+    { name: "onSelect", type: "(event) => void", description: "Runs the action and closes the menu." },
+    { name: "shortcut", type: "string", description: "Keys to display. It does not register them." },
+    { name: "tone", type: "\"default\" | \"danger\"", default: "\"default\"", description: "Marks destructive actions." },
+  ]}
+/>
+
+### Parts
+
+`ContextMenuTrigger`, `ContextMenuContent`, `ContextMenuCheckboxItem`, `ContextMenuLabel`, `ContextMenuSeparator` and `ContextMenuGroup` accept the props of their Radix counterparts.
+
+## Accessibility
+
+On Windows and Linux, Shift+F10 or the Menu key opens the menu when the trigger, or something inside it, has focus. Arrow keys move, Enter chooses and Escape closes. Nothing on screen hints at a context menu, so offer the same actions somewhere visible too.

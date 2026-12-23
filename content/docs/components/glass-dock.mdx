@@ -1,0 +1,42 @@
+---
+title: Glass Dock
+description: "A row of app icons that swell as the pointer passes over them."
+previewHeight: 380
+related: ["glass-navigation", "glass-button"]
+---
+
+## Usage
+
+```tsx
+import { GlassDock } from "@/components/forma-ui/glass-dock"
+
+<GlassDock
+  items={[
+    { id: "mail", label: "Mail", icon: <Mail />, href: "/mail", active: true },
+    { id: "notes", label: "Notes", icon: <NotebookPen />, onSelect: openNotes },
+  ]}
+/>
+```
+
+Items with `href` render links. The rest render buttons.
+
+## API
+
+### GlassDock
+
+Also accepts every prop of a `nav`.
+
+<PropsTable
+  of="GlassDock"
+  rows={[
+    { name: "items", type: "GlassDockItem[]", default: "Required", description: "Each item has an id, label, icon and optional href, active and onSelect." },
+    { name: "size", type: "number", default: "48", description: "Resting size of an icon in pixels." },
+    { name: "magnification", type: "number", default: "1.5", description: "How much the icon under the pointer grows." },
+    { name: "reach", type: "number", default: "130", description: "Distance in pixels at which icons start to grow." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+Each icon is named by its label, which also appears on hover and keyboard focus. Magnification turns off for touch and when the visitor prefers reduced motion.

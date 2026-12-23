@@ -1,0 +1,60 @@
+---
+title: Glass Dialog
+description: "A modal on heavily frosted glass over a dimmed page."
+previewHeight: 480
+related: ["glass-popover", "glass-command-menu"]
+---
+
+## Usage
+
+```tsx
+import {
+  GlassDialog,
+  GlassDialogClose,
+  GlassDialogContent,
+  GlassDialogDescription,
+  GlassDialogFooter,
+  GlassDialogTitle,
+  GlassDialogTrigger,
+} from "@/components/forma-ui/glass-dialog"
+
+<GlassDialog>
+  <GlassDialogTrigger>Rename</GlassDialogTrigger>
+  <GlassDialogContent>
+    <GlassDialogTitle>Rename device</GlassDialogTitle>
+    <GlassDialogDescription>Other people see the new name.</GlassDialogDescription>
+    <GlassDialogFooter>
+      <GlassDialogClose>Cancel</GlassDialogClose>
+    </GlassDialogFooter>
+  </GlassDialogContent>
+</GlassDialog>
+```
+
+## API
+
+### GlassDialog
+
+<PropsTable
+  of="GlassDialog"
+  rows={[
+    { name: "open", type: "boolean", description: "Controls the dialog. Leave it out to let the dialog manage itself." },
+    { name: "defaultOpen", type: "boolean", default: "false", description: "Initial state when uncontrolled." },
+    { name: "onOpenChange", type: "(open: boolean) => void", description: "Called when it opens or closes." },
+  ]}
+/>
+
+### GlassDialogContent
+
+Also accepts every prop of Radix `Dialog.Content`.
+
+<PropsTable
+  of="GlassDialogContent"
+  rows={[
+    { name: "showClose", type: "boolean", default: "true", description: "Shows the close button in the corner." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+Built on Radix Dialog. Focus moves in on open, stays inside, and returns to the trigger on close. Escape and a click on the overlay close it. Always include a `GlassDialogTitle`, since it names the dialog.

@@ -1,0 +1,43 @@
+---
+title: Glass Descriptions
+description: "Labels and values for the details of one record."
+previewHeight: 480
+related: ["glass-statistic", "data-table"]
+---
+
+## Usage
+
+```tsx
+import { GlassDescriptions } from "@/components/forma-ui/glass-descriptions"
+
+<GlassDescriptions
+  title="Booking FN-2048"
+  columns={2}
+  items={[
+    { label: "Guest", value: "Mai Tran" },
+    { label: "Request", value: "A quiet room.", wide: true },
+  ]}
+/>
+```
+
+Columns follow the width of the container, down to one on phones.
+
+## API
+
+### GlassDescriptions
+
+<PropsTable
+  of="GlassDescriptions"
+  rows={[
+    { name: "items", type: "GlassDescriptionItem[]", default: "Required", description: "Each has a unique label, a value and an optional wide." },
+    { name: "title", type: "string", description: "Heading." },
+    { name: "actions", type: "ReactNode", description: "Controls next to the heading." },
+    { name: "columns", type: "1 | 2 | 3 | 4", default: "2", description: "Most columns to show." },
+    { name: "layout", type: "\"stacked\" | \"inline\"", default: "\"stacked\"", description: "Value below or beside its label." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+A description list, so each value is read with its label.

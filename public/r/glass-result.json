@@ -1,0 +1,51 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glass-result",
+  "title": "Glass Result",
+  "description": "The outcome of a task, or what to do when there is nothing to show.",
+  "dependencies": [
+    "cn",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/glass-result/glass-result.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\nimport { CircleCheck, CircleX, Inbox, Info, TriangleAlert } from \"lucide-react\"\n\nconst statuses = {\n  success: { icon: CircleCheck, className: \"text-emerald-700 dark:text-emerald-300\" },\n  error: { icon: CircleX, className: \"text-red-700 dark:text-red-300\" },\n  warning: { icon: TriangleAlert, className: \"text-amber-800 dark:text-amber-300\" },\n  info: { icon: Info, className: \"text-primary\" },\n  empty: { icon: Inbox, className: \"text-foreground/75\" },\n}\n\nexport type GlassResultProps = Omit<React.ComponentProps<\"section\">, \"title\"> & {\n  title: string\n  description?: React.ReactNode\n  status?: keyof typeof statuses\n  icon?: React.ReactNode\n  actions?: React.ReactNode\n}\n\nexport function GlassResult({\n  title,\n  description,\n  status = \"info\",\n  icon,\n  actions,\n  className,\n  children,\n  ...props\n}: GlassResultProps) {\n  const { icon: StatusIcon, className: statusClass } = statuses[status]\n\n  return (\n    <section\n      data-slot=\"glass-result\"\n      className={cn(\n        \"glass flex w-full max-w-md flex-col items-center rounded-3xl px-6 py-9 text-center text-foreground\",\n        className\n      )}\n      {...props}\n    >\n      <span\n        aria-hidden\n        className={cn(\n          \"grid size-16 place-items-center rounded-full bg-current/10 [&_svg]:size-8\",\n          statusClass\n        )}\n      >\n        {icon ?? <StatusIcon />}\n      </span>\n      <h3 className=\"mt-5 text-xl font-semibold text-balance\">{title}</h3>\n      {description && (\n        <div className=\"mt-2 max-w-[40ch] text-sm leading-6 text-pretty text-foreground/85\">\n          {description}\n        </div>\n      )}\n      {children && <div className=\"mt-5 w-full text-left text-sm\">{children}</div>}\n      {actions && <div className=\"mt-6 flex flex-wrap justify-center gap-2\">{actions}</div>}\n    </section>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/glass-result.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    }
+  },
+  "categories": [
+    "glass-feedback"
+  ],
+  "type": "registry:component"
+}

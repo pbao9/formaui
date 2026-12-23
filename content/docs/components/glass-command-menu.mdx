@@ -1,0 +1,51 @@
+---
+title: Glass Command Menu
+description: "A search palette on frosted glass, opened from anywhere with a shortcut."
+previewHeight: 480
+related: ["command-menu", "glass-dialog"]
+---
+
+## Usage
+
+```tsx
+import { GlassCommandMenu } from "@/components/forma-ui/glass-command-menu"
+
+<GlassCommandMenu
+  open={open}
+  onOpenChange={setOpen}
+  placeholder="Search places"
+  groups={[
+    {
+      heading: "Nearby",
+      items: [{ id: "kiln", label: "Kiln Coffee", description: "Open until 18:00" }],
+    },
+  ]}
+  onSelect={(item) => router.push(`/places/${item.id}`)}
+/>
+```
+
+The search on this site is this component. For nested submenus or an inline list, use [Command Menu](/docs/components/command-menu).
+
+## API
+
+### GlassCommandMenu
+
+<PropsTable
+  of="GlassCommandMenu"
+  rows={[
+    { name: "open", type: "boolean", default: "Required", description: "Whether the palette is open." },
+    { name: "onOpenChange", type: "(open: boolean) => void", default: "Required", description: "Called when it should open or close." },
+    { name: "groups", type: "GlassCommandGroup[]", default: "Required", description: "Results under headings. Items have an id, label and optional description, icon, keywords and onSelect." },
+    { name: "onSelect", type: "(item) => void", description: "Called with the chosen item after closing." },
+    { name: "hotkey", type: "string | null", default: "\"k\"", description: "Key that toggles it with ⌘ or Ctrl. Pass null to turn it off." },
+    { name: "label", type: "string", default: "\"Search\"", description: "Accessible name." },
+    { name: "placeholder", type: "string", default: "\"Search\"", description: "Placeholder of the field." },
+    { name: "emptyMessage", type: "string", default: "\"Nothing found. Try a shorter word.\"", description: "Shown when nothing matches." },
+    { name: "footer", type: "ReactNode", description: "Content under the list." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+Focus starts in the search field and returns to the opener on close. Arrow keys move through results and wrap around, Enter chooses, Escape closes.

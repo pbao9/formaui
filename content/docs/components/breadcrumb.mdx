@@ -1,0 +1,41 @@
+---
+title: Breadcrumb
+description: "Where a page sits, with links back up the path."
+previewHeight: 280
+related: ["pagination", "tabs"]
+---
+
+## Usage
+
+```tsx
+import Link from "next/link"
+import { Breadcrumb } from "@/components/forma-ui/breadcrumb"
+
+<Breadcrumb
+  linkComponent={Link}
+  items={[
+    { label: "Library", href: "/library" },
+    { label: "Harbours", href: "/library/harbours" },
+  ]}
+/>
+```
+
+## API
+
+### Breadcrumb
+
+Also accepts every prop of a `nav`.
+
+<PropsTable
+  of="Breadcrumb"
+  rows={[
+    { name: "items", type: "{ label: string; href: string }[]", default: "Required", description: "The path, ending with the current page." },
+    { name: "maxItems", type: "number", default: "4", description: "Longer paths collapse to the first item and the last ones. Use 2 or more." },
+    { name: "linkComponent", type: "ElementType", default: "\"a\"", description: "Router link to render." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+The last item is marked as the current page. The middle of a long path stays reachable through a button that expands it.

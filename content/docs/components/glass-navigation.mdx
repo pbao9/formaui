@@ -1,0 +1,47 @@
+---
+title: Glass Navigation
+description: "A floating navigation bar with a sliding highlight and a menu for small screens."
+previewHeight: 420
+related: ["glass-dock", "glass-command-menu"]
+---
+
+## Usage
+
+```tsx
+import Link from "next/link"
+import { GlassNavigation } from "@/components/forma-ui/glass-navigation"
+
+<GlassNavigation
+  brand={<Link href="/">Hotel Vela</Link>}
+  linkComponent={Link}
+  activeHref={pathname}
+  items={[
+    { label: "Rooms", href: "/rooms" },
+    { label: "Restaurant", href: "/restaurant" },
+  ]}
+/>
+```
+
+The bar fills its container and sets no position. Wrap it in a sticky element to make it float. The header of this site is this component.
+
+## API
+
+### GlassNavigation
+
+Also accepts every prop of a `nav`.
+
+<PropsTable
+  of="GlassNavigation"
+  rows={[
+    { name: "items", type: "{ label: string; href: string }[]", default: "Required", description: "Links in the bar." },
+    { name: "activeHref", type: "string", description: "Marks the current page." },
+    { name: "brand", type: "ReactNode", description: "Logo or name at the start." },
+    { name: "actions", type: "ReactNode", description: "Buttons at the end." },
+    { name: "linkComponent", type: "ElementType", default: "\"a\"", description: "Router link to render." },
+    { name: "onNavigate", type: "(item, event) => void", description: "Called when a link is clicked." },
+  ]}
+/>
+
+## Accessibility
+
+The current page is marked with `aria-current`. Below 48rem the links move into a menu that reports its state with `aria-expanded` and closes with Escape. Set `aria-label` when a page has more than one navigation.

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glass-image",
+  "title": "Glass Image",
+  "description": "Thumbnails that open a viewer with zoom, rotation and paging.",
+  "dependencies": [
+    "cn",
+    "lucide-react",
+    "motion",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/glass-image/glass-image.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { ChevronLeft, ChevronRight, Eye, RotateCw, X, ZoomIn, ZoomOut } from \"lucide-react\"\nimport { motion } from \"motion/react\"\nimport { Dialog } from \"radix-ui\"\n\nexport type GlassImageItem = { src: string; alt: string; thumbnail?: string }\n\nexport type GlassImageProps = {\n  images: GlassImageItem[]\n  className?: string\n  imageClassName?: string\n}\n\nconst minimumZoom = 0.5\nconst maximumZoom = 4\n\nexport function GlassImage({ images, className, imageClassName }: GlassImageProps) {\n  const [index, setIndex] = React.useState<number | null>(null)\n  const [zoom, setZoom] = React.useState(1)\n  const [rotation, setRotation] = React.useState(0)\n  const stage = React.useRef<HTMLDivElement>(null)\n  const image = index === null ? null : images[index]\n\n  const show = (next: number | null) => {\n    setIndex(next === null ? null : (next + images.length) % images.length)\n    setZoom(1)\n    setRotation(0)\n  }\n\n  const scaleBy = (factor: number) =>\n    setZoom((current) => Math.min(maximumZoom, Math.max(minimumZoom, current * factor)))\n\n  const buttonClass =\n    \"glass-hover grid size-10 place-items-center rounded-full disabled:opacity-40 [&_svg]:size-5\"\n\n  return (\n    <Dialog.Root open={image !== null} onOpenChange={(open) => !open && show(null)}>\n      <div data-slot=\"glass-image\" className={cn(\"flex flex-wrap gap-3\", className)}>\n        {images.map((entry, position) => (\n          <button\n            key={entry.src}\n            type=\"button\"\n            aria-label={`Preview ${entry.alt}`}\n            aria-haspopup=\"dialog\"\n            onClick={() => show(position)}\n            className={cn(\"group relative overflow-hidden rounded-2xl\", imageClassName)}\n          >\n            <motion.img\n              src={entry.thumbnail ?? entry.src}\n              alt=\"\"\n              className=\"size-full object-cover\"\n            />\n            <span className=\"absolute inset-0 grid place-items-center opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100\">\n              <span className=\"glass glass-soft flex h-9 items-center gap-2 rounded-full px-4 text-sm font-medium text-foreground\">\n                <Eye className=\"size-4\" aria-hidden />\n                Preview\n              </span>\n            </span>\n          </button>\n        ))}\n      </div>\n      <Dialog.Portal>\n        <Dialog.Overlay className=\"fixed inset-0 z-50 animate-in bg-black/75 fade-in-0\" />\n        <Dialog.Content\n          aria-describedby={undefined}\n          onKeyDown={(event) => {\n            const action = {\n              ArrowLeft: () => index !== null && images.length > 1 && show(index - 1),\n              ArrowRight: () => index !== null && images.length > 1 && show(index + 1),\n              \"+\": () => scaleBy(1.4),\n              \"=\": () => scaleBy(1.4),\n              \"-\": () => scaleBy(1 / 1.4),\n            }[event.key]\n            action?.()\n          }}\n          className=\"fixed inset-0 z-50 text-foreground outline-none\"\n        >\n          <Dialog.Title className=\"sr-only\">{image?.alt}</Dialog.Title>\n          <div\n            ref={stage}\n            onClick={(event) => event.target === event.currentTarget && show(null)}\n            className=\"absolute inset-0 grid place-items-center overflow-hidden p-4 pb-24\"\n          >\n            {image && (\n              <motion.img\n                key={image.src}\n                src={image.src}\n                alt={image.alt}\n                drag={zoom > 1}\n                dragConstraints={stage}\n                dragMomentum={false}\n                initial={{ opacity: 0, scale: 0.94 }}\n                animate={{\n                  opacity: 1,\n                  scale: zoom,\n                  rotate: rotation,\n                  ...(zoom <= 1 && { x: 0, y: 0 }),\n                }}\n                transition={{ type: \"spring\", stiffness: 380, damping: 36 }}\n                onDoubleClick={() => setZoom(zoom > 1 ? 1 : 2)}\n                className={cn(\n                  \"max-h-full max-w-full rounded-xl object-contain\",\n                  zoom > 1 && \"cursor-grab active:cursor-grabbing\"\n                )}\n              />\n            )}\n          </div>\n          <div\n            role=\"toolbar\"\n            aria-label=\"Image controls\"\n            className=\"glass absolute bottom-6 left-1/2 flex -translate-x-1/2 items-center rounded-full p-1.5\"\n          >\n            {images.length > 1 && (\n              <>\n                <button\n                  type=\"button\"\n                  aria-label=\"Previous image\"\n                  onClick={() => show((index ?? 0) - 1)}\n                  className={buttonClass}\n                >\n                  <ChevronLeft />\n                </button>\n                <span className=\"min-w-12 text-center text-sm tabular-nums\">\n                  {(index ?? 0) + 1} / {images.length}\n                </span>\n                <button\n                  type=\"button\"\n                  aria-label=\"Next image\"\n                  onClick={() => show((index ?? 0) + 1)}\n                  className={buttonClass}\n                >\n                  <ChevronRight />\n                </button>\n              </>\n            )}\n            <button\n              type=\"button\"\n              aria-label=\"Zoom out\"\n              disabled={zoom <= minimumZoom}\n              onClick={() => scaleBy(1 / 1.4)}\n              className={buttonClass}\n            >\n              <ZoomOut />\n            </button>\n            <button\n              type=\"button\"\n              aria-label=\"Zoom in\"\n              disabled={zoom >= maximumZoom}\n              onClick={() => scaleBy(1.4)}\n              className={buttonClass}\n            >\n              <ZoomIn />\n            </button>\n            <button\n              type=\"button\"\n              aria-label=\"Rotate\"\n              onClick={() => setRotation(rotation + 90)}\n              className={buttonClass}\n            >\n              <RotateCw />\n            </button>\n            <Dialog.Close aria-label=\"Close\" className={buttonClass}>\n              <X />\n            </Dialog.Close>\n          </div>\n        </Dialog.Content>\n      </Dialog.Portal>\n    </Dialog.Root>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/glass-image.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    },
+    "@utility glass-soft": {
+      "--glass-blur": "12px"
+    },
+    "@utility glass-hover": {
+      "transition": "background-color 160ms ease",
+      "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+        "background-color": "oklch(0.35 0.03 260 / 0.09)"
+      },
+      "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+        "background-color": "oklch(1 0 0 / 0.11)"
+      }
+    }
+  },
+  "categories": [
+    "glass-display"
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,39 @@
+---
+title: Skeleton
+description: "A placeholder in the shape of content that is loading."
+previewHeight: 380
+related: ["progress", "avatar"]
+---
+
+## Usage
+
+```tsx
+import { Skeleton, SkeletonText } from "@/components/forma-ui/skeleton"
+
+<Skeleton className="size-12 rounded-full" />
+<SkeletonText lines={3} />
+```
+
+Match the size of the real content, so the page doesn’t jump when it arrives.
+
+## API
+
+### Skeleton
+
+Accepts every prop of a `div`. Set its size and shape with classes.
+
+### SkeletonText
+
+Also accepts every prop of a `div`.
+
+<PropsTable
+  of="SkeletonText"
+  rows={[
+    { name: "lines", type: "number", default: "3", description: "How many lines to draw. The last one is shorter." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+Placeholders are hidden from screen readers. Put `aria-busy` on the region that is loading. The pulse stops for visitors who prefer reduced motion.

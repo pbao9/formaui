@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pagination",
+  "title": "Pagination",
+  "description": "Page buttons that keep the same width as you move through them.",
+  "dependencies": [
+    "cn",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/pagination/pagination.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { ChevronLeft, ChevronRight, Ellipsis } from \"lucide-react\"\n\nexport function getPageRange(page: number, pageCount: number, siblings = 1) {\n  const slots = siblings * 2 + 5\n  if (pageCount <= slots) return Array.from({ length: pageCount }, (_, index) => index + 1)\n\n  const windowSize = siblings * 2 + 1\n  const start = Math.min(Math.max(page - siblings, 3), pageCount - windowSize - 1)\n  const middle = Array.from({ length: windowSize }, (_, index) => start + index)\n\n  return [\n    1,\n    start === 3 ? 2 : (\"gap-start\" as const),\n    ...middle,\n    start + windowSize === pageCount - 1 ? pageCount - 1 : (\"gap-end\" as const),\n    pageCount,\n  ]\n}\n\nconst controlClass =\n  \"inline-flex h-10 min-w-10 cursor-pointer items-center justify-center gap-1.5 rounded-lg px-2 text-sm font-medium tabular-nums transition-colors hover:bg-foreground/8 focus-visible:outline-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-40 [&_svg]:size-4\"\n\nexport type PaginationProps = Omit<React.ComponentProps<\"nav\">, \"children\"> & {\n  page: number\n  pageCount: number\n  onPageChange: (page: number) => void\n  siblings?: number\n}\n\nexport function Pagination({\n  page,\n  pageCount,\n  onPageChange,\n  siblings = 1,\n  className,\n  \"aria-label\": ariaLabel = \"Pagination\",\n  ...props\n}: PaginationProps) {\n  return (\n    <nav data-slot=\"pagination\" aria-label={ariaLabel} className={className} {...props}>\n      <ul className=\"flex flex-wrap items-center gap-1\">\n        <li>\n          <button\n            type=\"button\"\n            aria-label=\"Previous page\"\n            disabled={page <= 1}\n            onClick={() => onPageChange(page - 1)}\n            className={controlClass}\n          >\n            <ChevronLeft />\n          </button>\n        </li>\n        {getPageRange(page, pageCount, siblings).map((entry) => (\n          <li key={entry}>\n            {typeof entry === \"number\" ? (\n              <button\n                type=\"button\"\n                aria-label={`Page ${entry}`}\n                aria-current={entry === page ? \"page\" : undefined}\n                onClick={() => onPageChange(entry)}\n                className={cn(\n                  controlClass,\n                  entry === page && \"bg-primary text-primary-foreground hover:bg-primary\"\n                )}\n              >\n                {entry}\n              </button>\n            ) : (\n              <span aria-hidden className=\"grid size-10 place-items-center text-muted-foreground\">\n                <Ellipsis className=\"size-4\" />\n              </span>\n            )}\n          </li>\n        ))}\n        <li>\n          <button\n            type=\"button\"\n            aria-label=\"Next page\"\n            disabled={page >= pageCount}\n            onClick={() => onPageChange(page + 1)}\n            className={controlClass}\n          >\n            <ChevronRight />\n          </button>\n        </li>\n      </ul>\n    </nav>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/pagination.tsx"
+    }
+  ],
+  "categories": [
+    "components"
+  ],
+  "type": "registry:component"
+}

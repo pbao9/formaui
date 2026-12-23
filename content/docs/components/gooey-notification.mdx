@@ -1,0 +1,93 @@
+---
+title: Gooey Notification
+description: "A drop of color that splits off a card, then pulls it back in when time is up."
+previewHeight: 440
+inlinePreview: true
+related: ["glass-notification", "alert"]
+---
+
+## Usage
+
+```tsx
+import {
+  GooeyNotificationProvider,
+  useGooeyNotifications,
+} from "@/components/forma-ui/gooey-notification"
+
+function SaveButton() {
+  const { notify } = useGooeyNotifications()
+  return (
+    <button
+      onClick={() =>
+        notify({
+          tone: "success",
+          title: "Changes saved",
+          description: "Everyone on the project can see the new version.",
+        })
+      }
+    >
+      Save
+    </button>
+  )
+}
+```
+
+Put one `GooeyNotificationProvider` near the root of your app. Notifications render in `document.body`, so no parent can clip or cover them. The newest notification shows its description and action, and older ones shrink to their title.
+
+## Promise
+
+`promise` shows a drop with two smaller ones circling it, then turns that same drop into the result. It returns the promise you passed in.
+
+```tsx
+const { promise } = useGooeyNotifications()
+
+promise(uploadPhotos(files), {
+  loading: { title: "Uploading photos" },
+  success: (photos) => ({
+    title: "Upload complete",
+    description: `${photos.length} photos were added.`,
+  }),
+  error: { title: "Upload failed" },
+})
+```
+
+For anything else that changes over time, keep the id from `notify` and call `update(id, options)`.
+
+## API
+
+### GooeyNotificationProvider
+
+<PropsTable
+  of="GooeyNotificationProvider"
+  rows={[
+    { name: "position", type: "\"top-left\" | \"top-center\" | \"top-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\"", default: "\"top-center\"", description: "Where notifications appear." },
+    { name: "duration", type: "number", default: "6000", description: "Milliseconds on screen. Pass Infinity to keep them." },
+    { name: "limit", type: "number", default: "3", description: "How many notifications are visible in each position. The oldest leaves first." },
+    { name: "className", type: "string", description: "Classes for the stack in every position." },
+  ]}
+/>
+
+### notify
+
+Returns an id for `update` and `dismiss`.
+
+<PropsTable
+  of="notify"
+  rows={[
+    { name: "title", type: "string", default: "Required", description: "First line of the card, always visible." },
+    { name: "description", type: "ReactNode", description: "Detail shown while the notification is the newest, hovered or focused." },
+    { name: "tone", type: "\"success\" | \"error\" | \"warning\" | \"info\" | \"action\" | \"loading\"", default: "\"info\"", description: "Icon, color and shape of the drop. Loading stays until it is updated or dismissed." },
+    { name: "icon", type: "ReactNode", description: "Replaces the icon of the tone." },
+    { name: "duration", type: "number", default: "Provider duration", description: "Milliseconds on screen. Pass Infinity to keep it." },
+    { name: "position", type: "GooeyNotificationPosition", default: "Provider position", description: "Where this notification appears." },
+    { name: "action", type: "{ label: string; onClick: () => void }", description: "One follow-up action." },
+  ]}
+/>
+
+## Accessibility
+
+Errors are announced immediately and other tones politely. Each tone has its own icon, so meaning never depends on color alone. Hover, focus or tap opens a notification and pauses every timer in its stack. The dismiss button appears at the same time and is always reachable with the keyboard, so swiping is optional.
+
+## Credits
+
+Inspired by [Sileo](https://github.com/hiaaryan/sileo) by Aaryan.

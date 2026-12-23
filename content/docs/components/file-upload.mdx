@@ -1,0 +1,50 @@
+---
+title: File Upload
+description: "Drag and drop with type and size checks, progress, cancel and retry."
+previewHeight: 520
+related: ["data-table", "glass-notification"]
+---
+
+## Usage
+
+```tsx
+import { FileUpload } from "@/components/forma-ui/file-upload"
+
+<FileUpload
+  accept="image/*,.pdf"
+  maxSize={8 * 1024 * 1024}
+  maxFiles={4}
+  hint="Images or PDF, up to 8 MB each"
+  upload={async (file, { onProgress, signal }) => {
+    await sendToStorage(file, { onProgress, signal })
+  }}
+/>
+```
+
+`upload` runs once per accepted file. Report progress as a number from 0 to 1, pass `signal` to your request so that removing a file cancels it, and throw an `Error` to show its message next to a retry button. Leave `upload` out to only collect files and read them from `onFilesChange`.
+
+The preview above reads files in your browser and sends nothing anywhere. Type and size checks here are a convenience, so repeat them on your server.
+
+## API
+
+### FileUpload
+
+Also accepts every prop of a `div`.
+
+<PropsTable
+  of="FileUpload"
+  rows={[
+    { name: "accept", type: "string", description: "Accepted types, in the same format as a file input." },
+    { name: "maxSize", type: "number", description: "Largest file in bytes." },
+    { name: "maxFiles", type: "number", default: "10", description: "How many files can be listed at once." },
+    { name: "upload", type: "(file, { onProgress, signal }) => Promise<void>", description: "Sends one file." },
+    { name: "onFilesChange", type: "(files: File[]) => void", description: "Called when files are added or removed." },
+    { name: "label", type: "string", default: "\"Drop files here\"", description: "Main line of the drop area." },
+    { name: "hint", type: "string", description: "Explains the limits." },
+    { name: "disabled", type: "boolean", default: "false", description: "Blocks adding files." },
+  ]}
+/>
+
+## Accessibility
+
+The drop area is a button, so Enter and Space open the file picker. Rejected files are announced as an alert, each upload exposes a progress bar, and the retry and remove buttons name the file they act on.

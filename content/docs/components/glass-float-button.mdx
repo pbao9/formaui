@@ -1,0 +1,37 @@
+---
+title: Glass Float Button
+description: "One floating button, or one that opens a short stack of actions."
+previewHeight: 480
+related: ["glass-dock", "dropdown-menu"]
+---
+
+## Usage
+
+```tsx
+import { GlassFloatButton } from "@/components/forma-ui/glass-float-button"
+
+<GlassFloatButton
+  label="Add"
+  actions={[{ label: "Note", icon: <FileText />, onSelect: createNote }]}
+/>
+```
+
+It is fixed to the bottom right of the window. Move it with `className`. Without `actions` it is a plain button.
+
+## API
+
+### GlassFloatButton
+
+<PropsTable
+  of="GlassFloatButton"
+  rows={[
+    { name: "label", type: "string", default: "Required", description: "Accessible name." },
+    { name: "icon", type: "ReactNode", default: "Plus", description: "Icon in the button." },
+    { name: "actions", type: "GlassFloatAction[]", description: "Each has a label, icon, onSelect and optional disabled." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+With actions it is a Radix menu: arrow keys move, Enter chooses and Escape closes.

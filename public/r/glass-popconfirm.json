@@ -1,0 +1,64 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glass-popconfirm",
+  "title": "Glass Popconfirm",
+  "description": "A quick “are you sure?” next to the button that asked.",
+  "dependencies": [
+    "cn",
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/glass-popconfirm/glass-popconfirm.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { CircleAlert, LoaderCircle } from \"lucide-react\"\nimport { Popover } from \"radix-ui\"\n\nexport type GlassPopconfirmProps = Omit<\n  React.ComponentProps<typeof Popover.Trigger>,\n  \"asChild\" | \"title\"\n> & {\n  title: string\n  description?: string\n  confirmLabel?: string\n  cancelLabel?: string\n  tone?: \"default\" | \"danger\"\n  side?: \"top\" | \"right\" | \"bottom\" | \"left\"\n  onConfirm: () => void | Promise<void>\n  onCancel?: () => void\n}\n\nexport function GlassPopconfirm({\n  title,\n  description,\n  confirmLabel = \"Confirm\",\n  cancelLabel = \"Cancel\",\n  tone = \"default\",\n  side = \"top\",\n  onConfirm,\n  onCancel,\n  ...props\n}: GlassPopconfirmProps) {\n  const id = React.useId()\n  const [open, setOpen] = React.useState(false)\n  const [pending, setPending] = React.useState(false)\n\n  const confirm = async () => {\n    setPending(true)\n    try {\n      await onConfirm()\n      setOpen(false)\n    } finally {\n      setPending(false)\n    }\n  }\n\n  return (\n    <Popover.Root\n      open={open}\n      onOpenChange={(next) => {\n        if (pending) return\n        setOpen(next)\n        if (!next) onCancel?.()\n      }}\n    >\n      <Popover.Trigger data-slot=\"glass-popconfirm\" {...props} />\n      <Popover.Portal>\n        <Popover.Content\n          role=\"alertdialog\"\n          side={side}\n          sideOffset={10}\n          collisionPadding={12}\n          aria-labelledby={`${id}-title`}\n          aria-describedby={description ? `${id}-description` : undefined}\n          className=\"glass glass-strong z-50 w-72 origin-(--radix-popover-content-transform-origin) rounded-2xl p-4 text-foreground outline-none data-[state=open]:animate-in data-[state=open]:duration-150 data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 motion-reduce:animate-none\"\n        >\n          <div className=\"flex gap-3\">\n            <CircleAlert\n              aria-hidden\n              className={cn(\n                \"mt-0.5 size-5 shrink-0\",\n                tone === \"danger\" ? \"text-red-700 dark:text-red-300\" : \"text-primary\"\n              )}\n            />\n            <div>\n              <p id={`${id}-title`} className=\"text-sm leading-6 font-semibold\">\n                {title}\n              </p>\n              {description && (\n                <p id={`${id}-description`} className=\"text-sm leading-5 text-foreground/80\">\n                  {description}\n                </p>\n              )}\n            </div>\n          </div>\n          <div className=\"mt-4 flex justify-end gap-2 text-sm font-medium\">\n            <Popover.Close\n              disabled={pending}\n              className=\"glass-hover h-9 rounded-full px-4 disabled:opacity-50\"\n            >\n              {cancelLabel}\n            </Popover.Close>\n            <button\n              type=\"button\"\n              disabled={pending}\n              onClick={confirm}\n              className={cn(\n                \"inline-flex h-9 items-center gap-2 rounded-full px-4 disabled:opacity-70\",\n                tone === \"danger\" ? \"bg-red-700 text-white\" : \"bg-primary text-primary-foreground\"\n              )}\n            >\n              {pending && (\n                <LoaderCircle\n                  aria-hidden\n                  className=\"size-4 animate-spin motion-reduce:animate-none\"\n                />\n              )}\n              {confirmLabel}\n            </button>\n          </div>\n        </Popover.Content>\n      </Popover.Portal>\n    </Popover.Root>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/glass-popconfirm.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    },
+    "@utility glass-strong": {
+      "--glass-blur": "36px"
+    },
+    "@utility glass-hover": {
+      "transition": "background-color 160ms ease",
+      "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+        "background-color": "oklch(0.35 0.03 260 / 0.09)"
+      },
+      "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+        "background-color": "oklch(1 0 0 / 0.11)"
+      }
+    }
+  },
+  "categories": [
+    "glass-feedback"
+  ],
+  "type": "registry:component"
+}

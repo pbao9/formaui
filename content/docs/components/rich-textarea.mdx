@@ -1,0 +1,52 @@
+---
+title: Rich Textarea
+description: "A formatted text field built on Lexical that reads and writes Markdown."
+previewHeight: 400
+related: ["textarea", "label"]
+---
+
+## Usage
+
+```tsx
+import { RichTextarea } from "@/components/forma-ui/rich-textarea"
+
+<RichTextarea
+  aria-label="Message"
+  name="message"
+  placeholder="Write a message"
+  onValueChange={(markdown) => console.log(markdown)}
+/>
+```
+
+The editor is [Lexical](https://lexical.dev). Markdown typed into the field is formatted as you go, so `**bold**`, `- `, `> ` and `[ ] ` for a check list work without the toolbar. Undo, redo, bold and italic use the usual keyboard shortcuts.
+
+The toolbar covers undo and redo, three heading levels, bold, italic, strikethrough, inline code, highlight, bulleted, numbered and check lists, quotes, code blocks, links and clearing formatting. Underline, colors and alignment are left out because Markdown can’t store them. Highlights are written as `==text==` and check lists as `- [ ]`, which not every Markdown renderer supports.
+
+Links accept web addresses, `mailto:` and `tel:`. An address without a scheme gets `https://`. To remove a link, clear its address.
+
+The field keeps its own state. `defaultValue` is read once, so change the `key` to load different content or to clear it.
+
+## API
+
+### RichTextarea
+
+Also accepts the props of a `div`, which are passed to the editable element.
+
+<PropsTable
+  of="RichTextarea"
+  rows={[
+    { name: "defaultValue", type: "string", description: "Initial content as Markdown." },
+    { name: "onValueChange", type: "(markdown: string) => void", description: "Called with the content as Markdown whenever it changes." },
+    { name: "name", type: "string", description: "Adds a hidden input so the Markdown is submitted with a form." },
+    { name: "placeholder", type: "string", description: "Shown while the field is empty." },
+    { name: "disabled", type: "boolean", default: "false", description: "Prevents editing and leaves the value out of form submissions." },
+    { name: "showCount", type: "boolean", default: "false", description: "Shows how many characters the text has, without Markdown symbols." },
+    { name: "className", type: "string", description: "Merged with the classes of the bordered container." },
+  ]}
+/>
+
+## Accessibility
+
+The editable element isn’t a native field, so a `label` with `htmlFor` doesn’t name it. Use `aria-label` or `aria-labelledby`.
+
+The toolbar is a single tab stop. Arrow keys move between its buttons, and each one reports whether its format is active. Tab leaves the editor instead of indenting.

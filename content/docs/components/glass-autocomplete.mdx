@@ -1,0 +1,47 @@
+---
+title: Glass Autocomplete
+description: "A text field that suggests answers and still accepts anything typed."
+previewHeight: 520
+related: ["select", "glass-mentions"]
+---
+
+## Usage
+
+```tsx
+import { GlassAutocomplete } from "@/components/forma-ui/glass-autocomplete"
+
+<GlassAutocomplete
+  aria-label="Arrival station"
+  options={[{ value: "Huế", description: "Central coast" }, { value: "Hà Nội" }]}
+  value={station}
+  onValueChange={setStation}
+/>
+```
+
+The value is the text in the field, so it may not match any option. Use Select when it has to. Matching ignores case and accents.
+
+For results from a server, set `filter={false}` and update `options` as the value changes.
+
+## API
+
+### GlassAutocomplete
+
+Accepts the props of a native `input`, plus:
+
+<PropsTable
+  of="GlassAutocomplete"
+  rows={[
+    { name: "options", type: "GlassAutocompleteOption[]", default: "Required", description: "Each has a unique value and optional description and icon." },
+    { name: "value", type: "string", description: "Controlled text." },
+    { name: "defaultValue", type: "string", default: "\"\"", description: "Initial text when uncontrolled." },
+    { name: "onValueChange", type: "(value: string) => void", description: "Called on typing and when a suggestion is chosen." },
+    { name: "onOptionSelect", type: "(option: GlassAutocompleteOption) => void", description: "Called only when a suggestion is chosen." },
+    { name: "filter", type: "boolean", default: "true", description: "Narrows the options to those matching the text." },
+    { name: "prefix", type: "ReactNode", description: "Icon or text before the field." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+Follows the ARIA combobox pattern, and focus stays in the field. Up and Down move through the suggestions, Enter accepts the highlighted one and Escape closes the list. Nothing is highlighted at first, so Enter submits the text as typed.

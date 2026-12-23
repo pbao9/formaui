@@ -1,0 +1,51 @@
+---
+title: Button
+description: "Six variants, four sizes and a loading state that keeps its width."
+previewHeight: 440
+related: ["glass-button", "input"]
+---
+
+## Usage
+
+```tsx
+import { Button } from "@/components/forma-ui/button"
+
+<Button loading={saving} onClick={save}>
+  Save changes
+</Button>
+<Button variant="outline">Preview</Button>
+```
+
+Use one `solid` button per view for the main action. Set `type="submit"` inside forms, because the default is `button`.
+
+### Gradient
+
+The `gradient` variant runs from a lighter to a darker shade of your primary colour, top to bottom. Change it with Tailwind’s `from-*` and `to-*` classes, and set a text colour that stays readable on both ends.
+
+```tsx
+<Button variant="gradient">Get started</Button>
+<Button variant="gradient" className="from-emerald-700 to-emerald-900 text-white">
+  Confirm booking
+</Button>
+```
+
+## API
+
+### Button
+
+Also accepts every prop of a `button`.
+
+<PropsTable
+  of="Button"
+  rows={[
+    { name: "variant", type: "\"solid\" | \"gradient\" | \"soft\" | \"outline\" | \"ghost\" | \"danger\"", default: "\"solid\"", description: "Emphasis of the action." },
+    { name: "size", type: "\"sm\" | \"default\" | \"lg\" | \"icon\"", default: "\"default\"", description: "Height and padding." },
+    { name: "loading", type: "boolean", default: "false", description: "Shows a spinner and ignores clicks. Has no effect with asChild." },
+    { name: "asChild", type: "boolean", default: "false", description: "Applies the styles to the child element, such as a link." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+While loading, the button keeps its name and focus and reports `aria-busy`. Icon-only buttons need an `aria-label`.

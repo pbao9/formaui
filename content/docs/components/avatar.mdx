@@ -1,0 +1,47 @@
+---
+title: Avatar
+description: "A person’s photo or initials, alone or in an overlapping group."
+previewHeight: 340
+related: ["badge", "skeleton"]
+---
+
+## Usage
+
+```tsx
+import { Avatar, AvatarGroup } from "@/components/forma-ui/avatar"
+
+<Avatar name="Mai Tran" src={user.photo} status="online" />
+<AvatarGroup people={crew} max={4} />
+```
+
+Initials appear when there is no photo or it fails to load. Names in a group must be unique.
+
+## API
+
+### Avatar
+
+<PropsTable
+  of="Avatar"
+  rows={[
+    { name: "name", type: "string", default: "Required", description: "Used for the initials and the accessible name." },
+    { name: "src", type: "string", description: "Address of the photo." },
+    { name: "size", type: "\"sm\" | \"default\" | \"lg\"", default: "\"default\"", description: "32, 40 or 56 pixels." },
+    { name: "status", type: "\"online\" | \"away\" | \"offline\"", description: "Shows a coloured dot." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+### AvatarGroup
+
+<PropsTable
+  of="AvatarGroup"
+  rows={[
+    { name: "people", type: "{ name: string; src?: string }[]", default: "Required", description: "Everyone in the group." },
+    { name: "max", type: "number", default: "4", description: "How many are shown before the rest become a number." },
+    { name: "size", type: "\"sm\" | \"default\" | \"lg\"", default: "\"default\"", description: "Size of every avatar." },
+  ]}
+/>
+
+## Accessibility
+
+Each avatar is announced as an image with the person’s name and status. The number at the end of a group reads out the hidden names.

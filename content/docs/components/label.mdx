@@ -1,0 +1,34 @@
+---
+title: Label
+description: "A form label with a required mark and room for a hint."
+previewHeight: 340
+related: ["input", "textarea"]
+---
+
+## Usage
+
+```tsx
+import { Label } from "@/components/forma-ui/label"
+
+<Label htmlFor="company" hint="Optional">Company</Label>
+<input id="company" />
+```
+
+## API
+
+### Label
+
+Also accepts every prop of Radix `Label.Root`.
+
+<PropsTable
+  of="Label"
+  rows={[
+    { name: "hint", type: "ReactNode", description: "Short text on the opposite side." },
+    { name: "required", type: "boolean", default: "false", description: "Shows an asterisk." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+Clicking the label focuses its field. The asterisk is hidden from screen readers, so set `required` on the field as well.

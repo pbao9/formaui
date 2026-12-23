@@ -1,0 +1,34 @@
+---
+title: Textarea
+description: "A multi-line field that grows with its text and can count characters."
+previewHeight: 340
+related: ["rich-textarea", "input", "label"]
+---
+
+## Usage
+
+```tsx
+import { Textarea } from "@/components/forma-ui/textarea"
+
+<Textarea maxLength={280} showCount />
+```
+
+Growing uses the CSS property `field-sizing`. Browsers without it show a normal field that can be resized by hand.
+
+## API
+
+### Textarea
+
+Also accepts every prop of a `textarea`.
+
+<PropsTable
+  of="Textarea"
+  rows={[
+    { name: "showCount", type: "boolean", default: "false", description: "Shows how many characters are used, and the limit when maxLength is set." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+The count is plain text and isn’t announced on every keystroke.

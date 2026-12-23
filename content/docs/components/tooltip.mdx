@@ -1,0 +1,51 @@
+---
+title: Tooltip
+description: "A short name or shortcut that appears on hover and focus."
+previewHeight: 280
+related: ["dropdown-menu", "glass-popover"]
+---
+
+## Usage
+
+```tsx
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/forma-ui/tooltip"
+
+<Tooltip>
+  <TooltipTrigger aria-label="Bold" onClick={toggleBold}>
+    <Bold />
+  </TooltipTrigger>
+  <TooltipContent shortcut="⌘B">Bold</TooltipContent>
+</Tooltip>
+```
+
+`TooltipTrigger` is already a button, so style it directly.
+
+## API
+
+### Tooltip
+
+Also accepts every prop of Radix `Tooltip.Root`.
+
+<PropsTable
+  of="Tooltip"
+  rows={[
+    { name: "delayDuration", type: "number", default: "300", description: "Milliseconds before it appears." },
+  ]}
+/>
+
+### TooltipContent
+
+Also accepts every prop of Radix `Tooltip.Content`.
+
+<PropsTable
+  of="TooltipContent"
+  rows={[
+    { name: "shortcut", type: "string", description: "Key combination shown after the text." },
+    { name: "side", type: "\"top\" | \"right\" | \"bottom\" | \"left\"", default: "\"top\"", description: "Preferred side." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+Tooltips don’t appear on touch screens, so never put essential information in one. Icon buttons still need an `aria-label`.

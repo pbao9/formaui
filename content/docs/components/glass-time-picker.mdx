@@ -1,0 +1,39 @@
+---
+title: Glass Time Picker
+description: "Hour and minute columns in a 12 or 24 hour clock."
+previewHeight: 500
+related: ["glass-date-picker", "select"]
+---
+
+## Usage
+
+```tsx
+import { GlassTimePicker } from "@/components/forma-ui/glass-time-picker"
+
+<GlassTimePicker aria-label="Doors" value={time} onValueChange={setTime} />
+<GlassTimePicker aria-label="Show" hourCycle={12} minuteStep={15} />
+```
+
+The value is always a 24 hour string such as `19:45`, whichever clock is shown.
+
+## API
+
+### GlassTimePicker
+
+<PropsTable
+  of="GlassTimePicker"
+  rows={[
+    { name: "value", type: "string", description: "Controlled value." },
+    { name: "defaultValue", type: "string", default: "\"\"", description: "Initial value when uncontrolled." },
+    { name: "onValueChange", type: "(value: string) => void", description: "Called when the value changes." },
+    { name: "minuteStep", type: "number", default: "5", description: "Minutes between options." },
+    { name: "hourCycle", type: "12 | 24", default: "24", description: "Clock used for display." },
+    { name: "placeholder", type: "string", default: "\"Choose a time\"", description: "Shown when empty." },
+    { name: "name", type: "string", description: "Submits the value with a form." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+Each column is a radio group. Tab moves between columns and arrow keys move within one.

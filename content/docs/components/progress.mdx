@@ -1,0 +1,38 @@
+---
+title: Progress
+description: "How far along a task is, or that it is still running."
+previewHeight: 340
+related: ["skeleton", "file-upload"]
+---
+
+## Usage
+
+```tsx
+import { Progress } from "@/components/forma-ui/progress"
+
+<Progress label="Checkout" value={2} max={4} />
+<Progress label="Looking for seats" />
+```
+
+Leave `value` out when you can’t tell how long something takes.
+
+## API
+
+### Progress
+
+Also accepts every prop of Radix `Progress.Root`.
+
+<PropsTable
+  of="Progress"
+  rows={[
+    { name: "label", type: "string", default: "Required", description: "Visible text and accessible name." },
+    { name: "value", type: "number | null", default: "null", description: "Amount done. Null means unknown." },
+    { name: "max", type: "number", default: "100", description: "Amount when finished." },
+    { name: "showValue", type: "boolean", default: "true", description: "Shows the percentage." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+Exposed as a progress bar with its current value, or without one when progress is unknown.

@@ -1,0 +1,39 @@
+---
+title: Glass Anchor
+description: "A section list that follows the scroll position."
+previewHeight: 500
+related: ["glass-menu", "breadcrumb"]
+---
+
+## Usage
+
+```tsx
+import { GlassAnchor } from "@/components/forma-ui/glass-anchor"
+
+const links = [
+  { id: "arrive", label: "Arriving" },
+  { id: "stay", label: "Where to stay" },
+]
+
+<GlassAnchor links={links} offset={80} />
+```
+
+Each `id` must match an element on the page. Define `links` outside the component or memoize it. Pass `containerRef` when a panel scrolls instead of the page.
+
+## API
+
+### GlassAnchor
+
+<PropsTable
+  of="GlassAnchor"
+  rows={[
+    { name: "links", type: "GlassAnchorLink[]", default: "Required", description: "Each has an id, label and optional depth." },
+    { name: "containerRef", type: "RefObject<HTMLElement>", description: "Element that scrolls." },
+    { name: "offset", type: "number", default: "24", description: "Space kept above a section, for example for a fixed header." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+Links are real anchors and the current one has `aria-current`. Scrolling is instant when reduced motion is preferred.

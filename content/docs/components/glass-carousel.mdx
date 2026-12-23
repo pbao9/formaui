@@ -1,0 +1,36 @@
+---
+title: Glass Carousel
+description: "Slides to swipe through, with glass controls and optional autoplay."
+previewHeight: 520
+related: ["glass-image", "animated-card"]
+---
+
+## Usage
+
+```tsx
+import { GlassCarousel } from "@/components/forma-ui/glass-carousel"
+
+<GlassCarousel label="Places" autoplay={5000}>
+  <img src="/dunes.jpg" alt="Dunes" />
+  <img src="/harbor.jpg" alt="Harbor" />
+</GlassCarousel>
+```
+
+Every child is a slide. Swiping uses the browser’s own scroll snapping.
+
+## API
+
+### GlassCarousel
+
+<PropsTable
+  of="GlassCarousel"
+  rows={[
+    { name: "label", type: "string", default: "Required", description: "Accessible name." },
+    { name: "autoplay", type: "number", description: "Milliseconds per slide. Leave it out to turn autoplay off." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+Autoplay has a pause button. It waits while the pointer or focus is inside, and never starts when reduced motion is preferred.

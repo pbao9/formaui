@@ -1,0 +1,52 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glass-popover",
+  "title": "Glass Popover",
+  "description": "A floating panel that grows out of its trigger.",
+  "dependencies": [
+    "cn",
+    "motion",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/glass-popover/glass-popover.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { AnimatePresence, motion } from \"motion/react\"\nimport { Popover } from \"radix-ui\"\n\nconst MotionContent = motion.create(Popover.Content)\n\nconst OpenContext = React.createContext(false)\n\nexport type GlassPopoverProps = {\n  open?: boolean\n  defaultOpen?: boolean\n  onOpenChange?: (open: boolean) => void\n  children?: React.ReactNode\n}\n\nexport function GlassPopover({\n  open: controlledOpen,\n  defaultOpen = false,\n  onOpenChange,\n  children,\n}: GlassPopoverProps) {\n  const [internalOpen, setInternalOpen] = React.useState(defaultOpen)\n  const open = controlledOpen ?? internalOpen\n\n  return (\n    <OpenContext value={open}>\n      <Popover.Root\n        open={open}\n        onOpenChange={(next) => {\n          setInternalOpen(next)\n          onOpenChange?.(next)\n        }}\n      >\n        {children}\n      </Popover.Root>\n    </OpenContext>\n  )\n}\n\nexport const GlassPopoverTrigger = Popover.Trigger\nexport const GlassPopoverAnchor = Popover.Anchor\nexport const GlassPopoverClose = Popover.Close\n\nexport type GlassPopoverContentProps = Omit<\n  React.ComponentProps<typeof MotionContent>,\n  \"asChild\" | \"children\" | \"forceMount\"\n> & {\n  children?: React.ReactNode\n}\n\nexport function GlassPopoverContent({\n  className,\n  children,\n  sideOffset = 10,\n  collisionPadding = 12,\n  ...props\n}: GlassPopoverContentProps) {\n  const open = React.useContext(OpenContext)\n\n  return (\n    <AnimatePresence>\n      {open && (\n        <Popover.Portal forceMount>\n          <MotionContent\n            forceMount\n            sideOffset={sideOffset}\n            collisionPadding={collisionPadding}\n            {...props}\n\n            data-slot=\"glass-popover-content\"\n            className={cn(\n              \"glass z-50 w-72 origin-(--radix-popover-content-transform-origin) rounded-3xl p-4 text-foreground outline-none\",\n              className\n            )}\n            initial={{ opacity: 0, scale: 0.92 }}\n            animate={{ opacity: 1, scale: 1 }}\n            exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.14 } }}\n            transition={{ type: \"spring\", stiffness: 520, damping: 34 }}\n          >\n            {children}\n          </MotionContent>\n        </Popover.Portal>\n      )}\n    </AnimatePresence>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/glass-popover.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    }
+  },
+  "categories": [
+    "glass"
+  ],
+  "type": "registry:component"
+}

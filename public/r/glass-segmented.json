@@ -1,0 +1,55 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glass-segmented",
+  "title": "Glass Segmented",
+  "description": "Two to five choices side by side, with a thumb that slides to the current one.",
+  "dependencies": [
+    "cn",
+    "motion",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/glass-segmented/glass-segmented.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { motion } from \"motion/react\"\nimport { RadioGroup } from \"radix-ui\"\n\nconst sizes = {\n  sm: \"h-8 px-3 text-xs\",\n  default: \"h-10 px-4 text-sm\",\n  lg: \"h-12 px-5 text-base\",\n}\n\nexport type GlassSegmentedOption = {\n  value: string\n  label: string\n  icon?: React.ReactNode\n  disabled?: boolean\n}\n\nexport type GlassSegmentedProps = Omit<\n  React.ComponentProps<typeof RadioGroup.Root>,\n  \"children\" | \"asChild\"\n> & {\n  options: GlassSegmentedOption[]\n  size?: keyof typeof sizes\n  block?: boolean\n}\n\nexport function GlassSegmented({\n  options,\n  value,\n  defaultValue = options[0]?.value,\n  onValueChange,\n  size = \"default\",\n  block = false,\n  className,\n  ...props\n}: GlassSegmentedProps) {\n  const id = React.useId()\n  const [internalValue, setInternalValue] = React.useState(defaultValue)\n  const current = value ?? internalValue\n\n  return (\n    <RadioGroup.Root\n      data-slot=\"glass-segmented\"\n      orientation=\"horizontal\"\n      value={current}\n      onValueChange={(next) => {\n        setInternalValue(next)\n        onValueChange?.(next)\n      }}\n      className={cn(\n        \"glass glass-soft rounded-full p-1 text-foreground\",\n        block ? \"flex w-full\" : \"inline-flex\",\n        className\n      )}\n      {...props}\n    >\n      {options.map((option) => (\n        <RadioGroup.Item\n          key={option.value}\n          value={option.value}\n          disabled={option.disabled}\n          className={cn(\n            \"relative rounded-full font-medium whitespace-nowrap disabled:opacity-45\",\n            sizes[size],\n            block && \"min-w-0 flex-1\"\n          )}\n        >\n          {option.value === current && (\n            <motion.span\n              layoutId={id}\n              className=\"absolute inset-0 rounded-full bg-background shadow-sm\"\n              transition={{ type: \"spring\", stiffness: 520, damping: 40 }}\n            />\n          )}\n          <span className=\"relative flex items-center justify-center gap-2 [&_svg]:size-4\">\n            {option.icon}\n            <span className=\"truncate\">{option.label}</span>\n          </span>\n        </RadioGroup.Item>\n      ))}\n    </RadioGroup.Root>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/glass-segmented.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    },
+    "@utility glass-soft": {
+      "--glass-blur": "12px"
+    }
+  },
+  "categories": [
+    "glass-inputs"
+  ],
+  "type": "registry:component"
+}

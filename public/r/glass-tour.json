@@ -1,0 +1,64 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glass-tour",
+  "title": "Glass Tour",
+  "description": "Points out parts of the page one at a time.",
+  "dependencies": [
+    "lucide-react",
+    "motion",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/glass-tour/glass-tour.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { X } from \"lucide-react\"\nimport { motion } from \"motion/react\"\nimport { Popover } from \"radix-ui\"\n\nexport type GlassTourStep = {\n  target: string\n  title: string\n  description?: React.ReactNode\n  side?: \"top\" | \"right\" | \"bottom\" | \"left\"\n}\n\nexport type GlassTourProps = {\n  steps: GlassTourStep[]\n  open: boolean\n  onOpenChange: (open: boolean) => void\n  onFinish?: () => void\n  padding?: number\n}\n\ntype Box = { x: number; y: number; width: number; height: number }\n\nexport function GlassTour({ open, ...props }: GlassTourProps) {\n  return open ? <TourSession {...props} /> : null\n}\n\nfunction TourSession({ steps, onOpenChange, onFinish, padding = 8 }: Omit<GlassTourProps, \"open\">) {\n  const id = React.useId()\n  const [index, setIndex] = React.useState(0)\n  const [box, setBox] = React.useState<Box | null>(null)\n  const step = steps[index]\n  const last = index === steps.length - 1\n\n  React.useEffect(() => {\n    const element = document.querySelector(step.target)\n    element?.scrollIntoView({ block: \"center\", inline: \"nearest\" })\n    let frame = 0\n    const measure = () => {\n      const bounds =\n        element?.getBoundingClientRect() ?? new DOMRect(innerWidth / 2, innerHeight / 2)\n      const next = {\n        x: bounds.x - padding,\n        y: bounds.y - padding,\n        width: bounds.width + padding * 2,\n        height: bounds.height + padding * 2,\n      }\n      setBox((current) =>\n        current && JSON.stringify(current) === JSON.stringify(next) ? current : next\n      )\n      frame = requestAnimationFrame(measure)\n    }\n    frame = requestAnimationFrame(measure)\n    return () => cancelAnimationFrame(frame)\n  }, [step.target, padding])\n\n  if (!box) return null\n\n  return (\n    <Popover.Root open modal onOpenChange={(open) => !open && onOpenChange(false)}>\n      <Popover.Portal>\n        <motion.div\n          aria-hidden\n          initial={{ ...box, opacity: 0 }}\n          animate={{ ...box, opacity: 1 }}\n          transition={{ type: \"spring\", stiffness: 420, damping: 40 }}\n          className=\"pointer-events-none fixed top-0 left-0 z-50 rounded-2xl shadow-[0_0_0_200vmax_oklch(0.2_0.03_260/0.5)]\"\n        />\n      </Popover.Portal>\n      <Popover.Anchor\n        aria-hidden\n        className=\"pointer-events-none fixed\"\n        style={{ left: box.x, top: box.y, width: box.width, height: box.height }}\n      />\n      <Popover.Portal>\n        <Popover.Content\n          key={index}\n          side={step.side ?? \"bottom\"}\n          sideOffset={10}\n          collisionPadding={12}\n          aria-labelledby={`${id}-title`}\n          aria-describedby={step.description ? `${id}-description` : undefined}\n          onInteractOutside={(event) => event.preventDefault()}\n          onCloseAutoFocus={(event) => event.preventDefault()}\n          className=\"glass glass-strong z-60 w-76 max-w-[calc(100vw-1.5rem)] animate-in rounded-2xl p-5 text-foreground duration-200 outline-none fade-in-0 zoom-in-95 motion-reduce:animate-none\"\n        >\n          <div className=\"flex items-start justify-between gap-3\">\n            <h3 id={`${id}-title`} className=\"font-semibold\">\n              {step.title}\n            </h3>\n            <Popover.Close\n              aria-label=\"End tour\"\n              className=\"glass-hover -mt-1 -mr-1.5 grid size-8 shrink-0 place-items-center rounded-full\"\n            >\n              <X className=\"size-4\" />\n            </Popover.Close>\n          </div>\n          {step.description && (\n            <div id={`${id}-description`} className=\"mt-1 text-sm leading-6 text-foreground/85\">\n              {step.description}\n            </div>\n          )}\n          <div className=\"mt-4 flex items-center justify-between text-sm\">\n            <span className=\"tabular-nums\">\n              {index + 1} of {steps.length}\n            </span>\n            <span className=\"flex gap-1 font-medium\">\n              {index > 0 && (\n                <button\n                  type=\"button\"\n                  onClick={() => setIndex(index - 1)}\n                  className=\"glass-hover h-9 rounded-full px-4\"\n                >\n                  Back\n                </button>\n              )}\n              <button\n                type=\"button\"\n                onClick={() => {\n                  if (!last) return setIndex(index + 1)\n                  onFinish?.()\n                  onOpenChange(false)\n                }}\n                className=\"h-9 rounded-full bg-primary px-4 text-primary-foreground\"\n              >\n                {last ? \"Done\" : \"Next\"}\n              </button>\n            </span>\n          </div>\n        </Popover.Content>\n      </Popover.Portal>\n    </Popover.Root>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/glass-tour.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    },
+    "@utility glass-strong": {
+      "--glass-blur": "36px"
+    },
+    "@utility glass-hover": {
+      "transition": "background-color 160ms ease",
+      "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+        "background-color": "oklch(0.35 0.03 260 / 0.09)"
+      },
+      "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+        "background-color": "oklch(1 0 0 / 0.11)"
+      }
+    }
+  },
+  "categories": [
+    "glass-feedback"
+  ],
+  "type": "registry:component"
+}

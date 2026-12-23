@@ -1,0 +1,51 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glass-card",
+  "title": "Glass Card",
+  "description": "A frosted surface that lifts on hover and carries a highlight under the pointer.",
+  "dependencies": [
+    "cn",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/glass-card/glass-card.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { motion, useMotionTemplate, useMotionValue, type HTMLMotionProps } from \"motion/react\"\n\nexport type GlassCardProps = Omit<HTMLMotionProps<\"div\">, \"children\"> & {\n  children?: React.ReactNode\n  interactive?: boolean\n}\n\nexport function GlassCard({\n  children,\n  className,\n  interactive = true,\n  onPointerMove,\n  ...props\n}: GlassCardProps) {\n  const x = useMotionValue(0)\n  const y = useMotionValue(0)\n  const highlight = useMotionTemplate`radial-gradient(16rem circle at ${x}px ${y}px, oklch(1 0 0 / 0.32), transparent 70%)`\n\n  return (\n    <motion.div\n      data-slot=\"glass-card\"\n      className={cn(\"group/glass glass relative rounded-3xl p-6 text-foreground\", className)}\n      whileHover={interactive ? { y: -4 } : undefined}\n      transition={{ type: \"spring\", stiffness: 380, damping: 26 }}\n      onPointerMove={(event) => {\n        onPointerMove?.(event)\n        const bounds = event.currentTarget.getBoundingClientRect()\n        x.set(event.clientX - bounds.left)\n        y.set(event.clientY - bounds.top)\n      }}\n      {...props}\n    >\n      {interactive && (\n        <motion.div\n          aria-hidden\n          className=\"pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover/glass:opacity-100 dark:group-hover/glass:opacity-35\"\n          style={{ background: highlight }}\n        />\n      )}\n      <div className=\"relative\">{children}</div>\n    </motion.div>\n  )\n}\n\nexport function GlassCardHeader({ className, ...props }: React.ComponentProps<\"div\">) {\n  return <div data-slot=\"glass-card-header\" className={cn(\"space-y-1.5\", className)} {...props} />\n}\n\nexport function GlassCardTitle({ className, ...props }: React.ComponentProps<\"h3\">) {\n  return (\n    <h3\n      data-slot=\"glass-card-title\"\n      className={cn(\"text-lg leading-snug font-semibold\", className)}\n      {...props}\n    />\n  )\n}\n\nexport function GlassCardDescription({ className, ...props }: React.ComponentProps<\"p\">) {\n  return (\n    <p\n      data-slot=\"glass-card-description\"\n      className={cn(\"text-sm leading-6 text-foreground/80\", className)}\n      {...props}\n    />\n  )\n}\n\nexport function GlassCardContent({ className, ...props }: React.ComponentProps<\"div\">) {\n  return <div data-slot=\"glass-card-content\" className={cn(\"pt-5\", className)} {...props} />\n}\n\nexport function GlassCardFooter({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"glass-card-footer\"\n      className={cn(\"flex items-center gap-3 pt-5\", className)}\n      {...props}\n    />\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/glass-card.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    }
+  },
+  "categories": [
+    "glass"
+  ],
+  "type": "registry:component"
+}

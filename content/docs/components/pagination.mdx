@@ -1,0 +1,37 @@
+---
+title: Pagination
+description: "Page buttons that keep the same width as you move through them."
+previewHeight: 280
+related: ["data-table", "breadcrumb"]
+---
+
+## Usage
+
+```tsx
+import { Pagination } from "@/components/forma-ui/pagination"
+
+<Pagination page={page} pageCount={12} onPageChange={setPage} />
+```
+
+Long lists always show the first page, the last page and the pages around the current one. `getPageRange` is exported if you want to draw the buttons yourself.
+
+## API
+
+### Pagination
+
+Also accepts every prop of a `nav`.
+
+<PropsTable
+  of="Pagination"
+  rows={[
+    { name: "page", type: "number", default: "Required", description: "Current page, starting at 1." },
+    { name: "pageCount", type: "number", default: "Required", description: "Number of pages." },
+    { name: "onPageChange", type: "(page: number) => void", default: "Required", description: "Called with the new page." },
+    { name: "siblings", type: "number", default: "1", description: "Pages shown on each side of the current one." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+Every button is named, and the current page is marked with `aria-current`.

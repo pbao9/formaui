@@ -1,0 +1,34 @@
+---
+title: Badge
+description: "A small label for status or category."
+previewHeight: 260
+related: ["avatar", "alert"]
+---
+
+## Usage
+
+```tsx
+import { Badge } from "@/components/forma-ui/badge"
+
+<Badge tone="success">Paid</Badge>
+<Badge tone="danger" dot>Overdue</Badge>
+```
+
+## API
+
+### Badge
+
+Also accepts every prop of a `span`.
+
+<PropsTable
+  of="Badge"
+  rows={[
+    { name: "tone", type: "\"neutral\" | \"info\" | \"success\" | \"warning\" | \"danger\"", default: "\"neutral\"", description: "Colour of the badge." },
+    { name: "dot", type: "boolean", default: "false", description: "Shows a dot before the text." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+Colour only supports the message. Keep the status readable in the text itself.

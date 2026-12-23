@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton",
+  "title": "Skeleton",
+  "description": "A placeholder in the shape of content that is loading.",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/skeleton/skeleton.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\nexport function Skeleton({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      aria-hidden\n      data-slot=\"skeleton\"\n      className={cn(\n        \"animate-pulse rounded-md bg-foreground/12 motion-reduce:animate-none\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport type SkeletonTextProps = React.ComponentProps<\"div\"> & {\n  lines?: number\n}\n\nexport function SkeletonText({ lines = 3, className, ...props }: SkeletonTextProps) {\n  return (\n    <div aria-hidden className={cn(\"space-y-2.5\", className)} {...props}>\n      {Array.from({ length: lines }, (_, index) => (\n        <Skeleton\n          key={index}\n          className={cn(\"h-3.5\", index === lines - 1 && lines > 1 ? \"w-3/5\" : \"w-full\")}\n        />\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/skeleton.tsx"
+    }
+  ],
+  "categories": [
+    "components"
+  ],
+  "type": "registry:component"
+}

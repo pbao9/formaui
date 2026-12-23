@@ -1,0 +1,54 @@
+---
+title: Glass Popover
+description: "A floating panel that grows out of its trigger."
+previewHeight: 480
+related: ["glass-dialog", "glass-button"]
+---
+
+## Usage
+
+```tsx
+import {
+  GlassPopover,
+  GlassPopoverContent,
+  GlassPopoverTrigger,
+} from "@/components/forma-ui/glass-popover"
+
+<GlassPopover>
+  <GlassPopoverTrigger>Lights</GlassPopoverTrigger>
+  <GlassPopoverContent align="start" aria-label="Lights">
+    <BrightnessSlider />
+  </GlassPopoverContent>
+</GlassPopover>
+```
+
+## API
+
+### GlassPopover
+
+<PropsTable
+  of="GlassPopover"
+  rows={[
+    { name: "open", type: "boolean", description: "Controls the popover. Leave it out to let it manage itself." },
+    { name: "defaultOpen", type: "boolean", default: "false", description: "Initial state when uncontrolled." },
+    { name: "onOpenChange", type: "(open: boolean) => void", description: "Called when it opens or closes." },
+  ]}
+/>
+
+### GlassPopoverContent
+
+Also accepts every prop of Radix `Popover.Content`.
+
+<PropsTable
+  of="GlassPopoverContent"
+  rows={[
+    { name: "side", type: "\"top\" | \"right\" | \"bottom\" | \"left\"", default: "\"bottom\"", description: "Preferred side of the trigger." },
+    { name: "align", type: "\"start\" | \"center\" | \"end\"", default: "\"center\"", description: "Alignment along that side." },
+    { name: "sideOffset", type: "number", default: "10", description: "Gap to the trigger in pixels." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+Built on Radix Popover. Focus moves into the panel and returns to the trigger, and Escape closes it. Give the content an `aria-label` or `aria-labelledby`.

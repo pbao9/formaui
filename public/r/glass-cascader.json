@@ -1,0 +1,67 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glass-cascader",
+  "title": "Glass Cascader",
+  "description": "Narrow down nested options one column at a time.",
+  "dependencies": [
+    "cn",
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/glass-cascader/glass-cascader.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { Check, ChevronDown, ChevronRight } from \"lucide-react\"\nimport { Popover } from \"radix-ui\"\n\nexport type GlassCascaderOption = {\n  value: string\n  label: string\n  disabled?: boolean\n  children?: GlassCascaderOption[]\n}\n\nexport type GlassCascaderProps = {\n  options: GlassCascaderOption[]\n  value?: string[]\n  defaultValue?: string[]\n  onValueChange?: (value: string[], path: GlassCascaderOption[]) => void\n  placeholder?: string\n  separator?: string\n  disabled?: boolean\n  id?: string\n  className?: string\n  \"aria-label\"?: string\n  \"aria-labelledby\"?: string\n}\n\nfunction findPath(options: GlassCascaderOption[], values: string[]) {\n  const path: GlassCascaderOption[] = []\n  let level: GlassCascaderOption[] | undefined = options\n  for (const value of values) {\n    const match: GlassCascaderOption | undefined = level?.find((option) => option.value === value)\n    if (!match) break\n    path.push(match)\n    level = match.children\n  }\n  return path\n}\n\nfunction moveFocus(event: React.KeyboardEvent<HTMLElement>) {\n  const column = event.currentTarget\n  const buttonsIn = (element: Element | null) => [\n    ...(element?.querySelectorAll<HTMLButtonElement>(\"button:not(:disabled)\") ?? []),\n  ]\n  const buttons = buttonsIn(column)\n  const index = buttons.indexOf(document.activeElement as HTMLButtonElement)\n  const previous = buttonsIn(column.previousElementSibling)\n  const targets: Record<string, () => HTMLButtonElement | undefined> = {\n    ArrowDown: () => buttons[(index + 1) % buttons.length],\n    ArrowUp: () => buttons[(index - 1 + buttons.length) % buttons.length],\n    Home: () => buttons[0],\n    End: () => buttons.at(-1),\n    ArrowLeft: () => previous.find((button) => button.ariaExpanded === \"true\"),\n  }\n  const target = targets[event.key]?.()\n  if (!target) return\n  event.preventDefault()\n  target.focus()\n}\n\nexport function GlassCascader({\n  options,\n  value,\n  defaultValue = [],\n  onValueChange,\n  placeholder = \"Choose an option\",\n  separator = \" / \",\n  disabled,\n  className,\n  ...props\n}: GlassCascaderProps) {\n  const [open, setOpen] = React.useState(false)\n  const [internalValue, setInternalValue] = React.useState(defaultValue)\n  const [browsed, setBrowsed] = React.useState<string[]>([])\n  const panel = React.useRef<HTMLDivElement>(null)\n  const current = value ?? internalValue\n  const text = findPath(options, current)\n    .map((option) => option.label)\n    .join(separator)\n  const columns = [\n    options,\n    ...findPath(options, browsed).flatMap((option) => (option.children ? [option.children] : [])),\n  ]\n\n  const choose = (option: GlassCascaderOption, depth: number, focusNext: boolean) => {\n    const next = [...browsed.slice(0, depth), option.value]\n    setBrowsed(next)\n    if (option.children) {\n      requestAnimationFrame(() => {\n        const column = panel.current?.children[depth + 1]\n        column?.scrollIntoView({ block: \"nearest\", inline: \"nearest\" })\n        if (focusNext) column?.querySelector<HTMLElement>(\"button:not(:disabled)\")?.focus()\n      })\n      return\n    }\n    setInternalValue(next)\n    onValueChange?.(next, findPath(options, next))\n    setOpen(false)\n  }\n\n  return (\n    <Popover.Root\n      open={open}\n      onOpenChange={(next) => {\n        setBrowsed(current)\n        setOpen(next)\n      }}\n    >\n      <Popover.Trigger\n        data-slot=\"glass-cascader\"\n        role=\"combobox\"\n        disabled={disabled}\n        className={cn(\n          \"glass glass-soft flex h-11 w-full items-center justify-between gap-2 rounded-xl px-3.5 text-sm text-foreground disabled:opacity-50\",\n          className\n        )}\n        {...props}\n      >\n        <span className={cn(\"truncate\", !text && \"text-foreground/75\")}>{text || placeholder}</span>\n        <ChevronDown className=\"size-4 shrink-0\" aria-hidden />\n      </Popover.Trigger>\n      <Popover.Portal>\n        <Popover.Content\n          ref={panel}\n          align=\"start\"\n          sideOffset={8}\n          collisionPadding={12}\n          aria-label={placeholder}\n          className=\"glass glass-strong z-50 flex max-w-(--radix-popover-content-available-width) origin-(--radix-popover-content-transform-origin) divide-x divide-foreground/15 overflow-x-auto rounded-2xl text-foreground outline-none data-[state=open]:animate-in data-[state=open]:duration-150 data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 motion-reduce:animate-none\"\n        >\n          {columns.map((column, depth) => (\n            <ul\n              key={browsed.slice(0, depth).join(\"/\")}\n              onKeyDown={moveFocus}\n              className=\"max-h-64 w-40 shrink-0 overflow-y-auto p-1\"\n            >\n              {column.map((option) => {\n                const expanded = browsed[depth] === option.value\n                const chosen = !option.children && expanded && current[depth] === option.value\n                return (\n                  <li key={option.value}>\n                    <button\n                      type=\"button\"\n                      disabled={option.disabled}\n                      aria-expanded={option.children ? expanded : undefined}\n                      aria-current={chosen || undefined}\n                      onClick={(event) => choose(option, depth, event.detail === 0)}\n                      onKeyDown={(event) => {\n                        if (event.key === \"ArrowRight\" && option.children) {\n                          event.preventDefault()\n                          choose(option, depth, true)\n                        }\n                      }}\n                      className={cn(\n                        \"glass-hover flex min-h-9 w-full items-center justify-between gap-2 rounded-xl px-3 py-1.5 text-left text-sm disabled:opacity-45\",\n                        expanded && \"bg-foreground/10 font-medium\"\n                      )}\n                    >\n                      {option.label}\n                      {option.children && <ChevronRight className=\"size-4 shrink-0\" aria-hidden />}\n                      {chosen && <Check className=\"size-4 shrink-0\" aria-hidden />}\n                    </button>\n                  </li>\n                )\n              })}\n            </ul>\n          ))}\n        </Popover.Content>\n      </Popover.Portal>\n    </Popover.Root>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/glass-cascader.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    },
+    "@utility glass-strong": {
+      "--glass-blur": "36px"
+    },
+    "@utility glass-soft": {
+      "--glass-blur": "12px"
+    },
+    "@utility glass-hover": {
+      "transition": "background-color 160ms ease",
+      "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+        "background-color": "oklch(0.35 0.03 260 / 0.09)"
+      },
+      "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+        "background-color": "oklch(1 0 0 / 0.11)"
+      }
+    }
+  },
+  "categories": [
+    "glass-inputs"
+  ],
+  "type": "registry:component"
+}

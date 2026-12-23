@@ -1,0 +1,43 @@
+---
+title: Glass Steps
+description: "Shows how far someone is through a fixed sequence."
+previewHeight: 440
+related: ["glass-timeline", "progress"]
+---
+
+## Usage
+
+```tsx
+import { GlassSteps } from "@/components/forma-ui/glass-steps"
+
+<GlassSteps
+  current={1}
+  steps={[
+    { title: "Cart", description: "3 items" },
+    { title: "Delivery" },
+    { title: "Payment" },
+  ]}
+/>
+```
+
+Horizontal steps turn vertical when their container is narrow. Set `current` to the number of steps to mark everything as done.
+
+## API
+
+### GlassSteps
+
+<PropsTable
+  of="GlassSteps"
+  rows={[
+    { name: "steps", type: "GlassStep[]", default: "Required", description: "Each has a unique title and optional description and icon." },
+    { name: "current", type: "number", default: "Required", description: "Index of the current step." },
+    { name: "status", type: "\"process\" | \"error\"", default: "\"process\"", description: "State of the current step." },
+    { name: "orientation", type: "\"horizontal\" | \"vertical\"", default: "\"horizontal\"", description: "Direction." },
+    { name: "onStepClick", type: "(index: number) => void", description: "Makes steps clickable." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+An ordered list inside a navigation landmark. The current step has `aria-current`, and finished or failed steps say so.

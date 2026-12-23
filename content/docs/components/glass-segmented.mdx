@@ -1,0 +1,45 @@
+---
+title: Glass Segmented
+description: "Two to five choices side by side, with a thumb that slides to the current one."
+previewHeight: 340
+related: ["tabs", "radio-group"]
+---
+
+## Usage
+
+```tsx
+import { GlassSegmented } from "@/components/forma-ui/glass-segmented"
+
+<GlassSegmented
+  aria-label="View"
+  value={view}
+  onValueChange={setView}
+  options={[
+    { value: "list", label: "List", icon: <List /> },
+    { value: "board", label: "Board", icon: <KanbanSquare /> },
+  ]}
+/>
+```
+
+Use it to switch how the same content is shown. For separate panels of content, use Tabs.
+
+## API
+
+### GlassSegmented
+
+<PropsTable
+  of="GlassSegmented"
+  rows={[
+    { name: "options", type: "GlassSegmentedOption[]", default: "Required", description: "Each has a value, label and optional icon and disabled." },
+    { name: "value", type: "string", description: "Controlled value." },
+    { name: "defaultValue", type: "string", default: "First option", description: "Initial value when uncontrolled." },
+    { name: "onValueChange", type: "(value: string) => void", description: "Called when the value changes." },
+    { name: "size", type: "\"sm\" | \"default\" | \"lg\"", default: "\"default\"", description: "32, 40 or 48 pixels tall inside." },
+    { name: "block", type: "boolean", default: "false", description: "Fills the width with equal segments." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+A Radix radio group. Arrow keys move the choice. Give it an `aria-label`.

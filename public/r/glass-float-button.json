@@ -1,0 +1,52 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glass-float-button",
+  "title": "Glass Float Button",
+  "description": "One floating button, or one that opens a short stack of actions.",
+  "dependencies": [
+    "cn",
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/glass-float-button/glass-float-button.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { Plus } from \"lucide-react\"\nimport { DropdownMenu } from \"radix-ui\"\n\nexport type GlassFloatAction = {\n  label: string\n  icon: React.ReactNode\n  onSelect: () => void\n  disabled?: boolean\n}\n\nexport type GlassFloatButtonProps = Omit<\n  React.ComponentProps<typeof DropdownMenu.Trigger>,\n  \"asChild\" | \"children\"\n> & {\n  label: string\n  icon?: React.ReactNode\n  actions?: GlassFloatAction[]\n}\n\nconst buttonClass =\n  \"glass fixed right-6 bottom-6 z-40 grid size-14 place-items-center rounded-full text-foreground transition-transform hover:scale-105 active:scale-95 motion-reduce:transform-none [&_svg]:size-6\"\n\nexport function GlassFloatButton({\n  label,\n  icon = <Plus />,\n  actions,\n  className,\n  ...props\n}: GlassFloatButtonProps) {\n  if (!actions) {\n    return (\n      <button\n        type=\"button\"\n        data-slot=\"glass-float-button\"\n        aria-label={label}\n        className={cn(buttonClass, className)}\n        {...props}\n      >\n        {icon}\n      </button>\n    )\n  }\n\n  return (\n    <DropdownMenu.Root modal={false}>\n      <DropdownMenu.Trigger\n        data-slot=\"glass-float-button\"\n        aria-label={label}\n        className={cn(\n          buttonClass,\n          \"[&_svg]:transition-transform data-[state=open]:[&_svg]:rotate-45\",\n          className\n        )}\n        {...props}\n      >\n        {icon}\n      </DropdownMenu.Trigger>\n      <DropdownMenu.Portal>\n        <DropdownMenu.Content\n          side=\"top\"\n          align=\"end\"\n          sideOffset={12}\n          collisionPadding={12}\n          className=\"z-50 flex flex-col items-end gap-2 outline-none\"\n        >\n          {actions.map((action, index) => (\n            <DropdownMenu.Item\n              key={action.label}\n              disabled={action.disabled}\n              onSelect={action.onSelect}\n              style={{ animationDelay: `${(actions.length - 1 - index) * 35}ms` }}\n              className=\"glass relative flex h-11 cursor-pointer animate-in items-center gap-3 rounded-full pr-4 pl-5 text-sm font-medium text-foreground duration-200 outline-none select-none fill-mode-backwards zoom-in-75 slide-in-from-bottom-3 data-disabled:opacity-50 before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-current before:opacity-0 before:transition-opacity data-highlighted:before:opacity-10 motion-reduce:animate-none [&_svg]:size-4.5\"\n            >\n              {action.label}\n              {action.icon}\n            </DropdownMenu.Item>\n          ))}\n        </DropdownMenu.Content>\n      </DropdownMenu.Portal>\n    </DropdownMenu.Root>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/glass-float-button.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    }
+  },
+  "categories": [
+    "glass"
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,51 @@
+---
+title: Checkbox
+description: "On, off or partly on, for lists where several answers fit."
+previewHeight: 400
+related: ["switch", "radio-group", "data-table"]
+---
+
+## Usage
+
+```tsx
+import { Checkbox } from "@/components/forma-ui/checkbox"
+
+<label className="flex items-center gap-3">
+  <Checkbox checked={checked} onCheckedChange={setChecked} />
+  Release notes
+</label>
+```
+
+## Size and radius
+
+```tsx
+<Checkbox size="sm" radius="none" />
+<Checkbox size="lg" radius="full" />
+```
+
+`size` sets the box to 16, 20, 24 or 28 pixels, and the mark scales with it. `radius` is a share of the box, so corners keep their shape at every size. For any other value, use `className`, for example `size-8 rounded-[5px]`.
+
+A `full` radius looks like a radio button until it is checked, so avoid it next to radio groups.
+
+## API
+
+### Checkbox
+
+Accepts every prop of Radix `Checkbox.Root`.
+
+<PropsTable
+  of="Checkbox"
+  rows={[
+    { name: "size", type: "\"sm\" | \"default\" | \"lg\" | \"xl\"", default: "\"default\"", description: "Size of the box and its mark." },
+    { name: "radius", type: "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"", default: "\"md\"", description: "Corner rounding, relative to the size." },
+    { name: "checked", type: "boolean | \"indeterminate\"", description: "Controlled state." },
+    { name: "defaultChecked", type: "boolean", default: "false", description: "Initial state when uncontrolled." },
+    { name: "onCheckedChange", type: "(checked) => void", description: "Called when it changes." },
+    { name: "name", type: "string", description: "Submits the value with a form." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+Space toggles it. The clickable area is 40 pixels wide at every size, larger than the box itself.

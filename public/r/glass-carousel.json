@@ -1,0 +1,63 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glass-carousel",
+  "title": "Glass Carousel",
+  "description": "Slides to swipe through, with glass controls and optional autoplay.",
+  "dependencies": [
+    "cn",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/glass-carousel/glass-carousel.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { ChevronLeft, ChevronRight, Pause, Play } from \"lucide-react\"\n\nexport type GlassCarouselProps = Omit<React.ComponentProps<\"section\">, \"aria-label\"> & {\n  label: string\n  autoplay?: number\n}\n\nexport function GlassCarousel({\n  label,\n  autoplay,\n  className,\n  children,\n  ...props\n}: GlassCarouselProps) {\n  const track = React.useRef<HTMLDivElement>(null)\n  const slides = React.Children.toArray(children)\n  const count = slides.length\n  const [index, setIndex] = React.useState(0)\n  const [playing, setPlaying] = React.useState(Boolean(autoplay))\n  const [held, setHeld] = React.useState(false)\n\n  const goTo = React.useCallback(\n    (next: number) => {\n      const element = track.current\n      if (!element) return\n      const reduced = matchMedia(\"(prefers-reduced-motion: reduce)\").matches\n      element.scrollTo({\n        left: ((next + count) % count) * element.clientWidth,\n        behavior: reduced ? \"auto\" : \"smooth\",\n      })\n    },\n    [count]\n  )\n\n  React.useEffect(() => {\n    if (!autoplay || !playing || held) return\n    if (matchMedia(\"(prefers-reduced-motion: reduce)\").matches) return\n    const timer = setTimeout(() => goTo(index + 1), autoplay)\n    return () => clearTimeout(timer)\n  }, [autoplay, playing, held, index, goTo])\n\n  const controlClass = \"glass glass-soft grid size-10 place-items-center rounded-full\"\n\n  return (\n    <section\n      data-slot=\"glass-carousel\"\n      aria-roledescription=\"carousel\"\n      aria-label={label}\n      onPointerEnter={() => setHeld(true)}\n      onPointerLeave={() => setHeld(false)}\n      onFocus={() => setHeld(true)}\n      onBlur={() => setHeld(false)}\n      className={cn(\"relative w-full text-foreground\", className)}\n      {...props}\n    >\n      <div\n        ref={track}\n        tabIndex={0}\n        role=\"group\"\n        aria-label={`${label}, slides`}\n        onScroll={(event) => {\n          const { scrollLeft, clientWidth } = event.currentTarget\n          setIndex(Math.round(scrollLeft / clientWidth))\n        }}\n        className=\"flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-3xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden\"\n      >\n        {slides.map((slide, position) => (\n          <div\n            key={position}\n            role=\"group\"\n            aria-roledescription=\"slide\"\n            aria-label={`${position + 1} of ${count}`}\n            inert={position !== index}\n            className=\"w-full shrink-0 snap-center\"\n          >\n            {slide}\n          </div>\n        ))}\n      </div>\n      <button\n        type=\"button\"\n        aria-label=\"Previous slide\"\n        onClick={() => goTo(index - 1)}\n        className={cn(controlClass, \"absolute top-1/2 left-3 -translate-y-1/2\")}\n      >\n        <ChevronLeft className=\"size-5\" />\n      </button>\n      <button\n        type=\"button\"\n        aria-label=\"Next slide\"\n        onClick={() => goTo(index + 1)}\n        className={cn(controlClass, \"absolute top-1/2 right-3 -translate-y-1/2\")}\n      >\n        <ChevronRight className=\"size-5\" />\n      </button>\n      <div className=\"glass glass-soft absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center rounded-full px-1.5\">\n        {autoplay && (\n          <button\n            type=\"button\"\n            aria-label={playing ? \"Pause slides\" : \"Play slides\"}\n            onClick={() => setPlaying(!playing)}\n            className=\"glass-hover grid size-7 place-items-center rounded-full\"\n          >\n            {playing ? <Pause className=\"size-3.5\" /> : <Play className=\"size-3.5\" />}\n          </button>\n        )}\n        {slides.map((_, position) => (\n          <button\n            key={position}\n            type=\"button\"\n            aria-label={`Go to slide ${position + 1}`}\n            aria-current={position === index || undefined}\n            onClick={() => goTo(position)}\n            className=\"group grid h-8 place-items-center px-1\"\n          >\n            <span className=\"h-2 w-2 rounded-full bg-foreground/40 transition-all group-aria-[current]:w-5 group-aria-[current]:bg-foreground\" />\n          </button>\n        ))}\n      </div>\n    </section>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/glass-carousel.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    },
+    "@utility glass-soft": {
+      "--glass-blur": "12px"
+    },
+    "@utility glass-hover": {
+      "transition": "background-color 160ms ease",
+      "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+        "background-color": "oklch(0.35 0.03 260 / 0.09)"
+      },
+      "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+        "background-color": "oklch(1 0 0 / 0.11)"
+      }
+    }
+  },
+  "categories": [
+    "glass-display"
+  ],
+  "type": "registry:component"
+}

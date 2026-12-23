@@ -1,0 +1,45 @@
+---
+title: Installation
+description: Prepare a project once, then add components one at a time.
+---
+
+## Set up shadcn/ui
+
+In a new or existing project, run the shadcn setup. It creates `components.json` and the theme variables Forma UI relies on.
+
+```bash
+pnpm dlx shadcn@latest init
+```
+
+Forma UI needs Tailwind CSS v4 and React 19.
+
+## Add a component
+
+<InstallationCommand name="bento-grid" />
+
+The CLI does four things:
+
+- writes the component to `components/forma-ui`
+- installs the npm packages it imports
+- adds any shadcn/ui components it builds on, such as `button`
+- for glass components, adds the glass utilities to your global stylesheet
+
+## Install by hand
+
+Open the component’s page, copy the source at the end into your project, and install the packages listed under its install command. For a glass component, also copy the utilities from [Foundations](/docs/foundations#glass).
+
+## Use a namespace
+
+To shorten the commands, register Forma UI in `components.json`. Replace the domain with the one that serves this site.
+
+```json title="components.json"
+{
+  "registries": {
+    "@forma": "https://your-domain.com/r/{name}.json"
+  }
+}
+```
+
+```bash
+pnpm dlx shadcn@latest add @forma/glass-dock
+```

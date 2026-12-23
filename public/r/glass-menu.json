@@ -1,0 +1,61 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glass-menu",
+  "title": "Glass Menu",
+  "description": "A vertical menu with groups and submenus that unfold in place.",
+  "dependencies": [
+    "cn",
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/glass-menu/glass-menu.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { ChevronDown } from \"lucide-react\"\nimport { Collapsible } from \"radix-ui\"\n\nexport type GlassMenuItem = {\n  id: string\n  label: string\n  icon?: React.ReactNode\n  badge?: React.ReactNode\n  href?: string\n  disabled?: boolean\n  children?: GlassMenuItem[]\n}\n\nexport type GlassMenuGroup = { label?: string; items: GlassMenuItem[] }\n\nexport type GlassMenuProps = Omit<React.ComponentProps<\"nav\">, \"children\" | \"onSelect\"> & {\n  groups: GlassMenuGroup[]\n  value?: string\n  defaultValue?: string\n  onValueChange?: (id: string) => void\n}\n\nconst contains = (item: GlassMenuItem, id: string | undefined): boolean =>\n  item.id === id || Boolean(item.children?.some((child) => contains(child, id)))\n\nconst rowClass =\n  \"flex min-h-10 w-full items-center gap-3 rounded-xl py-2 pr-3 text-left text-sm disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45 [&>svg]:size-4 [&>svg]:shrink-0\"\n\nfunction MenuEntry({\n  item,\n  depth,\n  current,\n  onChoose,\n}: {\n  item: GlassMenuItem\n  depth: number\n  current: string | undefined\n  onChoose: (id: string) => void\n}) {\n  const [open, setOpen] = React.useState(() => contains(item, current))\n  const style = { paddingLeft: 12 + depth * 28 }\n\n  if (item.children) {\n    return (\n      <li>\n        <Collapsible.Root open={open} onOpenChange={setOpen}>\n          <Collapsible.Trigger\n            disabled={item.disabled}\n            style={style}\n            className={cn(\n              \"group glass-hover\",\n              rowClass,\n              contains(item, current) && \"font-semibold\"\n            )}\n          >\n            {item.icon}\n            <span className=\"min-w-0 flex-1 truncate\">{item.label}</span>\n            {item.badge}\n            <ChevronDown\n              aria-hidden\n              className=\"transition-transform group-data-[state=open]:rotate-180\"\n            />\n          </Collapsible.Trigger>\n          <Collapsible.Content className=\"overflow-hidden data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down motion-reduce:animate-none\">\n            <ul className=\"space-y-0.5 pt-0.5\">\n              {item.children.map((child) => (\n                <MenuEntry\n                  key={child.id}\n                  item={child}\n                  depth={depth + 1}\n                  current={current}\n                  onChoose={onChoose}\n                />\n              ))}\n            </ul>\n          </Collapsible.Content>\n        </Collapsible.Root>\n      </li>\n    )\n  }\n\n  const active = item.id === current\n  const shared = {\n    \"aria-current\": active ? (\"page\" as const) : undefined,\n    onClick: () => onChoose(item.id),\n    style,\n    className: cn(\n      rowClass,\n      active ? \"bg-primary font-medium text-primary-foreground\" : \"glass-hover\"\n    ),\n  }\n  const content = (\n    <>\n      {item.icon}\n      <span className=\"min-w-0 flex-1 truncate\">{item.label}</span>\n      {item.badge}\n    </>\n  )\n\n  return (\n    <li>\n      {item.href && !item.disabled ? (\n        <a href={item.href} {...shared}>\n          {content}\n        </a>\n      ) : (\n        <button type=\"button\" disabled={item.disabled} {...shared}>\n          {content}\n        </button>\n      )}\n    </li>\n  )\n}\n\nexport function GlassMenu({\n  groups,\n  value,\n  defaultValue,\n  onValueChange,\n  className,\n  ...props\n}: GlassMenuProps) {\n  const [internalValue, setInternalValue] = React.useState(defaultValue)\n  const current = value ?? internalValue\n\n  return (\n    <nav\n      data-slot=\"glass-menu\"\n      className={cn(\"glass w-64 space-y-4 rounded-3xl p-2.5 text-foreground\", className)}\n      {...props}\n    >\n      {groups.map((group, index) => (\n        <div key={group.label ?? index}>\n          {group.label && (\n            <p className=\"px-3 pt-1.5 pb-1 text-xs text-foreground/75\">{group.label}</p>\n          )}\n          <ul className=\"space-y-0.5\">\n            {group.items.map((item) => (\n              <MenuEntry\n                key={item.id}\n                item={item}\n                depth={0}\n                current={current}\n                onChoose={(id) => {\n                  setInternalValue(id)\n                  onValueChange?.(id)\n                }}\n              />\n            ))}\n          </ul>\n        </div>\n      ))}\n    </nav>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/glass-menu.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    },
+    "@utility glass-hover": {
+      "transition": "background-color 160ms ease",
+      "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+        "background-color": "oklch(0.35 0.03 260 / 0.09)"
+      },
+      "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+        "background-color": "oklch(1 0 0 / 0.11)"
+      }
+    }
+  },
+  "categories": [
+    "glass"
+  ],
+  "type": "registry:component"
+}

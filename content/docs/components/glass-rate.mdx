@@ -1,0 +1,42 @@
+---
+title: Glass Rate
+description: "A star rating with half steps, clearing and a read-only mode."
+previewHeight: 360
+related: ["slider", "radio-group"]
+---
+
+## Usage
+
+```tsx
+import { GlassRate } from "@/components/forma-ui/glass-rate"
+
+<GlassRate allowHalf label="Stay" value={rating} onValueChange={setRating} />
+<GlassRate readOnly label="Average" value={4.3} />
+```
+
+Read-only ratings fill stars by any fraction. Choosing the current value again clears it.
+
+## API
+
+### GlassRate
+
+<PropsTable
+  of="GlassRate"
+  rows={[
+    { name: "value", type: "number", description: "Controlled value." },
+    { name: "defaultValue", type: "number", default: "0", description: "Initial value when uncontrolled." },
+    { name: "onValueChange", type: "(value: number) => void", description: "Called when the value changes." },
+    { name: "count", type: "number", default: "5", description: "Number of stars." },
+    { name: "allowHalf", type: "boolean", default: "false", description: "Accepts half stars." },
+    { name: "allowClear", type: "boolean", default: "true", description: "Clears when the current value is clicked again." },
+    { name: "readOnly", type: "boolean", default: "false", description: "Shows a rating without letting people change it." },
+    { name: "size", type: "\"sm\" | \"default\" | \"lg\"", default: "\"default\"", description: "Star size." },
+    { name: "label", type: "string", default: "\"Rating\"", description: "Accessible name." },
+    { name: "name", type: "string", description: "Submits the value with a form." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+Built from native radio buttons, so arrow keys and forms work. A read-only rating is announced as one image, such as “Average, 4.3 of 5”.
