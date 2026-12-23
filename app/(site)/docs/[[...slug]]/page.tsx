@@ -21,7 +21,18 @@ export const generateStaticParams = () => source.generateParams()
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = source.getPage((await params).slug)
-  return { title: page?.data.title, description: page?.data.description }
+  if (!page) return {}
+  return {
+    title: page.data.title,
+    description: page.data.description,
+    alternates: { canonical: page.url },
+    openGraph: {
+      type: "article",
+      title: page.data.title,
+      description: page.data.description,
+      url: page.url,
+    },
+  }
 }
 
 export default async function DocsPage({ params }: Props) {

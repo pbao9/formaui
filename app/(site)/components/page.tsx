@@ -7,6 +7,12 @@ import { categories, getItemsByCategory, itemHref } from "@/lib/registry"
 export const metadata: Metadata = {
   title: "Components",
   description: "Every published Forma UI component, grouped by what it’s for.",
+  alternates: { canonical: "/components" },
+  openGraph: {
+    title: "Components",
+    description: "Every published Forma UI component, grouped by what it’s for.",
+    url: "/components",
+  },
 }
 
 export default function ComponentsPage() {

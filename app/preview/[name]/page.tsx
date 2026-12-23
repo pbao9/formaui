@@ -15,7 +15,7 @@ export const generateStaticParams = () => registryItems.map(({ name }) => ({ nam
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const item = getRegistryItem((await params).name)
-  return { title: `${item?.title} preview`, robots: { index: false } }
+  return { title: `${item?.title} preview`, robots: { index: false, follow: false } }
 }
 
 export default async function PreviewPage({ params }: Props) {

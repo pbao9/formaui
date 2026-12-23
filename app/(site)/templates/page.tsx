@@ -2,7 +2,12 @@ import type { Metadata } from "next"
 
 import { UnreleasedPage } from "@/components/layout/unreleased-page"
 
-export const metadata: Metadata = { title: "Templates" }
+export const metadata: Metadata = {
+  title: "Templates",
+  description: "Complete pages and starter projects built with Forma UI.",
+  alternates: { canonical: "/templates" },
+  robots: { index: false, follow: true },
+}
 
 export default function TemplatesPage() {
   return (

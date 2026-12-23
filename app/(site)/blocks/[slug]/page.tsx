@@ -24,9 +24,22 @@ export const generateStaticParams = () => [
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const category = getBlockCategory(slug)
-  if (category) return { title: `${category.title} blocks`, description: category.description }
+  if (category) {
+    const title = `${category.title} blocks`
+    return {
+      title,
+      description: category.description,
+      alternates: { canonical: `/blocks/${slug}` },
+      openGraph: { title, description: category.description, url: `/blocks/${slug}` },
+    }
+  }
   const block = getRegistryItem(slug)
-  return { title: block?.title, description: block?.description }
+  return {
+    title: block?.title,
+    description: block?.description,
+    alternates: { canonical: `/blocks/${slug}` },
+    openGraph: { title: block?.title, description: block?.description, url: `/blocks/${slug}` },
+  }
 }
 
 export default async function BlockPage({ params }: Props) {
