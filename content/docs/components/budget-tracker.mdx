@@ -1,0 +1,34 @@
+---
+title: Budget Tracker
+description: "Cost-center budget allocation and burn-rate monitor showing spent, committed, remaining variance, and category bars in solid or glass finishes."
+previewHeight: 460
+related: ["invoice-summary", "sales-quota-card", "approval-flow"]
+---
+
+## Usage
+
+```tsx
+import { BudgetTracker } from "@/components/forma-ui/budget-tracker"
+
+<BudgetTracker
+  costCenter="Engineering & Cloud Infrastructure"
+  period="Q4 2026"
+  allocated={180000}
+  spent={114500}
+  committed={38200}
+  variant="solid"
+/>
+```
+
+## API
+
+<PropsTable
+  of="BudgetTracker"
+  rows={[
+    { name: "costCenter", type: "string", required: true, description: "Department or cost center label." },
+    { name: "allocated", type: "number", required: true, description: "Total approved budget." },
+    { name: "spent", type: "number", required: true, description: "Actual realized spend." },
+    { name: "committed", type: "number", default: "0", description: "Encumbered or open PO commitments." },
+    { name: "variant", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Switches between normal solid card and frosted glass surface." },
+  ]}
+/>

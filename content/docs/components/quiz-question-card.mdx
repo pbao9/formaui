@@ -1,0 +1,36 @@
+---
+title: Quiz Question Card
+description: "Interactive LMS assessment card with radio options, hint toggle, instant answer verification, explanation callout, and retry flow in solid or glass finishes."
+previewHeight: 480
+related: ["curriculum-outline", "gradebook-summary", "course-progress-card"]
+---
+
+## Usage
+
+```tsx
+import { QuizQuestionCard } from "@/components/forma-ui/quiz-question-card"
+
+<QuizQuestionCard
+  questionNumber={3}
+  totalQuestions={10}
+  prompt="What is the purpose of three-way matching before releasing payment?"
+  options={[
+    { id: "a", label: "Compare three competing quotes" },
+    { id: "b", label: "Verify PO, Goods Receipt, and Vendor Invoice match" },
+  ]}
+  correctOptionId="b"
+  variant="solid"
+/>
+```
+
+## API
+
+<PropsTable
+  of="QuizQuestionCard"
+  rows={[
+    { name: "prompt", type: "string", required: true, description: "Question text shown to the learner." },
+    { name: "options", type: "QuizOption[]", required: true, description: "Selectable answer choices." },
+    { name: "correctOptionId", type: "string", required: true, description: "Option ID evaluated as correct." },
+    { name: "variant", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Switches between normal solid card and frosted glass surface." },
+  ]}
+/>

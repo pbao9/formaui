@@ -1,0 +1,51 @@
+---
+title: Border Beam
+description: "An animated rainbow glow and Canvas 2D ordered-dither beam that rides the border of any card, button, or input."
+previewHeight: 620
+related: ["grain-gradient", "animated-card", "gooey-notification"]
+---
+
+## Usage
+
+```tsx
+import { BorderBeam } from "@/components/forma-ui/border-beam"
+
+<BorderBeam size="md" look="dither" colorVariant="colorful">
+  <div className="rounded-2xl bg-card p-6">Content</div>
+</BorderBeam>
+```
+
+Switch `look` between `"glow"` (CSS `@property` + conic/radial gradients) and `"dither"` (dual-layer Canvas 2D Bayer 4×4 ordered dithering, halftone, or mosaic with pointer magnet physics and dust trails).
+
+## API
+
+### BorderBeam
+
+Also accepts every prop of a `div`.
+
+<PropsTable
+  of="BorderBeam"
+  rows={[
+    { name: "size", type: '"md" | "sm" | "line" | "pulse-inner" | "pulse-outside"', default: '"md"', description: "Motion geometry: rotating ring (md/sm), traveling bottom line, or breathing inner/outer pulse." },
+    { name: "look", type: '"glow" | "dither"', default: '"glow"', description: "Renders smooth CSS border glow or a Canvas 2D pixel-dithered beam with blurred halo." },
+    { name: "ditherStyle", type: '"dither" | "halftone" | "mosaic"', default: '"dither"', description: "Canvas raster pattern used when look is set to dither." },
+    { name: "ditherShape", type: '"square" | "round"', default: '"square"', description: "Pixel primitive shape in Canvas 2D dither and halftone modes." },
+    { name: "colorVariant", type: '"colorful" | "ocean" | "sunset" | "forest" | "candy" | "ice" | "gold" | "mono"', default: '"colorful"', description: "Color palette applied across the border beam and halo." },
+    { name: "mood", type: '"calm" | "confused" | "frustrated" | { mood, reaction? }', default: '"calm"', description: "Smoothly interpolates canvas speed, density, saturation, and dust intensity." },
+    { name: "theme", type: '"auto" | "dark" | "light"', default: '"auto"', description: "Calibrates contrast and blend mode for dark or light surfaces." },
+    { name: "active", type: "boolean", default: "true", description: "Fades the beam in or out without unmounting children." },
+    { name: "done", type: "boolean", default: "false", description: "Smoothly extinguishes the beam when an underlying task finishes." },
+    { name: "duration", type: "number", description: "Cycle length in seconds. Defaults to 1.96 (rotate), 2.3 (pulse), or 3.1 (line)." },
+    { name: "borderRadius", type: "number", description: "Explicit corner radius in pixels; auto-detected from the first child when omitted." },
+    { name: "strength", type: "number", default: "1", description: "Overall intensity multiplier from 0 to 1." },
+    { name: "brightness", type: "number", description: "Brightness multiplier for the beam filter." },
+    { name: "saturation", type: "number", description: "Saturation multiplier for the beam filter." },
+    { name: "hueRange", type: "number", default: "30", description: "Hue rotation amplitude in degrees." },
+    { name: "glowSize", type: "number", default: "1", description: "Multiplier for bloom blur radius in glow mode." },
+    { name: "staticColors", type: "boolean", default: "false", description: "Disables continuous hue rotation." },
+  ]}
+/>
+
+## Accessibility
+
+The beam is purely decorative and uses `pointer-events: none` on all overlay and canvas layers. Animations pause automatically when scrolled out of view via `IntersectionObserver`, and motion/magnet/quake effects disable when `prefers-reduced-motion: reduce` is active.

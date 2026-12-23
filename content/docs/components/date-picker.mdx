@@ -1,0 +1,40 @@
+---
+title: Date Picker
+description: "Pick one day from a calendar, with optional Vietnamese lunar dates."
+previewHeight: 680
+related: ["date-range-picker", "time-picker", "calendar"]
+---
+
+## Usage
+
+```tsx
+import { DatePicker } from "@/components/forma-ui/date-picker"
+
+<label htmlFor="wedding">Ngày cưới</label>
+<DatePicker id="wedding" lunar locale="vi" value={date} onValueChange={setDate} />
+```
+
+With `lunar`, the field also shows the lunar day and month. In a form, set `name` to submit the date as `YYYY-MM-DD`.
+
+## API
+
+<PropsTable
+  of="DatePicker"
+  rows={[
+    { name: "value", type: "Date | null", description: "Controlled value." },
+    { name: "defaultValue", type: "Date | null", default: "null", description: "Initial value when uncontrolled." },
+    { name: "onValueChange", type: "(value: Date | null) => void", description: "Called when the value changes, with null when cleared." },
+    { name: "presets", type: "{ label, value }[]", description: "Shortcuts above the calendar." },
+    { name: "lunar", type: "boolean", default: "false", description: "Shows Vietnamese lunar dates." },
+    { name: "locale", type: "string", default: "\"en\"", description: "Language of the field and calendar." },
+    { name: "placeholder", type: "string", default: "\"Choose a date\"", description: "Shown when empty." },
+    { name: "clearable", type: "boolean", default: "true", description: "Shows a clear button." },
+    { name: "name", type: "string", description: "Name of the hidden form field." },
+    { name: "min, max, isDateDisabled, weekStartsOn, defaultMonth", type: "", description: "Passed to Calendar." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+Connect a `label` through `id`. Focus moves to the current day on open and returns to the field on close.

@@ -1,0 +1,98 @@
+---
+title: Gantt
+description: "A project timeline with tasks to drag, resize and group by day, month or quarter."
+previewHeight: 680
+related: ["kanban", "list", "glass-timeline"]
+---
+
+## Usage
+
+```tsx
+<GanttProvider range="monthly" className="h-120" onAddItem={addTask}>
+  <GanttSidebar title="Tasks">
+    <GanttSidebarGroup name="Structure">
+      {tasks.map((task) => <GanttSidebarItem key={task.id} feature={task} />)}
+    </GanttSidebarGroup>
+  </GanttSidebar>
+  <GanttTimeline>
+    <GanttHeader />
+    <GanttFeatureList>
+      <GanttFeatureListGroup>
+        {tasks.map((task) => <GanttFeatureItem key={task.id} {...task} onMove={moveTask} />)}
+      </GanttFeatureListGroup>
+    </GanttFeatureList>
+    <GanttToday />
+  </GanttTimeline>
+</GanttProvider>
+```
+
+Render the same groups and tasks in the same order in the sidebar and the timeline, so the rows line up. Give the provider a height.
+
+Drag a bar to move it, or drag its ends to resize it. `onMove` is called once, on release, and the bar goes back unless you store the new dates. The timeline starts at the current date and grows by a year when it is scrolled to either end.
+
+## Dates
+
+`endAt` is the last day of the task, so a task that starts and ends on the same day is one day long. With `endAt: null` the bar runs until today.
+
+## Several tasks on one row
+
+`GanttFeatureRow` puts tasks on one row and stacks those that overlap. `getGanttLanes` returns how many rows that takes, for the matching sidebar item.
+
+```tsx
+<GanttSidebarItem feature={first} lanes={getGanttLanes(tasks).count} />
+
+<GanttFeatureRow features={tasks} onMove={moveTask} />
+```
+
+## Read-only or without a sidebar
+
+Leave out `onMove` to lock the tasks and `onAddItem` to turn off adding. Leave out `GanttSidebar` to give the timeline the full width.
+
+## Markers
+
+```tsx
+<GanttMarker id="launch" label="Launch" date={launch} onRemove={removeMarker} />
+<GanttCreateMarkerTrigger onCreateMarker={addMarker} />
+```
+
+`GanttCreateMarkerTrigger` turns the header into a target for new markers.
+
+## API
+
+### GanttProvider
+
+<PropsTable
+  of="GanttProvider"
+  rows={[
+    { name: "range", type: "\"daily\" | \"monthly\" | \"quarterly\"", default: "\"monthly\"", description: "Time scale." },
+    { name: "zoom", type: "number", default: "100", description: "Column width in percent." },
+    { name: "locale", type: "string", default: "\"en\"", description: "Language of dates and durations." },
+    { name: "onAddItem", type: "(date: Date) => void", description: "Called with the day clicked on an empty spot." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+### GanttFeatureItem
+
+<PropsTable
+  of="GanttFeatureItem"
+  rows={[
+    { name: "id, name", type: "string", default: "Required", description: "Identifies and labels the task." },
+    { name: "startAt", type: "Date", default: "Required", description: "First day." },
+    { name: "endAt", type: "Date | null", default: "Required", description: "Last day, or null while the task is ongoing." },
+    { name: "status", type: "{ id, name, color }", default: "Required", description: "The color tints the bar. Any CSS color works." },
+    { name: "onMove", type: "(id, startAt, endAt) => void", description: "Allows moving and resizing." },
+    { name: "children", type: "ReactNode", default: "name", description: "Custom bar content." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+`useGantt` returns `scrollToDate` and the current scale for your own parts inside the provider.
+
+## Accessibility
+
+Bars can be focused. The left and right arrow keys move a task by a day, and with Shift they change its end date. The new dates are announced. Clicking the empty timeline and header only works with a pointer, so offer a button for adding tasks and markers too.
+
+## Credit
+
+The part names and layout follow the [Kibo UI gantt](https://www.kibo-ui.com/components/gantt), which is MIT licensed. The implementation is our own.

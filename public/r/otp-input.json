@@ -1,0 +1,53 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "otp-input",
+  "title": "OTP Input",
+  "description": "Configurable verification code input supporting paste, arrow navigation, backspace, numeric or alphanumeric mode, error state, and solid or glass finishes.",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/otp-input/otp-input.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\nexport type OtpInputVariant = \"solid\" | \"glass\"\nexport type OtpInputMode = \"numeric\" | \"alphanumeric\"\n\nexport type OtpInputProps = Omit<React.ComponentProps<\"div\">, \"onChange\" | \"defaultValue\"> & {\n  length?: number\n  value?: string\n  defaultValue?: string\n  onChange?: (value: string) => void\n  onComplete?: (value: string) => void\n  mode?: OtpInputMode\n  separatorAfter?: number\n  mask?: boolean\n  error?: boolean | string\n  disabled?: boolean\n  autoFocus?: boolean\n  label?: string\n  name?: string\n  variant?: OtpInputVariant\n}\n\nfunction sanitizeOtp(raw: string, mode: OtpInputMode) {\n  return mode === \"numeric\" ? raw.replace(/[^0-9]/g, \"\") : raw.replace(/[^a-zA-Z0-9]/g, \"\")\n}\n\nexport function OtpInput({\n  length = 6,\n  value,\n  defaultValue = \"\",\n  onChange,\n  onComplete,\n  mode = \"numeric\",\n  separatorAfter,\n  mask = false,\n  error = false,\n  disabled = false,\n  autoFocus = false,\n  label,\n  name,\n  variant = \"solid\",\n  className,\n  ...props\n}: OtpInputProps) {\n  const isControlled = value !== undefined\n  const [internalValue, setInternalValue] = React.useState(() =>\n    sanitizeOtp(defaultValue, mode).slice(0, length)\n  )\n  const inputRefs = React.useRef<Array<HTMLInputElement | null>>([])\n  const groupId = React.useId()\n  const errorId = React.useId()\n\n  const currentValue = isControlled ? sanitizeOtp(value, mode).slice(0, length) : internalValue\n  const slots = Array.from({ length }, (_, index) => currentValue[index] ?? \"\")\n  const hasError = Boolean(error)\n  const errorMessage = typeof error === \"string\" ? error : undefined\n  const isGlass = variant === \"glass\"\n\n  const commitValue = (next: string) => {\n    const cleaned = sanitizeOtp(next, mode).slice(0, length)\n    if (!isControlled) {\n      setInternalValue(cleaned)\n    }\n    onChange?.(cleaned)\n    if (cleaned.length === length) {\n      onComplete?.(cleaned)\n    }\n  }\n\n  const focusSlot = (index: number) => {\n    const clamped = Math.max(0, Math.min(length - 1, index))\n    inputRefs.current[clamped]?.focus()\n    inputRefs.current[clamped]?.select()\n  }\n\n  const handleChange = (index: number, raw: string) => {\n    const cleaned = sanitizeOtp(raw, mode)\n    if (!cleaned) {\n      const nextSlots = [...slots]\n      nextSlots[index] = \"\"\n      commitValue(nextSlots.join(\"\"))\n      return\n    }\n\n    const nextSlots = [...slots]\n    for (let offset = 0; offset < cleaned.length && index + offset < length; offset++) {\n      nextSlots[index + offset] = cleaned[offset]\n    }\n    const nextValue = nextSlots.join(\"\")\n    commitValue(nextValue)\n\n    const nextFocus = Math.min(length - 1, index + cleaned.length)\n    focusSlot(nextFocus)\n  }\n\n  const handleKeyDown = (index: number, event: React.KeyboardEvent<HTMLInputElement>) => {\n    if (event.key === \"Backspace\") {\n      event.preventDefault()\n      const nextSlots = [...slots]\n      if (nextSlots[index]) {\n        nextSlots[index] = \"\"\n        commitValue(nextSlots.join(\"\"))\n      } else if (index > 0) {\n        nextSlots[index - 1] = \"\"\n        commitValue(nextSlots.join(\"\"))\n        focusSlot(index - 1)\n      }\n    } else if (event.key === \"Delete\") {\n      event.preventDefault()\n      const nextSlots = [...slots]\n      nextSlots[index] = \"\"\n      commitValue(nextSlots.join(\"\"))\n    } else if (event.key === \"ArrowLeft\") {\n      event.preventDefault()\n      if (index > 0) focusSlot(index - 1)\n    } else if (event.key === \"ArrowRight\") {\n      event.preventDefault()\n      if (index < length - 1) focusSlot(index + 1)\n    } else if (event.key === \"Home\") {\n      event.preventDefault()\n      focusSlot(0)\n    } else if (event.key === \"End\") {\n      event.preventDefault()\n      focusSlot(length - 1)\n    }\n  }\n\n  const handlePaste = (index: number, event: React.ClipboardEvent<HTMLInputElement>) => {\n    event.preventDefault()\n    const pasted = sanitizeOtp(event.clipboardData.getData(\"text\"), mode)\n    if (!pasted) return\n\n    const startIndex = pasted.length >= length ? 0 : index\n    const nextSlots = [...slots]\n    for (let offset = 0; offset < pasted.length && startIndex + offset < length; offset++) {\n      nextSlots[startIndex + offset] = pasted[offset]\n    }\n    const nextValue = nextSlots.join(\"\")\n    commitValue(nextValue)\n\n    const nextFocus = Math.min(length - 1, startIndex + pasted.length)\n    focusSlot(nextFocus)\n  }\n\n  return (\n    <div\n      data-slot=\"otp-input\"\n      data-variant={variant}\n      className={cn(\"inline-flex flex-col gap-2\", className)}\n      {...props}\n    >\n      {label && (\n        <label htmlFor={`${groupId}-0`} className=\"text-sm font-medium text-foreground\">\n          {label}\n        </label>\n      )}\n      {name && <input type=\"hidden\" name={name} value={currentValue} />}\n      <div\n        role=\"group\"\n        aria-label={label ?? \"One-time verification code\"}\n        aria-describedby={errorMessage ? errorId : undefined}\n        className=\"flex items-center gap-2\"\n      >\n        {slots.map((char, index) => (\n          <React.Fragment key={index}>\n            <input\n              ref={(node) => {\n                inputRefs.current[index] = node\n              }}\n              id={`${groupId}-${index}`}\n              type={mask ? \"password\" : \"text\"}\n              inputMode={mode === \"numeric\" ? \"numeric\" : \"text\"}\n              autoComplete={index === 0 ? \"one-time-code\" : \"off\"}\n              autoFocus={autoFocus && index === 0}\n              disabled={disabled}\n              value={char}\n              maxLength={length}\n              aria-label={`Character ${index + 1} of ${length}`}\n              aria-invalid={hasError || undefined}\n              onChange={(event) => handleChange(index, event.target.value)}\n              onKeyDown={(event) => handleKeyDown(index, event)}\n              onPaste={(event) => handlePaste(index, event)}\n              onFocus={(event) => event.currentTarget.select()}\n              className={cn(\n                \"h-12 w-10 rounded-xl text-center font-mono text-lg font-semibold text-foreground outline-none transition-colors focus:border-ring disabled:cursor-not-allowed disabled:opacity-50 sm:w-11\",\n                isGlass\n                  ? \"glass glass-soft\"\n                  : \"border border-input bg-card shadow-xs hover:border-foreground/35\",\n                hasError && \"border-destructive text-destructive\"\n              )}\n            />\n            {separatorAfter !== undefined && index === separatorAfter - 1 && index < length - 1 && (\n              <span aria-hidden className=\"px-0.5 text-muted-foreground select-none\">\n                -\n              </span>\n            )}\n          </React.Fragment>\n        ))}\n      </div>\n      {errorMessage && (\n        <p id={errorId} role=\"alert\" className=\"text-xs font-medium text-destructive\">\n          {errorMessage}\n        </p>\n      )}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/otp-input.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    },
+    "@utility glass-soft": {
+      "--glass-blur": "12px"
+    }
+  },
+  "categories": [
+    "forms"
+  ],
+  "type": "registry:component"
+}

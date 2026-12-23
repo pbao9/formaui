@@ -1,0 +1,63 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "subscription-plan-card",
+  "title": "Subscription Plan Card",
+  "description": "Active SaaS subscription summary displaying plan tier, billing cycle toggle, renewal date, seat utilization bar, included features, and upgrade or manage actions in solid or glass finishes.",
+  "dependencies": [
+    "cn",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/subscription-plan-card/subscription-plan-card.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { Calendar, Check, Crown, Settings, Sparkles, Users } from \"lucide-react\"\n\nexport type SubscriptionSurfaceVariant = \"solid\" | \"glass\"\nexport type SubscriptionBillingCycle = \"monthly\" | \"annual\"\nexport type SubscriptionStatus = \"active\" | \"trialing\" | \"past_due\" | \"canceled\"\n\nexport type SubscriptionPlanCardProps = Omit<React.ComponentProps<\"div\">, \"children\"> & {\n  planName: string\n  tierLabel?: string\n  status?: SubscriptionStatus\n  monthlyPrice: number\n  annualPrice?: number\n  billingCycle?: SubscriptionBillingCycle\n  defaultBillingCycle?: SubscriptionBillingCycle\n  onBillingCycleChange?: (cycle: SubscriptionBillingCycle) => void\n  renewalDate: string\n  seatsUsed: number\n  seatsTotal: number\n  features?: string[]\n  currency?: string\n  locale?: string\n  variant?: SubscriptionSurfaceVariant\n  onUpgrade?: () => void\n  onManage?: () => void\n}\n\nconst statusConfig: Record<SubscriptionStatus, { label: string; cls: string }> = {\n  active: { label: \"Active\", cls: \"bg-emerald-500/12 text-emerald-700 dark:text-emerald-300\" },\n  trialing: { label: \"Trial\", cls: \"bg-sky-500/12 text-sky-700 dark:text-sky-300\" },\n  past_due: { label: \"Past due\", cls: \"bg-amber-500/15 text-amber-700 dark:text-amber-300\" },\n  canceled: { label: \"Canceled\", cls: \"bg-red-500/12 text-red-700 dark:text-red-300\" },\n}\n\nexport function SubscriptionPlanCard({\n  planName,\n  tierLabel,\n  status = \"active\",\n  monthlyPrice,\n  annualPrice,\n  billingCycle,\n  defaultBillingCycle = \"monthly\",\n  onBillingCycleChange,\n  renewalDate,\n  seatsUsed,\n  seatsTotal,\n  features = [],\n  currency = \"USD\",\n  locale = \"en-US\",\n  variant = \"solid\",\n  onUpgrade,\n  onManage,\n  className,\n  ...props\n}: SubscriptionPlanCardProps) {\n  const isGlass = variant === \"glass\"\n  const [internalCycle, setInternalCycle] = React.useState<SubscriptionBillingCycle>(defaultBillingCycle)\n  const activeCycle = billingCycle ?? internalCycle\n\n  const handleCycleChange = (next: SubscriptionBillingCycle) => {\n    if (billingCycle === undefined) {\n      setInternalCycle(next)\n    }\n    onBillingCycleChange?.(next)\n  }\n\n  const fmt = React.useMemo(\n    () => new Intl.NumberFormat(locale, { style: \"currency\", currency, maximumFractionDigits: 0 }),\n    [locale, currency]\n  )\n\n  const hasAnnualOption = typeof annualPrice === \"number\"\n  const displayedPrice = activeCycle === \"annual\" && hasAnnualOption ? annualPrice : monthlyPrice\n  const savingsPct =\n    hasAnnualOption && monthlyPrice > 0\n      ? Math.max(0, Math.round(((monthlyPrice * 12 - annualPrice * 12) / (monthlyPrice * 12)) * 100))\n      : 0\n\n  const seatPct = Math.min(100, Math.round((seatsUsed / Math.max(1, seatsTotal)) * 100))\n  const seatsAtLimit = seatsUsed >= seatsTotal\n  const seatsNearLimit = !seatsAtLimit && seatPct >= 85\n  const badge = statusConfig[status]\n\n  return (\n    <div\n      data-slot=\"subscription-plan-card\"\n      data-variant={variant}\n      className={cn(\n        \"w-full rounded-2xl p-5 text-foreground\",\n        isGlass ? \"glass\" : \"border bg-card shadow-xs\",\n        className\n      )}\n      {...props}\n    >\n      <div className=\"flex flex-wrap items-start justify-between gap-3\">\n        <div>\n          <div className=\"flex items-center gap-2\">\n            <Crown className=\"size-4 text-primary\" aria-hidden />\n            <h3 className=\"text-sm font-semibold\">{planName}</h3>\n            {tierLabel && (\n              <span\n                className={cn(\n                  \"rounded-full px-2 py-0.5 text-[11px] font-medium\",\n                  isGlass ? \"glass glass-soft\" : \"bg-muted text-muted-foreground\"\n                )}\n              >\n                {tierLabel}\n              </span>\n            )}\n          </div>\n          <div className=\"mt-1 flex items-center gap-1.5 text-xs text-muted-foreground\">\n            <Calendar className=\"size-3.5\" aria-hidden />\n            <span>Renews {renewalDate}</span>\n          </div>\n        </div>\n        <span className={cn(\"inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-medium\", badge.cls)}>\n          {badge.label}\n        </span>\n      </div>\n\n      <div\n        className={cn(\n          \"mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl p-3.5\",\n          isGlass ? \"glass glass-soft\" : \"bg-muted/50\"\n        )}\n      >\n        <div>\n          <div className=\"flex items-baseline gap-1\">\n            <span className=\"text-2xl font-semibold tracking-tight tabular-nums\">\n              {fmt.format(displayedPrice)}\n            </span>\n            <span className=\"text-xs text-muted-foreground\">/ mo</span>\n          </div>\n          <p className=\"mt-0.5 text-[11px] text-muted-foreground\">\n            {activeCycle === \"annual\" && hasAnnualOption\n              ? `Billed annually (${fmt.format(annualPrice * 12)}/yr)`\n              : \"Billed monthly\"}\n          </p>\n        </div>\n\n        {hasAnnualOption && (\n          <div\n            role=\"radiogroup\"\n            aria-label=\"Billing cycle\"\n            className={cn(\n              \"inline-flex items-center rounded-full p-0.5 text-xs\",\n              isGlass ? \"glass glass-soft\" : \"border bg-background\"\n            )}\n          >\n            {([\"monthly\", \"annual\"] as const).map((cycle) => (\n              <button\n                key={cycle}\n                type=\"button\"\n                role=\"radio\"\n                aria-checked={activeCycle === cycle}\n                onClick={() => handleCycleChange(cycle)}\n                className={cn(\n                  \"inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\",\n                  activeCycle === cycle\n                    ? \"bg-foreground text-background\"\n                    : \"text-muted-foreground hover:text-foreground\"\n                )}\n              >\n                <span>{cycle === \"monthly\" ? \"Monthly\" : \"Annual\"}</span>\n                {cycle === \"annual\" && savingsPct > 0 && (\n                  <span\n                    className={cn(\n                      \"rounded-full px-1.5 py-0.2 text-[10px] font-semibold\",\n                      activeCycle === \"annual\"\n                        ? \"bg-emerald-500/25 text-emerald-200 dark:text-emerald-900\"\n                        : \"bg-emerald-500/15 text-emerald-700 dark:text-emerald-300\"\n                    )}\n                  >\n                    -{savingsPct}%\n                  </span>\n                )}\n              </button>\n            ))}\n          </div>\n        )}\n      </div>\n\n      <div className=\"mt-4\">\n        <div className=\"mb-1.5 flex items-center justify-between text-xs\">\n          <span className=\"inline-flex items-center gap-1.5 text-muted-foreground\">\n            <Users className=\"size-3.5\" aria-hidden />\n            <span>Seat utilization</span>\n          </span>\n          <span\n            className={cn(\n              \"font-medium tabular-nums\",\n              seatsAtLimit\n                ? \"text-red-600 dark:text-red-300\"\n                : seatsNearLimit\n                  ? \"text-amber-600 dark:text-amber-300\"\n                  : \"text-foreground\"\n            )}\n          >\n            {seatsUsed} / {seatsTotal} seats ({seatPct}%)\n          </span>\n        </div>\n        <div className=\"h-2 w-full overflow-hidden rounded-full bg-muted\">\n          <div\n            className={cn(\n              \"h-full rounded-full transition-all\",\n              seatsAtLimit ? \"bg-red-500\" : seatsNearLimit ? \"bg-amber-500\" : \"bg-primary\"\n            )}\n            style={{ width: `${seatPct}%` }}\n          />\n        </div>\n      </div>\n\n      {features.length > 0 && (\n        <ul className=\"mt-4 grid grid-cols-1 gap-1.5 border-t border-border/60 pt-4 text-xs sm:grid-cols-2\">\n          {features.map((feature) => (\n            <li key={feature} className=\"flex items-center gap-2 text-muted-foreground\">\n              <Check className=\"size-3.5 shrink-0 text-emerald-600 dark:text-emerald-400\" aria-hidden />\n              <span className=\"text-foreground\">{feature}</span>\n            </li>\n          ))}\n        </ul>\n      )}\n\n      {(onManage || onUpgrade) && (\n        <div className=\"mt-4 flex flex-wrap items-center justify-end gap-2 border-t border-border/60 pt-4\">\n          {onManage && (\n            <button\n              type=\"button\"\n              onClick={onManage}\n              className={cn(\n                \"inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\",\n                isGlass ? \"glass glass-soft glass-hover\" : \"border bg-background hover:bg-muted\"\n              )}\n            >\n              <Settings className=\"size-3.5\" aria-hidden />\n              Manage billing\n            </button>\n          )}\n          {onUpgrade && (\n            <button\n              type=\"button\"\n              onClick={onUpgrade}\n              className=\"inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-primary px-3.5 py-1.5 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\"\n            >\n              <Sparkles className=\"size-3.5\" aria-hidden />\n              Upgrade plan\n            </button>\n          )}\n        </div>\n      )}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/subscription-plan-card.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    },
+    "@utility glass-soft": {
+      "--glass-blur": "12px"
+    },
+    "@utility glass-hover": {
+      "transition": "background-color 160ms ease",
+      "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+        "background-color": "oklch(0.35 0.03 260 / 0.09)"
+      },
+      "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+        "background-color": "oklch(1 0 0 / 0.11)"
+      }
+    }
+  },
+  "categories": [
+    "billing"
+  ],
+  "type": "registry:component"
+}

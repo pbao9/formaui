@@ -1,0 +1,54 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "gradebook-summary",
+  "title": "Gradebook Summary",
+  "description": "LMS student gradebook card computing weighted category totals, letter grade badge, pass/fail status, and progress meters in solid or glass finishes.",
+  "dependencies": [
+    "cn",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/gradebook-summary/gradebook-summary.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { BookCheck, CheckCircle2, XCircle } from \"lucide-react\"\n\nexport type GradebookSurfaceVariant = \"solid\" | \"glass\"\n\nexport type GradeCategory = {\n  id: string\n  name: string\n  weight: number\n  score: number\n  maxScore: number\n}\n\nexport type GradebookSummaryProps = Omit<React.ComponentProps<\"div\">, \"children\"> & {\n  studentName: string\n  courseName: string\n  term: string\n  passingThreshold?: number\n  categories: GradeCategory[]\n  variant?: GradebookSurfaceVariant\n}\n\nfunction letterGrade(pct: number) {\n  if (pct >= 93) return \"A\"\n  if (pct >= 90) return \"A-\"\n  if (pct >= 87) return \"B+\"\n  if (pct >= 83) return \"B\"\n  if (pct >= 80) return \"B-\"\n  if (pct >= 75) return \"C+\"\n  if (pct >= 70) return \"C\"\n  return \"F\"\n}\n\nexport function GradebookSummary({\n  studentName,\n  courseName,\n  term,\n  passingThreshold = 70,\n  categories,\n  variant = \"solid\",\n  className,\n  ...props\n}: GradebookSummaryProps) {\n  const isGlass = variant === \"glass\"\n  const totalWeight = categories.reduce((sum, c) => sum + c.weight, 0)\n  const weightedPct =\n    totalWeight > 0\n      ? categories.reduce((sum, c) => sum + (c.score / Math.max(1, c.maxScore)) * c.weight, 0) /\n        (totalWeight / 100)\n      : 0\n\n  const rounded = Math.round(weightedPct * 10) / 10\n  const passed = rounded >= passingThreshold\n\n  return (\n    <div\n      data-slot=\"gradebook-summary\"\n      data-variant={variant}\n      className={cn(\n        \"w-full rounded-2xl p-5 text-foreground\",\n        isGlass ? \"glass\" : \"border bg-card shadow-xs\",\n        className\n      )}\n      {...props}\n    >\n      <div className=\"flex flex-wrap items-start justify-between gap-3 border-b border-border/60 pb-4\">\n        <div>\n          <div className=\"flex items-center gap-2\">\n            <BookCheck className=\"size-4 text-primary\" aria-hidden />\n            <h3 className=\"text-sm font-semibold\">{courseName}</h3>\n          </div>\n          <p className=\"mt-0.5 text-xs text-muted-foreground\">\n            {studentName} · {term}\n          </p>\n        </div>\n\n        <div className=\"flex items-center gap-2\">\n          <span\n            className={cn(\n              \"inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium\",\n              passed\n                ? \"bg-emerald-500/12 text-emerald-700 dark:text-emerald-300\"\n                : \"bg-red-500/15 text-red-700 dark:text-red-300\"\n            )}\n          >\n            {passed ? <CheckCircle2 className=\"size-3\" aria-hidden /> : <XCircle className=\"size-3\" aria-hidden />}\n            {passed ? \"Passing\" : \"Below threshold\"}\n          </span>\n          <span\n            className={cn(\n              \"rounded-xl px-2.5 py-1 text-sm font-bold tabular-nums\",\n              isGlass ? \"glass glass-soft\" : \"bg-primary/12 text-primary\"\n            )}\n          >\n            {letterGrade(rounded)} · {rounded}%\n          </span>\n        </div>\n      </div>\n\n      <div className=\"mt-4 space-y-3\">\n        {categories.map((cat) => {\n          const pct = Math.min(100, Math.round((cat.score / Math.max(1, cat.maxScore)) * 100))\n          return (\n            <div key={cat.id} className=\"space-y-1\">\n              <div className=\"flex items-center justify-between text-xs\">\n                <span className=\"font-medium\">\n                  {cat.name}{\" \"}\n                  <span className=\"font-normal text-muted-foreground\">({cat.weight}%)</span>\n                </span>\n                <span className=\"tabular-nums text-muted-foreground\">\n                  <strong className=\"text-foreground\">{cat.score}</strong> / {cat.maxScore} ({pct}%)\n                </span>\n              </div>\n              <div className=\"h-1.5 w-full overflow-hidden rounded-full bg-muted\">\n                <div className=\"h-full rounded-full bg-primary\" style={{ width: `${pct}%` }} />\n              </div>\n            </div>\n          )\n        })}\n      </div>\n\n      <p className=\"mt-4 text-[11px] text-muted-foreground\">\n        Minimum passing grade: <strong className=\"text-foreground\">{passingThreshold}%</strong>\n      </p>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/gradebook-summary.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    },
+    "@utility glass-soft": {
+      "--glass-blur": "12px"
+    }
+  },
+  "categories": [
+    "lms"
+  ],
+  "type": "registry:component"
+}

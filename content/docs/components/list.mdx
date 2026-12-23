@@ -1,0 +1,60 @@
+---
+title: List
+description: "Grouped rows to reorder or drag into another group."
+previewHeight: 620
+related: ["kanban", "table", "gantt"]
+---
+
+## Usage
+
+```tsx
+<ListProvider groups={groups} data={chores} onDataChange={setChores}>
+  {(group) => (
+    <ListGroup key={group.id} id={group.id} aria-label={group.name}>
+      <ListHeader name={group.name} color={group.color} />
+      <ListItems id={group.id}>
+        {(chore) => <ListItem key={chore.id} id={chore.id} name={chore.name} />}
+      </ListItems>
+    </ListGroup>
+  )}
+</ListProvider>
+```
+
+`data` is one flat array of items with an `id`, a `name` and a `group`. The list shares its drag behaviour with [Kanban](/docs/components/kanban), so `onDataChange` and `onMove` work the same way.
+
+## API
+
+### ListProvider
+
+<PropsTable
+  of="ListProvider"
+  rows={[
+    { name: "groups", type: "{ id, name }[]", default: "Required", description: "Groups in order." },
+    { name: "data", type: "{ id, name, group }[]", default: "Required", description: "All rows." },
+    { name: "onDataChange", type: "(data) => void", default: "Required", description: "Called with a new array when rows change place." },
+    { name: "onMove", type: "(item, data) => void", description: "Called once after a completed move." },
+    { name: "children", type: "(group) => ReactNode", default: "Required", description: "Renders a group." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+### ListHeader
+
+<PropsTable
+  of="ListHeader"
+  rows={[
+    { name: "name", type: "string", description: "Group heading." },
+    { name: "color", type: "string", description: "Color of the dot." },
+    { name: "count", type: "number", description: "Number after the heading." },
+    { name: "children", type: "ReactNode", description: "Replaces the default heading." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+Focus a row and press Space to pick it up, arrow keys to move it, Space to drop it and Escape to put it back.
+
+## Credit
+
+The part names and layout follow the [Kibo UI list](https://www.kibo-ui.com/components/list), which is MIT licensed. The implementation is our own.

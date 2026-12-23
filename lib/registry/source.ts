@@ -20,9 +20,9 @@ export function readItemSource(item: RegistryItem) {
 }
 
 export async function readDemoSource(item: RegistryItem) {
-  const folder = item.type === "registry:hook" ? "hooks" : "components"
   const alias = item.type === "registry:hook" ? "@/hooks" : "@/components/forma-ui"
-  const code = await readRegistryFile(`${folder}/${item.name}/demo.tsx`)
+  const demo = path.join(path.dirname(item.files[0].path), "demo.tsx")
+  const code = await readRegistryFile(demo.replace("registry/default/", ""))
   return item.files.reduce((result, file) => {
     const name = path.parse(file.path).name
     return result.replace(`"./${name}"`, `"${alias}/${name}"`)

@@ -1,0 +1,52 @@
+---
+title: "Login Form"
+description: "Sign in by email or provider, with field errors, server errors and loading states."
+previewHeight: 760
+related: ["input", "checkbox", "button"]
+---
+
+## Usage
+
+```tsx
+"use client"
+
+import { LoginForm } from "@/components/forma-ui/login-form"
+
+<LoginForm
+  title="Back to the harbour"
+  forgotPasswordHref="/forgot-password"
+  onSubmit={async ({ email, password, remember }) => {
+    const result = await signIn({ email, password, remember })
+    if (!result.ok) return { error: "That email and password don’t match." }
+    router.push("/")
+  }}
+/>
+```
+
+`onSubmit` runs only when both fields are filled in and the address is valid. Return `{ error }` to show a message above the form. If it throws, the form shows a general connection message. Checks in the browser are a convenience, so validate again on the server.
+
+## API
+
+### LoginForm
+
+Also accepts every prop of a `div`.
+
+<PropsTable
+  of="LoginForm"
+  rows={[
+    { name: "onSubmit", type: "(values) => Promise<{ error } | void>", default: "Required", description: "Receives `email`, `password` and `remember`." },
+    { name: "title", type: "ReactNode", default: "\"Sign in\"", description: "Page heading." },
+    { name: "description", type: "ReactNode", description: "Text under the heading." },
+    { name: "brand", type: "ReactNode", description: "Logo above the heading." },
+    { name: "aside", type: "ReactNode", description: "Second half of the card when there is room." },
+    { name: "providers", type: "{ id, label, icon? }[]", default: "[]", description: "Other ways to sign in." },
+    { name: "onProvider", type: "(id: string) => void | Promise<void>", description: "Called when a provider is chosen." },
+    { name: "forgotPasswordHref", type: "string", description: "Shows the reset link." },
+    { name: "footer", type: "ReactNode", description: "Text at the bottom, such as a link to register." },
+    { name: "linkComponent", type: "ElementType", default: "\"a\"", description: "Router link for the reset link." },
+  ]}
+/>
+
+## Accessibility
+
+Errors are tied to their field, and focus moves to the first field that needs attention. Fields carry the `autocomplete` values password managers look for.

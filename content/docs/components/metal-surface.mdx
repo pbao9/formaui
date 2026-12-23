@@ -1,0 +1,48 @@
+---
+title: Metal Surface
+description: "Pointer-reactive chromatic, silver, gold, and obsidian metallic surface and matching metallic gradient text."
+previewHeight: 500
+related: ["border-beam", "animated-card", "grain-gradient"]
+---
+
+## Usage
+
+```tsx
+import { MetalSurface, MetalText } from "@/components/forma-ui/metal-surface"
+
+<MetalSurface preset="chromatic" variant="circle" className="size-16">
+  <button aria-label="Send">↑</button>
+</MetalSurface>
+
+<MetalText preset="chromatic" className="text-3xl">
+  Pro
+</MetalText>
+```
+
+## API
+
+### MetalSurface
+
+<PropsTable
+  of="MetalSurface"
+  rows={[
+    { name: "preset", type: '"chromatic" | "silver" | "gold" | "obsidian"', default: '"chromatic"', description: "Metallic alloy and chromatic sheen palette." },
+    { name: "variant", type: '"circle" | "pill" | "card"', default: '"circle"', description: "Corner geometry of the metallic rim and inner surface." },
+    { name: "strength", type: "number", default: "1", description: "Intensity multiplier for specular and chromatic highlights." },
+    { name: "disableGlow", type: "boolean", default: "false", description: "Disables chromatic dispersion layers." },
+    { name: "paused", type: "boolean", default: "false", description: "Freezes canvas redraws." },
+  ]}
+/>
+
+### MetalText
+
+<PropsTable
+  of="MetalText"
+  rows={[
+    { name: "preset", type: '"chromatic" | "silver" | "gold" | "obsidian"', default: '"chromatic"', description: "Metallic gradient preset that tilts toward the pointer." },
+  ]}
+/>
+
+## Accessibility
+
+The metallic canvas layer is decorative (`aria-hidden="true"`, `pointer-events: none`), pauses when off-screen, and stops ambient shimmer under `prefers-reduced-motion: reduce`.

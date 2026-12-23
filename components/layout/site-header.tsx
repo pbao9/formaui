@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { BookOpen, Component, Search } from "lucide-react"
+import { BookOpen, Component, LayoutTemplate, Search } from "lucide-react"
 import { motion, useReducedMotion } from "motion/react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
@@ -41,7 +41,13 @@ export function SiteHeader({ entries }: { entries: SearchEntry[] }) {
             label: entry.title,
             description: entry.description,
             keywords: [section],
-            icon: entry.href.startsWith("/docs/components") ? <Component /> : <BookOpen />,
+            icon: entry.href.startsWith("/docs/components") ? (
+              <Component />
+            ) : entry.href.startsWith("/blocks") ? (
+              <LayoutTemplate />
+            ) : (
+              <BookOpen />
+            ),
           })),
       })),
     [entries]
@@ -93,7 +99,7 @@ export function SiteHeader({ entries }: { entries: SearchEntry[] }) {
         onOpenChange={setSearchOpen}
         groups={groups}
         label="Search Forma UI"
-        placeholder="Search components and guides"
+        placeholder="Search components, blocks and guides"
         onSelect={(item) => router.push(item.id)}
       />
     </header>

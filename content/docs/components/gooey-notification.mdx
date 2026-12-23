@@ -1,7 +1,7 @@
 ---
 title: Gooey Notification
 description: "A drop of color that splits off a card, then pulls it back in when time is up."
-previewHeight: 440
+previewHeight: 560
 inlinePreview: true
 related: ["glass-notification", "alert"]
 ---
@@ -34,6 +34,45 @@ function SaveButton() {
 
 Put one `GooeyNotificationProvider` near the root of your app. Notifications render in `document.body`, so no parent can clip or cover them. The newest notification shows its description and action, and older ones shrink to their title.
 
+## Variants
+
+Set `variant` on the provider, and override it for a single notification.
+
+| Value | Look | Good for |
+| --- | --- | --- |
+| `split` | A drop of color beside a neutral card | Most messages |
+| `solid` | Drop and card share the color of the tone | Messages that must not be missed |
+| `bubble` | Two beads lead from the drop to the card, like a thought bubble | Messages from people |
+| `drop` | Only the drop, until it is hovered, focused or tapped | Quiet updates |
+
+## People
+
+`image` puts a picture inside the drop. `cancel` adds a second button next to `action`.
+
+```tsx
+notify({
+  tone: "message",
+  variant: "bubble",
+  image: "/avatars/linh.jpg",
+  title: "Linh Trần",
+  description: "Are we still on for lunch?",
+  action: { label: "Reply", onClick: openChat },
+  cancel: { label: "Later" },
+})
+```
+
+## Progress
+
+`progress` fills the drop from 0 to 1. The notification stays until you update it without `progress`, or dismiss it.
+
+```tsx
+const { notify, update } = useGooeyNotifications()
+
+const id = notify({ title: "Exporting video", progress: 0 })
+onProgress((value) => update(id, { title: "Exporting video", progress: value }))
+onDone(() => update(id, { tone: "success", title: "Video exported" }))
+```
+
 ## Promise
 
 `promise` shows a drop with two smaller ones circling it, then turns that same drop into the result. It returns the promise you passed in.
@@ -61,6 +100,7 @@ For anything else that changes over time, keep the id from `notify` and call `up
   of="GooeyNotificationProvider"
   rows={[
     { name: "position", type: "\"top-left\" | \"top-center\" | \"top-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\"", default: "\"top-center\"", description: "Where notifications appear." },
+    { name: "variant", type: "\"split\" | \"solid\" | \"bubble\" | \"drop\"", default: "\"split\"", description: "How the drop and the card relate." },
     { name: "duration", type: "number", default: "6000", description: "Milliseconds on screen. Pass Infinity to keep them." },
     { name: "limit", type: "number", default: "3", description: "How many notifications are visible in each position. The oldest leaves first." },
     { name: "className", type: "string", description: "Classes for the stack in every position." },
@@ -76,11 +116,15 @@ Returns an id for `update` and `dismiss`.
   rows={[
     { name: "title", type: "string", default: "Required", description: "First line of the card, always visible." },
     { name: "description", type: "ReactNode", description: "Detail shown while the notification is the newest, hovered or focused." },
-    { name: "tone", type: "\"success\" | \"error\" | \"warning\" | \"info\" | \"action\" | \"loading\"", default: "\"info\"", description: "Icon, color and shape of the drop. Loading stays until it is updated or dismissed." },
+    { name: "tone", type: "\"success\" | \"error\" | \"warning\" | \"info\" | \"action\" | \"message\" | \"reminder\" | \"reward\" | \"loading\"", default: "\"info\"", description: "Icon, color and shape of the drop. Loading stays until it is updated or dismissed." },
+    { name: "variant", type: "GooeyNotificationVariant", default: "Provider variant", description: "How the drop and the card relate." },
+    { name: "image", type: "string", description: "Address of a picture shown inside the drop." },
+    { name: "progress", type: "number", description: "Fills the drop, from 0 to 1. Keeps the notification on screen." },
     { name: "icon", type: "ReactNode", description: "Replaces the icon of the tone." },
     { name: "duration", type: "number", default: "Provider duration", description: "Milliseconds on screen. Pass Infinity to keep it." },
     { name: "position", type: "GooeyNotificationPosition", default: "Provider position", description: "Where this notification appears." },
     { name: "action", type: "{ label: string; onClick: () => void }", description: "One follow-up action." },
+    { name: "cancel", type: "{ label: string; onClick?: () => void }", description: "A quieter second button. It always closes the notification." },
   ]}
 />
 

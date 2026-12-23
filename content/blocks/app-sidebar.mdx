@@ -1,0 +1,60 @@
+---
+title: "App Sidebar"
+description: "A collapsible sidebar with nested groups, badges and tooltips when it shrinks to icons."
+previewHeight: 640
+related: ["workspace-sidebar", "dashboard-shell"]
+---
+
+## Usage
+
+```tsx
+import Link from "next/link"
+import { Anchor, Home } from "lucide-react"
+import { AppSidebar } from "@/components/forma-ui/app-sidebar"
+
+<AppSidebar
+  linkComponent={Link}
+  activeHref={pathname}
+  sections={[
+    {
+      items: [
+        { label: "Home", href: "/", icon: <Home /> },
+        {
+          label: "Berths",
+          icon: <Anchor />,
+          items: [{ label: "Harbour map", href: "/berths/map", badge: 3 }],
+        },
+      ],
+    },
+  ]}
+/>
+```
+
+The sidebar fills the height of its parent. Items nest to any depth. While collapsed, the root carries `data-collapsed`, so your own header can hide text with `group-data-collapsed/sidebar:hidden`.
+
+## API
+
+### AppSidebar
+
+Also accepts every prop of a `div`.
+
+<PropsTable
+  of="AppSidebar"
+  rows={[
+    { name: "sections", type: "SidebarSection[]", default: "Required", description: "Groups of links, each with an optional label and action." },
+    { name: "activeHref", type: "string", description: "Marks the current page and opens the group that holds it." },
+    { name: "variant", type: "\"solid\" | \"floating\" | \"glass\" | \"plain\"", default: "\"solid\"", description: "Surface of the sidebar." },
+    { name: "header", type: "ReactNode", description: "Area above the links." },
+    { name: "footer", type: "ReactNode", description: "Area below the links." },
+    { name: "collapsible", type: "boolean", default: "true", description: "Shows the button that shrinks the sidebar." },
+    { name: "collapsed", type: "boolean", description: "Controlled collapsed state." },
+    { name: "defaultCollapsed", type: "boolean", default: "false", description: "Initial state when uncontrolled." },
+    { name: "onCollapsedChange", type: "(collapsed: boolean) => void", description: "Called when the sidebar shrinks or grows." },
+    { name: "linkComponent", type: "ElementType", default: "\"a\"", description: "Router link to render." },
+    { name: "onNavigate", type: "(item, event) => void", description: "Called when a link is clicked." },
+  ]}
+/>
+
+## Accessibility
+
+Links sit in a `nav` and the current page has `aria-current`. Groups report `aria-expanded`. In the collapsed state labels stay available to screen readers and appear as tooltips on hover and focus. Opening a group while collapsed expands the sidebar first.

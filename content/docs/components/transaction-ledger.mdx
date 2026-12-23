@@ -1,0 +1,46 @@
+---
+title: Transaction Ledger
+description: "Financial transaction ledger with type filtering for credits and debits, settlement status badges, formatted currency amounts, timestamps, and receipt download callbacks in solid or glass finishes."
+previewHeight: 520
+related: ["payment-method-card", "invoice-summary", "budget-tracker"]
+---
+
+## Usage
+
+```tsx
+import { TransactionLedger } from "@/components/forma-ui/transaction-ledger"
+
+<TransactionLedger
+  title="Operating Ledger"
+  subtitle="October 2026"
+  transactions={[
+    {
+      id: "tx-1",
+      description: "Enterprise Plan Settlement",
+      counterparty: "Acme Corp",
+      type: "credit",
+      status: "settled",
+      amount: 4800,
+      timestamp: "Oct 18, 2026 · 14:22",
+      reference: "INV-2041",
+    },
+  ]}
+  variant="solid"
+/>
+```
+
+## API
+
+<PropsTable
+  of="TransactionLedger"
+  rows={[
+    { name: "title", type: "string", default: "\"Transaction ledger\"", description: "Heading for the ledger card." },
+    { name: "subtitle", type: "string", description: "Optional account or period subtitle." },
+    { name: "transactions", type: "TransactionItem[]", required: true, description: "List of credit and debit financial entries." },
+    { name: "currency", type: "string", default: "\"USD\"", description: "ISO 4217 currency code used to format amounts." },
+    { name: "locale", type: "string", default: "\"en-US\"", description: "Locale passed to Intl.NumberFormat." },
+    { name: "defaultFilter", type: "\"all\" | \"credit\" | \"debit\"", default: "\"all\"", description: "Initial transaction type filter." },
+    { name: "variant", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Switches between normal solid card and frosted glass surface." },
+    { name: "onReceiptClick", type: "(transaction: TransactionItem) => void", description: "Callback fired when clicking a row's receipt button." },
+  ]}
+/>

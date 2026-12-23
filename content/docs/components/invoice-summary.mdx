@@ -1,0 +1,37 @@
+---
+title: Invoice Summary
+description: "Structured ERP invoice and purchase order card with line items, tax and discount calculation, payment status, and action bar in solid or glass finishes."
+previewHeight: 540
+related: ["approval-flow", "budget-tracker", "payslip-summary"]
+---
+
+## Usage
+
+```tsx
+import { InvoiceSummary } from "@/components/forma-ui/invoice-summary"
+
+<InvoiceSummary
+  invoiceNumber="INV-2026-0892"
+  vendorName="Forma Cloud ERP"
+  customerName="Acme Logistics Corp."
+  issueDate="Dec 12, 2026"
+  dueDate="Dec 27, 2026"
+  status="pending"
+  variant="solid"
+  items={[
+    { id: "1", description: "Enterprise ERP Seat License", quantity: 40, unitPrice: 85 },
+  ]}
+/>
+```
+
+## API
+
+<PropsTable
+  of="InvoiceSummary"
+  rows={[
+    { name: "invoiceNumber", type: "string", required: true, description: "Document or invoice identifier." },
+    { name: "status", type: "\"paid\" | \"pending\" | \"overdue\" | \"draft\"", required: true, description: "Current settlement status." },
+    { name: "items", type: "InvoiceLineItem[]", required: true, description: "Line items used to compute subtotal, tax, and total due." },
+    { name: "variant", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Switches between normal solid card and frosted glass surface." },
+  ]}
+/>

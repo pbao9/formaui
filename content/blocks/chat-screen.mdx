@@ -1,0 +1,47 @@
+---
+title: Chat Screen
+description: "A complete AI chat workspace supporting both solid (non-glass) and frosted glass modes, with ⌘K search, grouped history, thinking blocks, inline approvals, and a Turn Inspector panel."
+previewHeight: 820
+related: ["ai-chat", "glass-ai-chat", "glass-message"]
+---
+
+## Usage
+
+```tsx
+"use client"
+
+import { ChatScreen } from "@/components/forma-ui/chat-screen"
+
+<ChatScreen
+  variant="glass"
+  conversations={conversations}
+  activeId={activeId}
+  onSelectConversation={setActiveId}
+  onNewChat={() => setActiveId(null)}
+  messages={messages}
+  busy={busy}
+  onSend={handleSend}
+  onStop={stop}
+  onPermission={handlePermission}
+/>
+```
+
+Pass `variant="solid"` for an opaque non-glass workspace or `variant="glass"` for frosted glass blur surfaces over an ambient backdrop.
+
+## API
+
+<PropsTable
+  of="ChatScreen"
+  rows={[
+    { name: "variant", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Switches between opaque non-glass surfaces and frosted glass blur." },
+    { name: "conversations", type: "ChatConversation[]", default: "Required", description: "Sidebar threads grouped into Today, Yesterday, and Earlier." },
+    { name: "activeId", type: "string | null", default: "Required", description: "Selected conversation id, or null for the empty new-chat screen." },
+    { name: "messages", type: "ChatMessage[]", default: "Required", description: "Turns supporting thinking steps, tool calls, inline permissions, sources, and follow-ups." },
+    { name: "onPermission", type: "(messageId, decision) => void", description: "Handles Allow once, Allow session, or Deny on inline approval cards." },
+    { name: "defaultPanelOpen", type: "boolean", default: "false", description: "Opens the right-hand Turn Inspector on mount." },
+  ]}
+/>
+
+## Accessibility
+
+Press `⌘K` / `Ctrl+K` to search conversations. Enter sends and Shift+Enter inserts a newline while ignoring IME composition events (`isComposing`) for Vietnamese, Japanese, and Chinese input.

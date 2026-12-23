@@ -1,0 +1,46 @@
+---
+title: Subscription Plan Card
+description: "Active SaaS subscription summary displaying plan tier, billing cycle toggle, renewal date, seat utilization bar, included features, and upgrade or manage actions in solid or glass finishes."
+previewHeight: 460
+related: ["payment-method-card", "credit-usage-card", "invoice-summary"]
+---
+
+## Usage
+
+```tsx
+import { SubscriptionPlanCard } from "@/components/forma-ui/subscription-plan-card"
+
+<SubscriptionPlanCard
+  planName="Scale Workspace"
+  tierLabel="Pro Tier"
+  status="active"
+  monthlyPrice={299}
+  annualPrice={239}
+  renewalDate="Nov 15, 2026"
+  seatsUsed={17}
+  seatsTotal={20}
+  features={["Unlimited API environments", "SSO & SAML 2.0 provisioning"]}
+  variant="solid"
+/>
+```
+
+## API
+
+<PropsTable
+  of="SubscriptionPlanCard"
+  rows={[
+    { name: "planName", type: "string", required: true, description: "Name of the active subscription plan." },
+    { name: "tierLabel", type: "string", description: "Optional tier badge shown beside the plan name." },
+    { name: "status", type: "\"active\" | \"trialing\" | \"past_due\" | \"canceled\"", default: "\"active\"", description: "Current subscription billing status." },
+    { name: "monthlyPrice", type: "number", required: true, description: "Monthly rate for the plan." },
+    { name: "annualPrice", type: "number", description: "Discounted monthly-equivalent rate when billed annually; enables the cycle toggle." },
+    { name: "billingCycle", type: "\"monthly\" | \"annual\"", description: "Controlled billing cycle selection." },
+    { name: "renewalDate", type: "string", required: true, description: "Formatted next renewal date string." },
+    { name: "seatsUsed", type: "number", required: true, description: "Number of seats currently occupied." },
+    { name: "seatsTotal", type: "number", required: true, description: "Total seats included in the plan." },
+    { name: "features", type: "string[]", default: "[]", description: "List of included plan highlights." },
+    { name: "variant", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Switches between normal solid card and frosted glass surface." },
+    { name: "onUpgrade", type: "() => void", description: "Callback fired when clicking the upgrade button." },
+    { name: "onManage", type: "() => void", description: "Callback fired when clicking the manage billing button." },
+  ]}
+/>

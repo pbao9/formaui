@@ -1,0 +1,58 @@
+---
+title: "OTP Verification"
+description: "Two-factor and email verification block with 6-digit OTP input, paste support, countdown resend timer, and error or success states."
+previewHeight: 620
+related: ["login-form", "signup-form"]
+---
+
+## Usage
+
+```tsx
+"use client"
+
+import { OtpVerification } from "@/components/forma-ui/otp-verification"
+
+<OtpVerification
+  destination="claire.bennett@acme.io"
+  onVerify={async (code) => {
+    const result = await verifyOtp(code)
+    if (!result.ok) return { error: "That code has expired or is invalid." }
+  }}
+  onResend={async () => {
+    await sendOtp()
+  }}
+/>
+```
+
+Users can type digits, paste an entire code into any slot, or navigate with Arrow, Home, End, and Backspace keys. When `autoSubmit` is enabled, `onVerify` fires automatically once all digits are filled.
+
+## API
+
+### OtpVerification
+
+Also accepts every prop of a `div`.
+
+<PropsTable
+  of="OtpVerification"
+  rows={[
+    { name: "destination", type: "string", default: "Required", description: "Email address or phone number receiving the code." },
+    { name: "onVerify", type: "(code: string) => Promise<{ error: string } | void> | { error: string } | void", default: "Required", description: "Verifies the entered code. Return `{ error }` to display an error alert." },
+    { name: "onResend", type: "() => Promise<{ error: string } | void> | { error: string } | void", description: "Triggers resending a fresh verification code." },
+    { name: "maskDestination", type: "boolean", default: "true", description: "Masks email or phone characters for privacy." },
+    { name: "length", type: "number", default: "6", description: "Number of OTP digit slots." },
+    { name: "resendCooldown", type: "number", default: "30", description: "Cooldown seconds before the resend button is enabled." },
+    { name: "autoSubmit", type: "boolean", default: "true", description: "Submits automatically when the final digit is entered." },
+    { name: "title", type: "ReactNode", default: "\"Check your inbox\"", description: "Card heading." },
+    { name: "description", type: "ReactNode", description: "Custom copy below the heading." },
+    { name: "brand", type: "ReactNode", description: "Custom icon or logo rendered at the top." },
+    { name: "submitLabel", type: "string", default: "\"Verify code\"", description: "Label for the verify button." },
+    { name: "successTitle", type: "ReactNode", default: "\"Verification complete\"", description: "Heading shown after successful verification." },
+    { name: "successDescription", type: "ReactNode", description: "Message shown after successful verification." },
+    { name: "onChangeDestination", type: "() => void", description: "Shows a button to switch email or phone number." },
+    { name: "footer", type: "ReactNode", description: "Footer content below the verification form." },
+  ]}
+/>
+
+## Accessibility
+
+Each slot exposes its digit position via `aria-label`, uses `inputMode="numeric"` and `autoComplete="one-time-code"`, and announces errors through a `role="alert"` region.

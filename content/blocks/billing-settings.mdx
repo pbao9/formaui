@@ -1,0 +1,71 @@
+---
+title: "Billing Settings"
+description: "SaaS billing and subscription settings with plan summary, monthly/annual toggle, usage meters, payment methods, and invoice history."
+previewHeight: 1180
+related: ["pricing-cards", "kpi-cards"]
+---
+
+## Usage
+
+```tsx
+"use client"
+
+import { BillingSettings } from "@/components/forma-ui/billing-settings"
+
+<BillingSettings
+  plan={{
+    id: "growth",
+    name: "Growth Plan",
+    status: "active",
+    monthlyPrice: 99,
+    annualPrice: 79,
+    renewsAt: "May 1, 2026",
+  }}
+  usage={[
+    { id: "api", label: "API requests", used: 842000, limit: 1000000, unit: "calls" },
+  ]}
+  paymentMethods={[
+    { id: "pm-1", brand: "Visa", last4: "4242", expiry: "08/28", isDefault: true },
+  ]}
+  invoices={[
+    { id: "inv-1", number: "INV-2026-0412", date: "Apr 1, 2026", amount: 79, status: "paid" },
+  ]}
+  onDownloadInvoice={async (invoice) => {
+    await downloadInvoicePdf(invoice.id)
+  }}
+/>
+```
+
+## API
+
+### BillingSettings
+
+Also accepts every prop of a `section`.
+
+<PropsTable
+  of="BillingSettings"
+  rows={[
+    { name: "plan", type: "BillingPlanSummary", default: "Required", description: "Current subscription plan details, status, pricing, and renewal date." },
+    { name: "title", type: "ReactNode", default: "\"Billing & subscription\"", description: "Section heading." },
+    { name: "description", type: "ReactNode", description: "Supporting copy below the heading." },
+    { name: "interval", type: "\"monthly\" | \"annual\"", description: "Controlled billing cycle value." },
+    { name: "defaultInterval", type: "\"monthly\" | \"annual\"", default: "\"annual\"", description: "Initial billing cycle when uncontrolled." },
+    { name: "annualSavingsLabel", type: "string", default: "\"Save 20%\"", description: "Badge shown on the annual toggle option." },
+    { name: "currency", type: "string", default: "\"USD\"", description: "ISO 4217 currency code for formatting prices and invoices." },
+    { name: "locale", type: "string", default: "\"en-US\"", description: "Locale used for number and currency formatting." },
+    { name: "usage", type: "UsageMetric[]", default: "[]", description: "Resource usage meters displayed with progress bars." },
+    { name: "paymentMethods", type: "PaymentMethod[]", default: "[]", description: "Saved payment methods list." },
+    { name: "invoices", type: "BillingInvoice[]", default: "[]", description: "Invoice history rows." },
+    { name: "onIntervalChange", type: "(interval: BillingInterval) => void", description: "Called when the monthly/annual toggle changes." },
+    { name: "onChangePlan", type: "() => void", description: "Called when the user clicks Change plan." },
+    { name: "onCancelPlan", type: "() => void", description: "Called when the user clicks Cancel plan." },
+    { name: "onAddPaymentMethod", type: "() => void", description: "Called when the user clicks Add card." },
+    { name: "onSetDefaultPaymentMethod", type: "(id: string) => void", description: "Called when setting a saved card as default." },
+    { name: "onRemovePaymentMethod", type: "(id: string) => void", description: "Called when removing a saved card." },
+    { name: "onDownloadInvoice", type: "(invoice: BillingInvoice) => Promise<void> | void", description: "Called when downloading an invoice PDF." },
+  ]}
+/>
+
+## Accessibility
+
+The billing cycle toggle uses native radio inputs inside a `fieldset`, usage meters expose `role="progressbar"` with value bounds, and invoice actions provide explicit labels per invoice number.

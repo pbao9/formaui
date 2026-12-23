@@ -1,0 +1,40 @@
+---
+title: Image Generation
+description: "Canvas 2D AI image reveal effect with organic pixel, mechanic scan, and gradient sweep presets."
+previewHeight: 540
+related: ["distortion-waves", "grain-gradient", "border-beam"]
+---
+
+## Usage
+
+```tsx
+import { ImageGeneration } from "@/components/forma-ui/image-generation"
+
+<ImageGeneration
+  preset="pixels-organic"
+  src="/images/sample.jpg"
+  className="size-72 rounded-2xl"
+/>
+```
+
+## API
+
+### ImageGeneration
+
+Exposes an imperative ref (`reveal`, `hide`, `regenerate`) in addition to standard `div` props.
+
+<PropsTable
+  of="ImageGeneration"
+  rows={[
+    { name: "preset", type: '"pixels-organic" | "pixels-mechanic" | "sweep-gradient"', default: '"pixels-organic"', description: "Reveal pattern used while materializing the image." },
+    { name: "src", type: "string", description: "Optional image URL; falls back to procedural artwork when omitted." },
+    { name: "strength", type: "number", default: "1", description: "Intensity multiplier for shimmer pixels or sweep glow." },
+    { name: "autoReveal", type: "boolean", default: "true", description: "Starts revealing immediately on mount." },
+    { name: "durationMs", type: "number", default: "2400", description: "Total reveal duration in milliseconds." },
+    { name: "onPhaseChange", type: '(phase: "idle" | "generating" | "reveal" | "visible") => void', description: "Fires whenever the generation lifecycle phase changes." },
+  ]}
+/>
+
+## Accessibility
+
+Renders with `role="img"` and an accessible label. Under `prefers-reduced-motion: reduce`, images reveal immediately without pixel shimmer animation.

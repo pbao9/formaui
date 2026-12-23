@@ -1,0 +1,38 @@
+---
+title: Email Template
+description: "Multi-theme email template workbench featuring Promo, Invoice Receipt, OTP Security, Product Launch, Mega Flash Sale, and Welcome Onboarding layouts with Desktop/Mobile preview and one-click Copy HTML, JSX, and TSX."
+previewHeight: 800
+related: ["customer-activity-feed", "lead-score-card", "invoice-summary"]
+---
+
+## Usage
+
+Render the built-in gallery of 6 diverse email themes out of the box, or pass your own `config` / `presets`:
+
+```tsx
+import { EmailTemplate, emailTemplatePresets } from "@/components/forma-ui/email-template"
+
+<EmailTemplate presets={emailTemplatePresets} variant="solid" />
+```
+
+## Included Presets
+
+- **Promo Campaign** (`promo-classic`) — Cobalt & Dark Slate editorial promotion with voucher box and CTA.
+- **Invoice Receipt** (`invoice-receipt`) — Swiss Slate & Emerald itemized billing receipt with PAID badge and PDF download CTA.
+- **OTP Verification** (`otp-security`) — Indigo Security high-trust 6-digit verification code with device/IP metadata and security warning.
+- **Product Launch** (`marketing-launch`) — Obsidian Dark Editorial release announcement with numbered feature highlights.
+- **Mega Flash Sale** (`promo-flash`) — Crimson & Marigold high-conversion campaign with split tier offers and dark voucher strip.
+- **Welcome Onboarding** (`onboarding-welcome`) — Fresh Teal 3-step quickstart checklist for SaaS/LMS workspaces.
+
+## API
+
+<PropsTable
+  of="EmailTemplate"
+  rows={[
+    { name: "presets", type: "EmailTemplatePreset[]", default: "emailTemplatePresets", description: "Collection of switchable email templates across categories and themes." },
+    { name: "config", type: "EmailTemplateConfig", description: "Single custom email configuration when not using presets." },
+    { name: "defaultPresetId", type: "string", description: "Initial preset ID to display." },
+    { name: "variant", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Switches between normal solid card and frosted glass surface." },
+    { name: "defaultTab", type: "\"preview\" | \"html\" | \"jsx\" | \"tsx\"", default: "\"preview\"", description: "Initial active tab in the template workbench." },
+  ]}
+/>

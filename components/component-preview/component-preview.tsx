@@ -4,9 +4,9 @@ import * as React from "react"
 import { cn } from "cn"
 import { ExternalLink, Monitor, Moon, RotateCcw, Smartphone, Sun, Tablet } from "lucide-react"
 import { motion } from "motion/react"
-import { useTheme } from "next-themes"
 import { Tabs } from "radix-ui"
 
+import { usePreviewTheme } from "@/components/component-preview/use-preview-theme"
 import { ComponentTabList } from "@/components/documentation/component-tabs"
 
 const viewports = [
@@ -20,8 +20,6 @@ const tabs = [
   { value: "code", label: "Code" },
 ]
 
-const subscribeToNothing = () => () => {}
-
 const toolButton =
   "glass-hover grid size-9 place-items-center rounded-full text-foreground aria-pressed:bg-foreground/10"
 
@@ -31,36 +29,43 @@ export function ComponentPreview({
   height,
   code,
   inline,
+  detachedControls = false,
 }: {
   name: string
   title: string
   height: number
   code: React.ReactNode
   inline?: React.ReactNode
+  detachedControls?: boolean
 }) {
   const frame = React.useRef<HTMLIFrameElement>(null)
-  const { resolvedTheme } = useTheme()
   const [tab, setTab] = React.useState("preview")
   const [viewport, setViewport] = React.useState<(typeof viewports)[number]["id"]>("desktop")
   const [override, setOverride] = React.useState<"light" | "dark" | null>(null)
   const [run, setRun] = React.useState(0)
-  const hydrated = React.useSyncExternalStore(
-    subscribeToNothing,
-    () => true,
-    () => false
-  )
-  const theme = override ?? (hydrated ? resolvedTheme : undefined)
+  const [measured, setMeasured] = React.useState<{ key: string; height: number } | null>(null)
+  const { theme, applyTheme } = usePreviewTheme(frame, override)
 
-  const applyTheme = React.useCallback(() => {
-    if (!theme) return
-    frame.current?.contentDocument?.documentElement?.classList.toggle("dark", theme === "dark")
-  }, [theme])
+  const measurementKey = `${name}-${viewport}-${run}-${height}`
+  const effectiveHeight = measured?.key === measurementKey ? measured.height : height
 
-  React.useEffect(applyTheme, [applyTheme])
+  const handleLoad = React.useCallback(() => {
+    applyTheme()
+    if (detachedControls) return
+    const doc = frame.current?.contentDocument
+    if (!doc) return
+    const contentHeight = doc.documentElement.scrollHeight
+    if (contentHeight > height) {
+      setMeasured({ key: measurementKey, height: Math.min(contentHeight, 960) })
+    }
+  }, [applyTheme, detachedControls, height, measurementKey])
 
   return (
     <Tabs.Root value={tab} onValueChange={setTab} className="relative">
-      <div className="pointer-events-none absolute inset-x-3 top-3 z-10 flex justify-between gap-2">
+      <div className={cn(
+          "flex justify-between gap-2",
+          detachedControls ? "mb-3" : "pointer-events-none absolute inset-x-3 top-3 z-10"
+        )}>
         <div className="glass pointer-events-auto rounded-full p-1">
           <ComponentTabList tabs={tabs} active={tab} label={`${title} views`} />
         </div>
@@ -133,7 +138,7 @@ export function ComponentPreview({
           initial={false}
           animate={{ width: viewports.find(({ id }) => id === viewport)?.width }}
           transition={{ type: "spring", stiffness: 260, damping: 32 }}
-          style={{ height }}
+          style={{ height: effectiveHeight }}
         >
           {inline ? (
             <React.Fragment key={run}>{inline}</React.Fragment>
@@ -143,13 +148,13 @@ export function ComponentPreview({
               ref={frame}
               src={`/preview/${name}`}
               title={`${title} live preview`}
-              onLoad={applyTheme}
+              onLoad={handleLoad}
               className="size-full"
             />
           )}
         </motion.div>
       </Tabs.Content>
-      <Tabs.Content value="code" className="[&_figure]:rounded-2xl [&_pre]:pt-18">
+      <Tabs.Content value="code" className={cn("[&_figure]:rounded-2xl", !detachedControls && "[&_pre]:pt-18")}>
         {code}
       </Tabs.Content>
     </Tabs.Root>

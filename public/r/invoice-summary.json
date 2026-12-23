@@ -1,0 +1,63 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "invoice-summary",
+  "title": "Invoice Summary",
+  "description": "Structured ERP invoice and purchase order card with line items, tax and discount calculation, payment status, and actions in solid or glass finishes.",
+  "dependencies": [
+    "cn",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/invoice-summary/invoice-summary.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { CheckCircle2, CreditCard, Download, FileText, Printer } from \"lucide-react\"\n\nexport type InvoiceSurfaceVariant = \"solid\" | \"glass\"\nexport type InvoiceStatus = \"paid\" | \"pending\" | \"overdue\" | \"draft\"\n\nexport type InvoiceLineItem = {\n  id: string\n  description: string\n  sku?: string\n  quantity: number\n  unitPrice: number\n}\n\nexport type InvoiceSummaryProps = Omit<React.ComponentProps<\"div\">, \"children\"> & {\n  invoiceNumber: string\n  vendorName: string\n  customerName: string\n  issueDate: string\n  dueDate: string\n  status: InvoiceStatus\n  currency?: string\n  locale?: string\n  taxRate?: number\n  discount?: number\n  items: InvoiceLineItem[]\n  variant?: InvoiceSurfaceVariant\n  onDownload?: () => void\n  onPrint?: () => void\n  onPay?: () => void\n}\n\nconst statusStyles: Record<InvoiceStatus, { label: string; cls: string }> = {\n  paid: { label: \"Paid\", cls: \"bg-emerald-500/12 text-emerald-700 dark:text-emerald-300\" },\n  pending: { label: \"Pending\", cls: \"bg-amber-500/15 text-amber-700 dark:text-amber-300\" },\n  overdue: { label: \"Overdue\", cls: \"bg-red-500/12 text-red-700 dark:text-red-300\" },\n  draft: { label: \"Draft\", cls: \"bg-muted text-muted-foreground\" },\n}\n\nexport function InvoiceSummary({\n  invoiceNumber,\n  vendorName,\n  customerName,\n  issueDate,\n  dueDate,\n  status,\n  currency = \"USD\",\n  locale = \"en-US\",\n  taxRate = 0.1,\n  discount = 0,\n  items,\n  variant = \"solid\",\n  onDownload,\n  onPrint,\n  onPay,\n  className,\n  ...props\n}: InvoiceSummaryProps) {\n  const isGlass = variant === \"glass\"\n  const fmt = React.useMemo(\n    () => new Intl.NumberFormat(locale, { style: \"currency\", currency }),\n    [locale, currency]\n  )\n\n  const subtotal = items.reduce((sum, item) => sum + item.quantity * item.unitPrice, 0)\n  const taxable = Math.max(0, subtotal - discount)\n  const tax = taxable * taxRate\n  const total = taxable + tax\n  const badge = statusStyles[status]\n\n  return (\n    <div\n      data-slot=\"invoice-summary\"\n      data-variant={variant}\n      className={cn(\n        \"w-full rounded-2xl p-5 text-foreground\",\n        isGlass ? \"glass\" : \"border bg-card shadow-xs\",\n        className\n      )}\n      {...props}\n    >\n      <div className=\"flex flex-wrap items-start justify-between gap-3 border-b border-border/60 pb-4\">\n        <div>\n          <div className=\"flex items-center gap-2\">\n            <FileText className=\"size-4 text-primary\" aria-hidden />\n            <span className=\"font-mono text-sm font-semibold\">{invoiceNumber}</span>\n            <span className={cn(\"rounded-full px-2.5 py-0.5 text-[11px] font-medium\", badge.cls)}>\n              {badge.label}\n            </span>\n          </div>\n          <p className=\"mt-1 text-xs text-muted-foreground\">\n            {vendorName} → <span className=\"font-medium text-foreground\">{customerName}</span>\n          </p>\n        </div>\n        <div className=\"text-right text-xs text-muted-foreground\">\n          <p>Issued: {issueDate}</p>\n          <p className=\"font-medium text-foreground\">Due: {dueDate}</p>\n        </div>\n      </div>\n\n      <div className=\"mt-4 overflow-x-auto\">\n        <table className=\"w-full text-left text-xs\">\n          <thead>\n            <tr className=\"border-b border-border/60 text-muted-foreground\">\n              <th className=\"pb-2 font-medium\">Item</th>\n              <th className=\"pb-2 text-right font-medium\">Qty</th>\n              <th className=\"pb-2 text-right font-medium\">Unit</th>\n              <th className=\"pb-2 text-right font-medium\">Amount</th>\n            </tr>\n          </thead>\n          <tbody className=\"divide-y divide-border/50\">\n            {items.map((item) => (\n              <tr key={item.id}>\n                <td className=\"py-2.5 pr-3\">\n                  <p className=\"font-medium text-foreground\">{item.description}</p>\n                  {item.sku && <p className=\"font-mono text-[11px] text-muted-foreground\">{item.sku}</p>}\n                </td>\n                <td className=\"py-2.5 text-right tabular-nums text-muted-foreground\">{item.quantity}</td>\n                <td className=\"py-2.5 text-right tabular-nums text-muted-foreground\">\n                  {fmt.format(item.unitPrice)}\n                </td>\n                <td className=\"py-2.5 text-right font-medium tabular-nums\">\n                  {fmt.format(item.quantity * item.unitPrice)}\n                </td>\n              </tr>\n            ))}\n          </tbody>\n        </table>\n      </div>\n\n      <div\n        className={cn(\n          \"mt-4 space-y-1.5 rounded-xl p-3.5 text-xs\",\n          isGlass ? \"glass glass-soft\" : \"bg-muted/50\"\n        )}\n      >\n        <div className=\"flex justify-between text-muted-foreground\">\n          <span>Subtotal</span>\n          <span className=\"tabular-nums\">{fmt.format(subtotal)}</span>\n        </div>\n        {discount > 0 && (\n          <div className=\"flex justify-between text-emerald-700 dark:text-emerald-300\">\n            <span>Discount</span>\n            <span className=\"tabular-nums\">-{fmt.format(discount)}</span>\n          </div>\n        )}\n        <div className=\"flex justify-between text-muted-foreground\">\n          <span>Tax ({Math.round(taxRate * 100)}%)</span>\n          <span className=\"tabular-nums\">{fmt.format(tax)}</span>\n        </div>\n        <div className=\"flex justify-between border-t border-border/60 pt-2 text-sm font-semibold\">\n          <span>Total Due</span>\n          <span className=\"tabular-nums\">{fmt.format(total)}</span>\n        </div>\n      </div>\n\n      {(onDownload || onPrint || onPay) && (\n        <div className=\"mt-4 flex flex-wrap items-center justify-end gap-2\">\n          {onPrint && (\n            <button\n              type=\"button\"\n              onClick={onPrint}\n              className={cn(\n                \"inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\",\n                isGlass ? \"glass glass-soft glass-hover\" : \"border bg-background hover:bg-muted\"\n              )}\n            >\n              <Printer className=\"size-3.5\" aria-hidden />\n              Print\n            </button>\n          )}\n          {onDownload && (\n            <button\n              type=\"button\"\n              onClick={onDownload}\n              className={cn(\n                \"inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\",\n                isGlass ? \"glass glass-soft glass-hover\" : \"border bg-background hover:bg-muted\"\n              )}\n            >\n              <Download className=\"size-3.5\" aria-hidden />\n              PDF\n            </button>\n          )}\n          {onPay && status !== \"paid\" && (\n            <button\n              type=\"button\"\n              onClick={onPay}\n              className=\"inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-primary px-3.5 py-1.5 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\"\n            >\n              <CreditCard className=\"size-3.5\" aria-hidden />\n              Record payment\n            </button>\n          )}\n          {status === \"paid\" && (\n            <span className=\"inline-flex items-center gap-1 text-xs font-medium text-emerald-700 dark:text-emerald-300\">\n              <CheckCircle2 className=\"size-3.5\" aria-hidden />\n              Settled\n            </span>\n          )}\n        </div>\n      )}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/invoice-summary.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    },
+    "@utility glass-soft": {
+      "--glass-blur": "12px"
+    },
+    "@utility glass-hover": {
+      "transition": "background-color 160ms ease",
+      "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+        "background-color": "oklch(0.35 0.03 260 / 0.09)"
+      },
+      "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+        "background-color": "oklch(1 0 0 / 0.11)"
+      }
+    }
+  },
+  "categories": [
+    "erp"
+  ],
+  "type": "registry:component"
+}

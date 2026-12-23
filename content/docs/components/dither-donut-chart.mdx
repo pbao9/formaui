@@ -1,0 +1,37 @@
+---
+title: Dither Donut Chart
+description: "Ordered-dither Bayer 8x8 halftone donut chart with vertical fade cells, center readout, and interactive swatch legend."
+previewHeight: 420
+related: ["dither-pie-chart", "dither-bar-chart", "goal-rings"]
+---
+
+## Usage
+
+```tsx
+import { DitherDonutChart } from "@/components/forma-ui/dither-donut-chart"
+
+<DitherDonutChart
+  title="Agent runs by workflow"
+  data={[
+    { id: "review", label: "Code Review", value: 1840 },
+    { id: "research", label: "Research", value: 1290 },
+    { id: "refactor", label: "Refactor", value: 920 },
+  ]}
+/>
+```
+
+## API
+
+<PropsTable
+  of="DitherDonutChart"
+  rows={[
+    { name: "data", type: "DitherDonutDatum[]", default: "Required", description: "Slices with id, label, value, and optional color." },
+    { name: "pitch", type: "number", default: "4", description: "Dither cell size in CSS px, snapped to whole device pixels." },
+    { name: "size", type: "number", default: "240", description: "Square canvas dimension in CSS pixels." },
+    { name: "thickness", type: "number", default: "0.36", description: "Ring thickness ratio relative to outer radius." },
+  ]}
+/>
+
+## Accessibility
+
+Supports ArrowLeft and ArrowRight keyboard traversal across slices, live center announcements, reduced-motion instant transitions, and a visually hidden data table.

@@ -1,0 +1,32 @@
+---
+title: Glass Tool Call
+description: "Frosted glass tool execution card with status badges, copyable input/output payloads, and approval confirmation."
+previewHeight: 380
+related: ["glass-reasoning", "glass-sources", "glass-ai-chat"]
+---
+
+## Usage
+
+```tsx
+import { GlassToolCall } from "@/components/forma-ui/glass-tool-call"
+
+<GlassToolCall
+  name="runCommand"
+  status="done"
+  durationMs={142}
+  input='{"command":"rg -l ThemeProvider app"}'
+  output="app/layout.tsx"
+/>
+```
+
+## API
+
+<PropsTable
+  of="GlassToolCall"
+  rows={[
+    { name: "name", type: "string", default: "Required", description: "Tool identifier shown in monospace." },
+    { name: "status", type: "\"pending\" | \"running\" | \"done\" | \"error\" | \"awaiting-approval\"", default: "Required", description: "Current execution state." },
+    { name: "onApprove", type: "() => void", description: "Renders an Approve action when awaiting approval." },
+    { name: "onDeny", type: "() => void", description: "Renders a Deny action when awaiting approval." },
+  ]}
+/>

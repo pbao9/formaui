@@ -119,45 +119,49 @@
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-ring;
   }
+  :is(input, textarea, select, [contenteditable="true"], [role="combobox"]):focus,
+  :is(input, textarea, select, [contenteditable="true"], [role="combobox"]):focus-visible {
+    @apply outline-none;
+  }
 }
 
 @layer base {
   :root {
-    --scrollbar-thumb: color-mix(in oklab, var(--foreground) 26%, transparent);
-    --scrollbar-thumb-hover: color-mix(in oklab, var(--foreground) 48%, transparent);
+    --scrollbar-thumb: color-mix(in oklab, var(--primary) 28%, transparent);
+    --scrollbar-thumb-hover: color-mix(in oklab, var(--primary) 65%, transparent);
   }
   .dark {
-    --scrollbar-thumb: color-mix(in oklab, var(--foreground) 24%, transparent);
-    --scrollbar-thumb-hover: color-mix(in oklab, var(--foreground) 46%, transparent);
+    --scrollbar-thumb: color-mix(in oklab, var(--primary) 34%, transparent);
+    --scrollbar-thumb-hover: color-mix(in oklab, var(--primary) 72%, transparent);
   }
   ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
+    width: 4px;
+    height: 4px;
   }
   html::-webkit-scrollbar {
-    width: 14px;
+    width: 5px;
   }
   ::-webkit-scrollbar-track,
   ::-webkit-scrollbar-corner {
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    min-width: 40px;
-    min-height: 40px;
-    border: 3px solid transparent;
+    min-width: 28px;
+    min-height: 28px;
+    border: 1px solid transparent;
     border-radius: 999px;
     background-color: var(--scrollbar-thumb);
     background-clip: padding-box;
   }
   html::-webkit-scrollbar-thumb {
-    border-width: 4px;
+    border-width: 1.5px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    border-width: 2px;
+    border-width: 0.5px;
     background-color: var(--scrollbar-thumb-hover);
   }
   html::-webkit-scrollbar-thumb:hover {
-    border-width: 3px;
+    border-width: 1px;
   }
   ::-webkit-scrollbar-thumb:active {
     background-color: var(--primary);

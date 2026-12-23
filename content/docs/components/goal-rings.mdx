@@ -1,0 +1,24 @@
+---
+title: Goal Rings
+description: "Concentric activity and goal progress rings with rounded caps, center percentage readout, and interactive legend."
+previewHeight: 360
+related: ["dither-donut-chart", "eval-score"]
+---
+
+## Usage
+
+```tsx
+import { GoalRings } from "@/components/forma-ui/goal-rings"
+
+<GoalRings title="Release readiness" items={items} />
+```
+
+## API
+
+<PropsTable
+  of="GoalRings"
+  rows={[
+    { name: "items", type: "GoalRingItem[]", default: "Required", description: "Goals with id, label, value, target, and optional color." },
+    { name: "size", type: "number", default: "200", description: "Outer SVG diameter in pixels." },
+  ]}
+/>

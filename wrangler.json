@@ -1,0 +1,14 @@
+{
+  "name": "formaui",
+  "compatibility_date": "2025-12-01",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    {
+      "pattern": "formaui.devro-tech.com",
+      "custom_domain": true
+    }
+  ]
+}

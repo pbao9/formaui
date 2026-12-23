@@ -1,0 +1,24 @@
+---
+title: Glass Sources
+description: "Expandable frosted glass citations list paired with inline glass citation popovers."
+previewHeight: 380
+related: ["glass-message", "glass-ai-chat"]
+---
+
+## Usage
+
+```tsx
+import { GlassInlineCitation, GlassSources } from "@/components/forma-ui/glass-sources"
+
+<GlassSources sources={sources} defaultOpen />
+```
+
+## API
+
+<PropsTable
+  of="GlassSources"
+  rows={[
+    { name: "sources", type: "GlassSourceItem[]", default: "Required", description: "List of cited URLs with titles and optional excerpts." },
+    { name: "defaultOpen", type: "boolean", default: "false", description: "Expands the sources list on initial render." },
+  ]}
+/>

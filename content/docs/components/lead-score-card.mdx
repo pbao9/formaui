@@ -1,0 +1,35 @@
+---
+title: Lead Score Card
+description: "CRM lead qualification card with radial score meter, hot/warm/cold tier badge, weighted scoring signals, and outreach actions in solid or glass finishes."
+previewHeight: 440
+related: ["deal-pipeline-bar", "customer-activity-feed", "account-health-card"]
+---
+
+## Usage
+
+```tsx
+import { LeadScoreCard } from "@/components/forma-ui/lead-score-card"
+
+<LeadScoreCard
+  name="Pham Gia Huy"
+  role="VP of Operations"
+  company="Mekong Distribution JSC"
+  score={86}
+  variant="solid"
+  signals={[
+    { id: "1", label: "Visited Enterprise Pricing 3x", points: 25, category: "intent" },
+  ]}
+/>
+```
+
+## API
+
+<PropsTable
+  of="LeadScoreCard"
+  rows={[
+    { name: "name", type: "string", required: true, description: "Lead full name." },
+    { name: "score", type: "number", required: true, description: "Qualification score from 0 to 100." },
+    { name: "signals", type: "LeadSignal[]", required: true, description: "Weighted fit, intent, and engagement signals." },
+    { name: "variant", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Switches between normal solid card and frosted glass surface." },
+  ]}
+/>

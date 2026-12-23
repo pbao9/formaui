@@ -1,0 +1,25 @@
+---
+title: Dither Pie Chart
+description: "Editorial Bayer 8x8 halftone pie chart with square-pixel wedges, outer dotted dial with cardinal ticks, and dithered swatches."
+previewHeight: 400
+related: ["dither-donut-chart", "dither-bar-chart"]
+---
+
+## Usage
+
+```tsx
+import { DitherPieChart } from "@/components/forma-ui/dither-pie-chart"
+
+<DitherPieChart title="Registry installs by surface" data={data} />
+```
+
+## API
+
+<PropsTable
+  of="DitherPieChart"
+  rows={[
+    { name: "data", type: "DitherPieDatum[]", default: "Required", description: "Wedges with id, label, value, and optional color." },
+    { name: "showDial", type: "boolean", default: "true", description: "Renders the outer dotted dial and cardinal registration ticks." },
+    { name: "pitch", type: "number", default: "4", description: "Dither cell size in CSS px." },
+  ]}
+/>

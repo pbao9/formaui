@@ -1,0 +1,26 @@
+---
+title: Chat Tool Call
+description: "Collapsible tool execution card and inline permission approval receipt supporting both solid and glass modes."
+previewHeight: 420
+related: ["chat-thinking", "chat-sources", "chat-screen"]
+---
+
+## Usage
+
+```tsx
+import { ChatPermissionCard, ChatToolCall } from "@/components/forma-ui/chat-tool-call"
+
+<ChatToolCall variant="solid" name="runCommand" status="done" durationMs={128} />
+<ChatPermissionCard variant="solid" title="Write file" command="write app/page.tsx" />
+```
+
+## API
+
+<PropsTable
+  of="ChatToolCall"
+  rows={[
+    { name: "variant", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Selects opaque solid or frosted glass styling." },
+    { name: "name", type: "string", default: "Required", description: "Monospace tool identifier." },
+    { name: "status", type: "\"pending\" | \"running\" | \"done\" | \"error\"", default: "Required", description: "Execution status badge." },
+  ]}
+/>

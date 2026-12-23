@@ -1,0 +1,44 @@
+---
+title: Typewriter
+description: "Human-cadence typewriter that cycles phrases or plays typo-and-correction scripts with customizable carets."
+previewHeight: 540
+related: ["token-stream", "word-rotate", "decode-text"]
+---
+
+## Usage
+
+```tsx
+import { Typewriter } from "@/components/forma-ui/typewriter"
+
+<Typewriter
+  script={[
+    "Ship compno",
+    { pause: 260 },
+    { back: 2 },
+    "onents with full source ownership.",
+  ]}
+/>
+```
+
+Or pass `phrases` to type, hold, erase, and loop through multiple strings automatically.
+
+## API
+
+<PropsTable
+  of="Typewriter"
+  rows={[
+    { name: "script", type: 'Array<string | { back: number } | { pause: number } | { clear: true }>', description: "Ordered sequence of typing, pausing, backspacing, and clearing steps." },
+    { name: "phrases", type: "string[]", description: "List of phrases to type, hold, delete, and cycle through." },
+    { name: "typeSpeed", type: "number", default: "55", description: "Base milliseconds per typed character with subtle cadence variation." },
+    { name: "deleteSpeed", type: "number", default: "28", description: "Milliseconds per deleted character." },
+    { name: "hold", type: "number", default: "1600", description: "Pause duration in milliseconds before deleting a phrase." },
+    { name: "loop", type: "boolean", default: "true for phrases", description: "Restarts the sequence once complete." },
+    { name: "caret", type: "boolean", default: "true", description: "Shows a trailing caret that stays solid while typing and blinks at rest." },
+    { name: "caretStyle", type: '"bar" | "block" | "underscore"', default: '"bar"', description: "Visual shape of the caret." },
+    { name: "paused", type: "boolean", default: "false", description: "Pauses typing in place." },
+  ]}
+/>
+
+## Accessibility
+
+Screen readers receive the final text or phrase list without intermediate typo noise. Under `prefers-reduced-motion: reduce`, the finished text renders immediately without animation.

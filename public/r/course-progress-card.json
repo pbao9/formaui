@@ -1,0 +1,54 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "course-progress-card",
+  "title": "Course Progress Card",
+  "description": "LMS course enrollment card displaying completion percentage, lessons remaining, time estimate, and next-lesson resume bar in solid or glass finishes.",
+  "dependencies": [
+    "cn",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/course-progress-card/course-progress-card.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { BookOpen, Clock, GraduationCap, Play } from \"lucide-react\"\n\nexport type CourseProgressSurfaceVariant = \"solid\" | \"glass\"\n\nexport type CourseProgressCardProps = Omit<React.ComponentProps<\"div\">, \"children\"> & {\n  title: string\n  instructor: string\n  category?: string\n  level?: \"Beginner\" | \"Intermediate\" | \"Advanced\"\n  completedLessons: number\n  totalLessons: number\n  remainingMinutes?: number\n  nextLessonTitle?: string\n  variant?: CourseProgressSurfaceVariant\n  onResume?: () => void\n}\n\nexport function CourseProgressCard({\n  title,\n  instructor,\n  category,\n  level = \"Intermediate\",\n  completedLessons,\n  totalLessons,\n  remainingMinutes,\n  nextLessonTitle,\n  variant = \"solid\",\n  onResume,\n  className,\n  ...props\n}: CourseProgressCardProps) {\n  const isGlass = variant === \"glass\"\n  const pct = Math.min(100, Math.max(0, Math.round((completedLessons / Math.max(1, totalLessons)) * 100)))\n  const isCompleted = pct === 100\n\n  return (\n    <div\n      data-slot=\"course-progress-card\"\n      data-variant={variant}\n      className={cn(\n        \"w-full rounded-2xl p-5 text-foreground\",\n        isGlass ? \"glass\" : \"border bg-card shadow-xs\",\n        className\n      )}\n      {...props}\n    >\n      <div className=\"flex flex-wrap items-start justify-between gap-2\">\n        <div className=\"flex items-center gap-2 text-xs text-muted-foreground\">\n          <GraduationCap className=\"size-4 text-primary\" aria-hidden />\n          {category && <span className=\"font-medium text-foreground\">{category}</span>}\n          <span className=\"rounded-md bg-muted px-1.5 py-0.5 text-[10px] font-medium\">{level}</span>\n        </div>\n        <span\n          className={cn(\n            \"rounded-full px-2.5 py-0.5 text-[11px] font-semibold tabular-nums\",\n            isCompleted\n              ? \"bg-emerald-500/15 text-emerald-700 dark:text-emerald-300\"\n              : \"bg-primary/12 text-primary\"\n          )}\n        >\n          {isCompleted ? \"Completed\" : `${pct}% complete`}\n        </span>\n      </div>\n\n      <h3 className=\"mt-2.5 text-base font-semibold leading-snug\">{title}</h3>\n      <p className=\"mt-1 text-xs text-muted-foreground\">Instructor: {instructor}</p>\n\n      <div className=\"mt-4 space-y-1.5\">\n        <div className=\"flex items-center justify-between text-xs text-muted-foreground\">\n          <span className=\"inline-flex items-center gap-1.5\">\n            <BookOpen className=\"size-3.5\" aria-hidden />\n            {completedLessons} of {totalLessons} lessons\n          </span>\n          {remainingMinutes !== undefined && !isCompleted && (\n            <span className=\"inline-flex items-center gap-1 tabular-nums\">\n              <Clock className=\"size-3.5\" aria-hidden />\n              {remainingMinutes}m left\n            </span>\n          )}\n        </div>\n        <div className=\"h-2 w-full overflow-hidden rounded-full bg-muted\">\n          <div\n            className={cn(\"h-full rounded-full transition-all\", isCompleted ? \"bg-emerald-500\" : \"bg-primary\")}\n            style={{ width: `${pct}%` }}\n          />\n        </div>\n      </div>\n\n      {nextLessonTitle && !isCompleted && (\n        <div\n          className={cn(\n            \"mt-4 flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5\",\n            isGlass ? \"glass glass-soft\" : \"bg-muted/50\"\n          )}\n        >\n          <div className=\"min-w-0\">\n            <p className=\"text-[10px] font-medium uppercase tracking-wide text-muted-foreground\">Up next</p>\n            <p className=\"truncate text-xs font-medium\">{nextLessonTitle}</p>\n          </div>\n          {onResume && (\n            <button\n              type=\"button\"\n              onClick={onResume}\n              className=\"inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\"\n            >\n              <Play className=\"size-3 fill-current\" aria-hidden />\n              Resume\n            </button>\n          )}\n        </div>\n      )}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/course-progress-card.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    },
+    "@utility glass-soft": {
+      "--glass-blur": "12px"
+    }
+  },
+  "categories": [
+    "lms"
+  ],
+  "type": "registry:component"
+}

@@ -189,7 +189,7 @@ Open http://localhost:3000.
 | `pnpm build` | Builds the registry, then the production site |
 | `pnpm start` | Serves the production build |
 | `pnpm registry:build` | Syncs the glass utilities into `registry.json` and writes `public/r` |
-| `pnpm registry:check` | Checks metadata, imports, demos, docs pages and built files |
+| `pnpm registry:check` | Checks metadata, imports, demos, docs pages, built files and lunar dates |
 | `pnpm typecheck` | Generates route types and runs TypeScript |
 | `pnpm lint` | Runs ESLint |
 
@@ -199,9 +199,12 @@ Open http://localhost:3000.
 registry.json            Metadata for every published item
 registry/default/        Source of truth for what users install
   components/<name>/     Component and its demo
+  blocks/<category>/<name>/  Block and its demo
+  blocks/shared/         Files several blocks bundle
   hooks/<name>/          Hook and its demo
   styles/glass.css       Glass utilities, shared by the site and the registry
 content/docs/            Guides and component docs (MDX)
+content/blocks/          Block docs (MDX)
 app/(site)/              Homepage, catalog and docs
 app/preview/[name]/      Isolated page loaded by each live preview
 components/              Interface of the documentation site
@@ -220,6 +223,31 @@ docs/screenshots/        Images used in this README
 6. Run `pnpm registry:build && pnpm registry:check && pnpm typecheck && pnpm lint`.
 
 The first category of an item decides where it appears. Categories are defined in `lib/registry/index.ts`.
+
+## Blocks
+
+Blocks are whole sections and page frames, listed at `/blocks`. Each has a preview at three widths, an install command, its source and a props table at `/blocks/<name>`. `/blocks/<category>` filters the catalog.
+
+| Category | Blocks |
+| --- | --- |
+| Application Shells | `dashboard-shell` |
+| Sidebars | `app-sidebar`, `workspace-sidebar` |
+| Headers | `dashboard-header`, `marketing-navbar` |
+| Mobile Navigation | `bottom-navigation` |
+| Floating UI | `notification-center`, `support-chat` |
+| Marketing | `saas-hero`, `pricing-cards` |
+| Footers | `multi-column-footer` |
+| Dashboard | `kpi-cards`, `revenue-analytics` |
+| Authentication | `login-form` |
+| AI Applications | `ai-chat` |
+
+To add one, follow the steps for a component with these differences:
+
+- Put it in `registry/default/blocks/<category>/<name>/`.
+- Set the type to `registry:block`. The first category must be one of `blockCategories` in `lib/registry/index.ts`.
+- List every Forma UI file that the block or its demo imports in `files`, so the preview works after one command.
+- Write the docs in `content/blocks/<name>.mdx`.
+- Take data and callbacks through props. Mock data belongs in `demo.tsx`.
 
 ## Registry
 

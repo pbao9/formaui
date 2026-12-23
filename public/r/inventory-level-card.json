@@ -1,0 +1,54 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "inventory-level-card",
+  "title": "Inventory Level Card",
+  "description": "Warehouse stock monitor with reorder-point marker, low-stock alert, incoming PO tracker, and warehouse breakdown in solid or glass finishes.",
+  "dependencies": [
+    "cn",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/inventory-level-card/inventory-level-card.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { AlertTriangle, Boxes, PackagePlus, Truck, Warehouse } from \"lucide-react\"\n\nexport type InventorySurfaceVariant = \"solid\" | \"glass\"\n\nexport type WarehouseStock = {\n  warehouse: string\n  quantity: number\n  reserved?: number\n}\n\nexport type InventoryLevelCardProps = Omit<React.ComponentProps<\"div\">, \"children\"> & {\n  sku: string\n  productName: string\n  category?: string\n  unit?: string\n  available: number\n  reorderPoint: number\n  maxCapacity: number\n  incomingQty?: number\n  incomingEta?: string\n  warehouses?: WarehouseStock[]\n  variant?: InventorySurfaceVariant\n  onRestock?: () => void\n}\n\nexport function InventoryLevelCard({\n  sku,\n  productName,\n  category,\n  unit = \"units\",\n  available,\n  reorderPoint,\n  maxCapacity,\n  incomingQty = 0,\n  incomingEta,\n  warehouses = [],\n  variant = \"solid\",\n  onRestock,\n  className,\n  ...props\n}: InventoryLevelCardProps) {\n  const isGlass = variant === \"glass\"\n  const pct = Math.min(100, Math.max(0, Math.round((available / Math.max(1, maxCapacity)) * 100)))\n  const reorderPct = Math.min(\n    100,\n    Math.max(0, Math.round((reorderPoint / Math.max(1, maxCapacity)) * 100))\n  )\n\n  const state =\n    available <= 0\n      ? { label: \"Out of stock\", tone: \"bg-red-500/15 text-red-700 dark:text-red-300\", bar: \"bg-red-500\" }\n      : available <= reorderPoint\n        ? { label: \"Low stock\", tone: \"bg-amber-500/15 text-amber-700 dark:text-amber-300\", bar: \"bg-amber-500\" }\n        : { label: \"Healthy\", tone: \"bg-emerald-500/12 text-emerald-700 dark:text-emerald-300\", bar: \"bg-emerald-500\" }\n\n  return (\n    <div\n      data-slot=\"inventory-level-card\"\n      data-variant={variant}\n      className={cn(\n        \"w-full rounded-2xl p-5 text-foreground\",\n        isGlass ? \"glass\" : \"border bg-card shadow-xs\",\n        className\n      )}\n      {...props}\n    >\n      <div className=\"flex items-start justify-between gap-3\">\n        <div className=\"min-w-0\">\n          <div className=\"flex items-center gap-2\">\n            <Boxes className=\"size-4 shrink-0 text-primary\" aria-hidden />\n            <span className=\"font-mono text-xs text-muted-foreground\">{sku}</span>\n            {category && (\n              <span className=\"rounded-md bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground\">\n                {category}\n              </span>\n            )}\n          </div>\n          <h3 className=\"mt-1 truncate text-sm font-semibold\">{productName}</h3>\n        </div>\n        <span className={cn(\"shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-medium\", state.tone)}>\n          {state.label}\n        </span>\n      </div>\n\n      <div className=\"mt-4 flex items-baseline justify-between gap-2\">\n        <div className=\"flex items-baseline gap-1.5\">\n          <span className=\"text-2xl font-semibold tracking-tight tabular-nums\">\n            {available.toLocaleString()}\n          </span>\n          <span className=\"text-xs text-muted-foreground\">\n            / {maxCapacity.toLocaleString()} {unit}\n          </span>\n        </div>\n        <span className=\"text-xs text-muted-foreground tabular-nums\">\n          Reorder at {reorderPoint.toLocaleString()}\n        </span>\n      </div>\n\n      <div className=\"relative mt-2.5 h-2.5 w-full overflow-hidden rounded-full bg-muted\">\n        <div className={cn(\"h-full rounded-full transition-all\", state.bar)} style={{ width: `${pct}%` }} />\n        <span\n          aria-hidden\n          title={`Reorder point: ${reorderPoint}`}\n          className=\"absolute top-0 bottom-0 w-0.5 bg-foreground/70\"\n          style={{ left: `${reorderPct}%` }}\n        />\n      </div>\n\n      {available <= reorderPoint && (\n        <p className=\"mt-2.5 flex items-center gap-1.5 text-xs text-amber-700 dark:text-amber-300\">\n          <AlertTriangle className=\"size-3.5 shrink-0\" aria-hidden />\n          <span>Below reorder threshold by {(reorderPoint - available).toLocaleString()} {unit}</span>\n        </p>\n      )}\n\n      {incomingQty > 0 && (\n        <div\n          className={cn(\n            \"mt-3 flex items-center justify-between rounded-xl px-3 py-2 text-xs\",\n            isGlass ? \"glass glass-soft\" : \"bg-muted/60\"\n          )}\n        >\n          <span className=\"inline-flex items-center gap-1.5 text-muted-foreground\">\n            <Truck className=\"size-3.5 text-primary\" aria-hidden />\n            Incoming PO: <strong className=\"font-medium text-foreground\">+{incomingQty.toLocaleString()}</strong>\n          </span>\n          {incomingEta && <span className=\"text-muted-foreground\">ETA {incomingEta}</span>}\n        </div>\n      )}\n\n      {warehouses.length > 0 && (\n        <div className=\"mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2\">\n          {warehouses.map((wh) => (\n            <div\n              key={wh.warehouse}\n              className={cn(\n                \"flex items-center justify-between rounded-xl px-3 py-2 text-xs\",\n                isGlass ? \"glass glass-soft\" : \"border border-border/70 bg-background/60\"\n              )}\n            >\n              <span className=\"inline-flex items-center gap-1.5 truncate text-muted-foreground\">\n                <Warehouse className=\"size-3.5 shrink-0\" aria-hidden />\n                <span className=\"truncate\">{wh.warehouse}</span>\n              </span>\n              <span className=\"font-medium tabular-nums\">\n                {wh.quantity.toLocaleString()}\n                {wh.reserved ? (\n                  <span className=\"ml-1 text-[11px] font-normal text-muted-foreground\">\n                    ({wh.reserved} rsv)\n                  </span>\n                ) : null}\n              </span>\n            </div>\n          ))}\n        </div>\n      )}\n\n      {onRestock && (\n        <div className=\"mt-4 flex justify-end\">\n          <button\n            type=\"button\"\n            onClick={onRestock}\n            className=\"inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-primary px-3.5 py-1.5 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\"\n          >\n            <PackagePlus className=\"size-3.5\" aria-hidden />\n            Create restock PO\n          </button>\n        </div>\n      )}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/inventory-level-card.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    },
+    "@utility glass-soft": {
+      "--glass-blur": "12px"
+    }
+  },
+  "categories": [
+    "erp"
+  ],
+  "type": "registry:component"
+}

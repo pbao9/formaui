@@ -1,0 +1,67 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chat-message",
+  "title": "Chat Message",
+  "description": "Scroll-anchored chat thread primitives, message bubbles, and feedback actions supporting both solid and glass surfaces.",
+  "dependencies": [
+    "cn",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/chat-message/chat-message.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { ArrowDown, Check, CircleAlert, Copy, RotateCcw, ThumbsDown, ThumbsUp } from \"lucide-react\"\nimport { AnimatePresence, motion } from \"motion/react\"\n\nexport type ChatSurfaceVariant = \"solid\" | \"glass\"\n\ntype ScrollerCtx = {\n  viewportRef: React.RefObject<HTMLDivElement | null>\n  isAtBottom: boolean\n  scrollToBottom: (behavior?: ScrollBehavior) => void\n}\n\nconst ChatScrollerContext = React.createContext<ScrollerCtx | null>(null)\n\nfunction useChatScroller() {\n  const ctx = React.useContext(ChatScrollerContext)\n  if (!ctx) {\n    throw new Error(\"ChatScroller parts must be rendered inside ChatScrollerProvider\")\n  }\n  return ctx\n}\n\nexport type ChatScrollerProviderProps = {\n  children: React.ReactNode\n  autoScroll?: boolean\n  threshold?: number\n}\n\nexport function ChatScrollerProvider({\n  children,\n  autoScroll = true,\n  threshold = 48,\n}: ChatScrollerProviderProps) {\n  const viewportRef = React.useRef<HTMLDivElement | null>(null)\n  const [isAtBottom, setIsAtBottom] = React.useState(true)\n  const pinnedRef = React.useRef(true)\n\n  const scrollToBottom = React.useCallback((behavior: ScrollBehavior = \"smooth\") => {\n    const el = viewportRef.current\n    if (!el) return\n    pinnedRef.current = true\n    setIsAtBottom(true)\n    el.scrollTo({ top: el.scrollHeight, behavior })\n  }, [])\n\n  React.useEffect(() => {\n    const el = viewportRef.current\n    if (!el) return\n\n    const sync = () => {\n      const dist = el.scrollHeight - el.scrollTop - el.clientHeight\n      const atBottom = dist <= threshold\n      pinnedRef.current = atBottom\n      setIsAtBottom(atBottom)\n    }\n\n    el.addEventListener(\"scroll\", sync, { passive: true })\n    const observer = new MutationObserver(() => {\n      if (autoScroll && pinnedRef.current) {\n        el.scrollTop = el.scrollHeight\n      }\n      sync()\n    })\n    observer.observe(el, { childList: true, subtree: true, characterData: true })\n    sync()\n\n    return () => {\n      el.removeEventListener(\"scroll\", sync)\n      observer.disconnect()\n    }\n  }, [autoScroll, threshold])\n\n  const value = React.useMemo(\n    () => ({ viewportRef, isAtBottom, scrollToBottom }),\n    [isAtBottom, scrollToBottom]\n  )\n\n  return <ChatScrollerContext.Provider value={value}>{children}</ChatScrollerContext.Provider>\n}\n\nexport function ChatScroller({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"chat-scroller\"\n      className={cn(\"relative flex min-h-0 flex-1 flex-col overflow-hidden\", className)}\n      {...props}\n    />\n  )\n}\n\nexport function ChatScrollerViewport({ className, ...props }: React.ComponentProps<\"div\">) {\n  const { viewportRef } = useChatScroller()\n  return (\n    <div\n      ref={viewportRef}\n      data-slot=\"chat-scroller-viewport\"\n      role=\"log\"\n      aria-live=\"polite\"\n      className={cn(\"min-h-0 flex-1 overflow-y-auto scroll-smooth px-4 py-5 sm:px-6\", className)}\n      {...props}\n    />\n  )\n}\n\nexport function ChatScrollerContent({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"chat-scroller-content\"\n      className={cn(\"mx-auto flex w-full max-w-3xl flex-col gap-5\", className)}\n      {...props}\n    />\n  )\n}\n\nexport type ChatScrollerItemProps = React.ComponentProps<\"div\"> & {\n  messageId: string\n  scrollAnchor?: boolean\n}\n\nexport function ChatScrollerItem({\n  messageId,\n  scrollAnchor = false,\n  className,\n  ...props\n}: ChatScrollerItemProps) {\n  return (\n    <div\n      data-slot=\"chat-scroller-item\"\n      data-message-id={messageId}\n      data-scroll-anchor={scrollAnchor ? \"true\" : undefined}\n      className={cn(\"scroll-mt-5\", className)}\n      {...props}\n    />\n  )\n}\n\nexport function ChatScrollerButton({\n  variant = \"solid\",\n  label = \"Jump to latest\",\n  className,\n  ...props\n}: Omit<React.ComponentProps<\"button\">, \"children\"> & {\n  variant?: ChatSurfaceVariant\n  label?: string\n}) {\n  const { isAtBottom, scrollToBottom } = useChatScroller()\n\n  return (\n    <AnimatePresence>\n      {!isAtBottom && (\n        <motion.div\n          initial={{ opacity: 0, y: 8, scale: 0.96 }}\n          animate={{ opacity: 1, y: 0, scale: 1 }}\n          exit={{ opacity: 0, y: 6, scale: 0.96 }}\n          transition={{ duration: 0.16 }}\n          className=\"pointer-events-none absolute inset-x-0 bottom-3 z-10 flex justify-center\"\n        >\n          <button\n            type=\"button\"\n            onClick={() => scrollToBottom(\"smooth\")}\n            className={cn(\n              \"pointer-events-auto inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\",\n              variant === \"glass\"\n                ? \"glass glass-strong glass-hover text-foreground\"\n                : \"border bg-card text-foreground shadow-sm hover:bg-muted\",\n              className\n            )}\n            {...props}\n          >\n            <ArrowDown className=\"size-3.5\" aria-hidden />\n            <span>{label}</span>\n          </button>\n        </motion.div>\n      )}\n    </AnimatePresence>\n  )\n}\n\nexport type ChatMessageProps = React.ComponentProps<\"article\"> & {\n  align?: \"start\" | \"end\"\n}\n\nexport function ChatMessage({ align = \"start\", className, ...props }: ChatMessageProps) {\n  return (\n    <article\n      data-slot=\"chat-message\"\n      data-align={align}\n      className={cn(\n        \"flex w-full flex-col gap-2\",\n        align === \"end\" ? \"items-end\" : \"items-start\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport function ChatMessageHeader({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"chat-message-header\"\n      className={cn(\"flex items-center gap-2 px-1 text-xs font-medium text-muted-foreground\", className)}\n      {...props}\n    />\n  )\n}\n\nexport type ChatMessageBubbleProps = React.ComponentProps<\"div\"> & {\n  align?: \"start\" | \"end\"\n  variant?: ChatSurfaceVariant\n}\n\nexport function ChatMessageBubble({\n  align = \"start\",\n  variant = \"solid\",\n  className,\n  ...props\n}: ChatMessageBubbleProps) {\n  const isGlass = variant === \"glass\"\n  return (\n    <div\n      data-slot=\"chat-message-bubble\"\n      data-align={align}\n      data-variant={variant}\n      className={cn(\n        \"w-fit max-w-[88%] px-4 py-2.5 text-sm leading-6 break-words whitespace-pre-wrap sm:max-w-[82%] sm:text-[0.9375rem] sm:leading-7\",\n        align === \"end\" ? \"ml-auto rounded-3xl rounded-br-lg\" : \"rounded-3xl rounded-bl-lg\",\n        isGlass\n          ? align === \"end\"\n            ? \"glass glass-strong bg-primary/14 text-foreground dark:bg-primary/22\"\n            : \"glass text-foreground\"\n          : align === \"end\"\n            ? \"bg-secondary text-secondary-foreground\"\n            : \"border bg-card text-card-foreground\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport type ChatMessageActionsProps = React.ComponentProps<\"div\"> & {\n  variant?: ChatSurfaceVariant\n  copyText?: string\n  feedback?: \"up\" | \"down\" | null\n  onFeedback?: (value: \"up\" | \"down\") => void\n  onRegenerate?: () => void\n}\n\nexport function ChatMessageActions({\n  variant = \"solid\",\n  copyText,\n  feedback,\n  onFeedback,\n  onRegenerate,\n  className,\n  children,\n  ...props\n}: ChatMessageActionsProps) {\n  const [copyState, setCopyState] = React.useState<\"idle\" | \"copied\" | \"failed\">(\"idle\")\n  const isGlass = variant === \"glass\"\n\n  React.useEffect(() => {\n    if (copyState === \"idle\") return\n    const t = window.setTimeout(() => setCopyState(\"idle\"), 1600)\n    return () => window.clearTimeout(t)\n  }, [copyState])\n\n  const btnCls = cn(\n    \"grid size-8 cursor-pointer place-items-center rounded-full text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&_svg]:size-3.5\",\n    isGlass ? \"glass-hover\" : \"hover:bg-muted\"\n  )\n\n  return (\n    <div\n      data-slot=\"chat-message-actions\"\n      className={cn(\n        \"inline-flex items-center gap-0.5 rounded-full p-0.5\",\n        isGlass ? \"glass glass-soft\" : \"border bg-card\",\n        className\n      )}\n      {...props}\n    >\n      {copyText !== undefined && (\n        <button\n          type=\"button\"\n          aria-label={copyState === \"copied\" ? \"Copied\" : \"Copy message\"}\n          onClick={async () => {\n            try {\n              await navigator.clipboard.writeText(copyText)\n              setCopyState(\"copied\")\n            } catch {\n              setCopyState(\"failed\")\n            }\n          }}\n          className={btnCls}\n        >\n          {copyState === \"copied\" ? <Check /> : copyState === \"failed\" ? <CircleAlert /> : <Copy />}\n        </button>\n      )}\n      {onFeedback && (\n        <>\n          <button\n            type=\"button\"\n            aria-label=\"Helpful\"\n            aria-pressed={feedback === \"up\"}\n            onClick={() => onFeedback(\"up\")}\n            className={cn(btnCls, feedback === \"up\" && \"bg-foreground/10 text-foreground\")}\n          >\n            <ThumbsUp />\n          </button>\n          <button\n            type=\"button\"\n            aria-label=\"Not helpful\"\n            aria-pressed={feedback === \"down\"}\n            onClick={() => onFeedback(\"down\")}\n            className={cn(btnCls, feedback === \"down\" && \"bg-foreground/10 text-foreground\")}\n          >\n            <ThumbsDown />\n          </button>\n        </>\n      )}\n      {onRegenerate && (\n        <button type=\"button\" aria-label=\"Regenerate\" onClick={onRegenerate} className={btnCls}>\n          <RotateCcw />\n        </button>\n      )}\n      {children}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/chat-message.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    },
+    "@utility glass-strong": {
+      "--glass-blur": "36px"
+    },
+    "@utility glass-soft": {
+      "--glass-blur": "12px"
+    },
+    "@utility glass-hover": {
+      "transition": "background-color 160ms ease",
+      "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+        "background-color": "oklch(0.35 0.03 260 / 0.09)"
+      },
+      "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+        "background-color": "oklch(1 0 0 / 0.11)"
+      }
+    }
+  },
+  "categories": [
+    "chat"
+  ],
+  "type": "registry:component"
+}

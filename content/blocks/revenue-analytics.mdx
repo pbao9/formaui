@@ -1,0 +1,47 @@
+---
+title: "Revenue Analytics"
+description: "A daily revenue chart with ranges, a comparison period and a table view."
+previewHeight: 560
+related: ["kpi-cards", "data-table"]
+---
+
+## Usage
+
+```tsx
+import { RevenueAnalytics } from "@/components/forma-ui/revenue-analytics"
+
+<RevenueAnalytics
+  title="Mooring revenue"
+  currency="EUR"
+  data={[
+    { date: "2026-06-29", value: 1840, previous: 1520 },
+    { date: "2026-06-30", value: 1910, previous: 1490 },
+  ]}
+/>
+```
+
+Pass one point per day, oldest first, and enough days for the longest range. The comparison appears only when every visible point has a `previous` value. The chart is plain SVG and needs no chart library.
+
+## API
+
+### RevenueAnalytics
+
+Also accepts every prop of a `section`.
+
+<PropsTable
+  of="RevenueAnalytics"
+  rows={[
+    { name: "title", type: "string", default: "Required", description: "Name of the figure." },
+    { name: "data", type: "{ date, value, previous? }[]", default: "Required", description: "Daily values with ISO dates." },
+    { name: "ranges", type: "{ label, days }[]", default: "7, 30 and 90 days", description: "Choices in the range switch." },
+    { name: "defaultDays", type: "number", default: "30", description: "Range selected at first." },
+    { name: "currency", type: "string", default: "\"USD\"", description: "ISO 4217 code." },
+    { name: "locale", type: "string", default: "\"en-US\"", description: "Number and date format." },
+    { name: "currentLabel", type: "string", default: "\"This period\"", description: "Name of the solid line." },
+    { name: "previousLabel", type: "string", default: "\"Previous period\"", description: "Name of the dashed line." },
+  ]}
+/>
+
+## Accessibility
+
+Focus the chart and use the arrow keys to read it day by day, Page Up and Page Down to move a week, Home and End to jump. The table button shows the same numbers as text. The two lines differ in dash pattern as well as colour.

@@ -30,7 +30,7 @@ export function ComponentTabList({
         <Tabs.Trigger
           key={tab.value}
           value={tab.value}
-          className="relative h-9 rounded-full px-3.5 text-sm font-medium text-foreground/75 data-[state=active]:text-foreground"
+          className="relative h-9 shrink-0 rounded-full px-3.5 text-sm whitespace-nowrap font-medium text-foreground/75 data-[state=active]:text-foreground"
         >
           {tab.value === active && (
             <motion.span
@@ -51,7 +51,7 @@ export function ComponentTabs({ tabs, label }: { tabs: ComponentTab[]; label: st
 
   return (
     <Tabs.Root value={active} onValueChange={setActive}>
-      <ComponentTabList tabs={tabs} active={active} label={label} className="mb-2" />
+      <ComponentTabList tabs={tabs} active={active} label={label} className="mb-2 flex-wrap" />
       {tabs.map((tab) => (
         <Tabs.Content key={tab.value} value={tab.value}>
           {tab.content}

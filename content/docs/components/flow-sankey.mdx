@@ -1,0 +1,25 @@
+---
+title: Flow Sankey
+description: "Multi-stage flow Sankey diagram with cubic-Bezier ribbons, node totals, and interactive path highlighting."
+previewHeight: 420
+related: ["funnel-chart", "dither-bar-chart"]
+---
+
+## Usage
+
+```tsx
+import { FlowSankey } from "@/components/forma-ui/flow-sankey"
+
+<FlowSankey title="Agent execution flow" nodes={nodes} links={links} />
+```
+
+## API
+
+<PropsTable
+  of="FlowSankey"
+  rows={[
+    { name: "nodes", type: "SankeyNode[]", default: "Required", description: "Nodes assigned to integer columns." },
+    { name: "links", type: "SankeyLink[]", default: "Required", description: "Directed weighted flows between node ids." },
+    { name: "height", type: "number", default: "280", description: "SVG viewBox height in pixels." },
+  ]}
+/>

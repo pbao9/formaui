@@ -1,0 +1,53 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bottom-navigation",
+  "title": "Bottom Navigation",
+  "description": "A tab bar for phones with badges, safe-area spacing and a menu for extra pages.",
+  "dependencies": [
+    "cn",
+    "lucide-react",
+    "motion",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/blocks/navigation/bottom-navigation/bottom-navigation.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { Ellipsis } from \"lucide-react\"\nimport { motion } from \"motion/react\"\nimport { Popover } from \"radix-ui\"\n\nexport type BottomNavigationItem = {\n  label: string\n  href: string\n  icon: React.ReactNode\n  badge?: number\n}\n\nconst variants = {\n  bar: {\n    root: \"inset-x-0 bottom-0 border-t bg-card pb-[env(safe-area-inset-bottom)] text-card-foreground\",\n    list: \"mx-auto max-w-lg px-2\",\n  },\n  floating: {\n    root: \"inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] mx-auto max-w-md rounded-3xl border bg-card text-card-foreground shadow-xl shadow-black/10\",\n    list: \"px-1.5\",\n  },\n  glass: {\n    root: \"glass inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] mx-auto max-w-md rounded-3xl text-foreground\",\n    list: \"px-1.5\",\n  },\n}\n\nexport type BottomNavigationProps = Omit<\n  React.ComponentProps<typeof motion.nav>,\n  \"children\" | \"layoutRoot\"\n> & {\n  items: BottomNavigationItem[]\n  activeHref?: string\n  variant?: keyof typeof variants\n  maxItems?: number\n  linkComponent?: React.ElementType\n  onNavigate?: (item: BottomNavigationItem, event: React.MouseEvent) => void\n}\n\nconst tabClass =\n  \"relative flex h-14 w-full cursor-pointer flex-col items-center justify-center gap-0.5 rounded-2xl text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [&_svg]:size-5.5\"\n\nfunction Badge({ count }: { count: number }) {\n  return (\n    <span className=\"absolute -top-1.5 left-1/2 ml-1 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-red-700 px-1 text-[0.6875rem] leading-none font-semibold text-white tabular-nums\">\n      {count > 99 ? \"99+\" : count}\n      <span className=\"sr-only\"> new</span>\n    </span>\n  )\n}\n\nexport function BottomNavigation({\n  items,\n  activeHref,\n  variant = \"bar\",\n  maxItems = 5,\n  linkComponent: Link = \"a\",\n  onNavigate,\n  className,\n  \"aria-label\": ariaLabel = \"Main\",\n  ...props\n}: BottomNavigationProps) {\n  const id = React.useId()\n  const [moreOpen, setMoreOpen] = React.useState(false)\n  const overflows = items.length > maxItems\n  const visible = overflows ? items.slice(0, maxItems - 1) : items\n  const hidden = overflows ? items.slice(maxItems - 1) : []\n  const hiddenActive = hidden.some((item) => item.href === activeHref)\n  const hiddenCount = hidden.reduce((total, item) => total + (item.badge ?? 0), 0)\n\n  const highlight = (\n    <motion.span\n      layoutId={`${id}-highlight`}\n      className=\"absolute inset-x-1 inset-y-1 rounded-2xl bg-primary/10\"\n      transition={{ type: \"spring\", stiffness: 480, damping: 38 }}\n    />\n  )\n\n  return (\n    <motion.nav\n      layoutRoot\n      data-slot=\"bottom-navigation\"\n      aria-label={ariaLabel}\n      className={cn(\"fixed z-40\", variants[variant].root, className)}\n      {...props}\n    >\n      <ul className={cn(\"flex py-1\", variants[variant].list)}>\n        {visible.map((item) => {\n          const active = item.href === activeHref\n          return (\n            <li key={item.href} className=\"min-w-0 flex-1\">\n              <Link\n                href={item.href}\n                aria-current={active ? \"page\" : undefined}\n                onClick={(event: React.MouseEvent) => onNavigate?.(item, event)}\n                className={cn(tabClass, active ? \"text-primary\" : \"text-foreground/75\")}\n              >\n                {active && highlight}\n                <span className=\"relative\">\n                  {item.icon}\n                  {Boolean(item.badge) && <Badge count={item.badge ?? 0} />}\n                </span>\n                <span className=\"relative max-w-full truncate px-1\">{item.label}</span>\n              </Link>\n            </li>\n          )\n        })}\n        {overflows && (\n          <li className=\"min-w-0 flex-1\">\n            <Popover.Root open={moreOpen} onOpenChange={setMoreOpen}>\n              <Popover.Trigger\n                className={cn(tabClass, hiddenActive ? \"text-primary\" : \"text-foreground/75\")}\n              >\n                {hiddenActive && highlight}\n                <span className=\"relative\">\n                  <Ellipsis aria-hidden />\n                  {hiddenCount > 0 && <Badge count={hiddenCount} />}\n                </span>\n                <span className=\"relative\">More</span>\n              </Popover.Trigger>\n              <Popover.Portal>\n                <Popover.Content\n                  aria-label=\"More pages\"\n                  side=\"top\"\n                  align=\"end\"\n                  sideOffset={12}\n                  collisionPadding={12}\n                  className=\"z-50 w-64 origin-(--radix-popover-content-transform-origin) rounded-2xl border bg-popover p-1.5 text-popover-foreground shadow-xl outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 motion-reduce:animate-none\"\n                >\n                  <ul>\n                    {hidden.map((item) => (\n                      <li key={item.href}>\n                        <Link\n                          href={item.href}\n                          aria-current={item.href === activeHref ? \"page\" : undefined}\n                          onClick={(event: React.MouseEvent) => {\n                            setMoreOpen(false)\n                            onNavigate?.(item, event)\n                          }}\n                          className={cn(\n                            \"flex min-h-12 items-center gap-3 rounded-xl px-3 text-sm font-medium hover:bg-foreground/6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [&>svg]:size-5\",\n                            item.href === activeHref && \"bg-primary/10 text-primary\"\n                          )}\n                        >\n                          {item.icon}\n                          {item.label}\n                          {Boolean(item.badge) && (\n                            <span className=\"ml-auto text-xs tabular-nums\">{item.badge}</span>\n                          )}\n                        </Link>\n                      </li>\n                    ))}\n                  </ul>\n                </Popover.Content>\n              </Popover.Portal>\n            </Popover.Root>\n          </li>\n        )}\n      </ul>\n    </motion.nav>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/bottom-navigation.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    }
+  },
+  "categories": [
+    "navigation"
+  ],
+  "type": "registry:block"
+}

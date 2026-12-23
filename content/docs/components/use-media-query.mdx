@@ -1,0 +1,42 @@
+---
+title: useMediaQuery
+description: "SSR-safe reactive CSS media query hook built on useSyncExternalStore."
+previewHeight: 360
+related: ["use-local-storage", "use-click-outside"]
+---
+
+## Usage
+
+```tsx
+import { useMediaQuery } from "@/hooks/use-media-query"
+
+const isDesktop = useMediaQuery("(min-width: 1024px)")
+const prefersReducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)")
+```
+
+Subscribes to `window.matchMedia(query)` changes via `useSyncExternalStore` and returns `defaultValue` on the server so hydration stays predictable.
+
+## API
+
+### useMediaQuery
+
+<PropsTable
+  of="useMediaQuery"
+  rows={[
+    { name: "query", type: "string", description: "Any valid CSS media query string." },
+    { name: "defaultValue", type: "boolean", default: "false", description: "Value returned during SSR or when matchMedia is unavailable." },
+  ]}
+/>
+
+### Return value
+
+<PropsTable
+  of="Return value"
+  rows={[
+    { name: "matches", type: "boolean", default: "false", description: "True while the CSS media query currently matches." },
+  ]}
+/>
+
+## Accessibility
+
+Use `useMediaQuery("(prefers-reduced-motion: reduce)")` to disable non-essential JavaScript-driven motion when a user requests reduced motion.

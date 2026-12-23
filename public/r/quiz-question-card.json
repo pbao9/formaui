@@ -1,0 +1,63 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "quiz-question-card",
+  "title": "Quiz Question Card",
+  "description": "Interactive LMS assessment card with radio options, hint toggle, instant verification, explanation callout, and retry flow in solid or glass finishes.",
+  "dependencies": [
+    "cn",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/quiz-question-card/quiz-question-card.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { Check, HelpCircle, Lightbulb, X } from \"lucide-react\"\n\nexport type QuizSurfaceVariant = \"solid\" | \"glass\"\n\nexport type QuizOption = {\n  id: string\n  label: string\n}\n\nexport type QuizQuestionCardProps = Omit<React.ComponentProps<\"div\">, \"children\"> & {\n  questionNumber: number\n  totalQuestions: number\n  prompt: string\n  options: QuizOption[]\n  correctOptionId: string\n  explanation?: string\n  hint?: string\n  points?: number\n  variant?: QuizSurfaceVariant\n  onSubmitAnswer?: (optionId: string, isCorrect: boolean) => void\n}\n\nexport function QuizQuestionCard({\n  questionNumber,\n  totalQuestions,\n  prompt,\n  options,\n  correctOptionId,\n  explanation,\n  hint,\n  points = 10,\n  variant = \"solid\",\n  onSubmitAnswer,\n  className,\n  ...props\n}: QuizQuestionCardProps) {\n  const [selectedId, setSelectedId] = React.useState<string | null>(null)\n  const [submitted, setSubmitted] = React.useState(false)\n  const [showHint, setShowHint] = React.useState(false)\n  const isGlass = variant === \"glass\"\n  const isCorrect = submitted && selectedId === correctOptionId\n\n  const handleSubmit = () => {\n    if (!selectedId) return\n    setSubmitted(true)\n    onSubmitAnswer?.(selectedId, selectedId === correctOptionId)\n  }\n\n  const handleReset = () => {\n    setSelectedId(null)\n    setSubmitted(false)\n  }\n\n  return (\n    <div\n      data-slot=\"quiz-question-card\"\n      data-variant={variant}\n      className={cn(\n        \"w-full rounded-2xl p-5 text-foreground\",\n        isGlass ? \"glass\" : \"border bg-card shadow-xs\",\n        className\n      )}\n      {...props}\n    >\n      <div className=\"flex items-center justify-between gap-2 text-xs text-muted-foreground\">\n        <span className=\"inline-flex items-center gap-1.5 font-medium\">\n          <HelpCircle className=\"size-3.5 text-primary\" aria-hidden />\n          Question {questionNumber} of {totalQuestions}\n        </span>\n        <span className=\"rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium tabular-nums\">\n          {points} pts\n        </span>\n      </div>\n\n      <h3 className=\"mt-3 text-sm font-semibold leading-6\">{prompt}</h3>\n\n      <div role=\"radiogroup\" aria-label=\"Quiz options\" className=\"mt-4 space-y-2\">\n        {options.map((option) => {\n          const isSelected = selectedId === option.id\n          const showCorrect = submitted && option.id === correctOptionId\n          const showWrong = submitted && isSelected && option.id !== correctOptionId\n          return (\n            <button\n              key={option.id}\n              type=\"button\"\n              role=\"radio\"\n              aria-checked={isSelected}\n              disabled={submitted}\n              onClick={() => setSelectedId(option.id)}\n              className={cn(\n                \"flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\",\n                !submitted && \"cursor-pointer\",\n                showCorrect\n                  ? \"border border-emerald-500/60 bg-emerald-500/12 text-emerald-900 dark:text-emerald-200\"\n                  : showWrong\n                    ? \"border border-red-500/60 bg-red-500/12 text-red-900 dark:text-red-200\"\n                    : isSelected\n                      ? \"border border-primary bg-primary/10 font-medium\"\n                      : isGlass\n                        ? \"glass glass-soft glass-hover\"\n                        : \"border border-border/70 bg-background/70 hover:bg-muted/60\"\n              )}\n            >\n              <span>{option.label}</span>\n              {showCorrect && <Check className=\"size-4 shrink-0 text-emerald-600 dark:text-emerald-400\" aria-hidden />}\n              {showWrong && <X className=\"size-4 shrink-0 text-red-600 dark:text-red-400\" aria-hidden />}\n            </button>\n          )\n        })}\n      </div>\n\n      {hint && showHint && !submitted && (\n        <p\n          className={cn(\n            \"mt-3 flex items-start gap-2 rounded-xl p-3 text-xs text-amber-800 dark:text-amber-200\",\n            isGlass ? \"glass glass-soft\" : \"bg-amber-500/10\"\n          )}\n        >\n          <Lightbulb className=\"mt-0.5 size-3.5 shrink-0\" aria-hidden />\n          <span>{hint}</span>\n        </p>\n      )}\n\n      {submitted && explanation && (\n        <div\n          className={cn(\n            \"mt-3 rounded-xl p-3 text-xs leading-5\",\n            isCorrect\n              ? \"bg-emerald-500/12 text-emerald-900 dark:text-emerald-200\"\n              : \"bg-red-500/12 text-red-900 dark:text-red-200\"\n          )}\n        >\n          <p className=\"font-semibold\">{isCorrect ? \"Correct!\" : \"Not quite right.\"}</p>\n          <p className=\"mt-0.5 opacity-90\">{explanation}</p>\n        </div>\n      )}\n\n      <div className=\"mt-4 flex items-center justify-between gap-2 border-t border-border/60 pt-3.5\">\n        {hint && !submitted ? (\n          <button\n            type=\"button\"\n            onClick={() => setShowHint((h) => !h)}\n            className=\"inline-flex cursor-pointer items-center gap-1 text-xs text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\"\n          >\n            <Lightbulb className=\"size-3.5\" aria-hidden />\n            {showHint ? \"Hide hint\" : \"Show hint\"}\n          </button>\n        ) : (\n          <span />\n        )}\n\n        {submitted ? (\n          <button\n            type=\"button\"\n            onClick={handleReset}\n            className={cn(\n              \"cursor-pointer rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\",\n              isGlass ? \"glass glass-soft glass-hover\" : \"border bg-background hover:bg-muted\"\n            )}\n          >\n            Try again\n          </button>\n        ) : (\n          <button\n            type=\"button\"\n            disabled={!selectedId}\n            onClick={handleSubmit}\n            className=\"cursor-pointer rounded-lg bg-primary px-4 py-1.5 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\"\n          >\n            Check answer\n          </button>\n        )}\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/quiz-question-card.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    },
+    "@utility glass-soft": {
+      "--glass-blur": "12px"
+    },
+    "@utility glass-hover": {
+      "transition": "background-color 160ms ease",
+      "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+        "background-color": "oklch(0.35 0.03 260 / 0.09)"
+      },
+      "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+        "background-color": "oklch(1 0 0 / 0.11)"
+      }
+    }
+  },
+  "categories": [
+    "lms"
+  ],
+  "type": "registry:component"
+}

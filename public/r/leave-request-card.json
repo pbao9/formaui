@@ -1,0 +1,54 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "leave-request-card",
+  "title": "Leave Request Card",
+  "description": "HRM time-off request card with date range, working days count, remaining PTO balance meter, overlap warning, and manager actions in solid or glass finishes.",
+  "dependencies": [
+    "cn",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/leave-request-card/leave-request-card.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { AlertTriangle, CalendarRange, Check, Palmtree, X } from \"lucide-react\"\n\nexport type LeaveRequestSurfaceVariant = \"solid\" | \"glass\"\nexport type LeaveStatus = \"pending\" | \"approved\" | \"declined\"\n\nexport type LeaveRequestCardProps = Omit<React.ComponentProps<\"div\">, \"children\"> & {\n  employeeName: string\n  role: string\n  leaveType: string\n  dateRange: string\n  days: number\n  remainingBalance: number\n  totalEntitlement: number\n  reason?: string\n  teamOverlap?: string[]\n  status: LeaveStatus\n  variant?: LeaveRequestSurfaceVariant\n  onApprove?: () => void\n  onDecline?: () => void\n}\n\nconst statusStyles: Record<LeaveStatus, { label: string; cls: string }> = {\n  pending: { label: \"Pending review\", cls: \"bg-amber-500/15 text-amber-700 dark:text-amber-300\" },\n  approved: { label: \"Approved\", cls: \"bg-emerald-500/12 text-emerald-700 dark:text-emerald-300\" },\n  declined: { label: \"Declined\", cls: \"bg-red-500/15 text-red-700 dark:text-red-300\" },\n}\n\nexport function LeaveRequestCard({\n  employeeName,\n  role,\n  leaveType,\n  dateRange,\n  days,\n  remainingBalance,\n  totalEntitlement,\n  reason,\n  teamOverlap = [],\n  status,\n  variant = \"solid\",\n  onApprove,\n  onDecline,\n  className,\n  ...props\n}: LeaveRequestCardProps) {\n  const isGlass = variant === \"glass\"\n  const badge = statusStyles[status]\n  const balancePct = Math.min(\n    100,\n    Math.max(0, Math.round((remainingBalance / Math.max(1, totalEntitlement)) * 100))\n  )\n\n  return (\n    <div\n      data-slot=\"leave-request-card\"\n      data-variant={variant}\n      className={cn(\n        \"w-full rounded-2xl p-5 text-foreground\",\n        isGlass ? \"glass\" : \"border bg-card shadow-xs\",\n        className\n      )}\n      {...props}\n    >\n      <div className=\"flex flex-wrap items-start justify-between gap-2\">\n        <div>\n          <div className=\"flex items-center gap-2\">\n            <h3 className=\"text-sm font-semibold\">{employeeName}</h3>\n            <span className={cn(\"rounded-full px-2 py-0.5 text-[11px] font-medium\", badge.cls)}>\n              {badge.label}\n            </span>\n          </div>\n          <p className=\"mt-0.5 text-xs text-muted-foreground\">{role}</p>\n        </div>\n        <span\n          className={cn(\n            \"inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium\",\n            isGlass ? \"glass glass-soft\" : \"bg-secondary text-secondary-foreground\"\n          )}\n        >\n          <Palmtree className=\"size-3.5 text-primary\" aria-hidden />\n          {leaveType}\n        </span>\n      </div>\n\n      <div\n        className={cn(\n          \"mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-xs\",\n          isGlass ? \"glass glass-soft\" : \"bg-muted/50\"\n        )}\n      >\n        <span className=\"inline-flex items-center gap-1.5 font-medium\">\n          <CalendarRange className=\"size-3.5 text-primary\" aria-hidden />\n          {dateRange}\n        </span>\n        <span className=\"font-semibold tabular-nums\">\n          {days} {days === 1 ? \"day\" : \"days\"}\n        </span>\n      </div>\n\n      {reason && <p className=\"mt-3 text-xs leading-5 text-muted-foreground\">{reason}</p>}\n\n      <div className=\"mt-4 space-y-1.5\">\n        <div className=\"flex justify-between text-xs\">\n          <span className=\"text-muted-foreground\">Remaining PTO balance</span>\n          <span className=\"font-medium tabular-nums\">\n            {remainingBalance} / {totalEntitlement} days\n          </span>\n        </div>\n        <div className=\"h-1.5 w-full overflow-hidden rounded-full bg-muted\">\n          <div className=\"h-full rounded-full bg-primary\" style={{ width: `${balancePct}%` }} />\n        </div>\n      </div>\n\n      {teamOverlap.length > 0 && (\n        <p className=\"mt-3 flex items-center gap-1.5 text-xs text-amber-700 dark:text-amber-300\">\n          <AlertTriangle className=\"size-3.5 shrink-0\" aria-hidden />\n          <span>Overlaps with: {teamOverlap.join(\", \")}</span>\n        </p>\n      )}\n\n      {status === \"pending\" && (onApprove || onDecline) && (\n        <div className=\"mt-4 flex items-center justify-end gap-2 border-t border-border/60 pt-4\">\n          {onDecline && (\n            <button\n              type=\"button\"\n              onClick={onDecline}\n              className=\"inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-red-500/12 px-3 py-1.5 text-xs font-medium text-red-700 transition-colors hover:bg-red-500/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring dark:text-red-300\"\n            >\n              <X className=\"size-3.5\" aria-hidden />\n              Decline\n            </button>\n          )}\n          {onApprove && (\n            <button\n              type=\"button\"\n              onClick={onApprove}\n              className=\"inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-primary px-3.5 py-1.5 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\"\n            >\n              <Check className=\"size-3.5\" aria-hidden />\n              Approve leave\n            </button>\n          )}\n        </div>\n      )}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/leave-request-card.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    },
+    "@utility glass-soft": {
+      "--glass-blur": "12px"
+    }
+  },
+  "categories": [
+    "hr"
+  ],
+  "type": "registry:component"
+}

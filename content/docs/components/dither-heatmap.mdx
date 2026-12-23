@@ -1,0 +1,26 @@
+---
+title: Dither Heatmap
+description: "Ordered-dither Bayer 8x8 matrix heatmap with crisp pixel cells, keyboard grid navigation, and intensity legend."
+previewHeight: 380
+related: ["dither-bar-chart", "dither-donut-chart"]
+---
+
+## Usage
+
+```tsx
+import { DitherHeatmap } from "@/components/forma-ui/dither-heatmap"
+
+<DitherHeatmap title="Agent execution density" rows={rows} cols={cols} cells={cells} />
+```
+
+## API
+
+<PropsTable
+  of="DitherHeatmap"
+  rows={[
+    { name: "rows", type: "string[]", default: "Required", description: "Row labels along the vertical axis." },
+    { name: "cols", type: "string[]", default: "Required", description: "Column labels along the horizontal axis." },
+    { name: "cells", type: "DitherHeatmapCell[]", default: "Required", description: "Grid entries with row, col, and numeric value." },
+    { name: "pitch", type: "number", default: "3", description: "Dither pixel pitch in CSS px." },
+  ]}
+/>

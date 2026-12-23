@@ -4,10 +4,11 @@ import { MotionPreferences } from "@/components/layout/motion-preferences"
 import { SiteFooter } from "@/components/layout/site-footer"
 import { SiteHeader, type SearchEntry } from "@/components/layout/site-header"
 import { docsNavigation } from "@/lib/navigation"
+import { blockCategories, blocks, itemHref } from "@/lib/registry"
 import { source } from "@/lib/source"
 import { GlassNotificationProvider } from "@/registry/default/components/glass-notification/glass-notification"
 
-const searchEntries: SearchEntry[] = docsNavigation.flatMap((section) =>
+const pageEntries: SearchEntry[] = docsNavigation.flatMap((section) =>
   section.links.flatMap((link) => {
     const page = source.getPages().find((candidate) => candidate.url === link.href)
     return page
@@ -23,6 +24,13 @@ const searchEntries: SearchEntry[] = docsNavigation.flatMap((section) =>
   })
 )
 
+const blockEntries: SearchEntry[] = blocks.map((block) => ({
+  title: block.title,
+  description: block.description,
+  href: itemHref(block.name),
+  section: `${blockCategories.find(({ id }) => id === block.categories[0])?.title} blocks`,
+}))
+
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
@@ -34,7 +42,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
           >
             Skip to content
           </a>
-          <SiteHeader entries={searchEntries} />
+          <SiteHeader entries={[...pageEntries, ...blockEntries]} />
           <main id="content" className="min-h-[70vh]">
             {children}
           </main>

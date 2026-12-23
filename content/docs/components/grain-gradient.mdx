@@ -1,0 +1,67 @@
+---
+title: Grain Gradient
+description: "Zero-dependency WebGL2/WebGL1 procedural shader gradient with 35mm analog film grain, six curated presets, seamless circular looping, and Canvas 2D fallback."
+previewHeight: 680
+related: ["animated-card", "gooey-notification", "glass-card"]
+---
+
+## Usage
+
+```tsx
+import { GrainGradient } from "@/components/forma-ui/grain-gradient"
+
+<GrainGradient
+  preset="moss"
+  grain={0.38}
+  interactive
+  className="h-80 w-full rounded-2xl"
+>
+  <div className="flex size-full items-end p-6 text-white">
+    <h3 className="text-2xl font-semibold">Studio light</h3>
+  </div>
+</GrainGradient>
+```
+
+Each preset runs its own deterministic GLSL optical field (`moss`, `velvet`, `ceramic`, `fjord`, `dusk`, `parchment`) driven by circular time `(cos(phase), sin(phase))` so every `loopDuration` seconds wraps cleanly with zero discontinuity.
+
+Pass foreground content as `children` to frame hero banners or editorial feature cards. The shader canvas stays behind your content layer with `pointer-events-none`.
+
+## Presets
+
+- `moss` — Sculptural botanical emerald-jade optical lens halo with pale mist rim.
+- `velvet` — Fluted vertical silk-curtain folds catching specular lilac refraction.
+- `ceramic` — Off-center terracotta lens crescent arc with warm chalk crest.
+- `fjord` — Curved diagonal Nordic glacial prism veil in steel-blue and ice.
+- `dusk` — Sweeping twilight caustic ribbon across deep navy, violet, and dusty rose.
+- `parchment` — Light-mode sunlit glass-refraction wash on warm cotton linen.
+
+Override any preset palette by passing a 4-color hex tuple to `colors={[base, secondary, primary, highlight]}`.
+
+## API
+
+<PropsTable
+  of="GrainGradient"
+  rows={[
+    { name: "preset", type: '"moss" | "velvet" | "ceramic" | "fjord" | "dusk" | "parchment"', default: '"moss"', description: "Curated shader preset with its own GLSL optical geometry and 4-color palette." },
+    { name: "colors", type: "readonly [string, string, string, string]", description: "Optional 4-color hex override [base, secondary, primary, highlight]. Supports 3-digit and 6-digit hex." },
+    { name: "grain", type: "number", default: "0.38", description: "Analog 35mm film grain intensity clamped to 0..1. Anti-banding dither stays active at 0." },
+    { name: "speed", type: "number", default: "1", description: "Playback speed multiplier clamped to 0..4. Set to 0 to hold a still frame." },
+    { name: "warp", type: "number", default: "1", description: "Organic domain warp amplitude clamped to 0..2.5." },
+    { name: "angle", type: "number", default: "0", description: "Coordinate rotation in degrees." },
+    { name: "scale", type: "number", default: "1", description: "Pattern zoom scale clamped to 0.4..3." },
+    { name: "loopDuration", type: "number", default: "12", description: "Seamless circular loop period in seconds (minimum 1)." },
+    { name: "paused", type: "boolean", default: "false", description: "Pauses the animation loop while keeping the current rendered buffer visible." },
+    { name: "interactive", type: "boolean", default: "false", description: "Enables smooth pointer parallax on hover." },
+    { name: "staticGrain", type: "boolean", default: "false", description: "Locks film grain like printed paper instead of 24fps analog shimmer." },
+    { name: "children", type: "ReactNode", description: "Optional foreground content layered above the WebGL canvas." },
+    { name: "className", type: "string", description: "Merged with the root container classes." },
+  ]}
+/>
+
+## Accessibility
+
+The WebGL canvas carries `aria-hidden="true"` and `pointer-events-none`, so assistive technology and pointer targets interact only with your foreground content.
+
+When `prefers-reduced-motion: reduce` is enabled, the shader renders one composed frame and stops its `requestAnimationFrame` loop. `IntersectionObserver` and `visibilitychange` listeners also pause rendering when the surface scrolls offscreen or the tab is hidden.
+
+Pixel density is capped at `devicePixelRatio <= 2`, WebGL resources are disposed on unmount, `webglcontextlost` recovers automatically, and browsers without WebGL fall back to a layered Canvas 2D gradient with deterministic grain.

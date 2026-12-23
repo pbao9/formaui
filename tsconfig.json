@@ -41,6 +41,111 @@
       "@/components/forma-ui/context-menu": [
         "./registry/default/components/context-menu/context-menu"
       ],
+      "@/components/forma-ui/calendar": [
+        "./registry/default/components/calendar/calendar"
+      ],
+      "@/components/forma-ui/vietnamese-lunar": [
+        "./registry/default/components/calendar/vietnamese-lunar"
+      ],
+      "@/components/forma-ui/date-picker": [
+        "./registry/default/components/date-picker/date-picker"
+      ],
+      "@/components/forma-ui/sortable-groups": [
+        "./registry/default/components/kanban/sortable-groups"
+      ],
+      "@/components/forma-ui/app-sidebar": [
+        "./registry/default/blocks/sidebar/app-sidebar/app-sidebar"
+      ],
+      "@/components/forma-ui/bottom-navigation": [
+        "./registry/default/blocks/navigation/bottom-navigation/bottom-navigation"
+      ],
+      "@/components/forma-ui/breadcrumb": [
+        "./registry/default/components/breadcrumb/breadcrumb"
+      ],
+      "@/components/forma-ui/button": [
+        "./registry/default/components/button/button"
+      ],
+      "@/components/forma-ui/dashboard-header": [
+        "./registry/default/blocks/headers/dashboard-header/dashboard-header"
+      ],
+      "@/components/forma-ui/dropdown-menu": [
+        "./registry/default/components/dropdown-menu/dropdown-menu"
+      ],
+      "@/components/forma-ui/input": [
+        "./registry/default/components/input/input"
+      ],
+      "@/components/forma-ui/label": [
+        "./registry/default/components/label/label"
+      ],
+      "@/components/forma-ui/prompt-input": [
+        "./registry/default/blocks/ai/prompt-input/prompt-input"
+      ],
+      "@/components/forma-ui/user-menu": [
+        "./registry/default/blocks/shared/user-menu"
+      ],
+      "@/components/forma-ui/tooltip": [
+        "./registry/default/components/tooltip/tooltip"
+      ],
+      "@/components/forma-ui/dither-engine": [
+        "./registry/default/components/dither-donut-chart/dither-engine"
+      ],
+      "@/components/forma-ui/grain-gradient": [
+        "./registry/default/components/grain-gradient/grain-gradient"
+      ],
+      "@/components/forma-ui/grain-gradient-utils": [
+        "./registry/default/components/grain-gradient/grain-gradient-utils"
+      ],
+      "@/components/forma-ui/border-beam": [
+        "./registry/default/components/border-beam/border-beam"
+      ],
+      "@/components/forma-ui/border-beam-dither": [
+        "./registry/default/components/border-beam/border-beam-dither"
+      ],
+      "@/components/forma-ui/border-beam-glow": [
+        "./registry/default/components/border-beam/border-beam-glow"
+      ],
+      "@/components/forma-ui/thinking-orbs": [
+        "./registry/default/components/thinking-orbs/thinking-orbs"
+      ],
+      "@/components/forma-ui/gooey": [
+        "./registry/default/components/gooey/gooey"
+      ],
+      "@/components/forma-ui/voice-visualizer": [
+        "./registry/default/components/voice-visualizer/voice-visualizer"
+      ],
+      "@/components/forma-ui/voice-ring": [
+        "./registry/default/components/voice-ring/voice-ring"
+      ],
+      "@/components/forma-ui/distortion-waves": [
+        "./registry/default/components/distortion-waves/distortion-waves"
+      ],
+      "@/components/forma-ui/bot-avatars": [
+        "./registry/default/components/bot-avatars/bot-avatars"
+      ],
+      "@/components/forma-ui/metal-surface": [
+        "./registry/default/components/metal-surface/metal-surface"
+      ],
+      "@/components/forma-ui/image-generation": [
+        "./registry/default/components/image-generation/image-generation"
+      ],
+      "@/components/forma-ui/text-motion": [
+        "./registry/default/components/token-stream/text-motion"
+      ],
+      "@/components/forma-ui/glass-message": [
+        "./registry/default/components/glass-message/glass-message"
+      ],
+      "@/components/forma-ui/glass-prompt-input": [
+        "./registry/default/components/glass-prompt-input/glass-prompt-input"
+      ],
+      "@/components/forma-ui/glass-reasoning": [
+        "./registry/default/components/glass-reasoning/glass-reasoning"
+      ],
+      "@/components/forma-ui/glass-tool-call": [
+        "./registry/default/components/glass-tool-call/glass-tool-call"
+      ],
+      "@/components/forma-ui/glass-sources": [
+        "./registry/default/components/glass-sources/glass-sources"
+      ],
       "@/*": [
         "./*"
       ]

@@ -1,0 +1,39 @@
+---
+title: Contribution Heatmap
+description: "GitHub-style 52-week contribution activity calendar with color themes, streak summary, animated tooltip, and interactive legend filtering."
+previewHeight: 360
+related: ["dither-heatmap", "dither-bar-chart", "area-trend-card"]
+---
+
+## Usage
+
+```tsx
+import { ContributionHeatmap } from "@/components/forma-ui/contribution-heatmap"
+
+<ContributionHeatmap
+  title="Contribution activity"
+  subtitle="Daily commits across the past year"
+  data={days}
+  theme="green"
+/>
+```
+
+## API
+
+<PropsTable
+  of="ContributionHeatmap"
+  rows={[
+    { name: "data", type: "ContributionDay[]", default: "Required", description: "Daily records with ISO date (YYYY-MM-DD), count, and optional level (0–4)." },
+    { name: "title", type: "string", default: "Total count", description: "Heading text displayed in the top-left corner." },
+    { name: "subtitle", type: "string", default: "—", description: "Secondary description below the title." },
+    { name: "unit", type: "string", default: "\"contributions\"", description: "Unit label shown in tooltips and default title." },
+    { name: "theme", type: "\"green\" | \"blue\" | \"violet\" | \"amber\"", default: "\"green\"", description: "Color scale preset for the five intensity levels." },
+    { name: "cellSize", type: "number", default: "12", description: "Square size of each day cell in pixels." },
+    { name: "cellGap", type: "number", default: "3", description: "Spacing between adjacent day cells in pixels." },
+    { name: "showWeekdayLabels", type: "boolean", default: "true", description: "Shows Mon, Wed, Fri labels along the left edge." },
+    { name: "showMonthLabels", type: "boolean", default: "true", description: "Shows month headers aligned to each week column." },
+    { name: "showLegend", type: "boolean", default: "true", description: "Renders the interactive Less-to-More level filter." },
+    { name: "showStats", type: "boolean", default: "true", description: "Displays total count, longest streak, and daily peak." },
+    { name: "onDayClick", type: "(day: ContributionDay) => void", default: "—", description: "Callback fired when a day cell is clicked or activated via keyboard." },
+  ]}
+/>

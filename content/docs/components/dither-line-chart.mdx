@@ -1,0 +1,32 @@
+---
+title: Dither Line Chart
+description: "Ordered-dither Bayer 8x8 halftone area and line chart with smooth or pixel-stepped ridge strokes and interactive crosshair."
+previewHeight: 440
+related: ["dither-bar-chart", "area-trend-card"]
+---
+
+## Usage
+
+```tsx
+import { DitherLineChart } from "@/components/forma-ui/dither-line-chart"
+
+<DitherLineChart
+  title="Run latency envelope"
+  ridge="smooth"
+  unit=" ms"
+  data={rows}
+  series={series}
+/>
+```
+
+## API
+
+<PropsTable
+  of="DitherLineChart"
+  rows={[
+    { name: "data", type: "DitherLineDatum[]", default: "Required", description: "Ordered points mapping series keys to numeric values." },
+    { name: "series", type: "DitherLineSeries[]", default: "Required", description: "Series definitions with key, label, and color." },
+    { name: "ridge", type: "\"smooth\" | \"pixel\"", default: "\"smooth\"", description: "Draws continuous or stepped pixel ridge lines." },
+    { name: "pitch", type: "number", default: "4", description: "Dither cell size in CSS px." },
+  ]}
+/>

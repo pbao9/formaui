@@ -1,0 +1,37 @@
+---
+title: Approval Flow
+description: "Multi-stage ERP approval chain with approver roles, SLA indicators, comments, and interactive approve/reject actions in solid or glass finishes."
+previewHeight: 540
+related: ["invoice-summary", "audit-log-viewer", "leave-request-card"]
+---
+
+## Usage
+
+```tsx
+import { ApprovalFlow } from "@/components/forma-ui/approval-flow"
+
+<ApprovalFlow
+  title="Purchase Order — Workstation Upgrade"
+  documentCode="PO-2026-0418"
+  amount="$24,800"
+  variant="solid"
+  steps={[
+    { id: "1", role: "Department Manager", approver: "Nguyen Minh Anh", status: "approved", timestamp: "09:15" },
+    { id: "2", role: "Finance Controller", approver: "Tran Quoc Bao", status: "pending", slaHours: 4 },
+  ]}
+  onApprove={(stepId, comment) => console.log(stepId, comment)}
+/>
+```
+
+## API
+
+<PropsTable
+  of="ApprovalFlow"
+  rows={[
+    { name: "title", type: "string", required: true, description: "Title of the document or request being approved." },
+    { name: "steps", type: "ApprovalStep[]", required: true, description: "Ordered list of approval stages with status and metadata." },
+    { name: "variant", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Switches between normal solid card and frosted glass surface." },
+    { name: "onApprove", type: "(stepId: string, comment: string) => void", description: "Called when the active pending step is approved." },
+    { name: "onReject", type: "(stepId: string, comment: string) => void", description: "Called when the active pending step is rejected." },
+  ]}
+/>

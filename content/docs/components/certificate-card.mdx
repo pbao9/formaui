@@ -1,0 +1,34 @@
+---
+title: Certificate Card
+description: "Verifiable LMS completion certificate displaying recipient, course title, issuer, copyable credential ID, and share/download controls in solid or glass finishes."
+previewHeight: 380
+related: ["course-progress-card", "gradebook-summary", "curriculum-outline"]
+---
+
+## Usage
+
+```tsx
+import { CertificateCard } from "@/components/forma-ui/certificate-card"
+
+<CertificateCard
+  recipientName="Nguyen Hoang Minh"
+  courseTitle="Certified Enterprise ERP & HRIS Specialist"
+  issuer="Forma Academy"
+  issueDate="Dec 23, 2026"
+  credentialId="FRM-2026-8841-CERT"
+  hoursCompleted={24}
+  variant="solid"
+/>
+```
+
+## API
+
+<PropsTable
+  of="CertificateCard"
+  rows={[
+    { name: "recipientName", type: "string", required: true, description: "Learner awarded the certificate." },
+    { name: "courseTitle", type: "string", required: true, description: "Completed course or certification title." },
+    { name: "credentialId", type: "string", required: true, description: "Unique verification identifier with one-click copy." },
+    { name: "variant", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Switches between normal solid card and frosted glass surface." },
+  ]}
+/>

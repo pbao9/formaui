@@ -1,0 +1,40 @@
+---
+title: Diff Viewer
+description: "Unified and split code or text diff viewer for AI-suggested edits with line numbers, added and removed highlights, copy action, and accept/reject review controls in solid or glass modes."
+previewHeight: 460
+related: ["code-block", "chat-tool-call", "agent-plan"]
+---
+
+## Usage
+
+```tsx
+import { DiffViewer } from "@/components/forma-ui/diff-viewer"
+
+<DiffViewer
+  variant="solid"
+  filename="lib/auth/session.ts"
+  oldText={"const mode = 'dev'"}
+  newText={"const mode = 'production'"}
+  onAccept={() => console.log("Accepted")}
+  onReject={() => console.log("Rejected")}
+/>
+```
+
+## API
+
+<PropsTable
+  of="DiffViewer"
+  rows={[
+    { name: "variant", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Selects opaque solid or frosted glass styling." },
+    { name: "filename", type: "string", default: "\"untitled.ts\"", description: "File path displayed in the header." },
+    { name: "language", type: "string", default: "undefined", description: "Optional language badge shown beside the filename." },
+    { name: "oldText", type: "string", default: "\"\"", description: "Original text used to compute line diffs when lines is omitted." },
+    { name: "newText", type: "string", default: "\"\"", description: "Updated text used to compute line diffs when lines is omitted." },
+    { name: "lines", type: "DiffLine[]", default: "undefined", description: "Precomputed diff lines to render directly." },
+    { name: "defaultViewMode", type: "\"unified\" | \"split\"", default: "\"unified\"", description: "Initial diff layout mode." },
+    { name: "allowViewToggle", type: "boolean", default: "true", description: "Shows the Unified / Split view toggle in the header." },
+    { name: "decision", type: "\"accepted\" | \"rejected\"", default: "undefined", description: "Displays a resolved status receipt instead of action buttons." },
+    { name: "onAccept", type: "() => void", default: "undefined", description: "Callback fired when the user accepts the suggested edit." },
+    { name: "onReject", type: "() => void", default: "undefined", description: "Callback fired when the user rejects the suggested edit." },
+  ]}
+/>

@@ -1,0 +1,36 @@
+---
+title: Inventory Level Card
+description: "Warehouse stock monitor with reorder-point threshold marker, low-stock alert, incoming PO tracker, and multi-warehouse breakdown in solid or glass finishes."
+previewHeight: 440
+related: ["approval-flow", "budget-tracker", "invoice-summary"]
+---
+
+## Usage
+
+```tsx
+import { InventoryLevelCard } from "@/components/forma-ui/inventory-level-card"
+
+<InventoryLevelCard
+  sku="SKU-4490-IND"
+  productName="Industrial Thermal Label Printer"
+  available={84}
+  reorderPoint={120}
+  maxCapacity={500}
+  incomingQty={240}
+  incomingEta="Dec 28"
+  variant="solid"
+/>
+```
+
+## API
+
+<PropsTable
+  of="InventoryLevelCard"
+  rows={[
+    { name: "sku", type: "string", required: true, description: "Stock keeping unit identifier." },
+    { name: "available", type: "number", required: true, description: "Current on-hand stock quantity." },
+    { name: "reorderPoint", type: "number", required: true, description: "Threshold marker that triggers low-stock alerts." },
+    { name: "maxCapacity", type: "number", required: true, description: "Maximum storage capacity for the meter." },
+    { name: "variant", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Switches between normal solid card and frosted glass surface." },
+  ]}
+/>

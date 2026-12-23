@@ -1,0 +1,64 @@
+---
+title: Kanban
+description: "Columns of cards that move by mouse, touch or keyboard."
+previewHeight: 600
+related: ["list", "gantt", "table"]
+---
+
+## Usage
+
+```tsx
+<KanbanProvider columns={columns} data={jobs} onDataChange={setJobs}>
+  {(column) => (
+    <KanbanBoard key={column.id} id={column.id} aria-label={column.name}>
+      <KanbanHeader>{column.name}</KanbanHeader>
+      <KanbanCards id={column.id}>
+        {(job) => <KanbanCard key={job.id} id={job.id} name={job.name} />}
+      </KanbanCards>
+    </KanbanBoard>
+  )}
+</KanbanProvider>
+```
+
+`data` is one flat array. Each item has an `id`, a `name` and the `column` it belongs to, and its position in the array is its position in the column.
+
+`onDataChange` runs while a card is dragged over other columns, and again if the drag is cancelled. To save, use `onMove`, which runs once after the card is dropped somewhere new.
+
+```tsx
+<KanbanProvider onMove={(job, jobs) => save(job.id, job.column, jobs)} {...props} />
+```
+
+## API
+
+### KanbanProvider
+
+<PropsTable
+  of="KanbanProvider"
+  rows={[
+    { name: "columns", type: "{ id, name }[]", default: "Required", description: "Columns in order. Extra fields are passed on to children." },
+    { name: "data", type: "{ id, name, column }[]", default: "Required", description: "All cards." },
+    { name: "onDataChange", type: "(data) => void", default: "Required", description: "Called with a new array when cards change place." },
+    { name: "onMove", type: "(item, data) => void", description: "Called once after a completed move." },
+    { name: "children", type: "(column) => ReactNode", default: "Required", description: "Renders a column." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+### KanbanCard
+
+<PropsTable
+  of="KanbanCard"
+  rows={[
+    { name: "id, name", type: "string", default: "Required", description: "Identifies the card, and names it when there are no children." },
+    { name: "children", type: "ReactNode", default: "name", description: "Card content." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+Focus a card and press Space to pick it up, arrow keys to move it, Space to drop it and Escape to put it back. Each step is announced with the names of the card and column. On touch screens, press and hold a card to drag it, so the board can still be scrolled.
+
+## Credit
+
+The part names and layout follow the [Kibo UI kanban](https://www.kibo-ui.com/components/kanban), which is MIT licensed. The implementation is our own.

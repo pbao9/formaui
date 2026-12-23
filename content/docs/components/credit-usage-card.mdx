@@ -1,0 +1,44 @@
+---
+title: Credit Usage Card
+description: "API and AI metered credit usage monitor with remaining balance, daily burn rate, runway estimate, category breakdown bars, low-balance warning, and top-up callback in solid or glass finishes."
+previewHeight: 500
+related: ["subscription-plan-card", "budget-tracker", "transaction-ledger"]
+---
+
+## Usage
+
+```tsx
+import { CreditUsageCard } from "@/components/forma-ui/credit-usage-card"
+
+<CreditUsageCard
+  title="AI & API Credit Pool"
+  period="Oct 1 – Oct 31, 2026"
+  totalCredits={100000}
+  usedCredits={86400}
+  dailyBurnRate={3400}
+  categories={[
+    { id: "1", name: "LLM Completions", used: 51200 },
+    { id: "2", name: "Vector Embeddings", used: 22800 },
+  ]}
+  variant="solid"
+/>
+```
+
+## API
+
+<PropsTable
+  of="CreditUsageCard"
+  rows={[
+    { name: "title", type: "string", default: "\"Credit usage\"", description: "Card heading text." },
+    { name: "period", type: "string", required: true, description: "Billing cycle or metering window label." },
+    { name: "totalCredits", type: "number", required: true, description: "Total credit allowance for the period." },
+    { name: "usedCredits", type: "number", required: true, description: "Credits consumed so far." },
+    { name: "dailyBurnRate", type: "number", required: true, description: "Average daily credit consumption used to compute runway." },
+    { name: "unitLabel", type: "string", default: "\"credits\"", description: "Unit suffix displayed alongside numeric counts." },
+    { name: "lowBalanceThreshold", type: "number", default: "0.2", description: "Remaining ratio (0 to 1) at or below which the low-balance warning appears." },
+    { name: "categories", type: "CreditUsageCategory[]", default: "[]", description: "Breakdown of usage by endpoint or model category." },
+    { name: "variant", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Switches between normal solid card and frosted glass surface." },
+    { name: "onTopUp", type: "() => void", description: "Callback fired when clicking the top-up credits button." },
+    { name: "topUpLabel", type: "string", default: "\"Top up credits\"", description: "Label for the top-up action button." },
+  ]}
+/>

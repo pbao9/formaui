@@ -1,0 +1,54 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "performance-review-card",
+  "title": "Performance Review Card",
+  "description": "HRM review and calibration card comparing self vs manager competency ratings with weighted bars and overall score in solid or glass finishes.",
+  "dependencies": [
+    "cn",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/performance-review-card/performance-review-card.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { Award, CheckCircle2, Star } from \"lucide-react\"\n\nexport type PerformanceReviewSurfaceVariant = \"solid\" | \"glass\"\n\nexport type CompetencyRating = {\n  id: string\n  name: string\n  selfRating: number\n  managerRating: number\n  weight?: number\n}\n\nexport type PerformanceReviewCardProps = Omit<React.ComponentProps<\"div\">, \"children\"> & {\n  employeeName: string\n  role: string\n  cycle: string\n  calibrationLabel?: string\n  overallScore: number\n  maxScore?: number\n  competencies: CompetencyRating[]\n  summary?: string\n  variant?: PerformanceReviewSurfaceVariant\n}\n\nexport function PerformanceReviewCard({\n  employeeName,\n  role,\n  cycle,\n  calibrationLabel = \"Exceeds Expectations\",\n  overallScore,\n  maxScore = 5,\n  competencies,\n  summary,\n  variant = \"solid\",\n  className,\n  ...props\n}: PerformanceReviewCardProps) {\n  const isGlass = variant === \"glass\"\n\n  return (\n    <div\n      data-slot=\"performance-review-card\"\n      data-variant={variant}\n      className={cn(\n        \"w-full rounded-2xl p-5 text-foreground\",\n        isGlass ? \"glass\" : \"border bg-card shadow-xs\",\n        className\n      )}\n      {...props}\n    >\n      <div className=\"flex flex-wrap items-start justify-between gap-3 border-b border-border/60 pb-4\">\n        <div>\n          <div className=\"flex items-center gap-2\">\n            <Award className=\"size-4 text-primary\" aria-hidden />\n            <h3 className=\"text-sm font-semibold\">{employeeName}</h3>\n          </div>\n          <p className=\"mt-0.5 text-xs text-muted-foreground\">\n            {role} · {cycle}\n          </p>\n        </div>\n\n        <div className=\"flex items-center gap-2\">\n          <span className=\"inline-flex items-center gap-1 rounded-full bg-emerald-500/12 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300\">\n            <CheckCircle2 className=\"size-3\" aria-hidden />\n            {calibrationLabel}\n          </span>\n          <span\n            className={cn(\n              \"inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold tabular-nums\",\n              isGlass ? \"glass glass-soft\" : \"bg-secondary text-secondary-foreground\"\n            )}\n          >\n            <Star className=\"size-3 fill-amber-400 text-amber-400\" aria-hidden />\n            {overallScore.toFixed(1)}/{maxScore}\n          </span>\n        </div>\n      </div>\n\n      <div className=\"mt-4 space-y-3\">\n        <div className=\"flex items-center justify-end gap-4 text-[11px] text-muted-foreground\">\n          <span className=\"inline-flex items-center gap-1.5\">\n            <span className=\"size-2 rounded-full bg-sky-500\" aria-hidden />\n            Self\n          </span>\n          <span className=\"inline-flex items-center gap-1.5\">\n            <span className=\"size-2 rounded-full bg-primary\" aria-hidden />\n            Manager\n          </span>\n        </div>\n\n        {competencies.map((comp) => {\n          const selfPct = Math.min(100, Math.round((comp.selfRating / maxScore) * 100))\n          const mgrPct = Math.min(100, Math.round((comp.managerRating / maxScore) * 100))\n          return (\n            <div key={comp.id} className=\"space-y-1.5\">\n              <div className=\"flex items-center justify-between text-xs\">\n                <span className=\"font-medium\">\n                  {comp.name}\n                  {comp.weight !== undefined && (\n                    <span className=\"ml-1.5 text-[11px] font-normal text-muted-foreground\">\n                      ({comp.weight}%)\n                    </span>\n                  )}\n                </span>\n                <span className=\"text-[11px] text-muted-foreground tabular-nums\">\n                  {comp.selfRating.toFixed(1)} vs <strong className=\"text-foreground\">{comp.managerRating.toFixed(1)}</strong>\n                </span>\n              </div>\n              <div className=\"space-y-1\">\n                <div className=\"h-1.5 w-full overflow-hidden rounded-full bg-muted\">\n                  <div className=\"h-full rounded-full bg-sky-500/80\" style={{ width: `${selfPct}%` }} />\n                </div>\n                <div className=\"h-1.5 w-full overflow-hidden rounded-full bg-muted\">\n                  <div className=\"h-full rounded-full bg-primary\" style={{ width: `${mgrPct}%` }} />\n                </div>\n              </div>\n            </div>\n          )\n        })}\n      </div>\n\n      {summary && (\n        <p\n          className={cn(\n            \"mt-4 rounded-xl p-3 text-xs leading-5 text-muted-foreground\",\n            isGlass ? \"glass glass-soft\" : \"bg-muted/50\"\n          )}\n        >\n          {summary}\n        </p>\n      )}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/performance-review-card.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    },
+    "@utility glass-soft": {
+      "--glass-blur": "12px"
+    }
+  },
+  "categories": [
+    "hr"
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,30 @@
+---
+title: Chat Composer
+description: "Auto-growing AI prompt composer with attachment chips, model picker popover, and suggestions in solid or glass mode."
+previewHeight: 380
+related: ["chat-message", "chat-screen"]
+---
+
+## Usage
+
+```tsx
+import { ChatComposer } from "@/components/forma-ui/chat-composer"
+
+<ChatComposer
+  variant="solid"
+  models={[{ id: "pro", name: "Forma Reasoner", badge: "Pro" }]}
+  modelId="pro"
+  onSend={(text) => console.log(text)}
+/>
+```
+
+## API
+
+<PropsTable
+  of="ChatComposer"
+  rows={[
+    { name: "variant", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Selects opaque non-glass or frosted glass styling." },
+    { name: "onSend", type: "(text: string) => void", default: "Required", description: "Called with trimmed prompt text on submit." },
+    { name: "busy", type: "boolean", default: "false", description: "Replaces send with a stop control while generating." },
+  ]}
+/>

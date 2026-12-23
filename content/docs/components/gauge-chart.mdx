@@ -1,0 +1,37 @@
+---
+title: Gauge Chart
+description: "Semi-circular SVG radial gauge meter with animated arc, configurable threshold color zones, tick marks, center readout, and solid or glass surfaces."
+previewHeight: 380
+related: ["goal-rings", "eval-score", "sparkline"]
+---
+
+## Usage
+
+```tsx
+import { GaugeChart } from "@/components/forma-ui/gauge-chart"
+
+<GaugeChart
+  title="Cluster CPU Load"
+  value={74}
+  label="Utilization"
+  variant="solid"
+/>
+```
+
+## API
+
+<PropsTable
+  of="GaugeChart"
+  rows={[
+    { name: "value", type: "number", default: "Required", description: "Current meter value clamped between min and max." },
+    { name: "min", type: "number", default: "0", description: "Lower bound of the gauge scale." },
+    { name: "max", type: "number", default: "100", description: "Upper bound of the gauge scale." },
+    { name: "label", type: "string", description: "Primary label displayed beneath the numeric readout." },
+    { name: "sublabel", type: "string", description: "Secondary helper text beneath the center label." },
+    { name: "zones", type: "GaugeZone[]", default: "Good / Warning / Critical", description: "Threshold color ranges with from, to, color, and optional label." },
+    { name: "showTicks", type: "boolean", default: "true", description: "Renders radial tick marks and min/mid/max scale labels." },
+    { name: "tickCount", type: "number", default: "5", description: "Total number of radial ticks along the arc." },
+    { name: "size", type: "number", default: "240", description: "Gauge SVG width in pixels." },
+    { name: "variant", type: '"solid" | "glass"', default: '"solid"', description: "Switches between solid card and translucent glass surface." },
+  ]}
+/>

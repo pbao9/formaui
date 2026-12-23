@@ -1,0 +1,60 @@
+---
+title: "FAQ Section"
+description: "Marketing FAQ section with category filter pills, live search, animated accordion items, and a contact-support CTA card."
+previewHeight: 920
+related: ["pricing-cards", "saas-hero"]
+---
+
+## Usage
+
+```tsx
+"use client"
+
+import { FaqSection } from "@/components/forma-ui/faq-section"
+
+<FaqSection
+  title="Answers before you commit"
+  items={[
+    {
+      id: "trial",
+      category: "Billing",
+      question: "How does the 14-day free trial work?",
+      answer: "Every new workspace starts with full Growth features for 14 days.",
+    },
+  ]}
+  support={{
+    title: "Still have questions?",
+    description: "Our support team responds within two business hours.",
+    ctaLabel: "Contact support",
+    ctaHref: "/contact",
+  }}
+/>
+```
+
+## API
+
+### FaqSection
+
+Also accepts every prop of a `section`.
+
+<PropsTable
+  of="FaqSection"
+  rows={[
+    { name: "items", type: "FaqItem[]", default: "Required", description: "List of questions, answers, and category labels." },
+    { name: "eyebrow", type: "ReactNode", default: "\"FAQ\"", description: "Short uppercase label above the heading." },
+    { name: "title", type: "ReactNode", default: "\"Frequently asked questions\"", description: "Section heading." },
+    { name: "description", type: "ReactNode", description: "Supporting copy below the heading." },
+    { name: "categories", type: "string[]", description: "Explicit category filter order. Defaults to unique categories from `items`." },
+    { name: "allCategoryLabel", type: "string", default: "\"All\"", description: "Label for the unfiltered pill." },
+    { name: "searchPlaceholder", type: "string", default: "\"Search questions...\"", description: "Placeholder and accessible label for the search input." },
+    { name: "searchable", type: "boolean", default: "true", description: "Shows or hides the search input." },
+    { name: "allowMultiple", type: "boolean", default: "false", description: "Allows multiple accordion items to stay open simultaneously." },
+    { name: "defaultOpenIds", type: "string[]", default: "[]", description: "Item IDs expanded on initial render." },
+    { name: "support", type: "FaqSupportCta | ReactNode", description: "Contact-support CTA card configuration or custom element." },
+    { name: "linkComponent", type: "ElementType", default: "\"a\"", description: "Router link component for support CTA links." },
+  ]}
+/>
+
+## Accessibility
+
+Category pills use `aria-pressed`, each accordion trigger pairs `aria-expanded` and `aria-controls` with a labeled `role="region"` panel, and all interactive controls expose visible focus rings.

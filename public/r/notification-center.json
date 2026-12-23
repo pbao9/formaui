@@ -1,0 +1,55 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "notification-center",
+  "title": "Notification Center",
+  "description": "A bell with an unread count that opens a list to filter, read and dismiss.",
+  "dependencies": [
+    "cn",
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/blocks/fab/notification-center/notification-center.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { Bell, CheckCheck, X } from \"lucide-react\"\nimport { Popover } from \"radix-ui\"\n\nexport type NotificationEntry = {\n  id: string\n  title: string\n  description?: string\n  time: string\n  read?: boolean\n  icon?: React.ReactNode\n}\n\nexport type NotificationCenterProps = Omit<\n  React.ComponentProps<typeof Popover.Trigger>,\n  \"asChild\" | \"children\"\n> & {\n  notifications: NotificationEntry[]\n  onOpenNotification: (notification: NotificationEntry) => void\n  onMarkAllRead: () => void\n  onDismiss?: (id: string) => void\n  title?: string\n  align?: \"start\" | \"center\" | \"end\"\n  footer?: React.ReactNode\n}\n\nconst filters = [\n  { value: \"all\", label: \"All\" },\n  { value: \"unread\", label: \"Unread\" },\n] as const\n\nconst focusClass =\n  \"focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring\"\n\nexport function NotificationCenter({\n  notifications,\n  onOpenNotification,\n  onMarkAllRead,\n  onDismiss,\n  title = \"Notifications\",\n  align = \"end\",\n  footer,\n  className,\n  ...props\n}: NotificationCenterProps) {\n  const [open, setOpen] = React.useState(false)\n  const [filter, setFilter] = React.useState<(typeof filters)[number][\"value\"]>(\"all\")\n  const heading = React.useRef<HTMLHeadingElement>(null)\n  const headingId = React.useId()\n  const unread = notifications.filter((entry) => !entry.read).length\n  const visible = filter === \"all\" ? notifications : notifications.filter((entry) => !entry.read)\n\n  return (\n    <Popover.Root open={open} onOpenChange={setOpen}>\n      <Popover.Trigger\n        data-slot=\"notification-center\"\n        aria-label={unread ? `${title}, ${unread} unread` : title}\n        className={cn(\n          \"relative grid size-10 shrink-0 cursor-pointer place-items-center rounded-lg text-foreground/80 transition-colors hover:bg-foreground/6 hover:text-foreground data-[state=open]:bg-foreground/6\",\n          focusClass,\n          className\n        )}\n        {...props}\n      >\n        <Bell className=\"size-5\" aria-hidden />\n        {unread > 0 && (\n          <span\n            aria-hidden\n            className=\"absolute top-0.5 right-0.5 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-red-700 px-1 text-[0.6875rem] leading-none font-semibold text-white tabular-nums\"\n          >\n            {unread > 9 ? \"9+\" : unread}\n          </span>\n        )}\n      </Popover.Trigger>\n      <Popover.Portal>\n        <Popover.Content\n          aria-labelledby={headingId}\n          align={align}\n          sideOffset={8}\n          collisionPadding={12}\n          onOpenAutoFocus={(event) => {\n            event.preventDefault()\n            heading.current?.focus()\n          }}\n          className=\"glass glass-strong z-50 flex max-h-[min(34rem,var(--radix-popover-content-available-height))] w-[min(25rem,calc(100vw-1.5rem))] origin-(--radix-popover-content-transform-origin) flex-col overflow-hidden rounded-3xl text-foreground outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 motion-reduce:animate-none\"\n        >\n          <div className=\"flex items-center justify-between gap-3 pt-4 pr-3 pl-5\">\n            <h2\n              ref={heading}\n              id={headingId}\n              tabIndex={-1}\n              className=\"text-lg font-semibold outline-none\"\n            >\n              {title}\n            </h2>\n            <button\n              type=\"button\"\n              disabled={unread === 0}\n              onClick={() => {\n                onMarkAllRead()\n                heading.current?.focus()\n              }}\n              className={cn(\n                \"flex h-9 cursor-pointer items-center gap-1.5 rounded-full px-3 text-sm font-medium hover:bg-foreground/8 disabled:pointer-events-none disabled:opacity-50\",\n                focusClass\n              )}\n            >\n              <CheckCheck className=\"size-4\" aria-hidden />\n              Mark all read\n            </button>\n          </div>\n          <div role=\"group\" aria-label=\"Filter\" className=\"flex gap-1 px-4 pt-2 pb-3\">\n            {filters.map(({ value, label }) => (\n              <button\n                key={value}\n                type=\"button\"\n                aria-pressed={filter === value}\n                onClick={() => setFilter(value)}\n                className={cn(\n                  \"h-9 cursor-pointer rounded-full px-3.5 text-sm font-medium hover:bg-foreground/8 aria-pressed:bg-foreground aria-pressed:text-background\",\n                  focusClass\n                )}\n              >\n                {label}\n                {value === \"unread\" && unread > 0 && (\n                  <span className=\"tabular-nums\"> {unread}</span>\n                )}\n              </button>\n            ))}\n          </div>\n          <div className=\"min-h-0 flex-1 overflow-y-auto border-t border-foreground/10 p-2\">\n            {visible.length > 0 ? (\n              <ul className=\"space-y-0.5\">\n                {visible.map((entry) => (\n                  <li\n                    key={entry.id}\n                    className=\"flex items-start gap-1 rounded-2xl transition-colors hover:bg-foreground/6\"\n                  >\n                    <button\n                      type=\"button\"\n                      onClick={() => {\n                        onOpenNotification(entry)\n                        setOpen(false)\n                      }}\n                      className={cn(\n                        \"flex min-w-0 flex-1 cursor-pointer gap-3 rounded-2xl p-3 text-left\",\n                        focusClass\n                      )}\n                    >\n                      <span\n                        aria-hidden\n                        className={cn(\n                          \"mt-0.5 grid size-8 shrink-0 place-items-center rounded-full [&_svg]:size-4\",\n                          entry.read\n                            ? \"bg-foreground/8 text-foreground/75\"\n                            : \"bg-primary text-primary-foreground\"\n                        )}\n                      >\n                        {entry.icon ?? <Bell />}\n                      </span>\n                      <span className=\"min-w-0 flex-1 text-sm leading-5\">\n                        <span className={cn(\"block\", !entry.read && \"font-semibold\")}>\n                          {!entry.read && <span className=\"sr-only\">Unread: </span>}\n                          {entry.title}\n                        </span>\n                        {entry.description && (\n                          <span className=\"mt-0.5 block text-foreground/80\">\n                            {entry.description}\n                          </span>\n                        )}\n                        <span className=\"mt-1 block text-xs text-foreground/75\">{entry.time}</span>\n                      </span>\n                    </button>\n                    {onDismiss && (\n                      <button\n                        type=\"button\"\n                        aria-label={`Dismiss ${entry.title}`}\n                        onClick={() => {\n                          onDismiss(entry.id)\n                          heading.current?.focus()\n                        }}\n                        className={cn(\n                          \"mt-2 mr-2 grid size-9 shrink-0 cursor-pointer place-items-center rounded-full text-foreground/75 hover:bg-foreground/8 hover:text-foreground\",\n                          focusClass\n                        )}\n                      >\n                        <X className=\"size-4\" />\n                      </button>\n                    )}\n                  </li>\n                ))}\n              </ul>\n            ) : (\n              <p className=\"px-6 py-12 text-center text-sm leading-6 text-foreground/80\">\n                {notifications.length > 0\n                  ? \"You’ve read everything.\"\n                  : \"Nothing here yet. New activity shows up in this list.\"}\n              </p>\n            )}\n          </div>\n          {footer && <div className=\"border-t border-foreground/10 p-2\">{footer}</div>}\n        </Popover.Content>\n      </Popover.Portal>\n    </Popover.Root>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/notification-center.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    },
+    "@utility glass-strong": {
+      "--glass-blur": "36px"
+    }
+  },
+  "categories": [
+    "fab"
+  ],
+  "type": "registry:block"
+}

@@ -1,0 +1,40 @@
+---
+title: OTP Input
+description: "Configurable verification code input supporting paste, arrow navigation, backspace, numeric or alphanumeric mode, error state, and solid or glass finishes."
+previewHeight: 280
+related: ["input", "tag-input", "multi-select"]
+---
+
+## Usage
+
+```tsx
+import { OtpInput } from "@/components/forma-ui/otp-input"
+
+<OtpInput
+  label="Verification code"
+  length={6}
+  separatorAfter={3}
+  mode="numeric"
+  onComplete={(code) => console.log(code)}
+  variant="solid"
+/>
+```
+
+## API
+
+<PropsTable
+  of="OtpInput"
+  rows={[
+    { name: "length", type: "number", default: "6", description: "Number of code slots to render." },
+    { name: "value", type: "string", description: "Controlled code value." },
+    { name: "defaultValue", type: "string", default: "\"\"", description: "Initial uncontrolled code value." },
+    { name: "onChange", type: "(value: string) => void", description: "Called whenever the code value changes." },
+    { name: "onComplete", type: "(value: string) => void", description: "Called once all slots are filled." },
+    { name: "mode", type: "\"numeric\" | \"alphanumeric\"", default: "\"numeric\"", description: "Restricts accepted characters to digits or alphanumeric characters." },
+    { name: "separatorAfter", type: "number", description: "Optional slot count after which a dash separator is rendered." },
+    { name: "mask", type: "boolean", default: "false", description: "Masks entered characters as password dots." },
+    { name: "error", type: "boolean | string", default: "false", description: "Marks slots invalid and displays an alert message when a string is provided." },
+    { name: "disabled", type: "boolean", default: "false", description: "Disables all input slots." },
+    { name: "variant", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Switches between normal solid slots and frosted glass surfaces." },
+  ]}
+/>

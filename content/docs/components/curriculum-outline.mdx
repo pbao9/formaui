@@ -1,0 +1,39 @@
+---
+title: Curriculum Outline
+description: "Expandable LMS course syllabus with collapsible modules, video/reading/quiz/assignment icons, completion states, and locked prerequisites in solid or glass finishes."
+previewHeight: 440
+related: ["course-progress-card", "quiz-question-card", "gradebook-summary"]
+---
+
+## Usage
+
+```tsx
+import { CurriculumOutline } from "@/components/forma-ui/curriculum-outline"
+
+<CurriculumOutline
+  courseTitle="HRIS & People Analytics Certification"
+  activeLessonId="l3"
+  variant="solid"
+  modules={[
+    {
+      id: "m1",
+      title: "Foundations of People Analytics",
+      lessons: [
+        { id: "l1", title: "Introduction to HRIS Data Models", kind: "video", duration: "12m", completed: true },
+      ],
+    },
+  ]}
+/>
+```
+
+## API
+
+<PropsTable
+  of="CurriculumOutline"
+  rows={[
+    { name: "modules", type: "CurriculumModule[]", required: true, description: "Ordered modules containing lessons with type, duration, and completion state." },
+    { name: "activeLessonId", type: "string", description: "Highlights the currently selected lesson." },
+    { name: "onSelectLesson", type: "(lesson: CurriculumLesson) => void", description: "Called when an unlocked lesson is clicked." },
+    { name: "variant", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Switches between normal solid card and frosted glass surface." },
+  ]}
+/>

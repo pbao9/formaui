@@ -1,0 +1,38 @@
+---
+title: Time Picker
+description: "Type a time or choose it from columns, in a 12 or 24 hour clock."
+previewHeight: 460
+related: ["date-picker", "glass-time-picker", "input"]
+---
+
+## Usage
+
+```tsx
+import { TimePicker } from "@/components/forma-ui/time-picker"
+
+<label htmlFor="opens">Giờ mở cửa</label>
+<TimePicker id="opens" value={time} onValueChange={setTime} />
+```
+
+The value is always a 24 hour string such as `"14:15"`, whatever `hourCycle` shows. People can type `930`, `9:30`, `9h30` or `9:30 pm`. Text that isn’t a time goes back to the previous value.
+
+## API
+
+<PropsTable
+  of="TimePicker"
+  rows={[
+    { name: "value", type: "string", description: "Controlled value as HH:mm." },
+    { name: "defaultValue", type: "string", default: "\"\"", description: "Initial value when uncontrolled." },
+    { name: "onValueChange", type: "(value: string) => void", description: "Called when the time changes, with an empty string when cleared." },
+    { name: "hourCycle", type: "12 | 24", default: "24", description: "Clock used in the field and columns." },
+    { name: "minuteStep", type: "number", default: "5", description: "Step of the minute column and arrow keys. Any minute can be typed." },
+    { name: "min, max", type: "string", description: "Earliest and latest time. Values outside are moved to the limit." },
+    { name: "name", type: "string", description: "Name of the hidden form field." },
+    { name: "placeholder", type: "string", default: "\"hh:mm\"", description: "Shown when empty." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+The field is a text input. The up and down arrows change the time by `minuteStep`. In the list, Tab moves between columns and arrow keys move within one.

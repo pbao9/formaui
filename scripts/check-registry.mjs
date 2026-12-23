@@ -8,6 +8,11 @@ const names = registry.items.map((item) => item.name)
 
 assert.equal(new Set(names).size, names.length, "duplicate item names")
 
+const blockCategories = readFileSync("lib/registry/index.ts", "utf8")
+  .split("export const blockCategories")[1]
+  .split("] as const")[0]
+const blockCategoryIds = [...blockCategories.matchAll(/id: "([^"]+)"/g)].map(([, id]) => id)
+
 for (const item of registry.items) {
   const fail = (message) => `${item.name}: ${message}`
   for (const field of ["title", "description", "type", "files", "categories"]) {
@@ -61,7 +66,19 @@ for (const item of registry.items) {
   )
   assert.deepEqual(built.css, item.css, fail("css is out of date"))
   assert.ok(existsSync(item.files[0].path.replace(/[^/]+$/, "demo.tsx")), fail("missing demo.tsx"))
-  assert.ok(existsSync(`content/docs/components/${item.name}.mdx`), fail("missing docs page"))
+  const isBlock = item.type === "registry:block"
+  const docs = isBlock ? "content/blocks" : "content/docs/components"
+  assert.ok(existsSync(`${docs}/${item.name}.mdx`), fail("missing docs page"))
+  if (isBlock) {
+    assert.ok(
+      blockCategoryIds.includes(item.categories[0]),
+      fail("its first category is not a block category")
+    )
+    assert.ok(
+      !blockCategoryIds.includes(item.name),
+      fail("shares its name with a block category, so /blocks can't route to it")
+    )
+  }
 }
 
 console.log(`${names.length} registry items are complete and up to date.`)

@@ -1,0 +1,68 @@
+---
+title: Calendar
+description: "Month grid with Vietnamese lunar dates, holidays and can chi names."
+previewHeight: 600
+related: ["date-picker", "date-range-picker", "glass-calendar"]
+---
+
+## Usage
+
+```tsx
+import { Calendar } from "@/components/forma-ui/calendar"
+
+<Calendar lunar locale="vi" value={date} onValueChange={setDate} />
+```
+
+`lunar` works with any `locale`. With `vi` the labels and the lunar date below the grid are in Vietnamese.
+
+## Lunar dates
+
+Each day shows its lunar date below the solar one. The first day of a lunar month also shows the month, and `N` marks a leap month (tháng nhuận). The 1st and 15th are bold, and holidays are red with their name in the tooltip.
+
+Dates are calculated for Vietnam’s time zone, UTC+7. The Chinese calendar uses UTC+8, so the two differ in some years. In 2007 Tết fell on 17 February, one day before Chinese New Year.
+
+The conversion is a separate file without dependencies, installed with the calendar.
+
+```tsx
+import {
+  canChiDay,
+  canChiYear,
+  fromLunar,
+  toLunar,
+  vietnameseHoliday,
+} from "@/components/forma-ui/vietnamese-lunar"
+
+toLunar(new Date(2026, 1, 17)) // { day: 1, month: 1, year: 2026, leap: false }
+fromLunar({ day: 15, month: 8, year: 2026 }) // 25 September 2026
+canChiYear(2026) // "Bính Ngọ"
+canChiDay(new Date(2026, 1, 17)) // "Nhâm Tuất"
+vietnameseHoliday(new Date(2026, 1, 17)) // "Tết Nguyên Đán"
+```
+
+`fromLunar` returns `null` for a date that doesn’t exist, such as the 30th of a 29-day month.
+
+## API
+
+<PropsTable
+  of="Calendar"
+  rows={[
+    { name: "value", type: "Date | null", description: "Controlled value." },
+    { name: "defaultValue", type: "Date | null", default: "null", description: "Initial value when uncontrolled." },
+    { name: "onValueChange", type: "(date: Date) => void", description: "Called when a day is chosen." },
+    { name: "lunar", type: "boolean", default: "false", description: "Shows Vietnamese lunar dates and holidays." },
+    { name: "locale", type: "string", default: "\"en\"", description: "Language of the months, weekdays and labels." },
+    { name: "months", type: "number", default: "1", description: "Months shown side by side. They stack on phones." },
+    { name: "rangeEnd", type: "Date | null", description: "Shades the days from value to this date." },
+    { name: "onDayHover", type: "(date: Date | null) => void", description: "Called when a day is hovered or focused." },
+    { name: "defaultMonth", type: "Date", description: "Month shown first when there is no value." },
+    { name: "min, max", type: "Date", description: "First and last day that can be chosen." },
+    { name: "isDateDisabled", type: "(date: Date) => boolean", description: "Disables single days." },
+    { name: "weekStartsOn", type: "0 to 6", default: "1", description: "First day of the week, where 0 is Sunday." },
+    { name: "bare", type: "boolean", default: "false", description: "Removes the frame, for use inside a popover." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+Arrow keys move by a day or a week, Home and End go to the ends of the week, and Page Up and Page Down change the month, or the year with Shift. Disabled days can be focused but not chosen. Lunar dates and holidays are part of each day’s label.

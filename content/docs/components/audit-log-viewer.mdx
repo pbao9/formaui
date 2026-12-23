@@ -1,0 +1,38 @@
+---
+title: Audit Log Viewer
+description: "Searchable enterprise audit trail with severity filtering, actor and IP metadata, and expandable before-and-after field diffs in solid or glass finishes."
+previewHeight: 460
+related: ["approval-flow", "customer-activity-feed", "data-table"]
+---
+
+## Usage
+
+```tsx
+import { AuditLogViewer } from "@/components/forma-ui/audit-log-viewer"
+
+<AuditLogViewer
+  variant="solid"
+  entries={[
+    {
+      id: "1",
+      actor: "Nguyen Linh",
+      action: "updated credit limit on",
+      resource: "CUST-1094",
+      timestamp: "14:22:10",
+      severity: "warning",
+      changes: [{ field: "credit_limit", before: "$50,000", after: "$120,000" }],
+    },
+  ]}
+/>
+```
+
+## API
+
+<PropsTable
+  of="AuditLogViewer"
+  rows={[
+    { name: "entries", type: "AuditLogEntry[]", required: true, description: "Chronological list of audit events with optional field diffs." },
+    { name: "title", type: "string", default: "\"Audit Trail\"", description: "Header title for the log panel." },
+    { name: "variant", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Switches between normal solid card and frosted glass surface." },
+  ]}
+/>

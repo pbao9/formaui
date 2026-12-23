@@ -1,0 +1,68 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glass-message",
+  "title": "Glass Message",
+  "description": "Translucent message bubbles, scroll-anchored thread viewport, and floating jump-to-latest control.",
+  "dependencies": [
+    "cn",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/glass-message/glass-message.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { ArrowDown, Check, CircleAlert, Copy, RotateCcw } from \"lucide-react\"\nimport { AnimatePresence, motion } from \"motion/react\"\n\ntype ScrollerContextValue = {\n  viewportRef: React.RefObject<HTMLDivElement | null>\n  isAtBottom: boolean\n  scrollToBottom: (behavior?: ScrollBehavior) => void\n  registerAnchor: (id: string, node: HTMLElement | null) => void\n  autoScroll: boolean\n}\n\nconst ScrollerContext = React.createContext<ScrollerContextValue | null>(null)\n\nfunction useScrollerContext() {\n  const ctx = React.useContext(ScrollerContext)\n  if (!ctx) {\n    throw new Error(\"GlassMessageScroller parts must be used within GlassMessageScrollerProvider\")\n  }\n  return ctx\n}\n\nexport type GlassMessageScrollerProviderProps = {\n  children: React.ReactNode\n  autoScroll?: boolean\n  threshold?: number\n}\n\nexport function GlassMessageScrollerProvider({\n  children,\n  autoScroll = true,\n  threshold = 48,\n}: GlassMessageScrollerProviderProps) {\n  const viewportRef = React.useRef<HTMLDivElement | null>(null)\n  const anchorsRef = React.useRef<Map<string, HTMLElement>>(new Map())\n  const [isAtBottom, setIsAtBottom] = React.useState(true)\n  const pinnedRef = React.useRef(true)\n\n  const scrollToBottom = React.useCallback((behavior: ScrollBehavior = \"smooth\") => {\n    const el = viewportRef.current\n    if (!el) return\n    pinnedRef.current = true\n    setIsAtBottom(true)\n    el.scrollTo({ top: el.scrollHeight, behavior })\n  }, [])\n\n  const registerAnchor = React.useCallback((id: string, node: HTMLElement | null) => {\n    if (node) {\n      anchorsRef.current.set(id, node)\n    } else {\n      anchorsRef.current.delete(id)\n    }\n  }, [])\n\n  React.useEffect(() => {\n    const el = viewportRef.current\n    if (!el) return\n\n    const updateBottom = () => {\n      const distance = el.scrollHeight - el.scrollTop - el.clientHeight\n      const atBottom = distance <= threshold\n      pinnedRef.current = atBottom\n      setIsAtBottom(atBottom)\n    }\n\n    el.addEventListener(\"scroll\", updateBottom, { passive: true })\n    const observer = new MutationObserver(() => {\n      if (autoScroll && pinnedRef.current) {\n        el.scrollTop = el.scrollHeight\n      }\n      updateBottom()\n    })\n    observer.observe(el, { childList: true, subtree: true, characterData: true })\n    updateBottom()\n\n    return () => {\n      el.removeEventListener(\"scroll\", updateBottom)\n      observer.disconnect()\n    }\n  }, [autoScroll, threshold])\n\n  const value = React.useMemo(\n    () => ({ viewportRef, isAtBottom, scrollToBottom, registerAnchor, autoScroll }),\n    [isAtBottom, scrollToBottom, registerAnchor, autoScroll]\n  )\n\n  return <ScrollerContext.Provider value={value}>{children}</ScrollerContext.Provider>\n}\n\nexport function GlassMessageScroller({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"glass-message-scroller\"\n      className={cn(\"relative flex min-h-0 flex-1 flex-col overflow-hidden\", className)}\n      {...props}\n    />\n  )\n}\n\nexport function GlassMessageScrollerViewport({ className, ...props }: React.ComponentProps<\"div\">) {\n  const { viewportRef } = useScrollerContext()\n  return (\n    <div\n      ref={viewportRef}\n      data-slot=\"glass-message-scroller-viewport\"\n      role=\"log\"\n      aria-live=\"polite\"\n      className={cn(\"min-h-0 flex-1 overflow-y-auto scroll-smooth px-4 py-5 sm:px-6\", className)}\n      {...props}\n    />\n  )\n}\n\nexport function GlassMessageScrollerContent({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"glass-message-scroller-content\"\n      className={cn(\"mx-auto flex w-full max-w-3xl flex-col gap-5\", className)}\n      {...props}\n    />\n  )\n}\n\nexport type GlassMessageScrollerItemProps = React.ComponentProps<\"div\"> & {\n  messageId: string\n  scrollAnchor?: boolean\n}\n\nexport function GlassMessageScrollerItem({\n  messageId,\n  scrollAnchor = false,\n  className,\n  ...props\n}: GlassMessageScrollerItemProps) {\n  const { registerAnchor } = useScrollerContext()\n  const ref = React.useRef<HTMLDivElement | null>(null)\n\n  React.useEffect(() => {\n    if (!scrollAnchor) return\n    registerAnchor(messageId, ref.current)\n    return () => registerAnchor(messageId, null)\n  }, [messageId, scrollAnchor, registerAnchor])\n\n  return (\n    <div\n      ref={ref}\n      data-slot=\"glass-message-scroller-item\"\n      data-message-id={messageId}\n      data-scroll-anchor={scrollAnchor ? \"true\" : undefined}\n      className={cn(\"scroll-mt-5\", className)}\n      {...props}\n    />\n  )\n}\n\nexport function GlassMessageScrollerButton({\n  className,\n  label = \"Jump to latest\",\n  ...props\n}: Omit<React.ComponentProps<\"button\">, \"children\"> & { label?: string }) {\n  const { isAtBottom, scrollToBottom } = useScrollerContext()\n\n  return (\n    <AnimatePresence>\n      {!isAtBottom && (\n        <motion.div\n          initial={{ opacity: 0, y: 10, scale: 0.94 }}\n          animate={{ opacity: 1, y: 0, scale: 1 }}\n          exit={{ opacity: 0, y: 8, scale: 0.94 }}\n          transition={{ duration: 0.16, ease: \"easeOut\" }}\n          className=\"pointer-events-none absolute inset-x-0 bottom-4 z-10 flex justify-center\"\n        >\n          <button\n            type=\"button\"\n            onClick={() => scrollToBottom(\"smooth\")}\n            className={cn(\n              \"glass glass-strong glass-hover pointer-events-auto inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-xs font-medium text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\",\n              className\n            )}\n            {...props}\n          >\n            <ArrowDown className=\"size-3.5\" aria-hidden />\n            <span>{label}</span>\n          </button>\n        </motion.div>\n      )}\n    </AnimatePresence>\n  )\n}\n\nexport type GlassMessageProps = React.ComponentProps<\"article\"> & {\n  align?: \"start\" | \"end\"\n}\n\nexport function GlassMessage({ align = \"start\", className, ...props }: GlassMessageProps) {\n  return (\n    <article\n      data-slot=\"glass-message\"\n      data-align={align}\n      className={cn(\n        \"group/message flex w-full flex-col gap-2\",\n        align === \"end\" ? \"items-end\" : \"items-start\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport function GlassMessageHeader({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"glass-message-header\"\n      className={cn(\"flex items-center gap-2 px-1 text-xs font-medium text-foreground/70\", className)}\n      {...props}\n    />\n  )\n}\n\nexport function GlassMessageContent({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"glass-message-content\"\n      className={cn(\"flex w-full max-w-[88%] flex-col gap-2.5 sm:max-w-[82%]\", className)}\n      {...props}\n    />\n  )\n}\n\nexport type GlassBubbleProps = React.ComponentProps<\"div\"> & {\n  align?: \"start\" | \"end\"\n  variant?: \"glass\" | \"prominent\" | \"subtle\"\n}\n\nexport function GlassBubble({\n  align = \"start\",\n  variant = \"glass\",\n  className,\n  ...props\n}: GlassBubbleProps) {\n  return (\n    <div\n      data-slot=\"glass-bubble\"\n      data-align={align}\n      data-variant={variant}\n      className={cn(\n        \"w-fit max-w-full px-4 py-2.5 text-sm leading-6 break-words whitespace-pre-wrap text-foreground sm:text-[0.9375rem] sm:leading-7\",\n        align === \"end\"\n          ? \"ml-auto rounded-3xl rounded-br-lg\"\n          : \"rounded-3xl rounded-bl-lg\",\n        variant === \"glass\" && \"glass\",\n        variant === \"prominent\" && \"glass glass-strong bg-primary/14 dark:bg-primary/22\",\n        variant === \"subtle\" && \"glass glass-soft\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport type GlassMessageActionsProps = React.ComponentProps<\"div\"> & {\n  copyText?: string\n  onRegenerate?: () => void\n}\n\nexport function GlassMessageActions({\n  copyText,\n  onRegenerate,\n  className,\n  children,\n  ...props\n}: GlassMessageActionsProps) {\n  const [copyState, setCopyState] = React.useState<\"idle\" | \"copied\" | \"failed\">(\"idle\")\n\n  React.useEffect(() => {\n    if (copyState === \"idle\") return\n    const timer = window.setTimeout(() => setCopyState(\"idle\"), 1800)\n    return () => window.clearTimeout(timer)\n  }, [copyState])\n\n  const copyLabel = {\n    idle: \"Copy message\",\n    copied: \"Copied\",\n    failed: \"Copy failed\",\n  }[copyState]\n\n  const btnClass =\n    \"glass-hover grid size-8 cursor-pointer place-items-center rounded-full text-foreground/70 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&_svg]:size-3.5\"\n\n  return (\n    <div\n      data-slot=\"glass-message-actions\"\n      className={cn(\"glass glass-soft inline-flex items-center gap-0.5 rounded-full p-0.5\", className)}\n      {...props}\n    >\n      {copyText !== undefined && (\n        <button\n          type=\"button\"\n          aria-label={copyLabel}\n          title={copyLabel}\n          onClick={async () => {\n            try {\n              await navigator.clipboard.writeText(copyText)\n              setCopyState(\"copied\")\n            } catch {\n              setCopyState(\"failed\")\n            }\n          }}\n          className={btnClass}\n        >\n          {copyState === \"copied\" ? <Check /> : copyState === \"failed\" ? <CircleAlert /> : <Copy />}\n        </button>\n      )}\n      {onRegenerate && (\n        <button\n          type=\"button\"\n          aria-label=\"Regenerate response\"\n          title=\"Regenerate response\"\n          onClick={onRegenerate}\n          className={btnClass}\n        >\n          <RotateCcw />\n        </button>\n      )}\n      {children}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/glass-message.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    },
+    "@utility glass-strong": {
+      "--glass-blur": "36px"
+    },
+    "@utility glass-soft": {
+      "--glass-blur": "12px"
+    },
+    "@utility glass-hover": {
+      "transition": "background-color 160ms ease",
+      "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+        "background-color": "oklch(0.35 0.03 260 / 0.09)"
+      },
+      "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+        "background-color": "oklch(1 0 0 / 0.11)"
+      }
+    }
+  },
+  "categories": [
+    "glass-ai",
+    "glass"
+  ],
+  "type": "registry:component"
+}

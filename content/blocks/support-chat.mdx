@@ -1,0 +1,49 @@
+---
+title: "Support Chat"
+description: "A floating chat window with suggested questions and a typing indicator."
+previewHeight: 680
+related: ["ai-chat", "glass-float-button"]
+---
+
+## Usage
+
+```tsx
+import { SupportChat } from "@/components/forma-ui/support-chat"
+
+<SupportChat
+  title="Harbour office"
+  subtitle="Usually replies in five minutes"
+  messages={messages}
+  typing={agentIsTyping}
+  suggestions={["Is there a berth free tonight?"]}
+  onSend={sendMessage}
+/>
+```
+
+The window shows the messages you pass and doesn’t connect to any service. In the preview, replies are canned.
+
+## API
+
+### SupportChat
+
+<PropsTable
+  of="SupportChat"
+  rows={[
+    { name: "messages", type: "{ id, from: \"visitor\" | \"agent\", text }[]", default: "Required", description: "Conversation, oldest first." },
+    { name: "onSend", type: "(text: string) => void", default: "Required", description: "Called with trimmed text." },
+    { name: "title", type: "string", default: "Required", description: "Name in the header." },
+    { name: "subtitle", type: "string", description: "Line under the name." },
+    { name: "avatar", type: "ReactNode", description: "Picture or icon in the header." },
+    { name: "suggestions", type: "string[]", default: "[]", description: "Questions offered until the visitor writes." },
+    { name: "typing", type: "boolean", default: "false", description: "Shows the typing indicator." },
+    { name: "unread", type: "number", default: "0", description: "Count on the closed button." },
+    { name: "placeholder", type: "string", default: "\"Write a message\"", description: "Placeholder and name of the field." },
+    { name: "open", type: "boolean", description: "Controlled open state." },
+    { name: "defaultOpen", type: "boolean", default: "false", description: "Initial state when uncontrolled." },
+    { name: "onOpenChange", type: "(open: boolean) => void", description: "Called when the window opens or closes." },
+  ]}
+/>
+
+## Accessibility
+
+Messages are a live log, so replies are read out as they arrive. The rest of the page stays usable while the chat is open. Escape closes it and returns focus to the button.

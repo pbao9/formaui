@@ -1,0 +1,45 @@
+---
+title: Date Range Picker
+description: "Pick a start and an end across two months, with presets."
+previewHeight: 680
+related: ["date-picker", "time-picker", "calendar"]
+---
+
+## Usage
+
+```tsx
+import { DateRangePicker } from "@/components/forma-ui/date-range-picker"
+
+<DateRangePicker
+  aria-label="Nghỉ Tết"
+  lunar
+  locale="vi"
+  value={range}
+  onValueChange={setRange}
+  presets={[{ label: "Tết Bính Ngọ", value: { from: start, to: end } }]}
+/>
+```
+
+The range is previewed while the pointer moves and reported once both ends are chosen, in either order. Closing the calendar halfway keeps the previous range.
+
+## API
+
+<PropsTable
+  of="DateRangePicker"
+  rows={[
+    { name: "value", type: "{ from: Date; to: Date } | null", description: "Controlled range." },
+    { name: "defaultValue", type: "{ from: Date; to: Date } | null", default: "null", description: "Initial range when uncontrolled." },
+    { name: "onValueChange", type: "(value: DateRange | null) => void", description: "Called with a complete range, or null when cleared." },
+    { name: "presets", type: "{ label, value }[]", description: "Shortcuts above the calendar." },
+    { name: "months", type: "number", default: "2", description: "Months shown at once." },
+    { name: "fromName, toName", type: "string", description: "Names of the hidden form fields." },
+    { name: "lunar, locale, placeholder, clearable, min, max, isDateDisabled, weekStartsOn, defaultMonth", type: "", description: "Same as DatePicker." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+Disabled days inside a range are allowed. If a range must not span them, check it in `onValueChange`.
+
+## Accessibility
+
+The range preview follows keyboard focus as well as the pointer. Every day in the range is marked as selected.

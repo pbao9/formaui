@@ -1,0 +1,63 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "approval-flow",
+  "title": "Approval Flow",
+  "description": "Multi-stage ERP approval chain with approver roles, SLA indicators, comments, and approve/reject actions in solid or glass finishes.",
+  "dependencies": [
+    "cn",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/approval-flow/approval-flow.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { Check, Clock, MessageSquare, RotateCcw, ShieldCheck, X } from \"lucide-react\"\n\nexport type ApprovalSurfaceVariant = \"solid\" | \"glass\"\nexport type ApprovalStepStatus = \"approved\" | \"pending\" | \"rejected\" | \"waiting\" | \"skipped\"\n\nexport type ApprovalStep = {\n  id: string\n  role: string\n  approver: string\n  avatarInitials?: string\n  status: ApprovalStepStatus\n  timestamp?: string\n  comment?: string\n  slaHours?: number\n}\n\nexport type ApprovalFlowProps = Omit<React.ComponentProps<\"div\">, \"children\"> & {\n  title: string\n  documentCode?: string\n  amount?: string\n  steps: ApprovalStep[]\n  variant?: ApprovalSurfaceVariant\n  onApprove?: (stepId: string, comment: string) => void\n  onReject?: (stepId: string, comment: string) => void\n  onRequestChanges?: (stepId: string, comment: string) => void\n}\n\nconst statusMeta: Record<\n  ApprovalStepStatus,\n  { label: string; badge: string; dot: string; icon: typeof Check }\n> = {\n  approved: {\n    label: \"Approved\",\n    badge: \"bg-emerald-500/12 text-emerald-700 dark:text-emerald-300\",\n    dot: \"bg-emerald-500 text-white\",\n    icon: Check,\n  },\n  pending: {\n    label: \"Awaiting action\",\n    badge: \"bg-amber-500/15 text-amber-700 dark:text-amber-300\",\n    dot: \"bg-amber-500 text-white\",\n    icon: Clock,\n  },\n  rejected: {\n    label: \"Rejected\",\n    badge: \"bg-red-500/12 text-red-700 dark:text-red-300\",\n    dot: \"bg-red-500 text-white\",\n    icon: X,\n  },\n  waiting: {\n    label: \"Queued\",\n    badge: \"bg-muted text-muted-foreground\",\n    dot: \"bg-muted text-muted-foreground\",\n    icon: Clock,\n  },\n  skipped: {\n    label: \"Skipped\",\n    badge: \"bg-muted text-muted-foreground\",\n    dot: \"bg-muted text-muted-foreground\",\n    icon: RotateCcw,\n  },\n}\n\nexport function ApprovalFlow({\n  title,\n  documentCode,\n  amount,\n  steps,\n  variant = \"solid\",\n  onApprove,\n  onReject,\n  onRequestChanges,\n  className,\n  ...props\n}: ApprovalFlowProps) {\n  const [note, setNote] = React.useState(\"\")\n  const isGlass = variant === \"glass\"\n  const activeStep = steps.find((s) => s.status === \"pending\")\n  const approvedCount = steps.filter((s) => s.status === \"approved\").length\n\n  const handleAction = (fn?: (stepId: string, comment: string) => void) => {\n    if (!activeStep || !fn) return\n    fn(activeStep.id, note.trim())\n    setNote(\"\")\n  }\n\n  return (\n    <div\n      data-slot=\"approval-flow\"\n      data-variant={variant}\n      className={cn(\n        \"w-full rounded-2xl p-5 text-foreground\",\n        isGlass ? \"glass\" : \"border bg-card shadow-xs\",\n        className\n      )}\n      {...props}\n    >\n      <div className=\"flex flex-wrap items-start justify-between gap-3 border-b border-border/60 pb-4\">\n        <div className=\"min-w-0\">\n          <div className=\"flex items-center gap-2\">\n            <ShieldCheck className=\"size-4 shrink-0 text-primary\" aria-hidden />\n            <h3 className=\"truncate text-sm font-semibold\">{title}</h3>\n          </div>\n          <div className=\"mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground\">\n            {documentCode && <span className=\"font-mono\">{documentCode}</span>}\n            <span>\n              {approvedCount}/{steps.length} approved\n            </span>\n          </div>\n        </div>\n        {amount && (\n          <span\n            className={cn(\n              \"rounded-full px-3 py-1 text-xs font-semibold tabular-nums\",\n              isGlass ? \"glass glass-soft\" : \"bg-secondary text-secondary-foreground\"\n            )}\n          >\n            {amount}\n          </span>\n        )}\n      </div>\n\n      <ol className=\"mt-4 space-y-3\">\n        {steps.map((step, index) => {\n          const meta = statusMeta[step.status]\n          const Icon = meta.icon\n          const isLast = index === steps.length - 1\n          return (\n            <li key={step.id} className=\"relative flex gap-3\">\n              {!isLast && (\n                <span\n                  aria-hidden\n                  className=\"absolute top-7 left-3.5 h-[calc(100%-1.25rem)] w-px bg-border/80\"\n                />\n              )}\n              <span\n                className={cn(\n                  \"relative z-10 mt-0.5 grid size-7 shrink-0 place-items-center rounded-full\",\n                  meta.dot\n                )}\n              >\n                <Icon className=\"size-3.5\" aria-hidden />\n              </span>\n              <div\n                className={cn(\n                  \"min-w-0 flex-1 rounded-xl p-3\",\n                  isGlass\n                    ? \"glass glass-soft\"\n                    : step.status === \"pending\"\n                      ? \"border border-amber-500/40 bg-amber-500/5\"\n                      : \"border border-border/70 bg-background/60\"\n                )}\n              >\n                <div className=\"flex flex-wrap items-center justify-between gap-2\">\n                  <div className=\"min-w-0\">\n                    <p className=\"truncate text-sm font-medium\">{step.approver}</p>\n                    <p className=\"text-xs text-muted-foreground\">{step.role}</p>\n                  </div>\n                  <div className=\"flex items-center gap-2\">\n                    {step.slaHours !== undefined && step.status === \"pending\" && (\n                      <span className=\"text-[11px] text-muted-foreground tabular-nums\">\n                        SLA {step.slaHours}h\n                      </span>\n                    )}\n                    <span className={cn(\"rounded-full px-2 py-0.5 text-[11px] font-medium\", meta.badge)}>\n                      {meta.label}\n                    </span>\n                  </div>\n                </div>\n                {step.comment && (\n                  <p className=\"mt-2 flex items-start gap-1.5 text-xs text-muted-foreground\">\n                    <MessageSquare className=\"mt-0.5 size-3 shrink-0\" aria-hidden />\n                    <span>{step.comment}</span>\n                  </p>\n                )}\n                {step.timestamp && (\n                  <p className=\"mt-1.5 text-[11px] text-muted-foreground/80\">{step.timestamp}</p>\n                )}\n              </div>\n            </li>\n          )\n        })}\n      </ol>\n\n      {activeStep && (onApprove || onReject || onRequestChanges) && (\n        <div className=\"mt-4 space-y-2.5 border-t border-border/60 pt-4\">\n          <input\n            type=\"text\"\n            value={note}\n            onChange={(e) => setNote(e.target.value)}\n            placeholder={`Add approval note for ${activeStep.role}...`}\n            aria-label=\"Approval comment\"\n            className={cn(\n              \"w-full rounded-xl px-3 py-2 text-xs text-foreground outline-none placeholder:text-muted-foreground focus:border-ring\",\n              isGlass ? \"glass glass-soft\" : \"border bg-background\"\n            )}\n          />\n          <div className=\"flex flex-wrap items-center justify-end gap-2\">\n            {onRequestChanges && (\n              <button\n                type=\"button\"\n                onClick={() => handleAction(onRequestChanges)}\n                className={cn(\n                  \"cursor-pointer rounded-lg px-3 py-1.5 text-xs font-medium text-foreground transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\",\n                  isGlass ? \"glass glass-soft glass-hover\" : \"border bg-background hover:bg-muted\"\n                )}\n              >\n                Request changes\n              </button>\n            )}\n            {onReject && (\n              <button\n                type=\"button\"\n                onClick={() => handleAction(onReject)}\n                className=\"cursor-pointer rounded-lg bg-red-600/12 px-3 py-1.5 text-xs font-medium text-red-700 transition-colors hover:bg-red-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring dark:text-red-300\"\n              >\n                Reject\n              </button>\n            )}\n            {onApprove && (\n              <button\n                type=\"button\"\n                onClick={() => handleAction(onApprove)}\n                className=\"cursor-pointer rounded-lg bg-primary px-3.5 py-1.5 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\"\n              >\n                Approve step\n              </button>\n            )}\n          </div>\n        </div>\n      )}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/approval-flow.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    },
+    "@utility glass-soft": {
+      "--glass-blur": "12px"
+    },
+    "@utility glass-hover": {
+      "transition": "background-color 160ms ease",
+      "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+        "background-color": "oklch(0.35 0.03 260 / 0.09)"
+      },
+      "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+        "background-color": "oklch(1 0 0 / 0.11)"
+      }
+    }
+  },
+  "categories": [
+    "erp"
+  ],
+  "type": "registry:component"
+}

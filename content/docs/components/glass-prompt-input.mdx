@@ -1,0 +1,34 @@
+---
+title: Glass Prompt Input
+description: "Frosted glass AI composer with auto-growing input, attachment chips, model popover, and prompt suggestions."
+previewHeight: 360
+related: ["glass-message", "glass-ai-chat"]
+---
+
+## Usage
+
+```tsx
+import { GlassPromptInput } from "@/components/forma-ui/glass-prompt-input"
+
+<GlassPromptInput
+  models={[{ id: "pro", name: "Forma Reasoner", badge: "Pro" }]}
+  modelId="pro"
+  onSend={(text) => console.log(text)}
+/>
+```
+
+## API
+
+<PropsTable
+  of="GlassPromptInput"
+  rows={[
+    { name: "onSend", type: "(text: string) => void", default: "Required", description: "Called with trimmed prompt text on submit." },
+    { name: "running", type: "boolean", default: "false", description: "Switches send to stop while a reply streams." },
+    { name: "models", type: "GlassPromptModel[]", default: "[]", description: "Selectable models rendered in a frosted glass popover." },
+    { name: "suggestions", type: "string[]", default: "[]", description: "Quick-start prompt pills rendered above the composer." },
+  ]}
+/>
+
+## Accessibility
+
+Enter submits while Shift+Enter inserts a newline. Enter is ignored while an IME composition is active for Vietnamese, Japanese, and Chinese input.

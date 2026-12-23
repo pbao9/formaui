@@ -1,0 +1,24 @@
+---
+title: Funnel Chart
+description: "Conversion stream funnel with cubic-Bezier tapering ribbons, stage totals, and step-by-step drop-off metrics."
+previewHeight: 420
+related: ["flow-sankey", "area-trend-card"]
+---
+
+## Usage
+
+```tsx
+import { FunnelChart } from "@/components/forma-ui/funnel-chart"
+
+<FunnelChart title="Registry adoption funnel" stages={stages} />
+```
+
+## API
+
+<PropsTable
+  of="FunnelChart"
+  rows={[
+    { name: "stages", type: "FunnelStage[]", default: "Required", description: "Ordered funnel stages with id, label, value, and optional color." },
+    { name: "height", type: "number", default: "220", description: "SVG viewBox height in pixels." },
+  ]}
+/>

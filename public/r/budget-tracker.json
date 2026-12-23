@@ -1,0 +1,54 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "budget-tracker",
+  "title": "Budget Tracker",
+  "description": "Cost-center budget allocation and burn-rate monitor showing spent, committed, remaining variance, and category bars in solid or glass finishes.",
+  "dependencies": [
+    "cn",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/budget-tracker/budget-tracker.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { AlertCircle, PiggyBank, TrendingUp } from \"lucide-react\"\n\nexport type BudgetSurfaceVariant = \"solid\" | \"glass\"\n\nexport type BudgetCategory = {\n  id: string\n  name: string\n  allocated: number\n  spent: number\n  committed?: number\n}\n\nexport type BudgetTrackerProps = Omit<React.ComponentProps<\"div\">, \"children\"> & {\n  costCenter: string\n  period: string\n  allocated: number\n  spent: number\n  committed?: number\n  currency?: string\n  locale?: string\n  categories?: BudgetCategory[]\n  variant?: BudgetSurfaceVariant\n}\n\nexport function BudgetTracker({\n  costCenter,\n  period,\n  allocated,\n  spent,\n  committed = 0,\n  currency = \"USD\",\n  locale = \"en-US\",\n  categories = [],\n  variant = \"solid\",\n  className,\n  ...props\n}: BudgetTrackerProps) {\n  const isGlass = variant === \"glass\"\n  const fmt = React.useMemo(\n    () => new Intl.NumberFormat(locale, { style: \"currency\", currency, maximumFractionDigits: 0 }),\n    [locale, currency]\n  )\n\n  const totalUsed = spent + committed\n  const remaining = allocated - totalUsed\n  const spentPct = Math.min(100, Math.round((spent / Math.max(1, allocated)) * 100))\n  const committedPct = Math.min(\n    100 - spentPct,\n    Math.round((committed / Math.max(1, allocated)) * 100)\n  )\n  const overBudget = remaining < 0\n\n  return (\n    <div\n      data-slot=\"budget-tracker\"\n      data-variant={variant}\n      className={cn(\n        \"w-full rounded-2xl p-5 text-foreground\",\n        isGlass ? \"glass\" : \"border bg-card shadow-xs\",\n        className\n      )}\n      {...props}\n    >\n      <div className=\"flex flex-wrap items-start justify-between gap-2\">\n        <div>\n          <div className=\"flex items-center gap-2\">\n            <PiggyBank className=\"size-4 text-primary\" aria-hidden />\n            <h3 className=\"text-sm font-semibold\">{costCenter}</h3>\n          </div>\n          <p className=\"mt-0.5 text-xs text-muted-foreground\">{period}</p>\n        </div>\n        <span\n          className={cn(\n            \"inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium\",\n            overBudget\n              ? \"bg-red-500/15 text-red-700 dark:text-red-300\"\n              : \"bg-emerald-500/12 text-emerald-700 dark:text-emerald-300\"\n          )}\n        >\n          {overBudget ? <AlertCircle className=\"size-3\" aria-hidden /> : <TrendingUp className=\"size-3\" aria-hidden />}\n          {overBudget ? \"Over budget\" : \"On track\"}\n        </span>\n      </div>\n\n      <div className=\"mt-4 grid grid-cols-3 gap-2\">\n        {[\n          { label: \"Spent\", value: fmt.format(spent), dot: \"bg-primary\" },\n          { label: \"Committed\", value: fmt.format(committed), dot: \"bg-amber-500\" },\n          {\n            label: overBudget ? \"Variance\" : \"Remaining\",\n            value: fmt.format(remaining),\n            dot: overBudget ? \"bg-red-500\" : \"bg-emerald-500\",\n          },\n        ].map((stat) => (\n          <div\n            key={stat.label}\n            className={cn(\n              \"rounded-xl p-3\",\n              isGlass ? \"glass glass-soft\" : \"bg-muted/50\"\n            )}\n          >\n            <div className=\"flex items-center gap-1.5 text-[11px] text-muted-foreground\">\n              <span className={cn(\"size-2 rounded-full\", stat.dot)} aria-hidden />\n              <span>{stat.label}</span>\n            </div>\n            <p className=\"mt-1 text-sm font-semibold tabular-nums\">{stat.value}</p>\n          </div>\n        ))}\n      </div>\n\n      <div className=\"mt-4\">\n        <div className=\"mb-1.5 flex items-center justify-between text-xs text-muted-foreground\">\n          <span>Budget utilization</span>\n          <span className=\"font-medium text-foreground tabular-nums\">\n            {Math.round((totalUsed / Math.max(1, allocated)) * 100)}% of {fmt.format(allocated)}\n          </span>\n        </div>\n        <div className=\"flex h-2.5 w-full overflow-hidden rounded-full bg-muted\">\n          <div className=\"h-full bg-primary transition-all\" style={{ width: `${spentPct}%` }} />\n          <div className=\"h-full bg-amber-500/80 transition-all\" style={{ width: `${committedPct}%` }} />\n        </div>\n      </div>\n\n      {categories.length > 0 && (\n        <div className=\"mt-4 space-y-2.5 border-t border-border/60 pt-4\">\n          {categories.map((cat) => {\n            const used = cat.spent + (cat.committed ?? 0)\n            const catPct = Math.min(100, Math.round((used / Math.max(1, cat.allocated)) * 100))\n            const isOver = used > cat.allocated\n            return (\n              <div key={cat.id} className=\"space-y-1\">\n                <div className=\"flex items-center justify-between text-xs\">\n                  <span className=\"font-medium\">{cat.name}</span>\n                  <span className={cn(\"tabular-nums\", isOver ? \"font-medium text-red-600 dark:text-red-300\" : \"text-muted-foreground\")}>\n                    {fmt.format(used)} / {fmt.format(cat.allocated)}\n                  </span>\n                </div>\n                <div className=\"h-1.5 w-full overflow-hidden rounded-full bg-muted\">\n                  <div\n                    className={cn(\"h-full rounded-full\", isOver ? \"bg-red-500\" : \"bg-primary/80\")}\n                    style={{ width: `${catPct}%` }}\n                  />\n                </div>\n              </div>\n            )\n          })}\n        </div>\n      )}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/budget-tracker.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    },
+    "@utility glass-soft": {
+      "--glass-blur": "12px"
+    }
+  },
+  "categories": [
+    "erp"
+  ],
+  "type": "registry:component"
+}

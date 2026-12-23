@@ -1,0 +1,54 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "curriculum-outline",
+  "title": "Curriculum Outline",
+  "description": "Expandable LMS course syllabus with collapsible modules, lesson type icons, completion states, and locked prerequisites in solid or glass finishes.",
+  "dependencies": [
+    "cn",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/curriculum-outline/curriculum-outline.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport {\n  CheckCircle2,\n  ChevronDown,\n  ChevronRight,\n  Circle,\n  FileText,\n  HelpCircle,\n  Lock,\n  PlayCircle,\n} from \"lucide-react\"\n\nexport type CurriculumSurfaceVariant = \"solid\" | \"glass\"\nexport type LessonKind = \"video\" | \"reading\" | \"quiz\" | \"assignment\"\n\nexport type CurriculumLesson = {\n  id: string\n  title: string\n  kind: LessonKind\n  duration: string\n  completed?: boolean\n  locked?: boolean\n}\n\nexport type CurriculumModule = {\n  id: string\n  title: string\n  lessons: CurriculumLesson[]\n}\n\nexport type CurriculumOutlineProps = Omit<React.ComponentProps<\"div\">, \"children\"> & {\n  courseTitle?: string\n  modules: CurriculumModule[]\n  activeLessonId?: string\n  variant?: CurriculumSurfaceVariant\n  onSelectLesson?: (lesson: CurriculumLesson) => void\n}\n\nconst kindIcons: Record<LessonKind, typeof PlayCircle> = {\n  video: PlayCircle,\n  reading: FileText,\n  quiz: HelpCircle,\n  assignment: FileText,\n}\n\nexport function CurriculumOutline({\n  courseTitle = \"Course Curriculum\",\n  modules,\n  activeLessonId,\n  variant = \"solid\",\n  onSelectLesson,\n  className,\n  ...props\n}: CurriculumOutlineProps) {\n  const [openModules, setOpenModules] = React.useState<Record<string, boolean>>(() =>\n    Object.fromEntries(modules.map((m, idx) => [m.id, idx === 0]))\n  )\n  const isGlass = variant === \"glass\"\n\n  const totalLessons = modules.reduce((sum, m) => sum + m.lessons.length, 0)\n  const doneLessons = modules.reduce(\n    (sum, m) => sum + m.lessons.filter((l) => l.completed).length,\n    0\n  )\n\n  const toggleModule = (id: string) =>\n    setOpenModules((prev) => ({ ...prev, [id]: !prev[id] }))\n\n  return (\n    <div\n      data-slot=\"curriculum-outline\"\n      data-variant={variant}\n      className={cn(\n        \"w-full rounded-2xl p-5 text-foreground\",\n        isGlass ? \"glass\" : \"border bg-card shadow-xs\",\n        className\n      )}\n      {...props}\n    >\n      <div className=\"flex items-center justify-between gap-2 border-b border-border/60 pb-3.5\">\n        <h3 className=\"text-sm font-semibold\">{courseTitle}</h3>\n        <span className=\"text-xs text-muted-foreground tabular-nums\">\n          {doneLessons}/{totalLessons} done\n        </span>\n      </div>\n\n      <div className=\"mt-3 space-y-2.5\">\n        {modules.map((mod, mIdx) => {\n          const isOpen = Boolean(openModules[mod.id])\n          const modDone = mod.lessons.filter((l) => l.completed).length\n          return (\n            <div\n              key={mod.id}\n              className={cn(\n                \"overflow-hidden rounded-xl\",\n                isGlass ? \"glass glass-soft\" : \"border border-border/70 bg-background/60\"\n              )}\n            >\n              <button\n                type=\"button\"\n                onClick={() => toggleModule(mod.id)}\n                aria-expanded={isOpen}\n                className=\"flex w-full cursor-pointer items-center justify-between gap-3 px-3.5 py-2.5 text-left text-xs font-semibold hover:bg-muted/40 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring\"\n              >\n                <span className=\"flex min-w-0 items-center gap-2\">\n                  {isOpen ? (\n                    <ChevronDown className=\"size-3.5 shrink-0 text-muted-foreground\" aria-hidden />\n                  ) : (\n                    <ChevronRight className=\"size-3.5 shrink-0 text-muted-foreground\" aria-hidden />\n                  )}\n                  <span className=\"truncate\">\n                    Module {mIdx + 1}: {mod.title}\n                  </span>\n                </span>\n                <span className=\"shrink-0 font-normal text-muted-foreground tabular-nums\">\n                  {modDone}/{mod.lessons.length}\n                </span>\n              </button>\n\n              {isOpen && (\n                <ul className=\"divide-y divide-border/50 border-t border-border/50\">\n                  {mod.lessons.map((lesson) => {\n                    const KindIcon = kindIcons[lesson.kind]\n                    const isActive = activeLessonId === lesson.id\n                    return (\n                      <li key={lesson.id}>\n                        <button\n                          type=\"button\"\n                          disabled={lesson.locked}\n                          onClick={() => onSelectLesson?.(lesson)}\n                          className={cn(\n                            \"flex w-full items-center justify-between gap-3 px-3.5 py-2.5 text-left text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring\",\n                            lesson.locked\n                              ? \"cursor-not-allowed opacity-55\"\n                              : \"cursor-pointer hover:bg-muted/40\",\n                            isActive && \"bg-primary/10 font-medium text-primary\"\n                          )}\n                        >\n                          <span className=\"flex min-w-0 items-center gap-2.5\">\n                            {lesson.locked ? (\n                              <Lock className=\"size-3.5 shrink-0 text-muted-foreground\" aria-hidden />\n                            ) : lesson.completed ? (\n                              <CheckCircle2 className=\"size-3.5 shrink-0 text-emerald-600 dark:text-emerald-400\" aria-hidden />\n                            ) : (\n                              <Circle className=\"size-3.5 shrink-0 text-muted-foreground\" aria-hidden />\n                            )}\n                            <span className=\"truncate\">{lesson.title}</span>\n                          </span>\n                          <span className=\"inline-flex shrink-0 items-center gap-1.5 text-[11px] text-muted-foreground tabular-nums\">\n                            <KindIcon className=\"size-3\" aria-hidden />\n                            {lesson.duration}\n                          </span>\n                        </button>\n                      </li>\n                    )\n                  })}\n                </ul>\n              )}\n            </div>\n          )\n        })}\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/curriculum-outline.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    },
+    "@utility glass-soft": {
+      "--glass-blur": "12px"
+    }
+  },
+  "categories": [
+    "lms"
+  ],
+  "type": "registry:component"
+}

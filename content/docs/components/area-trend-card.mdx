@@ -1,0 +1,26 @@
+---
+title: Area Trend Card
+description: "Compact KPI trend card pairing a headline figure and delta badge with an interactive SVG area sparkline."
+previewHeight: 320
+related: ["dither-line-chart", "eval-score"]
+---
+
+## Usage
+
+```tsx
+import { AreaTrendCard } from "@/components/forma-ui/area-trend-card"
+
+<AreaTrendCard title="Weekly CLI installs" value="3,945" delta={18.4} data={points} />
+```
+
+## API
+
+<PropsTable
+  of="AreaTrendCard"
+  rows={[
+    { name: "title", type: "string", default: "Required", description: "Metric heading." },
+    { name: "value", type: "string", default: "Required", description: "Formatted headline value when idle." },
+    { name: "delta", type: "number", description: "Percentage change badge shown in the top-right." },
+    { name: "data", type: "AreaTrendPoint[]", default: "Required", description: "Ordered series points for the sparkline." },
+  ]}
+/>

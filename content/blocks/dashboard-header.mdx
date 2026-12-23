@@ -1,0 +1,61 @@
+---
+title: "Dashboard Header"
+description: "A sticky bar with breadcrumbs, search, theme switch and account menu that folds up on phones."
+previewHeight: 560
+related: ["dashboard-shell", "notification-center", "marketing-navbar"]
+---
+
+## Usage
+
+```tsx
+"use client"
+
+import { useTheme } from "next-themes"
+import { DashboardHeader } from "@/components/forma-ui/dashboard-header"
+
+export function Header() {
+  const { resolvedTheme, setTheme } = useTheme()
+
+  return (
+    <DashboardHeader
+      breadcrumbs={[
+        { label: "Harbour", href: "/" },
+        { label: "Boats", href: "/boats" },
+      ]}
+      onSearch={(query) => router.push(`/search?q=${encodeURIComponent(query)}`)}
+      onThemeToggle={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      user={user}
+      userActions={userActions}
+    />
+  )
+}
+```
+
+Every control is optional and only appears when you pass its handler. Put Notification Center or your own buttons in `actions`.
+
+## API
+
+### DashboardHeader
+
+Also accepts every prop of a `header`.
+
+<PropsTable
+  of="DashboardHeader"
+  rows={[
+    { name: "title", type: "ReactNode", description: "Page name, instead of or next to breadcrumbs." },
+    { name: "breadcrumbs", type: "{ label, href }[]", description: "Path to the page. Phones show only the last entry." },
+    { name: "onMenuClick", type: "() => void", description: "Shows a menu button below 64rem." },
+    { name: "onSearch", type: "(query: string) => void", description: "Shows the search field. Called on submit." },
+    { name: "searchPlaceholder", type: "string", default: "\"Search\"", description: "Placeholder and accessible name of the field." },
+    { name: "onThemeToggle", type: "() => void", description: "Shows the light and dark switch." },
+    { name: "actions", type: "ReactNode", description: "Extra controls before the account menu." },
+    { name: "user", type: "{ name, email, avatar? }", description: "Shows the account menu." },
+    { name: "userActions", type: "{ label, icon?, tone?, onSelect }[]", default: "[]", description: "Entries in the account menu." },
+    { name: "variant", type: "\"solid\" | \"glass\" | \"floating\" | \"plain\"", default: "\"solid\"", description: "Surface of the bar." },
+    { name: "linkComponent", type: "ElementType", default: "\"a\"", description: "Router link for the breadcrumbs." },
+  ]}
+/>
+
+## Accessibility
+
+On phones the search opens over the bar, takes focus and gives it back when closed with Escape or the back button.

@@ -1,0 +1,36 @@
+---
+title: Voice Visualizer
+description: "Audio-reactive Canvas 2D voice beam with glow, Bayer dither, mosaic, dots, and lines modes."
+previewHeight: 540
+related: ["voice-ring", "border-beam", "thinking-orbs"]
+---
+
+## Usage
+
+```tsx
+import { VoiceVisualizer } from "@/components/forma-ui/voice-visualizer"
+
+<VoiceVisualizer look="dither" palette="colorful" source="demo">
+  <div className="p-6 pb-16">Voice prompt</div>
+</VoiceVisualizer>
+```
+
+## API
+
+### VoiceVisualizer
+
+<PropsTable
+  of="VoiceVisualizer"
+  rows={[
+    { name: "look", type: '"glow" | "dither" | "mosaic" | "dots" | "lines"', default: '"glow"', description: "Visual rendering mode for the voice spectrum." },
+    { name: "palette", type: '"colorful" | "ocean" | "sunset" | "forest" | "candy" | "ice" | "gold" | "mono"', default: '"colorful"', description: "Five-band color palette." },
+    { name: "source", type: '"demo" | "mic" | "manual"', default: '"demo"', description: "Drives the visualizer from synthetic speech, live microphone audio, or the level prop." },
+    { name: "level", type: "number", default: "0.65", description: "Manual amplitude from 0 to 1 when source is manual." },
+    { name: "active", type: "boolean", default: "true", description: "Enables or smoothly silences the visualizer." },
+    { name: "height", type: "number", default: "84", description: "Height of the bottom canvas band in pixels." },
+  ]}
+/>
+
+## Accessibility
+
+The canvas is decorative (`aria-hidden="true"`, `pointer-events: none`), pauses when off-screen, and stops animation under `prefers-reduced-motion: reduce`. Microphone capture only activates when explicitly requested.

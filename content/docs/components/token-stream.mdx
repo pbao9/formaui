@@ -1,0 +1,43 @@
+---
+title: Token Stream
+description: "Streams text token by token with customizable blur, fade, or slide reveal and a live caret."
+previewHeight: 540
+related: ["typewriter", "shimmer-text", "decode-text"]
+---
+
+## Usage
+
+```tsx
+import { TokenStream } from "@/components/forma-ui/token-stream"
+
+<TokenStream
+  text="Forma UI ships every component as plain TypeScript source."
+  reveal="blur"
+  speed={32}
+/>
+```
+
+Set `simulate={false}` and pass `streaming={isStreaming}` to follow a real streaming response without replaying tokens that already arrived.
+
+## API
+
+<PropsTable
+  of="TokenStream"
+  rows={[
+    { name: "text", type: "string", default: "Required", description: "Text to stream token by token." },
+    { name: "simulate", type: "boolean", default: "true", description: "Plays tokens automatically when true, or follows external appended chunks when false." },
+    { name: "streaming", type: "boolean", default: "false", description: "Shows the caret while external chunks are still arriving." },
+    { name: "speed", type: "number", default: "32", description: "Target tokens per second in simulated mode." },
+    { name: "delay", type: "number", default: "280", description: "Initial delay in milliseconds before the first token." },
+    { name: "reveal", type: '"blur" | "fade" | "slide"', default: '"blur"', description: "Entrance animation applied to each incoming token." },
+    { name: "caret", type: "boolean", default: "true", description: "Shows a trailing caret while tokens are streaming." },
+    { name: "caretStyle", type: '"bar" | "block" | "underscore"', default: '"bar"', description: "Shape of the trailing caret." },
+    { name: "loop", type: "number", description: "Replays after the given delay in milliseconds once finished." },
+    { name: "paused", type: "boolean", default: "false", description: "Pauses streaming in place." },
+    { name: "onDone", type: "() => void", description: "Called when a simulated stream finishes." },
+  ]}
+/>
+
+## Accessibility
+
+The full string is exposed to screen readers inside an `sr-only` span while the animated tokens are marked `aria-hidden`. When `prefers-reduced-motion: reduce` is enabled, the full text renders immediately.

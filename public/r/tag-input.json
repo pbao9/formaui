@@ -1,0 +1,54 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tag-input",
+  "title": "Tag Input",
+  "description": "Free-form tag and chip input supporting Enter and comma delimiters, paste splitting, duplicate prevention, tag limits, Backspace removal, and solid or glass finishes.",
+  "dependencies": [
+    "cn",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/tag-input/tag-input.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { X } from \"lucide-react\"\n\nexport type TagInputVariant = \"solid\" | \"glass\"\n\nexport type TagInputProps = Omit<React.ComponentProps<\"div\">, \"onChange\" | \"defaultValue\"> & {\n  value?: string[]\n  defaultValue?: string[]\n  onChange?: (tags: string[]) => void\n  placeholder?: string\n  delimiters?: string[]\n  allowDuplicates?: boolean\n  maxTags?: number\n  disabled?: boolean\n  validate?: (tag: string) => boolean\n  label?: string\n  variant?: TagInputVariant\n}\n\nexport function TagInput({\n  value,\n  defaultValue = [],\n  onChange,\n  placeholder = \"Add a tag...\",\n  delimiters = [\",\", \"Enter\"],\n  allowDuplicates = false,\n  maxTags,\n  disabled = false,\n  validate,\n  label,\n  variant = \"solid\",\n  className,\n  ...props\n}: TagInputProps) {\n  const isControlled = value !== undefined\n  const [internalTags, setInternalTags] = React.useState<string[]>(defaultValue)\n  const [draft, setDraft] = React.useState(\"\")\n  const inputRef = React.useRef<HTMLInputElement>(null)\n  const inputId = React.useId()\n\n  const tags = isControlled ? value : internalTags\n  const isGlass = variant === \"glass\"\n  const atLimit = maxTags !== undefined && tags.length >= maxTags\n\n  const commit = (next: string[]) => {\n    if (!isControlled) {\n      setInternalTags(next)\n    }\n    onChange?.(next)\n  }\n\n  const addTags = (candidates: string[]) => {\n    const next = [...tags]\n    for (const raw of candidates) {\n      const cleaned = raw.trim()\n      if (!cleaned) continue\n      if (maxTags !== undefined && next.length >= maxTags) break\n      if (validate && !validate(cleaned)) continue\n      if (!allowDuplicates && next.some((item) => item.toLowerCase() === cleaned.toLowerCase())) {\n        continue\n      }\n      next.push(cleaned)\n    }\n    if (next.length !== tags.length) {\n      commit(next)\n    }\n  }\n\n  const removeTag = (index: number) => {\n    commit(tags.filter((_, itemIndex) => itemIndex !== index))\n  }\n\n  const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {\n    if (delimiters.includes(event.key)) {\n      if (draft.trim()) {\n        event.preventDefault()\n        addTags([draft])\n        setDraft(\"\")\n      } else if (event.key === \",\") {\n        event.preventDefault()\n      }\n      return\n    }\n\n    if (event.key === \"Backspace\" && draft === \"\" && tags.length > 0) {\n      event.preventDefault()\n      removeTag(tags.length - 1)\n    }\n  }\n\n  const handlePaste = (event: React.ClipboardEvent<HTMLInputElement>) => {\n    const pasted = event.clipboardData.getData(\"text\")\n    const parts = pasted.split(/[,\\n;]+/).map((part) => part.trim()).filter(Boolean)\n    if (parts.length > 1 || (parts.length === 1 && /[,\\n;]/.test(pasted))) {\n      event.preventDefault()\n      addTags(parts)\n      setDraft(\"\")\n    }\n  }\n\n  return (\n    <div\n      data-slot=\"tag-input\"\n      data-variant={variant}\n      className={cn(\"w-full space-y-1.5\", className)}\n      {...props}\n    >\n      {(label || maxTags !== undefined) && (\n        <div className=\"flex items-center justify-between gap-2 text-xs\">\n          {label ? (\n            <label htmlFor={inputId} className=\"text-sm font-medium text-foreground\">\n              {label}\n            </label>\n          ) : (\n            <span />\n          )}\n          {maxTags !== undefined && (\n            <span className=\"text-muted-foreground tabular-nums\">\n              {tags.length} / {maxTags}\n            </span>\n          )}\n        </div>\n      )}\n\n      <div\n        onClick={() => {\n          if (!disabled) inputRef.current?.focus()\n        }}\n        className={cn(\n          \"flex min-h-11 w-full cursor-text flex-wrap items-center gap-1.5 rounded-xl px-2.5 py-2 text-sm text-foreground transition-colors\",\n          isGlass\n            ? \"glass glass-soft\"\n            : \"border border-input bg-card shadow-xs hover:border-foreground/35\",\n          disabled && \"pointer-events-none opacity-50\"\n        )}\n      >\n        {tags.map((tag, index) => (\n          <span\n            key={`${tag}-${index}`}\n            className={cn(\n              \"inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium\",\n              isGlass\n                ? \"bg-foreground/10 text-foreground\"\n                : \"bg-secondary text-secondary-foreground\"\n            )}\n          >\n            <span>{tag}</span>\n            <button\n              type=\"button\"\n              disabled={disabled}\n              aria-label={`Remove ${tag}`}\n              onClick={(event) => {\n                event.stopPropagation()\n                removeTag(index)\n              }}\n              className=\"inline-flex size-3.5 cursor-pointer items-center justify-center rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\"\n            >\n              <X className=\"size-3\" aria-hidden />\n            </button>\n          </span>\n        ))}\n\n        <input\n          ref={inputRef}\n          id={inputId}\n          type=\"text\"\n          value={draft}\n          disabled={disabled || atLimit}\n          placeholder={tags.length === 0 ? placeholder : atLimit ? \"Tag limit reached\" : \"\"}\n          onChange={(event) => setDraft(event.target.value)}\n          onKeyDown={handleKeyDown}\n          onPaste={handlePaste}\n          onBlur={() => {\n            if (draft.trim()) {\n              addTags([draft])\n              setDraft(\"\")\n            }\n          }}\n          className=\"min-w-24 flex-1 rounded-sm bg-transparent px-1 py-0.5 text-sm text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed\"\n        />\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/tag-input.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    },
+    "@utility glass-soft": {
+      "--glass-blur": "12px"
+    }
+  },
+  "categories": [
+    "forms"
+  ],
+  "type": "registry:component"
+}

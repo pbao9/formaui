@@ -1,0 +1,47 @@
+---
+title: "Notification Center"
+description: "A bell with an unread count that opens a list to filter, read and dismiss."
+previewHeight: 600
+related: ["dashboard-header", "glass-notification"]
+---
+
+## Usage
+
+```tsx
+import { NotificationCenter } from "@/components/forma-ui/notification-center"
+
+<NotificationCenter
+  notifications={notifications}
+  onOpenNotification={(entry) => {
+    markRead(entry.id)
+    router.push(`/notifications/${entry.id}`)
+  }}
+  onMarkAllRead={markAllRead}
+  onDismiss={remove}
+/>
+```
+
+You own the list. The component reports what the person did and shows whatever you pass back.
+
+## API
+
+### NotificationCenter
+
+Also accepts every prop of the trigger `button`.
+
+<PropsTable
+  of="NotificationCenter"
+  rows={[
+    { name: "notifications", type: "{ id, title, description?, time, read?, icon? }[]", default: "Required", description: "Entries, newest first. `time` is shown as written." },
+    { name: "onOpenNotification", type: "(notification) => void", default: "Required", description: "Called when an entry is clicked. The panel closes." },
+    { name: "onMarkAllRead", type: "() => void", default: "Required", description: "Called by “Mark all read”." },
+    { name: "onDismiss", type: "(id: string) => void", description: "Adds a dismiss button to every entry." },
+    { name: "title", type: "string", default: "\"Notifications\"", description: "Heading and accessible name." },
+    { name: "align", type: "\"start\" | \"center\" | \"end\"", default: "\"end\"", description: "Side of the bell the panel lines up with." },
+    { name: "footer", type: "ReactNode", description: "Area below the list." },
+  ]}
+/>
+
+## Accessibility
+
+The bell’s name includes the unread count, and unread entries are announced as such. After dismissing an entry, focus moves to the heading so it isn’t lost.

@@ -1,0 +1,49 @@
+---
+title: Chat Message
+description: "Scroll-anchored chat thread primitives, message bubbles, and feedback actions supporting both solid and glass surfaces."
+previewHeight: 440
+related: ["chat-composer", "chat-thinking", "chat-screen"]
+---
+
+## Usage
+
+```tsx
+import {
+  ChatMessage,
+  ChatMessageActions,
+  ChatMessageBubble,
+  ChatScroller,
+  ChatScrollerButton,
+  ChatScrollerContent,
+  ChatScrollerItem,
+  ChatScrollerProvider,
+  ChatScrollerViewport,
+} from "@/components/forma-ui/chat-message"
+
+<ChatScrollerProvider autoScroll>
+  <ChatScroller>
+    <ChatScrollerViewport>
+      <ChatScrollerContent>
+        <ChatScrollerItem messageId="1" scrollAnchor>
+          <ChatMessage align="end">
+            <ChatMessageBubble align="end" variant="solid">
+              Hello!
+            </ChatMessageBubble>
+          </ChatMessage>
+        </ChatScrollerItem>
+      </ChatScrollerContent>
+    </ChatScrollerViewport>
+    <ChatScrollerButton variant="solid" />
+  </ChatScroller>
+</ChatScrollerProvider>
+```
+
+## API
+
+<PropsTable
+  of="ChatMessageBubble"
+  rows={[
+    { name: "variant", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Switches between opaque solid and frosted glass surfaces." },
+    { name: "align", type: "\"start\" | \"end\"", default: "\"start\"", description: "Aligns the bubble for assistant or user turns." },
+  ]}
+/>

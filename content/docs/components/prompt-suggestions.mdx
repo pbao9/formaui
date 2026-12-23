@@ -1,0 +1,45 @@
+---
+title: Prompt Suggestions
+description: "Responsive suggestion cards and chips for empty chat states or follow-up prompts with category filtering, icons, and click-to-send callbacks in solid or glass modes."
+previewHeight: 440
+related: ["chat-composer", "model-selector", "chat-message"]
+---
+
+## Usage
+
+```tsx
+import { PromptSuggestions, type PromptSuggestionItem } from "@/components/forma-ui/prompt-suggestions"
+
+const items: PromptSuggestionItem[] = [
+  {
+    id: "1",
+    label: "Audit this diff",
+    description: "Check for race conditions and stale closures.",
+    prompt: "Audit the current diff for race conditions.",
+    category: "Code",
+  },
+]
+
+<PromptSuggestions
+  variant="solid"
+  layout="cards"
+  heading="Start a conversation"
+  items={items}
+  onSelect={(item) => console.log(item.prompt)}
+/>
+```
+
+## API
+
+<PropsTable
+  of="PromptSuggestions"
+  rows={[
+    { name: "variant", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Selects opaque solid or frosted glass styling." },
+    { name: "layout", type: "\"cards\" | \"chips\"", default: "\"cards\"", description: "Renders either a responsive two-column card grid or wrapping pill chips." },
+    { name: "heading", type: "string", default: "undefined", description: "Optional section heading above the suggestions." },
+    { name: "subtitle", type: "string", default: "undefined", description: "Optional supporting copy under the heading." },
+    { name: "items", type: "PromptSuggestionItem[]", default: "Required", description: "List of suggestion items with label, prompt, optional description, category, and icon." },
+    { name: "showCategories", type: "boolean", default: "true", description: "Displays category filter tabs when items span multiple categories." },
+    { name: "onSelect", type: "(item: PromptSuggestionItem) => void", default: "undefined", description: "Click-to-send callback fired with the selected suggestion item." },
+  ]}
+/>

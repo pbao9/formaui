@@ -1,0 +1,54 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "account-health-card",
+  "title": "Account Health Card",
+  "description": "Customer success health monitor displaying ARR, NPS, renewal countdown, adoption metrics, and churn-risk flags in solid or glass finishes.",
+  "dependencies": [
+    "cn",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/account-health-card/account-health-card.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { Activity, AlertTriangle, Building2, CalendarDays, HeartPulse } from \"lucide-react\"\n\nexport type AccountHealthSurfaceVariant = \"solid\" | \"glass\"\n\nexport type AdoptionMetric = {\n  label: string\n  value: number\n}\n\nexport type AccountHealthCardProps = Omit<React.ComponentProps<\"div\">, \"children\"> & {\n  accountName: string\n  tier: string\n  arr: string\n  renewalDays: number\n  healthScore: number\n  nps: number\n  owner: string\n  adoption: AdoptionMetric[]\n  riskFlags?: string[]\n  variant?: AccountHealthSurfaceVariant\n}\n\nexport function AccountHealthCard({\n  accountName,\n  tier,\n  arr,\n  renewalDays,\n  healthScore,\n  nps,\n  owner,\n  adoption,\n  riskFlags = [],\n  variant = \"solid\",\n  className,\n  ...props\n}: AccountHealthCardProps) {\n  const isGlass = variant === \"glass\"\n  const health =\n    healthScore >= 75\n      ? { label: \"Healthy\", cls: \"bg-emerald-500/12 text-emerald-700 dark:text-emerald-300\", bar: \"bg-emerald-500\" }\n      : healthScore >= 50\n        ? { label: \"Watchlist\", cls: \"bg-amber-500/15 text-amber-700 dark:text-amber-300\", bar: \"bg-amber-500\" }\n        : { label: \"At Risk\", cls: \"bg-red-500/15 text-red-700 dark:text-red-300\", bar: \"bg-red-500\" }\n\n  return (\n    <div\n      data-slot=\"account-health-card\"\n      data-variant={variant}\n      className={cn(\n        \"w-full rounded-2xl p-5 text-foreground\",\n        isGlass ? \"glass\" : \"border bg-card shadow-xs\",\n        className\n      )}\n      {...props}\n    >\n      <div className=\"flex flex-wrap items-start justify-between gap-3\">\n        <div className=\"min-w-0\">\n          <div className=\"flex items-center gap-2\">\n            <Building2 className=\"size-4 shrink-0 text-primary\" aria-hidden />\n            <h3 className=\"truncate text-sm font-semibold\">{accountName}</h3>\n            <span className=\"rounded-md bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground\">\n              {tier}\n            </span>\n          </div>\n          <p className=\"mt-0.5 text-xs text-muted-foreground\">CSM: {owner}</p>\n        </div>\n        <span className={cn(\"inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium\", health.cls)}>\n          <HeartPulse className=\"size-3\" aria-hidden />\n          {health.label} · {healthScore}/100\n        </span>\n      </div>\n\n      <div className=\"mt-4 grid grid-cols-3 gap-2\">\n        {[\n          { label: \"ARR\", value: arr },\n          { label: \"NPS\", value: nps >= 0 ? `+${nps}` : `${nps}` },\n          { label: \"Renewal\", value: `${renewalDays}d`, icon: CalendarDays },\n        ].map((item) => (\n          <div\n            key={item.label}\n            className={cn(\n              \"rounded-xl p-3\",\n              isGlass ? \"glass glass-soft\" : \"bg-muted/50\"\n            )}\n          >\n            <p className=\"text-[11px] text-muted-foreground\">{item.label}</p>\n            <p className=\"mt-1 text-sm font-semibold tabular-nums\">{item.value}</p>\n          </div>\n        ))}\n      </div>\n\n      <div className=\"mt-4 space-y-2.5\">\n        <p className=\"flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-muted-foreground\">\n          <Activity className=\"size-3 text-primary\" aria-hidden />\n          Product adoption\n        </p>\n        {adoption.map((metric) => (\n          <div key={metric.label} className=\"space-y-1\">\n            <div className=\"flex justify-between text-xs\">\n              <span>{metric.label}</span>\n              <span className=\"font-medium tabular-nums\">{metric.value}%</span>\n            </div>\n            <div className=\"h-1.5 w-full overflow-hidden rounded-full bg-muted\">\n              <div className={cn(\"h-full rounded-full\", health.bar)} style={{ width: `${metric.value}%` }} />\n            </div>\n          </div>\n        ))}\n      </div>\n\n      {riskFlags.length > 0 && (\n        <div className=\"mt-4 space-y-1.5 border-t border-border/60 pt-3\">\n          {riskFlags.map((flag) => (\n            <p key={flag} className=\"flex items-center gap-1.5 text-xs text-amber-700 dark:text-amber-300\">\n              <AlertTriangle className=\"size-3.5 shrink-0\" aria-hidden />\n              <span>{flag}</span>\n            </p>\n          ))}\n        </div>\n      )}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/account-health-card.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    },
+    "@utility glass-soft": {
+      "--glass-blur": "12px"
+    }
+  },
+  "categories": [
+    "crm"
+  ],
+  "type": "registry:component"
+}

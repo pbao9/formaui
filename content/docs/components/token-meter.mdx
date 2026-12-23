@@ -1,0 +1,40 @@
+---
+title: Token Meter
+description: "Context window and token usage meter with segmented system, history, and output breakdown, warning thresholds, and estimated cost display in solid or glass modes."
+previewHeight: 320
+related: ["model-selector", "chat-composer", "agent-plan"]
+---
+
+## Usage
+
+```tsx
+import { TokenMeter } from "@/components/forma-ui/token-meter"
+
+<TokenMeter
+  variant="solid"
+  maxTokens={128000}
+  systemTokens={8400}
+  historyTokens={32100}
+  outputTokens={8200}
+  estimatedCostUsd={0.0184}
+/>
+```
+
+## API
+
+<PropsTable
+  of="TokenMeter"
+  rows={[
+    { name: "variant", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Selects opaque solid or frosted glass styling." },
+    { name: "label", type: "string", default: "\"Context Window\"", description: "Heading shown at the top-left of the meter." },
+    { name: "maxTokens", type: "number", default: "Required", description: "Maximum token capacity of the context window." },
+    { name: "systemTokens", type: "number", default: "0", description: "Token count attributed to the system prompt." },
+    { name: "historyTokens", type: "number", default: "0", description: "Token count attributed to conversation history." },
+    { name: "outputTokens", type: "number", default: "0", description: "Token count attributed to generated output." },
+    { name: "segments", type: "TokenSegment[]", default: "undefined", description: "Custom token breakdown segments overriding system/history/output." },
+    { name: "warningThreshold", type: "number", default: "75", description: "Usage percentage at which the meter switches to warning styling." },
+    { name: "dangerThreshold", type: "number", default: "90", description: "Usage percentage at which the meter switches to critical styling." },
+    { name: "estimatedCostUsd", type: "number", default: "undefined", description: "Optional estimated request or session cost in USD." },
+    { name: "compact", type: "boolean", default: "false", description: "Hides the legend and cost footer for compact inline usage." },
+  ]}
+/>

@@ -1,0 +1,34 @@
+---
+title: Sales Quota Card
+description: "Quota attainment and forecast tracker comparing closed-won revenue, weighted pipeline, and rep leaderboard in solid or glass finishes."
+previewHeight: 440
+related: ["deal-pipeline-bar", "budget-tracker", "account-health-card"]
+---
+
+## Usage
+
+```tsx
+import { SalesQuotaCard } from "@/components/forma-ui/sales-quota-card"
+
+<SalesQuotaCard
+  title="APAC Enterprise Sales Quota"
+  period="Q4 2026"
+  quota={500000}
+  closedWon={372000}
+  weightedPipeline={148000}
+  variant="solid"
+/>
+```
+
+## API
+
+<PropsTable
+  of="SalesQuotaCard"
+  rows={[
+    { name: "quota", type: "number", required: true, description: "Target revenue quota for the period." },
+    { name: "closedWon", type: "number", required: true, description: "Realized closed-won revenue." },
+    { name: "weightedPipeline", type: "number", default: "0", description: "Probability-weighted open pipeline." },
+    { name: "reps", type: "QuotaRep[]", description: "Optional rep-level attainment breakdown." },
+    { name: "variant", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Switches between normal solid card and frosted glass surface." },
+  ]}
+/>

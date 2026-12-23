@@ -1,0 +1,46 @@
+---
+title: Gooey
+description: "SVG metaball liquid filter with morphing action menus and spring-driven liquid blobs."
+previewHeight: 520
+related: ["gooey-notification", "distortion-waves", "border-beam"]
+---
+
+## Usage
+
+```tsx
+import { Gooey, GooeyMorph, GooeyMove } from "@/components/forma-ui/gooey"
+
+<Gooey blur={10} contrast={20}>
+  <div className="size-12 rounded-full bg-foreground" />
+</Gooey>
+```
+
+## API
+
+### Gooey
+
+<PropsTable
+  of="Gooey"
+  rows={[
+    { name: "blur", type: "number", default: "10", description: "Gaussian blur radius applied before alpha thresholding." },
+    { name: "contrast", type: "number", default: "20", description: "Alpha matrix gain controlling how sharply metaballs fuse." },
+    { name: "waviness", type: "number", default: "0", description: "Optional turbulence displacement scale for organic edges." },
+  ]}
+/>
+
+### GooeyMorph
+
+<PropsTable
+  of="GooeyMorph"
+  rows={[
+    { name: "items", type: "GooeyMorphItem[]", description: "Action buttons with label, icon, and target x/y offsets." },
+    { name: "open", type: "boolean", description: "Controlled open state." },
+    { name: "defaultOpen", type: "boolean", default: "false", description: "Initial uncontrolled open state." },
+    { name: "fill", type: "string", default: '"#202020"', description: "Background fill color of the liquid buttons." },
+    { name: "ink", type: "string", default: '"#fbfbfb"', description: "Foreground icon color." },
+  ]}
+/>
+
+## Accessibility
+
+Icons and interactive `<button>` elements sit outside the filtered metaball layer so text and glyphs stay sharp and keyboard-focusable.

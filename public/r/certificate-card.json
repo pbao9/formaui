@@ -1,0 +1,63 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "certificate-card",
+  "title": "Certificate Card",
+  "description": "Verifiable LMS completion certificate displaying recipient, course title, issuer, copyable credential ID, and share/download controls in solid or glass finishes.",
+  "dependencies": [
+    "cn",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/certificate-card/certificate-card.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { Award, Check, Copy, Download, Share2, ShieldCheck } from \"lucide-react\"\n\nexport type CertificateSurfaceVariant = \"solid\" | \"glass\"\n\nexport type CertificateCardProps = Omit<React.ComponentProps<\"div\">, \"children\"> & {\n  recipientName: string\n  courseTitle: string\n  issuer: string\n  issueDate: string\n  credentialId: string\n  hoursCompleted?: number\n  variant?: CertificateSurfaceVariant\n  onDownload?: () => void\n  onShare?: () => void\n}\n\nexport function CertificateCard({\n  recipientName,\n  courseTitle,\n  issuer,\n  issueDate,\n  credentialId,\n  hoursCompleted,\n  variant = \"solid\",\n  onDownload,\n  onShare,\n  className,\n  ...props\n}: CertificateCardProps) {\n  const [copied, setCopied] = React.useState(false)\n  const isGlass = variant === \"glass\"\n\n  const copyId = async () => {\n    try {\n      await navigator.clipboard.writeText(credentialId)\n      setCopied(true)\n      window.setTimeout(() => setCopied(false), 1600)\n    } catch {\n      setCopied(false)\n    }\n  }\n\n  return (\n    <div\n      data-slot=\"certificate-card\"\n      data-variant={variant}\n      className={cn(\n        \"w-full rounded-2xl p-6 text-foreground\",\n        isGlass ? \"glass\" : \"border bg-card shadow-xs\",\n        className\n      )}\n      {...props}\n    >\n      <div className=\"flex flex-wrap items-center justify-between gap-2\">\n        <span className=\"inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-primary\">\n          <Award className=\"size-4\" aria-hidden />\n          Certificate of Completion\n        </span>\n        <span className=\"inline-flex items-center gap-1 rounded-full bg-emerald-500/12 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300\">\n          <ShieldCheck className=\"size-3.5\" aria-hidden />\n          Verified\n        </span>\n      </div>\n\n      <div className=\"mt-5 border-y border-border/60 py-5\">\n        <p className=\"text-xs text-muted-foreground\">Awarded to</p>\n        <h3 className=\"mt-1 text-xl font-semibold tracking-tight\">{recipientName}</h3>\n        <p className=\"mt-3 text-xs text-muted-foreground\">For successfully completing</p>\n        <p className=\"mt-1 text-base font-medium\">{courseTitle}</p>\n        <p className=\"mt-2 text-xs text-muted-foreground\">\n          Issued by <strong className=\"font-medium text-foreground\">{issuer}</strong> on {issueDate}\n          {hoursCompleted !== undefined ? ` · ${hoursCompleted} learning hours` : \"\"}\n        </p>\n      </div>\n\n      <div className=\"mt-4 flex flex-wrap items-center justify-between gap-3\">\n        <div\n          className={cn(\n            \"inline-flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs\",\n            isGlass ? \"glass glass-soft\" : \"bg-muted/60\"\n          )}\n        >\n          <span className=\"text-muted-foreground\">ID:</span>\n          <span className=\"font-mono font-medium\">{credentialId}</span>\n          <button\n            type=\"button\"\n            onClick={copyId}\n            aria-label=\"Copy credential ID\"\n            className=\"grid size-5 cursor-pointer place-items-center rounded text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\"\n          >\n            {copied ? <Check className=\"size-3.5 text-emerald-600\" /> : <Copy className=\"size-3.5\" />}\n          </button>\n        </div>\n\n        <div className=\"flex items-center gap-2\">\n          {onShare && (\n            <button\n              type=\"button\"\n              onClick={onShare}\n              className={cn(\n                \"inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\",\n                isGlass ? \"glass glass-soft glass-hover\" : \"border bg-background hover:bg-muted\"\n              )}\n            >\n              <Share2 className=\"size-3.5\" aria-hidden />\n              Share\n            </button>\n          )}\n          {onDownload && (\n            <button\n              type=\"button\"\n              onClick={onDownload}\n              className=\"inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-primary px-3.5 py-1.5 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\"\n            >\n              <Download className=\"size-3.5\" aria-hidden />\n              Download\n            </button>\n          )}\n        </div>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/certificate-card.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    },
+    "@utility glass-soft": {
+      "--glass-blur": "12px"
+    },
+    "@utility glass-hover": {
+      "transition": "background-color 160ms ease",
+      "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+        "background-color": "oklch(0.35 0.03 260 / 0.09)"
+      },
+      "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+        "background-color": "oklch(1 0 0 / 0.11)"
+      }
+    }
+  },
+  "categories": [
+    "lms"
+  ],
+  "type": "registry:component"
+}

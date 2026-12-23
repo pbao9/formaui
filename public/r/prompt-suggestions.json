@@ -1,0 +1,63 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "prompt-suggestions",
+  "title": "Prompt Suggestions",
+  "description": "Responsive suggestion cards and chips for empty chat states or follow-up prompts with category filtering, icons, and click-to-send callbacks in solid or glass modes.",
+  "dependencies": [
+    "cn",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/prompt-suggestions/prompt-suggestions.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { ArrowUpRight, Sparkles } from \"lucide-react\"\n\nexport type PromptSuggestionsVariant = \"solid\" | \"glass\"\nexport type PromptSuggestionsLayout = \"cards\" | \"chips\"\n\nexport type PromptSuggestionItem = {\n  id: string\n  label: string\n  prompt: string\n  description?: string\n  category?: string\n  icon?: React.ReactNode\n}\n\nexport type PromptSuggestionsProps = Omit<\n  React.ComponentProps<\"div\">,\n  \"children\" | \"onSelect\"\n> & {\n  variant?: PromptSuggestionsVariant\n  layout?: PromptSuggestionsLayout\n  heading?: string\n  subtitle?: string\n  items: PromptSuggestionItem[]\n  showCategories?: boolean\n  onSelect?: (item: PromptSuggestionItem) => void\n}\n\nconst focusClass =\n  \"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\"\n\nexport function PromptSuggestions({\n  variant = \"solid\",\n  layout = \"cards\",\n  heading,\n  subtitle,\n  items,\n  showCategories = true,\n  onSelect,\n  className,\n  ...props\n}: PromptSuggestionsProps) {\n  const isGlass = variant === \"glass\"\n  const [activeCategory, setActiveCategory] = React.useState<string>(\"All\")\n\n  const categories = React.useMemo(() => {\n    const unique = Array.from(\n      new Set(\n        items\n          .map((item) => item.category)\n          .filter((cat): cat is string => Boolean(cat))\n      )\n    )\n    return unique.length > 1 ? [\"All\", ...unique] : []\n  }, [items])\n\n  const effectiveCategory = categories.includes(activeCategory)\n    ? activeCategory\n    : \"All\"\n\n  const visibleItems = React.useMemo(() => {\n    if (effectiveCategory === \"All\") return items\n    return items.filter((item) => item.category === effectiveCategory)\n  }, [items, effectiveCategory])\n\n  return (\n    <div\n      data-slot=\"prompt-suggestions\"\n      data-variant={variant}\n      data-layout={layout}\n      className={cn(\"w-full space-y-3 text-foreground\", className)}\n      {...props}\n    >\n      {(heading || subtitle || (showCategories && categories.length > 0)) && (\n        <div className=\"flex flex-wrap items-end justify-between gap-2\">\n          {(heading || subtitle) && (\n            <div className=\"space-y-0.5\">\n              {heading && <h3 className=\"text-sm font-semibold\">{heading}</h3>}\n              {subtitle && (\n                <p className=\"text-xs text-muted-foreground\">{subtitle}</p>\n              )}\n            </div>\n          )}\n\n          {showCategories && categories.length > 0 && (\n            <div\n              role=\"tablist\"\n              aria-label=\"Prompt categories\"\n              className=\"flex flex-wrap items-center gap-1\"\n            >\n              {categories.map((category) => {\n                const selected = effectiveCategory === category\n                return (\n                  <button\n                    key={category}\n                    type=\"button\"\n                    role=\"tab\"\n                    aria-selected={selected}\n                    onClick={() => setActiveCategory(category)}\n                    className={cn(\n                      \"cursor-pointer rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors\",\n                      selected\n                        ? \"bg-foreground text-background\"\n                        : isGlass\n                          ? \"glass glass-soft glass-hover text-foreground/80\"\n                          : \"border bg-card text-muted-foreground hover:bg-muted hover:text-foreground\",\n                      focusClass\n                    )}\n                  >\n                    {category}\n                  </button>\n                )\n              })}\n            </div>\n          )}\n        </div>\n      )}\n\n      {layout === \"chips\" ? (\n        <div className=\"flex flex-wrap gap-2\">\n          {visibleItems.map((item) => (\n            <button\n              key={item.id}\n              type=\"button\"\n              onClick={() => onSelect?.(item)}\n              className={cn(\n                \"group inline-flex cursor-pointer items-center gap-2 rounded-full px-3.5 py-2 text-xs font-medium transition-colors\",\n                isGlass\n                  ? \"glass glass-soft glass-hover\"\n                  : \"border bg-card hover:bg-muted/70\",\n                focusClass\n              )}\n            >\n              <span aria-hidden className=\"text-primary\">\n                {item.icon ?? <Sparkles className=\"size-3.5\" />}\n              </span>\n              <span>{item.label}</span>\n              <ArrowUpRight\n                aria-hidden\n                className=\"size-3 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground\"\n              />\n            </button>\n          ))}\n        </div>\n      ) : (\n        <div className=\"grid grid-cols-1 gap-2.5 sm:grid-cols-2\">\n          {visibleItems.map((item) => (\n            <button\n              key={item.id}\n              type=\"button\"\n              onClick={() => onSelect?.(item)}\n              className={cn(\n                \"group flex cursor-pointer flex-col justify-between gap-2 rounded-2xl p-3.5 text-left transition-colors\",\n                isGlass\n                  ? \"glass glass-soft glass-hover\"\n                  : \"border bg-card hover:bg-muted/60\",\n                focusClass\n              )}\n            >\n              <div className=\"flex items-start justify-between gap-2\">\n                <span\n                  aria-hidden\n                  className=\"grid size-7 shrink-0 place-items-center rounded-xl bg-primary/12 text-primary\"\n                >\n                  {item.icon ?? <Sparkles className=\"size-3.5\" />}\n                </span>\n                <div className=\"flex items-center gap-1.5\">\n                  {item.category && (\n                    <span className=\"rounded-full bg-foreground/7 px-2 py-0.5 text-[10px] font-medium text-muted-foreground\">\n                      {item.category}\n                    </span>\n                  )}\n                  <ArrowUpRight\n                    aria-hidden\n                    className=\"size-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground\"\n                  />\n                </div>\n              </div>\n\n              <div className=\"space-y-0.5\">\n                <div className=\"text-xs font-semibold leading-snug\">{item.label}</div>\n                {item.description && (\n                  <p className=\"line-clamp-2 text-[11px] leading-relaxed text-muted-foreground\">\n                    {item.description}\n                  </p>\n                )}\n              </div>\n            </button>\n          ))}\n        </div>\n      )}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/prompt-suggestions.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    },
+    "@utility glass-soft": {
+      "--glass-blur": "12px"
+    },
+    "@utility glass-hover": {
+      "transition": "background-color 160ms ease",
+      "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+        "background-color": "oklch(0.35 0.03 260 / 0.09)"
+      },
+      "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+        "background-color": "oklch(1 0 0 / 0.11)"
+      }
+    }
+  },
+  "categories": [
+    "chat"
+  ],
+  "type": "registry:component"
+}

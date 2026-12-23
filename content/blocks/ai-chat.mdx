@@ -1,0 +1,64 @@
+---
+title: "AI Chat"
+description: "A chat layout with history, tool calls, a model menu and a prompt field that can stop a reply."
+previewHeight: 760
+related: ["support-chat", "command-menu"]
+---
+
+## Usage
+
+```tsx
+"use client"
+
+import { AiChat } from "@/components/forma-ui/ai-chat"
+
+<AiChat
+  conversations={conversations}
+  conversationId={conversationId}
+  onConversationChange={setConversationId}
+  onNewConversation={() => setConversationId(null)}
+  messages={messages}
+  running={status === "streaming"}
+  onSend={send}
+  onStop={abort}
+  models={[{ id: "swift", name: "Swift" }]}
+  modelId={modelId}
+  onModelChange={setModelId}
+/>
+```
+
+The block is only the interface. Update the last message as text arrives and it grows in place. The preview types out a canned answer. Content is shown as plain text, so pass `renderContent` to use your Markdown renderer.
+
+## API
+
+### AiChat
+
+Also accepts every prop of a `div`.
+
+<PropsTable
+  of="AiChat"
+  rows={[
+    { name: "conversations", type: "{ id, title, time }[]", default: "Required", description: "Entries in the history." },
+    { name: "conversationId", type: "string | null", default: "Required", description: "Open conversation, or `null` for a new one." },
+    { name: "onConversationChange", type: "(id: string) => void", default: "Required", description: "Called when another conversation is chosen." },
+    { name: "onNewConversation", type: "() => void", default: "Required", description: "Called by “New conversation”." },
+    { name: "messages", type: "AiMessage[]", default: "Required", description: "`id`, `role`, `content` and optional `toolCalls`." },
+    { name: "onSend", type: "(text: string) => void", default: "Required", description: "Called with trimmed text." },
+    { name: "running", type: "boolean", default: "false", description: "A reply is on its way." },
+    { name: "onStop", type: "() => void", description: "Turns the send button into a stop button while running." },
+    { name: "onRegenerate", type: "() => void", description: "Adds “Answer again” to the last reply." },
+    { name: "models", type: "{ id, name, description? }[]", description: "Entries in the model menu." },
+    { name: "modelId", type: "string", description: "Selected model." },
+    { name: "onModelChange", type: "(id: string) => void", description: "Called when another model is chosen." },
+    { name: "suggestions", type: "string[]", default: "[]", description: "Questions offered in an empty conversation." },
+    { name: "renderContent", type: "(message) => ReactNode", description: "Replaces the plain text of a message." },
+  ]}
+/>
+
+### Parts
+
+`AiMessageItem` and `ToolCallCard` are exported from the same file, and `PromptInput` from `prompt-input.tsx`, for building your own layout.
+
+## Accessibility
+
+Enter sends and Shift+Enter starts a new line. Enter is ignored while an input method is composing, so Vietnamese, Japanese and Chinese typing works. The conversation is a live log, marked busy while a reply streams.

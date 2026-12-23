@@ -25,10 +25,14 @@ export default async function PreviewPage({ params }: Props) {
   return (
     <MotionPreferences>
       <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      <main>
-        <h1 className="sr-only">{item.title} preview</h1>
-        <DemoStage item={item} className="min-h-dvh px-4 pt-20 pb-10 sm:px-8" />
-      </main>
+      {item.type === "registry:block" ? (
+        <DemoStage item={item} className="min-h-dvh overflow-visible" />
+      ) : (
+        <main>
+          <h1 className="sr-only">{item.title} preview</h1>
+          <DemoStage item={item} className="min-h-dvh px-4 pt-20 pb-10 sm:px-8" />
+        </main>
+      )}
     </MotionPreferences>
   )
 }

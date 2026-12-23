@@ -1,0 +1,43 @@
+---
+title: useLocalStorage
+description: "SSR-safe React state synchronized with window.localStorage and cross-tab storage events."
+previewHeight: 280
+related: ["use-debounce", "use-media-query"]
+---
+
+## Usage
+
+```tsx
+import { useLocalStorage } from "@/hooks/use-local-storage"
+
+const [note, setNote, removeNote] = useLocalStorage("draft-note", "")
+```
+
+Built on `useSyncExternalStore`, the hook renders `initialValue` during SSR and stays synchronized across components in the same tab as well as across browser tabs via `storage` events.
+
+## API
+
+### useLocalStorage
+
+<PropsTable
+  of="useLocalStorage"
+  rows={[
+    { name: "key", type: "string", description: "The localStorage key to read and write." },
+    { name: "initialValue", type: "T", description: "Fallback value used during SSR and when no stored value exists." },
+  ]}
+/>
+
+### Return value
+
+<PropsTable
+  of="Return value"
+  rows={[
+    { name: "[0] value", type: "T", description: "The current deserialized value from localStorage or initialValue." },
+    { name: "[1] setValue", type: "(next: T | ((prev: T) => T)) => void", description: "Persists a new value or functional update to localStorage." },
+    { name: "[2] removeValue", type: "() => void", description: "Removes the key from localStorage and reverts to initialValue." },
+  ]}
+/>
+
+## Accessibility
+
+Do not store sensitive credentials in `localStorage`. When resetting persisted preferences, keep focus stable and announce any destructive reset clearly.

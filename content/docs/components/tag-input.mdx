@@ -1,0 +1,38 @@
+---
+title: Tag Input
+description: "Free-form tag and chip input supporting Enter and comma delimiters, paste splitting, duplicate prevention, tag limits, Backspace removal, and solid or glass finishes."
+previewHeight: 260
+related: ["multi-select", "input", "badge"]
+---
+
+## Usage
+
+```tsx
+import { TagInput } from "@/components/forma-ui/tag-input"
+
+<TagInput
+  label="Project topics"
+  defaultValue={["design-system", "react"]}
+  maxTags={8}
+  placeholder="Add a tag..."
+  variant="solid"
+/>
+```
+
+## API
+
+<PropsTable
+  of="TagInput"
+  rows={[
+    { name: "value", type: "string[]", description: "Controlled list of tags." },
+    { name: "defaultValue", type: "string[]", default: "[]", description: "Initial uncontrolled tags." },
+    { name: "onChange", type: "(tags: string[]) => void", description: "Called whenever tags are added or removed." },
+    { name: "placeholder", type: "string", default: "\"Add a tag...\"", description: "Placeholder shown when no tags exist." },
+    { name: "delimiters", type: "string[]", default: "['\",\"', '\"Enter\"']", description: "Keyboard keys that commit the current draft as a tag." },
+    { name: "allowDuplicates", type: "boolean", default: "false", description: "Whether duplicate tag values are permitted." },
+    { name: "maxTags", type: "number", description: "Optional maximum number of tags allowed." },
+    { name: "validate", type: "(tag: string) => boolean", description: "Optional predicate to accept or reject a candidate tag." },
+    { name: "disabled", type: "boolean", default: "false", description: "Disables adding or removing tags." },
+    { name: "variant", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Switches between normal solid input and frosted glass surface." },
+  ]}
+/>

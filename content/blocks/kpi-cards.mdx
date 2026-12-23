@@ -1,0 +1,65 @@
+---
+title: "KPI Cards"
+description: "Key figures with their change since the last period and a small trend line."
+previewHeight: 420
+related: ["revenue-analytics", "glass-statistic"]
+---
+
+## Usage
+
+```tsx
+import { KpiCards } from "@/components/forma-ui/kpi-cards"
+
+<KpiCards
+  comparison="vs May"
+  items={[
+    {
+      id: "revenue",
+      label: "Mooring revenue",
+      value: 48260,
+      previous: 42910,
+      format: { style: "currency", currency: "EUR", maximumFractionDigits: 0 },
+      trend: [31, 36, 41, 44, 48],
+    },
+    { id: "unpaid", label: "Unpaid invoices", value: 9, previous: 14, goodWhen: "down" },
+  ]}
+/>
+```
+
+The change is worked out from `value` and `previous`. For percentages it is given in points.
+
+## API
+
+### KpiCards
+
+Also accepts every prop of a `dl`.
+
+<PropsTable
+  of="KpiCards"
+  rows={[
+    { name: "items", type: "Kpi[]", default: "Required", description: "Figures to show." },
+    { name: "comparison", type: "string", default: "\"vs previous period\"", description: "What the change is measured against." },
+    { name: "locale", type: "string", default: "\"en-US\"", description: "Number format." },
+    { name: "linkComponent", type: "ElementType", default: "\"a\"", description: "Router link for items with `href`." },
+  ]}
+/>
+
+### Kpi
+
+<PropsTable
+  of="Kpi"
+  rows={[
+    { name: "id", type: "string", default: "Required", description: "Unique key." },
+    { name: "label", type: "string", default: "Required", description: "Name of the figure." },
+    { name: "value", type: "number", default: "Required", description: "Current value. Use 0.87 for 87%." },
+    { name: "previous", type: "number", description: "Value to compare with." },
+    { name: "trend", type: "number[]", description: "Points of the trend line, oldest first." },
+    { name: "format", type: "Intl.NumberFormatOptions", description: "How to write the value." },
+    { name: "goodWhen", type: "\"up\" | \"down\"", default: "\"up\"", description: "Which direction is an improvement." },
+    { name: "href", type: "string", description: "Makes the whole card a link." },
+  ]}
+/>
+
+## Accessibility
+
+The figures are a description list. Direction is shown with an arrow and a sign, and screen readers also hear whether it is better or worse. The trend line is decorative.

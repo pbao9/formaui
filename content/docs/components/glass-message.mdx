@@ -1,0 +1,57 @@
+---
+title: Glass Message
+description: "Translucent message bubbles, scroll-anchored thread viewport, and floating jump-to-latest control."
+previewHeight: 460
+related: ["glass-prompt-input", "glass-reasoning", "glass-ai-chat"]
+---
+
+## Usage
+
+```tsx
+import {
+  GlassBubble,
+  GlassMessage,
+  GlassMessageContent,
+  GlassMessageScroller,
+  GlassMessageScrollerButton,
+  GlassMessageScrollerContent,
+  GlassMessageScrollerItem,
+  GlassMessageScrollerProvider,
+  GlassMessageScrollerViewport,
+} from "@/components/forma-ui/glass-message"
+
+<GlassMessageScrollerProvider autoScroll>
+  <GlassMessageScroller>
+    <GlassMessageScrollerViewport>
+      <GlassMessageScrollerContent>
+        <GlassMessageScrollerItem messageId="1" scrollAnchor>
+          <GlassMessage align="end">
+            <GlassMessageContent>
+              <GlassBubble align="end" variant="prominent">
+                Add a dark mode toggle to the settings page.
+              </GlassBubble>
+            </GlassMessageContent>
+          </GlassMessage>
+        </GlassMessageScrollerItem>
+      </GlassMessageScrollerContent>
+    </GlassMessageScrollerViewport>
+    <GlassMessageScrollerButton />
+  </GlassMessageScroller>
+</GlassMessageScrollerProvider>
+```
+
+## API
+
+### GlassBubble
+
+<PropsTable
+  of="GlassBubble"
+  rows={[
+    { name: "align", type: "\"start\" | \"end\"", default: "\"start\"", description: "Aligns the bubble for assistant or user turns." },
+    { name: "variant", type: "\"glass\" | \"prominent\" | \"subtle\"", default: "\"glass\"", description: "Selects the frosted glass material intensity." },
+  ]}
+/>
+
+## Accessibility
+
+The scroller viewport exposes `role="log"` with `aria-live="polite"`, and glass surfaces turn opaque when reduced transparency is preferred.

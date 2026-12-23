@@ -1,0 +1,44 @@
+---
+title: "SaaS Hero"
+description: "An opening section with a headline, actions and room for a live product demo, split or centered."
+previewHeight: 760
+related: ["marketing-navbar", "pricing-cards"]
+---
+
+## Usage
+
+```tsx
+import { SaasHero } from "@/components/forma-ui/saas-hero"
+
+<SaasHero
+  title="Every berth, booked and billed"
+  description="Your whole harbour on one map."
+  actions={<a href="/trial">Try it with your harbour</a>}
+  media={<video src="/tour.mp4" controls poster="/tour.jpg" />}
+/>
+```
+
+Everything is a slot. The preview passes a small working berth picker as `media`, and an image or a video works the same way. The section holds no state, so it can stay a server component.
+
+## API
+
+### SaasHero
+
+Also accepts every prop of a `section`.
+
+<PropsTable
+  of="SaasHero"
+  rows={[
+    { name: "title", type: "ReactNode", default: "Required", description: "Page heading, rendered as `h1`." },
+    { name: "description", type: "ReactNode", default: "Required", description: "Text under the heading." },
+    { name: "actions", type: "ReactNode", description: "Buttons or links." },
+    { name: "note", type: "ReactNode", description: "Small print under the actions." },
+    { name: "media", type: "ReactNode", description: "Picture, video or live demo." },
+    { name: "layout", type: "\"split\" | \"centered\"", default: "\"split\"", description: "Media beside the text, or below it." },
+    { name: "children", type: "ReactNode", description: "Content after the hero, such as a row of customers." },
+  ]}
+/>
+
+## Accessibility
+
+The title is the page’s `h1`, so use the block once per page.

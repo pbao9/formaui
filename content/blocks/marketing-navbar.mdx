@@ -1,0 +1,52 @@
+---
+title: "Marketing Navbar"
+description: "A site header with mega menus on desktop and an accordion menu on small screens."
+previewHeight: 620
+related: ["saas-hero", "multi-column-footer", "dashboard-header"]
+---
+
+## Usage
+
+```tsx
+import Link from "next/link"
+import { MarketingNavbar } from "@/components/forma-ui/marketing-navbar"
+
+<div className="sticky top-0 z-40 p-3">
+  <MarketingNavbar
+    linkComponent={Link}
+    activeHref={pathname}
+    brand={<Link href="/">Halyard</Link>}
+    items={[
+      { label: "Product", groups: [{ title: "On the water", links }] },
+      { label: "Pricing", href: "/pricing" },
+    ]}
+    actions={<Link href="/trial">Start a trial</Link>}
+  />
+</div>
+```
+
+The bar sets no position, so wrap it in a sticky element to keep it in view. Above 64rem groups open as panels. Below that they become an accordion.
+
+## API
+
+### MarketingNavbar
+
+Also accepts every prop of a `header`.
+
+<PropsTable
+  of="MarketingNavbar"
+  rows={[
+    { name: "brand", type: "ReactNode", default: "Required", description: "Logo or name at the start." },
+    { name: "items", type: "NavbarItem[]", default: "Required", description: "Either `{ label, href }` or `{ label, groups, featured? }`." },
+    { name: "activeHref", type: "string", description: "Marks the current page." },
+    { name: "actions", type: "ReactNode", description: "Buttons at the end of the bar." },
+    { name: "mobileActions", type: "ReactNode", description: "Extra buttons at the bottom of the small-screen menu." },
+    { name: "variant", type: "\"glass\" | \"solid\" | \"plain\"", default: "\"glass\"", description: "Surface of the bar." },
+    { name: "linkComponent", type: "ElementType", default: "\"a\"", description: "Router link to render." },
+    { name: "onNavigate", type: "(link, event) => void", description: "Called when any link is clicked." },
+  ]}
+/>
+
+## Accessibility
+
+Panels open on hover, click, Enter and Space, and close with Escape. The small-screen menu reports `aria-expanded` and returns focus to its button when closed with Escape.

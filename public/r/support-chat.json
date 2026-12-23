@@ -1,0 +1,55 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "support-chat",
+  "title": "Support Chat",
+  "description": "A floating chat window with suggested questions and a typing indicator.",
+  "dependencies": [
+    "cn",
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/blocks/fab/support-chat/support-chat.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { ArrowUp, MessageCircle, X } from \"lucide-react\"\nimport { Popover } from \"radix-ui\"\n\nexport type SupportMessage = {\n  id: string\n  from: \"visitor\" | \"agent\"\n  text: string\n}\n\nexport type SupportChatProps = {\n  messages: SupportMessage[]\n  onSend: (text: string) => void\n  title: string\n  subtitle?: string\n  avatar?: React.ReactNode\n  suggestions?: string[]\n  typing?: boolean\n  unread?: number\n  placeholder?: string\n  open?: boolean\n  defaultOpen?: boolean\n  onOpenChange?: (open: boolean) => void\n  className?: string\n}\n\nconst focusClass =\n  \"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\"\n\nexport function SupportChat({\n  messages,\n  onSend,\n  title,\n  subtitle,\n  avatar,\n  suggestions = [],\n  typing = false,\n  unread = 0,\n  placeholder = \"Write a message\",\n  open: controlledOpen,\n  defaultOpen = false,\n  onOpenChange,\n  className,\n}: SupportChatProps) {\n  const [internalOpen, setInternalOpen] = React.useState(defaultOpen)\n  const [draft, setDraft] = React.useState(\"\")\n  const input = React.useRef<HTMLInputElement>(null)\n  const titleId = React.useId()\n  const open = controlledOpen ?? internalOpen\n  const showSuggestions = !messages.some((message) => message.from === \"visitor\")\n\n  const send = (text: string) => {\n    if (!text.trim()) return\n    onSend(text.trim())\n    setDraft(\"\")\n    input.current?.focus()\n  }\n\n  return (\n    <Popover.Root\n      open={open}\n      onOpenChange={(next) => {\n        setInternalOpen(next)\n        onOpenChange?.(next)\n      }}\n    >\n      <Popover.Trigger\n        data-slot=\"support-chat\"\n        aria-label={\n          open ? \"Close chat\" : unread ? `Open chat, ${unread} unread messages` : \"Open chat\"\n        }\n        className={cn(\n          \"fixed right-[calc(1.25rem+env(safe-area-inset-right))] bottom-[calc(1.25rem+env(safe-area-inset-bottom))] z-40 grid size-14 cursor-pointer place-items-center rounded-full bg-primary text-primary-foreground shadow-xl shadow-black/20 transition-[scale,background-color] hover:bg-primary/90 active:scale-95 [&_svg]:size-6\",\n          focusClass,\n          className\n        )}\n      >\n        {open ? <X /> : <MessageCircle />}\n        {!open && unread > 0 && (\n          <span\n            aria-hidden\n            className=\"absolute -top-0.5 -right-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-red-700 px-1 text-xs font-semibold text-white tabular-nums\"\n          >\n            {unread}\n          </span>\n        )}\n      </Popover.Trigger>\n      <Popover.Portal>\n        <Popover.Content\n          aria-labelledby={titleId}\n          side=\"top\"\n          align=\"end\"\n          sideOffset={12}\n          collisionPadding={12}\n          onInteractOutside={(event) => event.preventDefault()}\n          onOpenAutoFocus={(event) => {\n            event.preventDefault()\n            input.current?.focus()\n          }}\n          className=\"glass glass-strong z-50 flex h-[min(34rem,var(--radix-popover-content-available-height))] w-[min(23.5rem,calc(100vw-1.5rem))] origin-(--radix-popover-content-transform-origin) flex-col overflow-hidden rounded-3xl text-foreground outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 motion-reduce:animate-none\"\n        >\n          <div className=\"flex items-center gap-3 border-b border-foreground/10 p-4\">\n            {avatar}\n            <div className=\"min-w-0 flex-1\">\n              <h2 id={titleId} className=\"truncate font-semibold\">\n                {title}\n              </h2>\n              {subtitle && <p className=\"truncate text-sm text-foreground/80\">{subtitle}</p>}\n            </div>\n          </div>\n          <div className=\"flex min-h-0 flex-1 flex-col-reverse overflow-y-auto\">\n            <div\n              role=\"log\"\n              aria-label=\"Messages\"\n              className=\"mb-auto flex flex-col gap-2 p-4 text-sm leading-6\"\n            >\n              {messages.map((message) => (\n                <p\n                  key={message.id}\n                  className={cn(\n                    \"w-fit max-w-[84%] rounded-2xl px-3.5 py-2 break-words whitespace-pre-wrap\",\n                    message.from === \"visitor\"\n                      ? \"self-end rounded-br-md bg-primary text-primary-foreground\"\n                      : \"rounded-bl-md bg-background text-foreground\"\n                  )}\n                >\n                  <span className=\"sr-only\">\n                    {message.from === \"visitor\" ? \"You: \" : `${title}: `}\n                  </span>\n                  {message.text}\n                </p>\n              ))}\n              {typing && (\n                <p className=\"flex h-10 w-fit items-center gap-1 rounded-2xl rounded-bl-md bg-background px-4\">\n                  <span className=\"sr-only\">{title} is typing</span>\n                  {[0, 150, 300].map((delay) => (\n                    <span\n                      key={delay}\n                      aria-hidden\n                      style={{ animationDelay: `${delay}ms` }}\n                      className=\"size-1.5 animate-bounce rounded-full bg-foreground/60 motion-reduce:animate-none\"\n                    />\n                  ))}\n                </p>\n              )}\n              {showSuggestions && suggestions.length > 0 && (\n                <ul className=\"mt-2 flex flex-col items-end gap-2\">\n                  {suggestions.map((suggestion) => (\n                    <li key={suggestion}>\n                      <button\n                        type=\"button\"\n                        onClick={() => send(suggestion)}\n                        className={cn(\n                          \"cursor-pointer rounded-2xl border border-foreground/25 px-3.5 py-2 text-left transition-colors hover:bg-foreground/8\",\n                          focusClass\n                        )}\n                      >\n                        {suggestion}\n                      </button>\n                    </li>\n                  ))}\n                </ul>\n              )}\n            </div>\n          </div>\n          <form\n            onSubmit={(event) => {\n              event.preventDefault()\n              send(draft)\n            }}\n            className=\"flex gap-2 border-t border-foreground/10 p-3\"\n          >\n            <input\n              ref={input}\n              value={draft}\n              onChange={(event) => setDraft(event.target.value)}\n              aria-label={placeholder}\n              placeholder={placeholder}\n              autoComplete=\"off\"\n              className=\"h-11 min-w-0 flex-1 rounded-full border border-input bg-background px-4 text-base outline-none placeholder:text-muted-foreground focus:border-ring sm:text-sm\"\n            />\n            <button\n              type=\"submit\"\n              aria-label=\"Send message\"\n              disabled={!draft.trim()}\n              className={cn(\n                \"grid size-11 shrink-0 cursor-pointer place-items-center rounded-full bg-primary text-primary-foreground transition-opacity disabled:cursor-default disabled:opacity-45\",\n                focusClass\n              )}\n            >\n              <ArrowUp className=\"size-5\" />\n            </button>\n          </form>\n        </Popover.Content>\n      </Popover.Portal>\n    </Popover.Root>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/support-chat.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    },
+    "@utility glass-strong": {
+      "--glass-blur": "36px"
+    }
+  },
+  "categories": [
+    "fab"
+  ],
+  "type": "registry:block"
+}

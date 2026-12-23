@@ -1,0 +1,33 @@
+---
+title: Voice Ring
+description: "Luminous multi-harmonic Canvas 2D voice aura ring in chromatic and monochrome finishes."
+previewHeight: 500
+related: ["voice-visualizer", "thinking-orbs", "border-beam"]
+---
+
+## Usage
+
+```tsx
+import { VoiceRing } from "@/components/forma-ui/voice-ring"
+
+<VoiceRing type="ring" state="speaking" size={180} />
+```
+
+## API
+
+### VoiceRing
+
+<PropsTable
+  of="VoiceRing"
+  rows={[
+    { name: "type", type: '"ring" | "mono"', default: '"ring"', description: "Chromatic multi-band aura or monochrome silver finish." },
+    { name: "state", type: '"idle" | "listening" | "speaking" | "thinking"', default: '"speaking"', description: "Controls harmonic amplitude and rotation speed." },
+    { name: "size", type: "number", default: "180", description: "Canvas width and height in pixels." },
+    { name: "level", type: "number", description: "Optional explicit amplitude override between 0 and 1." },
+    { name: "paused", type: "boolean", default: "false", description: "Pauses frame updates." },
+  ]}
+/>
+
+## Accessibility
+
+Exposes `role="img"` with a state-aware `aria-label`, pauses off-screen via `IntersectionObserver`, and freezes motion when `prefers-reduced-motion: reduce` is active.

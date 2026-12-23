@@ -23,5 +23,14 @@ Commands and the steps for adding a component are in README.md. This file record
 - `GlassNotification` counts down with a motion value that also drives the progress bar. The bar stays mounted and is hidden with CSS, because Motion stops a value's animation when its last subscriber unmounts, and the notification would never close.
 - `RichTextarea` is separate from `Textarea`, which stays a native field with native props and no editor dependency. It commits its initial content synchronously (`discrete`), because Lexical otherwise commits in a microtask and the server renders an empty editor that fails hydration.
 - `GooeyNotification` is opaque and separate from `GlassNotification`. Its drop and card merge through an SVG blur and alpha threshold, which would erase a translucent surface. The text sits outside the filtered layer to stay sharp.
+- `vietnamese-lunar.ts` computes lunar dates for UTC+7 instead of using the `chinese` calendar in `Intl`, which follows UTC+8 and puts Tết on the wrong day in some years, such as 2007 and 2030. `scripts/check-lunar.mjs` guards it.
+- `Gantt`, `Kanban`, `List`, `Table` and `CodeBlock` follow the part names of Kibo UI but are our own code. State lives in each provider, because Kibo's Jotai atoms are global and make two tables on a page share their sorting.
+- `Kanban` and `List` share `sortable-groups.tsx`. Droppable group ids get a `group:` prefix so they can't collide with item ids.
+- `Gantt` places everything by whole day numbers in UTC, so daylight saving can't shift a bar. It renders after hydration, because the timeline starts at today and pages are prerendered. It remembers the day at the center, which keeps the view still when the scale changes or a year is added.
+- `Table` sorts text with `Intl.Collator`. TanStack's own text sort compares character codes and puts Đ after Z.
+- Blocks bundle every Forma UI file they or their demo import, for the same reason components do. `/blocks/[slug]` serves both categories and blocks, because Next.js can't tell two dynamic segments apart at one level. `registry:check` rejects a block named like a category.
+- `DashboardShell` imports no other block. Slots take a node or a function of the shell state, so any sidebar or header fits.
+- `MarketingNavbar` panels are opaque, because they sit inside the glass bar and could only blur the bar itself.
+- Block thumbnails are iframes scaled down from 1280 pixels, because blocks use media queries that would otherwise see the catalog's width.
 - TypeScript stays on 6.0 and ESLint on 9 until `eslint-config-next` supports newer majors.
 - No code comments. Put reasoning here or in commit messages.

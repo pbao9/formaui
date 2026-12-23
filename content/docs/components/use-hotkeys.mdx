@@ -1,0 +1,51 @@
+---
+title: useHotkeys
+description: "Register keyboard shortcuts with automatic macOS/Windows mod handling and optional input guards."
+previewHeight: 340
+related: ["use-click-outside", "use-copy-to-clipboard"]
+---
+
+## Usage
+
+```tsx
+import { useHotkeys } from "@/hooks/use-hotkeys"
+
+useHotkeys(
+  {
+    "mod+k": () => setOpen(true),
+    "shift+p": () => setPinned((prev) => !prev),
+    escape: () => setOpen(false),
+  },
+  { ignoreInputs: true }
+)
+```
+
+Use `mod` to map automatically to `Meta` (⌘) on Apple platforms and `Ctrl` on Windows and Linux. Supported modifiers include `mod`, `ctrl`, `meta`, `alt`, and `shift`, alongside common key aliases such as `esc`, `enter`, `space`, and arrow keys.
+
+## API
+
+### useHotkeys
+
+<PropsTable
+  of="useHotkeys"
+  rows={[
+    { name: "bindings", type: "Record<string, (event: KeyboardEvent) => void>", description: "Map of shortcut strings (for example mod+k or escape) to handler callbacks." },
+    { name: "options", type: "UseHotkeysOptions", default: "{}", description: "Optional listener and filtering configuration." },
+  ]}
+/>
+
+### UseHotkeysOptions
+
+<PropsTable
+  of="UseHotkeysOptions"
+  rows={[
+    { name: "enabled", type: "boolean", default: "true", description: "Whether keyboard listeners are active." },
+    { name: "ignoreInputs", type: "boolean", default: "true", description: "Skip shortcuts when focus is inside an input, textarea, select, or contentEditable element." },
+    { name: "preventDefault", type: "boolean", default: "true", description: "Call event.preventDefault() when a shortcut matches." },
+    { name: "event", type: "\"keydown\" | \"keyup\"", default: "\"keydown\"", description: "Window keyboard event to listen to." },
+  ]}
+/>
+
+## Accessibility
+
+Always pair single-key or modifier shortcuts with visible controls, and avoid overriding standard browser or screen-reader navigation keys without an explicit opt-in.

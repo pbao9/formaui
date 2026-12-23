@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "saas-hero",
+  "title": "SaaS Hero",
+  "description": "An opening section with a headline, actions and room for a live product demo, split or centered.",
+  "dependencies": [
+    "class-variance-authority",
+    "cn",
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/blocks/marketing/saas-hero/saas-hero.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\nexport type SaasHeroProps = Omit<React.ComponentProps<\"section\">, \"title\"> & {\n  title: React.ReactNode\n  description: React.ReactNode\n  actions?: React.ReactNode\n  note?: React.ReactNode\n  media?: React.ReactNode\n  layout?: \"split\" | \"centered\"\n}\n\nexport function SaasHero({\n  title,\n  description,\n  actions,\n  note,\n  media,\n  layout = \"split\",\n  className,\n  children,\n  ...props\n}: SaasHeroProps) {\n  const split = layout === \"split\"\n\n  return (\n    <section\n      data-slot=\"saas-hero\"\n      className={cn(\"@container w-full overflow-hidden text-foreground\", className)}\n      {...props}\n    >\n      <div\n        className={cn(\n          \"mx-auto grid max-w-7xl gap-x-14 gap-y-12 px-5 py-14 @2xl:px-8 @2xl:py-20\",\n          split\n            ? \"items-center @4xl:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]\"\n            : \"justify-items-center text-center\"\n        )}\n      >\n        <div className={cn(\"min-w-0\", !split && \"flex max-w-3xl flex-col items-center\")}>\n          <h1 className=\"text-[clamp(2.5rem,7cqi,4.5rem)] leading-[1.02] font-semibold tracking-[-0.03em] text-balance\">\n            {title}\n          </h1>\n          <p className=\"mt-6 max-w-[50ch] text-lg leading-8 text-pretty text-muted-foreground\">\n            {description}\n          </p>\n          {actions && (\n            <div className={cn(\"mt-8 flex flex-wrap gap-3\", !split && \"justify-center\")}>\n              {actions}\n            </div>\n          )}\n          {note && <div className=\"mt-5 text-sm text-muted-foreground\">{note}</div>}\n        </div>\n        {media && <div className={cn(\"w-full min-w-0\", !split && \"max-w-5xl\")}>{media}</div>}\n      </div>\n      {children}\n    </section>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/saas-hero.tsx"
+    },
+    {
+      "path": "registry/default/components/button/button.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { cn } from \"cn\"\nimport { LoaderCircle } from \"lucide-react\"\nimport { Slot } from \"radix-ui\"\n\nexport const buttonVariants = cva(\n  \"relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg font-medium whitespace-nowrap transition-[background-color,border-color,color,scale,filter] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.97] active:brightness-95 disabled:pointer-events-none disabled:opacity-50 aria-busy:cursor-progress aria-busy:active:scale-100 aria-busy:active:brightness-100 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0\",\n  {\n    variants: {\n      variant: {\n        solid: \"bg-primary text-primary-foreground hover:bg-primary/90\",\n        gradient:\n          \"bg-linear-to-b from-[color-mix(in_oklab,var(--primary)_86%,white)] to-[color-mix(in_oklab,var(--primary)_84%,black)] text-primary-foreground shadow-[inset_0_1px_0_oklch(1_0_0/0.3),inset_0_0_0_1px_oklch(0_0_0/0.12),0_1px_2px_oklch(0_0_0/0.2)] hover:brightness-92\",\n        soft: \"bg-primary/12 text-primary hover:bg-primary/18\",\n        outline: \"border border-input bg-card text-card-foreground hover:bg-accent\",\n        ghost: \"text-foreground hover:bg-foreground/8\",\n        danger:\n          \"bg-red-700 text-white hover:bg-red-800 dark:bg-red-700 dark:hover:bg-red-600\",\n      },\n      size: {\n        sm: \"h-9 px-3.5 text-sm\",\n        default: \"h-11 px-5 text-sm\",\n        lg: \"h-13 px-7 text-base\",\n        icon: \"size-11\",\n      },\n    },\n    defaultVariants: { variant: \"solid\", size: \"default\" },\n  }\n)\n\nexport type ButtonProps = React.ComponentProps<\"button\"> &\n  VariantProps<typeof buttonVariants> & {\n    asChild?: boolean\n    loading?: boolean\n  }\n\nexport function Button({\n  className,\n  variant,\n  size,\n  asChild = false,\n  loading = false,\n  children,\n  onClick,\n  ...props\n}: ButtonProps) {\n  const classes = cn(buttonVariants({ variant, size }), className)\n\n  if (asChild) {\n    return (\n      <Slot.Root data-slot=\"button\" className={classes} onClick={onClick} {...props}>\n        {children}\n      </Slot.Root>\n    )\n  }\n\n  return (\n    <button\n      type=\"button\"\n      data-slot=\"button\"\n      aria-busy={loading || undefined}\n      aria-disabled={loading || undefined}\n      className={classes}\n      onClick={loading ? (event) => event.preventDefault() : onClick}\n      {...props}\n    >\n      {loading && (\n        <span className=\"absolute inset-0 grid place-items-center\">\n          <LoaderCircle className=\"animate-spin\" aria-hidden />\n        </span>\n      )}\n      <span className={cn(\"inline-flex items-center gap-2\", loading && \"opacity-0\")}>\n        {children}\n      </span>\n    </button>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/button.tsx"
+    }
+  ],
+  "categories": [
+    "marketing"
+  ],
+  "type": "registry:block"
+}

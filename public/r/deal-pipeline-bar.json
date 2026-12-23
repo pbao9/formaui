@@ -1,0 +1,63 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "deal-pipeline-bar",
+  "title": "Deal Pipeline Bar",
+  "description": "Interactive CRM sales stage bar displaying deal value, win probability, days in stage, and click-to-advance controls in solid or glass finishes.",
+  "dependencies": [
+    "cn",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/deal-pipeline-bar/deal-pipeline-bar.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { Briefcase, CalendarClock, Check, ChevronRight } from \"lucide-react\"\n\nexport type DealPipelineSurfaceVariant = \"solid\" | \"glass\"\n\nexport type PipelineStage = {\n  id: string\n  label: string\n  probability: number\n  daysInStage?: number\n}\n\nexport type DealPipelineBarProps = Omit<React.ComponentProps<\"div\">, \"children\"> & {\n  dealName: string\n  accountName: string\n  dealValue: string\n  closeDate?: string\n  stages: PipelineStage[]\n  activeStageId: string\n  variant?: DealPipelineSurfaceVariant\n  onStageChange?: (stageId: string) => void\n}\n\nexport function DealPipelineBar({\n  dealName,\n  accountName,\n  dealValue,\n  closeDate,\n  stages,\n  activeStageId,\n  variant = \"solid\",\n  onStageChange,\n  className,\n  ...props\n}: DealPipelineBarProps) {\n  const isGlass = variant === \"glass\"\n  const activeIdx = Math.max(\n    0,\n    stages.findIndex((s) => s.id === activeStageId)\n  )\n  const activeStage = stages[activeIdx]\n\n  return (\n    <div\n      data-slot=\"deal-pipeline-bar\"\n      data-variant={variant}\n      className={cn(\n        \"w-full rounded-2xl p-5 text-foreground\",\n        isGlass ? \"glass\" : \"border bg-card shadow-xs\",\n        className\n      )}\n      {...props}\n    >\n      <div className=\"flex flex-wrap items-start justify-between gap-3\">\n        <div className=\"min-w-0\">\n          <div className=\"flex items-center gap-2\">\n            <Briefcase className=\"size-4 shrink-0 text-primary\" aria-hidden />\n            <h3 className=\"truncate text-sm font-semibold\">{dealName}</h3>\n          </div>\n          <p className=\"mt-0.5 text-xs text-muted-foreground\">{accountName}</p>\n        </div>\n\n        <div className=\"flex flex-wrap items-center gap-2 text-xs\">\n          <span\n            className={cn(\n              \"rounded-full px-3 py-1 font-semibold tabular-nums\",\n              isGlass ? \"glass glass-soft\" : \"bg-secondary text-secondary-foreground\"\n            )}\n          >\n            {dealValue}\n          </span>\n          {activeStage && (\n            <span className=\"rounded-full bg-emerald-500/12 px-2.5 py-1 font-medium text-emerald-700 tabular-nums dark:text-emerald-300\">\n              {activeStage.probability}% prob\n            </span>\n          )}\n          {closeDate && (\n            <span className=\"inline-flex items-center gap-1 text-muted-foreground\">\n              <CalendarClock className=\"size-3.5\" aria-hidden />\n              {closeDate}\n            </span>\n          )}\n        </div>\n      </div>\n\n      <ol className=\"mt-4 grid grid-cols-1 gap-1.5 sm:grid-cols-5\">\n        {stages.map((stage, idx) => {\n          const isCompleted = idx < activeIdx\n          const isCurrent = idx === activeIdx\n          return (\n            <li key={stage.id}>\n              <button\n                type=\"button\"\n                onClick={() => onStageChange?.(stage.id)}\n                aria-current={isCurrent ? \"step\" : undefined}\n                className={cn(\n                  \"flex w-full cursor-pointer items-center justify-between gap-1.5 rounded-xl px-3 py-2.5 text-left text-xs transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\",\n                  isCurrent\n                    ? \"bg-primary text-primary-foreground shadow-xs\"\n                    : isCompleted\n                      ? isGlass\n                        ? \"glass glass-soft bg-emerald-500/15 text-foreground\"\n                        : \"border border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300\"\n                      : isGlass\n                        ? \"glass glass-soft glass-hover text-muted-foreground\"\n                        : \"border border-border/70 bg-muted/40 text-muted-foreground hover:bg-muted\"\n                )}\n              >\n                <div className=\"min-w-0\">\n                  <p className=\"truncate font-medium\">{stage.label}</p>\n                  <p\n                    className={cn(\n                      \"text-[10px] tabular-nums\",\n                      isCurrent ? \"text-primary-foreground/80\" : \"text-muted-foreground\"\n                    )}\n                  >\n                    {stage.probability}%\n                    {stage.daysInStage !== undefined ? ` · ${stage.daysInStage}d` : \"\"}\n                  </p>\n                </div>\n                {isCompleted ? (\n                  <Check className=\"size-3.5 shrink-0\" aria-hidden />\n                ) : (\n                  <ChevronRight className=\"size-3.5 shrink-0 opacity-60\" aria-hidden />\n                )}\n              </button>\n            </li>\n          )\n        })}\n      </ol>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/deal-pipeline-bar.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    },
+    "@utility glass-soft": {
+      "--glass-blur": "12px"
+    },
+    "@utility glass-hover": {
+      "transition": "background-color 160ms ease",
+      "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+        "background-color": "oklch(0.35 0.03 260 / 0.09)"
+      },
+      "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+        "background-color": "oklch(1 0 0 / 0.11)"
+      }
+    }
+  },
+  "categories": [
+    "crm"
+  ],
+  "type": "registry:component"
+}

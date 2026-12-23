@@ -1,0 +1,42 @@
+---
+title: useDebounce
+description: "Debounce a rapidly changing value by a configurable delay in milliseconds."
+previewHeight: 340
+related: ["use-local-storage", "use-hotkeys"]
+---
+
+## Usage
+
+```tsx
+import { useDebounce } from "@/hooks/use-debounce"
+
+const [query, setQuery] = React.useState("")
+const debouncedQuery = useDebounce(query, 300)
+```
+
+Pass any value and a delay in milliseconds. Updates are held until `value` stops changing for the configured duration, preventing unnecessary filtering or network requests while typing.
+
+## API
+
+### useDebounce
+
+<PropsTable
+  of="useDebounce"
+  rows={[
+    { name: "value", type: "T", description: "The changing value to debounce." },
+    { name: "delay", type: "number", default: "300", description: "Milliseconds to wait after the last change before updating." },
+  ]}
+/>
+
+### Return value
+
+<PropsTable
+  of="Return value"
+  rows={[
+    { name: "debouncedValue", type: "T", description: "The latest value after updates pause for the delay duration." },
+  ]}
+/>
+
+## Accessibility
+
+Avoid debouncing controlled input values directly—bind the input to immediate state and pass the debounced value to search requests or expensive filters.

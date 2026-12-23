@@ -1,0 +1,30 @@
+---
+title: Chat Thinking
+description: "Collapsible reasoning and chain-of-thought disclosure with live elapsed timer and step status badges in solid or glass mode."
+previewHeight: 360
+related: ["chat-tool-call", "chat-message", "chat-screen"]
+---
+
+## Usage
+
+```tsx
+import { ChatThinking } from "@/components/forma-ui/chat-thinking"
+
+<ChatThinking
+  variant="solid"
+  durationSeconds={4}
+  reasoning="Checked theme configuration before modifying settings."
+  steps={[{ id: "1", label: "Locate ThemeProvider", status: "done" }]}
+/>
+```
+
+## API
+
+<PropsTable
+  of="ChatThinking"
+  rows={[
+    { name: "variant", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Selects opaque solid or frosted glass styling." },
+    { name: "streaming", type: "boolean", default: "false", description: "Auto-expands the panel and runs a live elapsed timer." },
+    { name: "steps", type: "ChatThinkingStep[]", default: "[]", description: "Ordered reasoning steps with done, running, or pending states." },
+  ]}
+/>

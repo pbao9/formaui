@@ -1,0 +1,34 @@
+---
+title: Dither Radar Chart
+description: "Multi-axis radar chart rendered on crisp canvas with ordered Bayer 8x8 halftone dithering, concentric web rings, axis labels, and interactive 1–2 series comparison."
+previewHeight: 460
+related: ["dither-pie-chart", "dither-line-chart", "dither-donut-chart"]
+---
+
+## Usage
+
+```tsx
+import { DitherRadarChart } from "@/components/forma-ui/dither-radar-chart"
+
+<DitherRadarChart
+  title="Model benchmark profile"
+  axes={axes}
+  series={series}
+/>
+```
+
+## API
+
+<PropsTable
+  of="DitherRadarChart"
+  rows={[
+    { name: "axes", type: "DitherRadarAxis[]", default: "Required", description: "Axes around the radar perimeter with key, label, and optional max." },
+    { name: "series", type: "DitherRadarSeries[]", default: "Required", description: "1 to 2 data series with key, label, values map, and optional color." },
+    { name: "rings", type: "number", default: "4", description: "Number of concentric polygon web rings." },
+    { name: "maxValue", type: "number", default: "100", description: "Default upper bound for axes without an explicit max." },
+    { name: "pitch", type: "number", default: "4", description: "Dither cell size in CSS pixels." },
+    { name: "size", type: "number", default: "300", description: "Square canvas dimension in CSS pixels." },
+    { name: "unit", type: "string", default: '""', description: "Optional unit suffix appended to formatted values." },
+    { name: "formatValue", type: "(value: number) => string", default: "formatCompactNumber", description: "Custom formatter for readout and tooltip values." },
+  ]}
+/>

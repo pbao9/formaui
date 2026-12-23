@@ -175,7 +175,7 @@ export function GlassMentions({
           action()
         }}
         className={cn(
-          "glass glass-soft block field-sizing-content max-h-80 min-h-24 w-full resize-y rounded-xl px-3.5 py-2.5 text-base leading-6 text-foreground placeholder:text-foreground/75 focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm sm:leading-6",
+          "glass glass-soft block field-sizing-content max-h-80 min-h-24 w-full resize-y rounded-xl px-3.5 py-2.5 text-base leading-6 text-foreground outline-none placeholder:text-foreground/75 disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm sm:leading-6",
           className
         )}
       />

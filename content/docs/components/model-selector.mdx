@@ -1,0 +1,46 @@
+---
+title: Model Selector
+description: "Interactive LLM model picker popover with provider grouping, capability badges, context window, pricing tier, and live search filter in solid or glass modes."
+previewHeight: 420
+related: ["chat-composer", "token-meter", "prompt-suggestions"]
+---
+
+## Usage
+
+```tsx
+import { ModelSelector, type ModelOption } from "@/components/forma-ui/model-selector"
+
+const models: ModelOption[] = [
+  {
+    id: "claude-sonnet-4",
+    name: "Claude Sonnet 4",
+    provider: "Anthropic",
+    contextWindow: "200K",
+    capabilities: ["reasoning", "vision", "code"],
+    pricingTier: "$$",
+  },
+]
+
+<ModelSelector
+  variant="solid"
+  models={models}
+  defaultValue="claude-sonnet-4"
+  onValueChange={(id) => console.log(id)}
+/>
+```
+
+## API
+
+<PropsTable
+  of="ModelSelector"
+  rows={[
+    { name: "variant", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Selects opaque solid or frosted glass styling." },
+    { name: "models", type: "ModelOption[]", default: "Required", description: "Catalog of selectable models with provider, capabilities, context window, and pricing tier." },
+    { name: "value", type: "string", default: "undefined", description: "Controlled selected model ID." },
+    { name: "defaultValue", type: "string", default: "First model ID", description: "Initial model ID when uncontrolled." },
+    { name: "onValueChange", type: "(modelId: string, model: ModelOption) => void", default: "undefined", description: "Callback fired when a model is selected." },
+    { name: "placeholder", type: "string", default: "\"Select a model\"", description: "Fallback label when no model is selected." },
+    { name: "searchPlaceholder", type: "string", default: "\"Search models, providers, or skills...\"", description: "Placeholder text for the filter input." },
+    { name: "disabled", type: "boolean", default: "false", description: "Disables opening the model picker." },
+  ]}
+/>

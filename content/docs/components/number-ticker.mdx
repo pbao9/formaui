@@ -1,0 +1,37 @@
+---
+title: Number Ticker
+description: "Rolling odometer digits with locale, currency, and compact formatting for live metrics and counters."
+previewHeight: 620
+related: ["glass-statistic", "word-rotate", "decode-text"]
+---
+
+## Usage
+
+```tsx
+import { NumberTicker } from "@/components/forma-ui/number-ticker"
+
+<NumberTicker value={48210} currency="USD" className="text-4xl font-semibold" />
+```
+
+Pass any updated `value` and each digit column rolls smoothly to its new position with staggered timing.
+
+## API
+
+<PropsTable
+  of="NumberTicker"
+  rows={[
+    { name: "value", type: "number", default: "Required", description: "Numeric value to format and animate." },
+    { name: "locale", type: "string", default: '"en-US"', description: "BCP 47 locale tag passed to Intl.NumberFormat." },
+    { name: "currency", type: "string", description: "ISO 4217 currency code such as USD, EUR, or VND." },
+    { name: "compact", type: "boolean", default: "false", description: "Formats large numbers using compact notation (e.g. 48.2K)." },
+    { name: "decimals", type: "number", description: "Fixed number of fraction digits." },
+    { name: "prefix", type: "string", default: '""', description: "Text prepended before the formatted value." },
+    { name: "suffix", type: "string", default: '""', description: "Text appended after the formatted value." },
+    { name: "duration", type: "number", default: "560", description: "Base roll transition duration in milliseconds." },
+    { name: "paused", type: "boolean", default: "false", description: "Disables rolling transitions." },
+  ]}
+/>
+
+## Accessibility
+
+Uses `tabular-nums` to prevent horizontal jitter as digits roll. Screen readers read the formatted number cleanly from an `sr-only` span, and `prefers-reduced-motion: reduce` updates digits instantaneously.

@@ -1,0 +1,34 @@
+---
+title: Course Progress Card
+description: "LMS course enrollment card displaying completion percentage, lessons remaining, time estimate, and next-lesson resume bar in solid or glass finishes."
+previewHeight: 360
+related: ["curriculum-outline", "quiz-question-card", "certificate-card"]
+---
+
+## Usage
+
+```tsx
+import { CourseProgressCard } from "@/components/forma-ui/course-progress-card"
+
+<CourseProgressCard
+  title="Enterprise ERP Architecture & Supply Chain Workflows"
+  instructor="Dr. Nguyen Thanh Tung"
+  completedLessons={14}
+  totalLessons={18}
+  remainingMinutes={72}
+  nextLessonTitle="Lesson 15: Multi-Warehouse Reorder Automation"
+  variant="solid"
+/>
+```
+
+## API
+
+<PropsTable
+  of="CourseProgressCard"
+  rows={[
+    { name: "title", type: "string", required: true, description: "Course title." },
+    { name: "completedLessons", type: "number", required: true, description: "Number of completed lessons." },
+    { name: "totalLessons", type: "number", required: true, description: "Total lessons in the course." },
+    { name: "variant", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Switches between normal solid card and frosted glass surface." },
+  ]}
+/>

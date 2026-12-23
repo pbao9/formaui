@@ -1,0 +1,87 @@
+---
+title: Code Block
+description: "Highlighted code with file tabs, line numbers, diffs and a copy button."
+previewHeight: 560
+related: ["use-copy-to-clipboard", "tabs", "select"]
+---
+
+## Usage
+
+```tsx
+<CodeBlock data={files} defaultValue="greeting.tsx">
+  <CodeBlockHeader>
+    <CodeBlockFiles />
+    <CodeBlockCopyButton />
+  </CodeBlockHeader>
+  <CodeBlockBody />
+</CodeBlock>
+```
+
+Each file has a unique `filename`, a `language` and its `code`. Leave out the header for a plain block, or use `CodeBlockFilename` with `CodeBlockSelect` to switch files from a menu.
+
+```tsx
+<CodeBlockHeader>
+  <CodeBlockFilename />
+  <CodeBlockSelect getLabel={(file) => file.language} />
+  <CodeBlockCopyButton />
+</CodeBlockHeader>
+```
+
+Highlighting runs in the browser with Shiki, which is loaded when the first block appears. Until then the code is shown without colors.
+
+## Marking lines
+
+Add a comment at the end of a line. The comments are hidden, and left out when the code is copied.
+
+- `[!code ++]` and `[!code --]` mark added and removed lines.
+- `[!code highlight]` shades a line.
+- `[!code focus]` dims the other lines until the block is hovered.
+- `[!code word:name]` marks a word.
+- `[!code error]` and `[!code warning]` shade a line by level.
+
+## API
+
+### CodeBlock
+
+<PropsTable
+  of="CodeBlock"
+  rows={[
+    { name: "data", type: "{ filename, language, code, icon? }[]", default: "Required", description: "Files to show." },
+    { name: "value", type: "string", description: "Controlled filename." },
+    { name: "defaultValue", type: "string", default: "first file", description: "Initial filename." },
+    { name: "onValueChange", type: "(filename: string) => void", description: "Called when the file changes." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+### CodeBlockBody
+
+<PropsTable
+  of="CodeBlockBody"
+  rows={[
+    { name: "lineNumbers", type: "boolean", default: "true", description: "Shows line numbers." },
+    { name: "syntaxHighlighting", type: "boolean", default: "true", description: "Colors the code." },
+    { name: "themes", type: "{ light, dark }", default: "GitHub", description: "Any two themes bundled with Shiki." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+### CodeBlockCopyButton
+
+<PropsTable
+  of="CodeBlockCopyButton"
+  rows={[
+    { name: "onCopy", type: "() => void", description: "Called after copying." },
+    { name: "onError", type: "(error) => void", description: "Called when the browser refuses." },
+    { name: "timeout", type: "number", default: "1800", description: "How long the check mark stays, in milliseconds." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+## Accessibility
+
+Files are tabs with arrow key navigation. The code area can be focused and scrolled with the keyboard, line numbers are not selected with the text, and copying is announced.
+
+## Credit
+
+The part names and layout follow the [Kibo UI code-block](https://www.kibo-ui.com/components/code-block), which is MIT licensed. The implementation is our own.

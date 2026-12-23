@@ -1,0 +1,34 @@
+---
+title: Performance Review Card
+description: "HRM review and calibration card comparing self vs manager competency ratings with weighted bars and overall score in solid or glass finishes."
+previewHeight: 460
+related: ["org-chart-tree", "payslip-summary", "gradebook-summary"]
+---
+
+## Usage
+
+```tsx
+import { PerformanceReviewCard } from "@/components/forma-ui/performance-review-card"
+
+<PerformanceReviewCard
+  employeeName="Truong Duc Anh"
+  role="Lead Platform Engineer"
+  cycle="H2 2026 Review"
+  overallScore={4.6}
+  variant="solid"
+  competencies={[
+    { id: "1", name: "Technical Execution", selfRating: 4.5, managerRating: 4.8, weight: 40 },
+  ]}
+/>
+```
+
+## API
+
+<PropsTable
+  of="PerformanceReviewCard"
+  rows={[
+    { name: "overallScore", type: "number", required: true, description: "Final calibrated score." },
+    { name: "competencies", type: "CompetencyRating[]", required: true, description: "Competency rows comparing self and manager scores." },
+    { name: "variant", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Switches between normal solid card and frosted glass surface." },
+  ]}
+/>

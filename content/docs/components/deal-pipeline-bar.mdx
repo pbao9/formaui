@@ -1,0 +1,39 @@
+---
+title: Deal Pipeline Bar
+description: "Interactive CRM sales stage bar displaying deal value, stage win probability, days in stage, and click-to-advance controls in solid or glass finishes."
+previewHeight: 300
+related: ["lead-score-card", "sales-quota-card", "kanban"]
+---
+
+## Usage
+
+```tsx
+import { DealPipelineBar } from "@/components/forma-ui/deal-pipeline-bar"
+
+<DealPipelineBar
+  dealName="Global ERP + CRM Rollout"
+  accountName="Pacific Retail Holdings"
+  dealValue="$148,000"
+  activeStageId="prop"
+  variant="solid"
+  stages={[
+    { id: "qual", label: "Qualified", probability: 20 },
+    { id: "prop", label: "Proposal", probability: 65 },
+    { id: "won", label: "Closed Won", probability: 100 },
+  ]}
+  onStageChange={(id) => console.log(id)}
+/>
+```
+
+## API
+
+<PropsTable
+  of="DealPipelineBar"
+  rows={[
+    { name: "dealName", type: "string", required: true, description: "Opportunity or deal title." },
+    { name: "stages", type: "PipelineStage[]", required: true, description: "Ordered list of pipeline stages with win probabilities." },
+    { name: "activeStageId", type: "string", required: true, description: "Currently active stage identifier." },
+    { name: "variant", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Switches between normal solid card and frosted glass surface." },
+    { name: "onStageChange", type: "(stageId: string) => void", description: "Callback fired when a stage button is clicked." },
+  ]}
+/>

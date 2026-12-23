@@ -1,0 +1,34 @@
+---
+title: Glass AI Chat
+description: "A translucent frosted-glass AI chat interface combining scroll-anchored messages, reasoning, tool calls, citations, and a floating prompt composer."
+previewHeight: 780
+related: ["ai-chat", "glass-message", "glass-prompt-input"]
+---
+
+## Usage
+
+```tsx
+"use client"
+
+import { GlassAiChat } from "@/components/forma-ui/glass-ai-chat"
+
+<GlassAiChat
+  messages={messages}
+  running={running}
+  onSend={send}
+  onStop={stop}
+  onReset={reset}
+/>
+```
+
+## API
+
+<PropsTable
+  of="GlassAiChat"
+  rows={[
+    { name: "messages", type: "GlassAiMessage[]", default: "Required", description: "Conversation turns supporting reasoning, tool calls, and sources." },
+    { name: "onSend", type: "(text: string) => void", default: "Required", description: "Called when the user submits a message." },
+    { name: "running", type: "boolean", default: "false", description: "Indicates an active streaming reply." },
+    { name: "onApproveTool", type: "(messageId: string, toolId: string) => void", description: "Optional approval callback for tool confirmation." },
+  ]}
+/>

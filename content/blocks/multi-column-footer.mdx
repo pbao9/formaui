@@ -1,0 +1,50 @@
+---
+title: "Multi-column Footer"
+description: "A site footer with link columns, social links and a validated newsletter form."
+previewHeight: 680
+related: ["marketing-navbar", "saas-hero"]
+---
+
+## Usage
+
+```tsx
+import { MultiColumnFooter } from "@/components/forma-ui/multi-column-footer"
+
+<MultiColumnFooter
+  brand={<strong>Halyard</strong>}
+  columns={[{ title: "Product", links: [{ label: "Pricing", href: "/pricing" }] }]}
+  newsletter={{
+    title: "The harbour letter",
+    onSubscribe: async (email) => {
+      await subscribe(email)
+    },
+  }}
+  legal="© 2026 Halyard"
+/>
+```
+
+Leave out `newsletter` for a plain footer. If `onSubscribe` throws, the form keeps the address and asks the person to try again.
+
+## API
+
+### MultiColumnFooter
+
+Also accepts every prop of a `footer`.
+
+<PropsTable
+  of="MultiColumnFooter"
+  rows={[
+    { name: "brand", type: "ReactNode", default: "Required", description: "Logo or name." },
+    { name: "columns", type: "{ title, links }[]", default: "Required", description: "Groups of links." },
+    { name: "description", type: "string", description: "Sentence under the brand." },
+    { name: "social", type: "{ label, href, icon }[]", default: "[]", description: "Icon links." },
+    { name: "newsletter", type: "FooterNewsletter", description: "`title`, `onSubscribe`, and optional `description`, `buttonLabel` and `successMessage`." },
+    { name: "legal", type: "ReactNode", description: "Copyright line." },
+    { name: "legalLinks", type: "{ label, href }[]", default: "[]", description: "Links next to it." },
+    { name: "linkComponent", type: "ElementType", default: "\"a\"", description: "Router link for columns and legal links." },
+  ]}
+/>
+
+## Accessibility
+
+The email error is tied to the field and announced, and focus returns to the field. Icon links take their name from `label`.

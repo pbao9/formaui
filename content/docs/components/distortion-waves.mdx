@@ -1,0 +1,40 @@
+---
+title: Distortion Waves
+description: "Chromatic refraction shockwave transition that sweeps across a surface to reveal new content."
+previewHeight: 500
+related: ["border-beam", "gooey", "image-generation"]
+---
+
+## Usage
+
+```tsx
+import { DistortionWave } from "@/components/forma-ui/distortion-waves"
+
+<DistortionWave
+  type="vertical"
+  revealed={confirmed}
+  revealedContent={<ConfirmedCard />}
+>
+  <PendingCard />
+</DistortionWave>
+```
+
+## API
+
+### DistortionWave
+
+<PropsTable
+  of="DistortionWave"
+  rows={[
+    { name: "type", type: '"vertical" | "center" | "horizontal" | "diagonal"', default: '"vertical"', description: "Geometry and travel direction of the wave front." },
+    { name: "revealed", type: "boolean", default: "false", description: "Toggles the transition between children and revealedContent." },
+    { name: "duration", type: "number", default: "950", description: "Wave sweep duration in milliseconds." },
+    { name: "strength", type: "number", default: "1", description: "Intensity multiplier for the refraction rim and curvature." },
+    { name: "chromatic", type: "boolean", default: "true", description: "Splits the shockwave rim into RGB chromatic dispersion bands." },
+    { name: "revealedContent", type: "ReactNode", description: "Content revealed as the wave front passes." },
+  ]}
+/>
+
+## Accessibility
+
+Hidden content receives `aria-hidden` and `pointer-events: none` until revealed. Under `prefers-reduced-motion: reduce`, the state switches immediately without the sweep animation.

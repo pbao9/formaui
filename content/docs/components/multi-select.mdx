@@ -1,0 +1,42 @@
+---
+title: Multi Select
+description: "Searchable multi-select combobox with removable chips, select-all and clear actions, overflow count, keyboard navigation, and solid or glass finishes."
+previewHeight: 400
+related: ["select", "tag-input", "checkbox"]
+---
+
+## Usage
+
+```tsx
+import { MultiSelect } from "@/components/forma-ui/multi-select"
+
+<MultiSelect
+  options={[
+    { value: "design", label: "Design Systems" },
+    { value: "frontend", label: "Frontend Engineering" },
+    { value: "backend", label: "Platform & APIs" },
+  ]}
+  defaultValue={["design"]}
+  maxCount={2}
+  variant="solid"
+/>
+```
+
+## API
+
+<PropsTable
+  of="MultiSelect"
+  rows={[
+    { name: "options", type: "MultiSelectOption[]", required: true, description: "Selectable options with value, label, optional description, and disabled state." },
+    { name: "value", type: "string[]", description: "Controlled array of selected option values." },
+    { name: "defaultValue", type: "string[]", default: "[]", description: "Initial uncontrolled selection." },
+    { name: "onChange", type: "(values: string[]) => void", description: "Called when the selected values change." },
+    { name: "placeholder", type: "string", default: "\"Select options...\"", description: "Placeholder text shown when no options are selected." },
+    { name: "searchPlaceholder", type: "string", default: "\"Search...\"", description: "Placeholder text for the filter input." },
+    { name: "maxCount", type: "number", default: "3", description: "Maximum number of chips shown inline before collapsing into an overflow badge." },
+    { name: "searchable", type: "boolean", default: "true", description: "Enables filtering options with a search input." },
+    { name: "showSelectAll", type: "boolean", default: "true", description: "Displays a select-all / deselect-all bar above the option list." },
+    { name: "disabled", type: "boolean", default: "false", description: "Disables interaction with the combobox." },
+    { name: "variant", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Switches between normal solid control and frosted glass surface." },
+  ]}
+/>

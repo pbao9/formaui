@@ -1,0 +1,56 @@
+---
+title: "Signup Form"
+description: "Account registration card with password strength meter, terms acceptance, OAuth providers, and field or server errors."
+previewHeight: 840
+related: ["login-form", "otp-verification"]
+---
+
+## Usage
+
+```tsx
+"use client"
+
+import { SignupForm } from "@/components/forma-ui/signup-form"
+
+<SignupForm
+  title="Start your workspace"
+  termsHref="/terms"
+  privacyHref="/privacy"
+  onSubmit={async ({ name, email, password, acceptedTerms }) => {
+    const result = await register({ name, email, password, acceptedTerms })
+    if (!result.ok) return { error: result.message }
+    router.push("/verify")
+  }}
+/>
+```
+
+`onSubmit` runs only after full name, valid email, minimum password length, and terms acceptance pass validation. Return `{ error }` to display a form-level alert.
+
+## API
+
+### SignupForm
+
+Also accepts every prop of a `div`.
+
+<PropsTable
+  of="SignupForm"
+  rows={[
+    { name: "onSubmit", type: "(values: SignupValues) => Promise<{ error: string } | void> | { error: string } | void", default: "Required", description: "Receives `name`, `email`, `password`, and `acceptedTerms`." },
+    { name: "title", type: "ReactNode", default: "\"Create an account\"", description: "Card heading." },
+    { name: "description", type: "ReactNode", description: "Supporting copy below the heading." },
+    { name: "brand", type: "ReactNode", description: "Brand mark rendered above the heading." },
+    { name: "aside", type: "ReactNode", description: "Optional second column shown on wide containers." },
+    { name: "providers", type: "SignupProvider[]", default: "[]", description: "OAuth or SSO provider buttons." },
+    { name: "onProvider", type: "(id: string) => void | Promise<void>", description: "Called when a provider button is clicked." },
+    { name: "submitLabel", type: "string", default: "\"Create account\"", description: "Label for the submit button." },
+    { name: "minPasswordLength", type: "number", default: "8", description: "Minimum character count required for the password." },
+    { name: "termsHref", type: "string", description: "Link target for Terms of Service." },
+    { name: "privacyHref", type: "string", description: "Link target for Privacy Policy." },
+    { name: "footer", type: "ReactNode", description: "Footer content below the form, such as a sign-in link." },
+    { name: "linkComponent", type: "ElementType", default: "\"a\"", description: "Router link component for terms and privacy links." },
+  ]}
+/>
+
+## Accessibility
+
+Every field links its error message via `aria-describedby`, password strength hints are associated with the password input, and focus moves to the first invalid control on submit.

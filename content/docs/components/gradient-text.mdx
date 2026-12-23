@@ -1,0 +1,38 @@
+---
+title: Gradient Text
+description: "Flowing animated gradient typography with curated Forma palettes and an optional matching gradient-border pill."
+previewHeight: 540
+related: ["shimmer-text", "word-rotate", "grain-gradient"]
+---
+
+## Usage
+
+```tsx
+import { GradientText } from "@/components/forma-ui/gradient-text"
+
+<GradientText preset="forma" className="text-4xl font-semibold">
+  Crafted for kinetic interfaces
+</GradientText>
+```
+
+Add the `pill` prop to wrap the text in a matching animated gradient border pill.
+
+## API
+
+<PropsTable
+  of="GradientText"
+  rows={[
+    { name: "children", type: "ReactNode", default: "Required", description: "Text or inline content to fill with the gradient." },
+    { name: "preset", type: '"forma" | "aurora" | "ember" | "ocean" | "prism"', default: '"forma"', description: "Curated multi-stop color palette." },
+    { name: "colors", type: "readonly string[]", description: "Custom array of two or more CSS color stops." },
+    { name: "speed", type: "number", default: "6", description: "Full gradient cycle duration in seconds." },
+    { name: "angle", type: "number", default: "110", description: "Linear gradient angle in degrees." },
+    { name: "pill", type: "boolean", default: "false", description: "Wraps the text inside a matching animated gradient-border pill." },
+    { name: "paused", type: "boolean", default: "false", description: "Pauses gradient motion." },
+    { name: "className", type: "string", description: "Merged with the root container classes." },
+  ]}
+/>
+
+## Accessibility
+
+Motion stops automatically when `prefers-reduced-motion: reduce` is enabled, when scrolled out of view, or when the browser tab is hidden.

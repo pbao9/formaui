@@ -1,0 +1,29 @@
+---
+title: Glass Reasoning
+description: "Collapsible frosted glass reasoning and chain-of-thought panel with live thinking timer and step progress."
+previewHeight: 340
+related: ["glass-tool-call", "glass-message", "glass-ai-chat"]
+---
+
+## Usage
+
+```tsx
+import { GlassReasoning } from "@/components/forma-ui/glass-reasoning"
+
+<GlassReasoning
+  durationSeconds={4}
+  content="Checked how ThemeProvider is configured before editing settings."
+  steps={[{ id: "1", label: "Locate ThemeProvider", status: "done" }]}
+/>
+```
+
+## API
+
+<PropsTable
+  of="GlassReasoning"
+  rows={[
+    { name: "streaming", type: "boolean", default: "false", description: "Shows a live elapsed timer and auto-expands the panel." },
+    { name: "steps", type: "GlassReasoningStep[]", default: "[]", description: "Ordered reasoning milestones with done, running, or pending status." },
+    { name: "durationSeconds", type: "number", description: "Static elapsed seconds shown once thinking finishes." },
+  ]}
+/>

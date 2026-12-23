@@ -1,0 +1,36 @@
+---
+title: Thinking Orbs
+description: "Canvas 2D 3D-projected dot and network orbs for nine AI thinking states."
+previewHeight: 540
+related: ["border-beam", "voice-ring", "bot-avatars"]
+---
+
+## Usage
+
+```tsx
+import { ThinkingOrb } from "@/components/forma-ui/thinking-orbs"
+
+<ThinkingOrb state="listening" size={64} />
+```
+
+## API
+
+### ThinkingOrb
+
+<PropsTable
+  of="ThinkingOrb"
+  rows={[
+    { name: "state", type: '"working" | "searching" | "solving" | "listening" | "connecting" | "weaving" | "composing" | "breathing" | "shaping"', default: '"working"', description: "Selects the 3D orbital, sphere, network, braid, ribbon, ring, or morph motion." },
+    { name: "size", type: "number", default: "64", description: "Canvas width and height in pixels." },
+    { name: "theme", type: '"auto" | "dark" | "light"', default: '"auto"', description: "Adjusts foreground dot luminance for dark or light surfaces." },
+    { name: "speed", type: "number", default: "1", description: "Multiplier for the animation speed." },
+    { name: "paused", type: "boolean", default: "false", description: "Freezes the animation on the current frame." },
+    { name: "color", type: "string", description: "Optional hex or rgb tint applied to the dots and lines." },
+    { name: "dots", type: "number", default: "1", description: "Density multiplier for rendered points." },
+    { name: "dotSize", type: "number", default: "1", description: "Radius multiplier for each point." },
+  ]}
+/>
+
+## Accessibility
+
+Renders with `role="img"` and an accessible label matching the active state. Automatically pauses outside the viewport, pauses when the tab is hidden, and renders a static frame when `prefers-reduced-motion: reduce` is enabled.

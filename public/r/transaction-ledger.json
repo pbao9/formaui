@@ -1,0 +1,63 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "transaction-ledger",
+  "title": "Transaction Ledger",
+  "description": "Financial transaction ledger with type filtering for credits and debits, settlement status badges, formatted currency amounts, timestamps, and receipt download callbacks in solid or glass finishes.",
+  "dependencies": [
+    "cn",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/transaction-ledger/transaction-ledger.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { ArrowDownLeft, ArrowUpRight, Receipt, ScrollText } from \"lucide-react\"\n\nexport type TransactionSurfaceVariant = \"solid\" | \"glass\"\nexport type TransactionType = \"credit\" | \"debit\"\nexport type TransactionStatus = \"settled\" | \"pending\" | \"failed\"\nexport type TransactionFilter = \"all\" | \"credit\" | \"debit\"\n\nexport type TransactionItem = {\n  id: string\n  description: string\n  counterparty?: string\n  type: TransactionType\n  status: TransactionStatus\n  amount: number\n  timestamp: string\n  reference?: string\n  receiptAvailable?: boolean\n}\n\nexport type TransactionLedgerProps = Omit<React.ComponentProps<\"div\">, \"children\"> & {\n  title?: string\n  subtitle?: string\n  transactions: TransactionItem[]\n  currency?: string\n  locale?: string\n  defaultFilter?: TransactionFilter\n  variant?: TransactionSurfaceVariant\n  onReceiptClick?: (transaction: TransactionItem) => void\n}\n\nconst statusConfig: Record<TransactionStatus, { label: string; cls: string }> = {\n  settled: { label: \"Settled\", cls: \"bg-emerald-500/12 text-emerald-700 dark:text-emerald-300\" },\n  pending: { label: \"Pending\", cls: \"bg-amber-500/15 text-amber-700 dark:text-amber-300\" },\n  failed: { label: \"Failed\", cls: \"bg-red-500/12 text-red-700 dark:text-red-300\" },\n}\n\nconst filterLabels: Record<TransactionFilter, string> = {\n  all: \"All\",\n  credit: \"Credits\",\n  debit: \"Debits\",\n}\n\nexport function TransactionLedger({\n  title = \"Transaction ledger\",\n  subtitle,\n  transactions,\n  currency = \"USD\",\n  locale = \"en-US\",\n  defaultFilter = \"all\",\n  variant = \"solid\",\n  onReceiptClick,\n  className,\n  ...props\n}: TransactionLedgerProps) {\n  const isGlass = variant === \"glass\"\n  const [filter, setFilter] = React.useState<TransactionFilter>(defaultFilter)\n\n  const fmt = React.useMemo(\n    () => new Intl.NumberFormat(locale, { style: \"currency\", currency }),\n    [locale, currency]\n  )\n\n  const filtered = React.useMemo(() => {\n    if (filter === \"all\") return transactions\n    return transactions.filter((tx) => tx.type === filter)\n  }, [transactions, filter])\n\n  const totals = React.useMemo(() => {\n    let credits = 0\n    let debits = 0\n    for (const tx of transactions) {\n      if (tx.status === \"failed\") continue\n      if (tx.type === \"credit\") credits += tx.amount\n      else debits += tx.amount\n    }\n    return { credits, debits, net: credits - debits }\n  }, [transactions])\n\n  return (\n    <div\n      data-slot=\"transaction-ledger\"\n      data-variant={variant}\n      className={cn(\n        \"w-full rounded-2xl p-5 text-foreground\",\n        isGlass ? \"glass\" : \"border bg-card shadow-xs\",\n        className\n      )}\n      {...props}\n    >\n      <div className=\"flex flex-wrap items-start justify-between gap-3\">\n        <div>\n          <div className=\"flex items-center gap-2\">\n            <ScrollText className=\"size-4 text-primary\" aria-hidden />\n            <h3 className=\"text-sm font-semibold\">{title}</h3>\n          </div>\n          {subtitle && <p className=\"mt-0.5 text-xs text-muted-foreground\">{subtitle}</p>}\n        </div>\n\n        <div\n          role=\"radiogroup\"\n          aria-label=\"Filter transactions by type\"\n          className={cn(\n            \"inline-flex rounded-full p-0.5 text-xs\",\n            isGlass ? \"glass glass-soft\" : \"border bg-background\"\n          )}\n        >\n          {([\"all\", \"credit\", \"debit\"] as const).map((option) => (\n            <button\n              key={option}\n              type=\"button\"\n              role=\"radio\"\n              aria-checked={filter === option}\n              onClick={() => setFilter(option)}\n              className={cn(\n                \"cursor-pointer rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\",\n                filter === option\n                  ? \"bg-foreground text-background\"\n                  : \"text-muted-foreground hover:text-foreground\"\n              )}\n            >\n              {filterLabels[option]}\n            </button>\n          ))}\n        </div>\n      </div>\n\n      <div className=\"mt-4 grid grid-cols-3 gap-2\">\n        {[\n          { label: \"Credits\", value: `+${fmt.format(totals.credits)}`, cls: \"text-emerald-700 dark:text-emerald-300\" },\n          { label: \"Debits\", value: `-${fmt.format(totals.debits)}`, cls: \"text-foreground\" },\n          {\n            label: \"Net flow\",\n            value: `${totals.net >= 0 ? \"+\" : \"-\"}${fmt.format(Math.abs(totals.net))}`,\n            cls: totals.net >= 0 ? \"text-emerald-700 dark:text-emerald-300\" : \"text-red-600 dark:text-red-300\",\n          },\n        ].map((stat) => (\n          <div\n            key={stat.label}\n            className={cn(\"rounded-xl p-3\", isGlass ? \"glass glass-soft\" : \"bg-muted/50\")}\n          >\n            <p className=\"text-[11px] text-muted-foreground\">{stat.label}</p>\n            <p className={cn(\"mt-0.5 text-sm font-semibold tabular-nums\", stat.cls)}>{stat.value}</p>\n          </div>\n        ))}\n      </div>\n\n      {filtered.length === 0 ? (\n        <div\n          className={cn(\n            \"mt-4 rounded-xl p-6 text-center text-xs text-muted-foreground\",\n            isGlass ? \"glass glass-soft\" : \"bg-muted/40\"\n          )}\n        >\n          No transactions match this filter.\n        </div>\n      ) : (\n        <div className=\"mt-4 divide-y divide-border/60 border-t border-border/60\">\n          {filtered.map((tx) => {\n            const isCredit = tx.type === \"credit\"\n            const badge = statusConfig[tx.status]\n            const canDownloadReceipt = Boolean(onReceiptClick) && tx.receiptAvailable !== false\n\n            return (\n              <div key={tx.id} className=\"flex flex-wrap items-center justify-between gap-3 py-3\">\n                <div className=\"flex min-w-0 flex-1 items-center gap-3\">\n                  <span\n                    className={cn(\n                      \"inline-flex size-8 shrink-0 items-center justify-center rounded-full\",\n                      isCredit\n                        ? \"bg-emerald-500/12 text-emerald-700 dark:text-emerald-300\"\n                        : isGlass\n                          ? \"glass glass-soft text-muted-foreground\"\n                          : \"bg-muted text-muted-foreground\"\n                    )}\n                    aria-hidden\n                  >\n                    {isCredit ? <ArrowDownLeft className=\"size-4\" /> : <ArrowUpRight className=\"size-4\" />}\n                  </span>\n\n                  <div className=\"min-w-0\">\n                    <div className=\"flex flex-wrap items-center gap-2\">\n                      <p className=\"truncate text-xs font-semibold\">{tx.description}</p>\n                      <span className={cn(\"rounded-full px-2 py-0.5 text-[10px] font-medium\", badge.cls)}>\n                        {badge.label}\n                      </span>\n                    </div>\n                    <p className=\"mt-0.5 truncate text-[11px] text-muted-foreground\">\n                      {[tx.counterparty, tx.timestamp, tx.reference].filter(Boolean).join(\" · \")}\n                    </p>\n                  </div>\n                </div>\n\n                <div className=\"flex items-center gap-2.5\">\n                  <span\n                    className={cn(\n                      \"text-xs font-semibold tabular-nums\",\n                      tx.status === \"failed\"\n                        ? \"text-muted-foreground line-through\"\n                        : isCredit\n                          ? \"text-emerald-700 dark:text-emerald-300\"\n                          : \"text-foreground\"\n                    )}\n                  >\n                    {isCredit ? \"+\" : \"-\"}\n                    {fmt.format(tx.amount)}\n                  </span>\n\n                  {canDownloadReceipt && (\n                    <button\n                      type=\"button\"\n                      onClick={() => onReceiptClick?.(tx)}\n                      aria-label={`View receipt for ${tx.description}`}\n                      className={cn(\n                        \"inline-flex cursor-pointer items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\",\n                        isGlass ? \"glass glass-soft glass-hover\" : \"border bg-background hover:bg-muted\"\n                      )}\n                    >\n                      <Receipt className=\"size-3\" aria-hidden />\n                      <span>Receipt</span>\n                    </button>\n                  )}\n                </div>\n              </div>\n            )\n          })}\n        </div>\n      )}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/transaction-ledger.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    },
+    "@utility glass-soft": {
+      "--glass-blur": "12px"
+    },
+    "@utility glass-hover": {
+      "transition": "background-color 160ms ease",
+      "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+        "background-color": "oklch(0.35 0.03 260 / 0.09)"
+      },
+      "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+        "background-color": "oklch(1 0 0 / 0.11)"
+      }
+    }
+  },
+  "categories": [
+    "billing"
+  ],
+  "type": "registry:component"
+}

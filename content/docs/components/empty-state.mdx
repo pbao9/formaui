@@ -1,0 +1,37 @@
+---
+title: Empty State
+description: "Clean zero-data state with icon slot, title, description, primary and secondary actions, compact or default sizing, and solid or glass finishes."
+previewHeight: 360
+related: ["alert", "skeleton", "list"]
+---
+
+## Usage
+
+```tsx
+import { Inbox } from "lucide-react"
+import { EmptyState } from "@/components/forma-ui/empty-state"
+
+<EmptyState
+  icon={<Inbox />}
+  title="No projects yet"
+  description="Create your first workspace to organize components and track releases."
+  primaryAction={{ label: "New project", onClick: () => {} }}
+  secondaryAction={{ label: "Import template", onClick: () => {} }}
+  variant="solid"
+/>
+```
+
+## API
+
+<PropsTable
+  of="EmptyState"
+  rows={[
+    { name: "icon", type: "React.ReactNode", description: "Optional icon rendered inside the centered badge container." },
+    { name: "title", type: "string", required: true, description: "Primary heading describing the empty state." },
+    { name: "description", type: "string", description: "Supporting copy explaining what to do next." },
+    { name: "primaryAction", type: "EmptyStateAction", description: "Primary button or link action with label, onClick or href, icon, and disabled." },
+    { name: "secondaryAction", type: "EmptyStateAction", description: "Secondary bordered button or link action." },
+    { name: "size", type: "\"compact\" | \"default\"", default: "\"default\"", description: "Controls vertical padding, icon badge size, and typography scale." },
+    { name: "variant", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Switches between normal solid surface and frosted glass surface." },
+  ]}
+/>

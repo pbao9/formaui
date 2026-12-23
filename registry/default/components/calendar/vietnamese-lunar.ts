@@ -137,7 +137,12 @@ export function toLunar(date: Date): LunarDate {
   return { day: day - monthStart + 1, month, year, leap: elapsed === leapIndex }
 }
 
-export function fromLunar({ day, month, year, leap = false }: Omit<LunarDate, "leap"> & { leap?: boolean }) {
+export function fromLunar({
+  day,
+  month,
+  year,
+  leap = false,
+}: Omit<LunarDate, "leap"> & { leap?: boolean }): Date | null {
   let start = julianDay(year, 0, 20)
   for (let step = 0; step < 15; step += 1) {
     const lunar = toLunar(dateOfJulianDay(start))

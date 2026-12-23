@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 40" width="180" height="40" fill="none">
+  <g transform="translate(8, 6)">
+    <path d="M0 0h14v14H0z" fill="#2f55f5"/>
+    <path d="M14 14V0a14 14 0 0 1 14 14z" fill="#ffb52e"/>
+    <path d="M0 14h14v14A14 14 0 0 1 0 14z" fill="#f4604f"/>
+  </g>
+  <text x="48" y="27" fill="#111827" font-family="'Google Sans', 'Inter', system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.4">Forma UI</text>
+</svg>

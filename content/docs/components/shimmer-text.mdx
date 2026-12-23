@@ -1,0 +1,35 @@
+---
+title: Shimmer Text
+description: "A luminous sweep or character wave across in-progress labels like Thinking or Syncing."
+previewHeight: 540
+related: ["gradient-text", "token-stream", "decode-text"]
+---
+
+## Usage
+
+```tsx
+import { ShimmerText } from "@/components/forma-ui/shimmer-text"
+
+<ShimmerText text="Synthesizing workspace changes..." tone="primary" />
+```
+
+Switch between `variant="sweep"` for a specular light band and `variant="wave"` for a staggered per-character pulse.
+
+## API
+
+<PropsTable
+  of="ShimmerText"
+  rows={[
+    { name: "text", type: "string", default: "Required", description: "Label text to animate." },
+    { name: "variant", type: '"sweep" | "wave"', default: '"sweep"', description: "Specular gradient sweep or staggered character wave." },
+    { name: "tone", type: '"neutral" | "primary" | "cobalt" | "jade" | "coral" | "marigold"', default: '"neutral"', description: "Color token pair used for the shimmer band." },
+    { name: "duration", type: "number", default: "2.2", description: "Cycle duration in seconds." },
+    { name: "spread", type: "number", default: "16", description: "Highlight band half-width percentage in sweep mode." },
+    { name: "paused", type: "boolean", default: "false", description: "Pauses the shimmer animation." },
+    { name: "className", type: "string", description: "Merged with the root span classes." },
+  ]}
+/>
+
+## Accessibility
+
+Screen readers read a single clean copy of `text`. Under `prefers-reduced-motion: reduce`, the label renders statically in its highlight color. Rendering also pauses when offscreen or in a hidden tab.

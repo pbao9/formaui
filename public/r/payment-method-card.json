@@ -1,0 +1,63 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "payment-method-card",
+  "title": "Payment Method Card",
+  "description": "Saved payment method selector for credit cards and bank accounts with brand badge, masked last-four digits, expiry status, default indicator, and set-default or remove actions in solid or glass finishes.",
+  "dependencies": [
+    "cn",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/payment-method-card/payment-method-card.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { AlertTriangle, Building2, CheckCircle2, CreditCard, Plus, ShieldCheck, Star, Trash2 } from \"lucide-react\"\n\nexport type PaymentMethodSurfaceVariant = \"solid\" | \"glass\"\nexport type PaymentMethodType = \"card\" | \"bank\"\nexport type PaymentMethodBrand = \"visa\" | \"mastercard\" | \"amex\" | \"discover\" | \"ach\" | \"sepa\"\nexport type PaymentMethodStatus = \"active\" | \"expiring\" | \"expired\"\n\nexport type PaymentMethodItem = {\n  id: string\n  type: PaymentMethodType\n  brand: PaymentMethodBrand\n  label: string\n  last4: string\n  expiry?: string\n  status?: PaymentMethodStatus\n  isDefault?: boolean\n  holderName?: string\n}\n\nexport type PaymentMethodCardProps = Omit<React.ComponentProps<\"div\">, \"children\" | \"onSelect\"> & {\n  title?: string\n  subtitle?: string\n  methods: PaymentMethodItem[]\n  selectedId?: string\n  onSelect?: (id: string) => void\n  onSetDefault?: (id: string) => void\n  onRemove?: (id: string) => void\n  onAddMethod?: () => void\n  variant?: PaymentMethodSurfaceVariant\n}\n\nconst brandConfig: Record<PaymentMethodBrand, { text: string; cls: string }> = {\n  visa: { text: \"VISA\", cls: \"bg-blue-500/12 text-blue-700 dark:text-blue-300\" },\n  mastercard: { text: \"MC\", cls: \"bg-orange-500/12 text-orange-700 dark:text-orange-300\" },\n  amex: { text: \"AMEX\", cls: \"bg-sky-500/12 text-sky-700 dark:text-sky-300\" },\n  discover: { text: \"DISC\", cls: \"bg-amber-500/15 text-amber-700 dark:text-amber-300\" },\n  ach: { text: \"ACH\", cls: \"bg-emerald-500/12 text-emerald-700 dark:text-emerald-300\" },\n  sepa: { text: \"SEPA\", cls: \"bg-indigo-500/12 text-indigo-700 dark:text-indigo-300\" },\n}\n\nconst expiryStatusConfig: Record<PaymentMethodStatus, { label: string; cls: string }> = {\n  active: { label: \"Active\", cls: \"bg-emerald-500/12 text-emerald-700 dark:text-emerald-300\" },\n  expiring: { label: \"Expiring soon\", cls: \"bg-amber-500/15 text-amber-700 dark:text-amber-300\" },\n  expired: { label: \"Expired\", cls: \"bg-red-500/12 text-red-700 dark:text-red-300\" },\n}\n\nexport function PaymentMethodCard({\n  title = \"Payment methods\",\n  subtitle,\n  methods,\n  selectedId,\n  onSelect,\n  onSetDefault,\n  onRemove,\n  onAddMethod,\n  variant = \"solid\",\n  className,\n  ...props\n}: PaymentMethodCardProps) {\n  const isGlass = variant === \"glass\"\n\n  return (\n    <div\n      data-slot=\"payment-method-card\"\n      data-variant={variant}\n      className={cn(\n        \"w-full rounded-2xl p-5 text-foreground\",\n        isGlass ? \"glass\" : \"border bg-card shadow-xs\",\n        className\n      )}\n      {...props}\n    >\n      <div className=\"flex flex-wrap items-start justify-between gap-3\">\n        <div>\n          <div className=\"flex items-center gap-2\">\n            <CreditCard className=\"size-4 text-primary\" aria-hidden />\n            <h3 className=\"text-sm font-semibold\">{title}</h3>\n          </div>\n          {subtitle && <p className=\"mt-0.5 text-xs text-muted-foreground\">{subtitle}</p>}\n        </div>\n        {onAddMethod && (\n          <button\n            type=\"button\"\n            onClick={onAddMethod}\n            className={cn(\n              \"inline-flex cursor-pointer items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\",\n              isGlass ? \"glass glass-soft glass-hover\" : \"border bg-background hover:bg-muted\"\n            )}\n          >\n            <Plus className=\"size-3.5\" aria-hidden />\n            Add method\n          </button>\n        )}\n      </div>\n\n      {methods.length === 0 ? (\n        <div\n          className={cn(\n            \"mt-4 rounded-xl p-6 text-center text-xs text-muted-foreground\",\n            isGlass ? \"glass glass-soft\" : \"bg-muted/40\"\n          )}\n        >\n          No payment methods saved yet.\n        </div>\n      ) : (\n        <div className=\"mt-4 space-y-2.5\">\n          {methods.map((method) => {\n            const brand = brandConfig[method.brand]\n            const status = expiryStatusConfig[method.status ?? \"active\"]\n            const isSelected = selectedId === method.id\n            const showWarning = method.status === \"expiring\" || method.status === \"expired\"\n\n            return (\n              <div\n                key={method.id}\n                className={cn(\n                  \"flex flex-wrap items-center justify-between gap-3 rounded-xl p-3.5 transition-colors\",\n                  isGlass\n                    ? cn(\"glass glass-soft\", isSelected && \"ring-1 ring-primary/60\")\n                    : cn(\"border bg-muted/30\", isSelected ? \"border-primary bg-primary/5\" : \"border-border/70\")\n                )}\n              >\n                <button\n                  type=\"button\"\n                  onClick={() => onSelect?.(method.id)}\n                  aria-pressed={onSelect ? isSelected : undefined}\n                  className={cn(\n                    \"flex min-w-0 flex-1 items-center gap-3 rounded-lg text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\",\n                    onSelect ? \"cursor-pointer\" : \"cursor-default\"\n                  )}\n                >\n                  <span\n                    className={cn(\n                      \"inline-flex h-9 w-12 shrink-0 items-center justify-center rounded-lg font-mono text-[11px] font-bold tracking-wider\",\n                      brand.cls\n                    )}\n                  >\n                    {brand.text}\n                  </span>\n                  <div className=\"min-w-0 flex-1\">\n                    <div className=\"flex flex-wrap items-center gap-1.5\">\n                      <span className=\"truncate text-xs font-semibold\">{method.label}</span>\n                      <span className=\"font-mono text-xs text-muted-foreground tabular-nums\">\n                        •••• {method.last4}\n                      </span>\n                      {method.isDefault && (\n                        <span className=\"inline-flex items-center gap-1 rounded-full bg-primary/12 px-2 py-0.5 text-[10px] font-medium text-primary\">\n                          <Star className=\"size-2.5 fill-current\" aria-hidden />\n                          Default\n                        </span>\n                      )}\n                    </div>\n                    <div className=\"mt-1 flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground\">\n                      <span className=\"inline-flex items-center gap-1\">\n                        {method.type === \"bank\" ? (\n                          <Building2 className=\"size-3\" aria-hidden />\n                        ) : (\n                          <CreditCard className=\"size-3\" aria-hidden />\n                        )}\n                        <span>{method.expiry ? `Expires ${method.expiry}` : \"Verified bank account\"}</span>\n                      </span>\n                      <span className={cn(\"inline-flex items-center gap-1 rounded-full px-2 py-0.2 text-[10px] font-medium\", status.cls)}>\n                        {showWarning ? (\n                          <AlertTriangle className=\"size-2.5\" aria-hidden />\n                        ) : (\n                          <CheckCircle2 className=\"size-2.5\" aria-hidden />\n                        )}\n                        {status.label}\n                      </span>\n                    </div>\n                  </div>\n                </button>\n\n                <div className=\"flex items-center gap-1.5\">\n                  {onSetDefault && !method.isDefault && method.status !== \"expired\" && (\n                    <button\n                      type=\"button\"\n                      onClick={() => onSetDefault(method.id)}\n                      className={cn(\n                        \"cursor-pointer rounded-lg px-2.5 py-1 text-[11px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\",\n                        isGlass ? \"glass glass-soft glass-hover\" : \"border bg-background hover:bg-muted\"\n                      )}\n                    >\n                      Set default\n                    </button>\n                  )}\n                  {onRemove && (\n                    <button\n                      type=\"button\"\n                      onClick={() => onRemove(method.id)}\n                      aria-label={`Remove ${method.label} ending in ${method.last4}`}\n                      className={cn(\n                        \"inline-flex size-7 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-red-600 dark:hover:text-red-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\",\n                        isGlass ? \"glass glass-soft glass-hover\" : \"hover:bg-muted\"\n                      )}\n                    >\n                      <Trash2 className=\"size-3.5\" aria-hidden />\n                    </button>\n                  )}\n                </div>\n              </div>\n            )\n          })}\n        </div>\n      )}\n\n      <div className=\"mt-4 flex items-center gap-1.5 border-t border-border/60 pt-3 text-[11px] text-muted-foreground\">\n        <ShieldCheck className=\"size-3.5 text-emerald-600 dark:text-emerald-400\" aria-hidden />\n        <span>Encrypted with PCI-DSS Level 1 vault tokenization</span>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/payment-method-card.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    },
+    "@utility glass-soft": {
+      "--glass-blur": "12px"
+    },
+    "@utility glass-hover": {
+      "transition": "background-color 160ms ease",
+      "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+        "background-color": "oklch(0.35 0.03 260 / 0.09)"
+      },
+      "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+        "background-color": "oklch(1 0 0 / 0.11)"
+      }
+    }
+  },
+  "categories": [
+    "billing"
+  ],
+  "type": "registry:component"
+}

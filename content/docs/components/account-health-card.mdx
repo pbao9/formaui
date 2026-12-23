@@ -1,0 +1,36 @@
+---
+title: Account Health Card
+description: "Customer success health monitor displaying ARR, NPS, renewal countdown, adoption metrics, and churn-risk flags in solid or glass finishes."
+previewHeight: 440
+related: ["deal-pipeline-bar", "customer-activity-feed", "sales-quota-card"]
+---
+
+## Usage
+
+```tsx
+import { AccountHealthCard } from "@/components/forma-ui/account-health-card"
+
+<AccountHealthCard
+  accountName="Saigon FinTech Group"
+  tier="Enterprise"
+  arr="$96,000"
+  renewalDays={42}
+  healthScore={68}
+  nps={48}
+  owner="Vo Thao Vy"
+  variant="solid"
+  adoption={[{ label: "Active licensed seats", value: 84 }]}
+/>
+```
+
+## API
+
+<PropsTable
+  of="AccountHealthCard"
+  rows={[
+    { name: "accountName", type: "string", required: true, description: "Customer organization name." },
+    { name: "healthScore", type: "number", required: true, description: "Overall account health score from 0 to 100." },
+    { name: "adoption", type: "AdoptionMetric[]", required: true, description: "Percentage adoption indicators." },
+    { name: "variant", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Switches between normal solid card and frosted glass surface." },
+  ]}
+/>

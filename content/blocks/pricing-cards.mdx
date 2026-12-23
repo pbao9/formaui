@@ -1,0 +1,59 @@
+---
+title: "Pricing Cards"
+description: "Plans side by side with a monthly or yearly switch and one recommended choice."
+previewHeight: 780
+related: ["saas-hero", "multi-column-footer"]
+---
+
+## Usage
+
+```tsx
+import { PricingCards } from "@/components/forma-ui/pricing-cards"
+
+<PricingCards
+  title="Pay for the berths you run"
+  currency="EUR"
+  plans={[
+    {
+      id: "marina",
+      name: "Marina",
+      description: "For marinas that take visitors all season.",
+      monthly: 149,
+      yearly: 119,
+      features: ["Up to 500 berths", "Dock crew app"],
+      cta: "Start with Marina",
+      href: "/signup?plan=marina",
+      recommended: true,
+    },
+  ]}
+/>
+```
+
+`yearly` is the price per month when paid once a year. Set both prices to `null` for a plan without a public price.
+
+## API
+
+### PricingCards
+
+Also accepts every prop of a `section`.
+
+<PropsTable
+  of="PricingCards"
+  rows={[
+    { name: "title", type: "ReactNode", default: "Required", description: "Section heading." },
+    { name: "plans", type: "PricingPlan[]", default: "Required", description: "Plans in the order they appear." },
+    { name: "description", type: "ReactNode", description: "Text under the heading." },
+    { name: "currency", type: "string", default: "\"USD\"", description: "ISO 4217 code." },
+    { name: "locale", type: "string", default: "\"en-US\"", description: "Number format." },
+    { name: "defaultPeriod", type: "\"monthly\" | \"yearly\"", default: "\"yearly\"", description: "Period selected at first." },
+    { name: "yearlyNote", type: "string", description: "Line under the switch." },
+    { name: "recommendedLabel", type: "string", default: "\"Recommended\"", description: "Line on the recommended plan." },
+    { name: "customPriceLabel", type: "string", default: "\"Let’s talk\"", description: "Shown when a price is `null`." },
+    { name: "linkComponent", type: "ElementType", default: "\"a\"", description: "Router link to render." },
+    { name: "onSelectPlan", type: "(plan, period, event) => void", description: "Called when a plan’s button is clicked." },
+  ]}
+/>
+
+## Accessibility
+
+The billing switch is a radio group. Prices are live regions, so a change of period is announced. The recommended plan is named in text as well as outlined.

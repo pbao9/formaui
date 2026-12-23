@@ -1,0 +1,74 @@
+---
+title: Table
+description: "Composable table parts with sortable headers, built on TanStack Table."
+previewHeight: 500
+related: ["data-table", "list", "pagination"]
+---
+
+## Usage
+
+```tsx
+const columns: TableColumn<Release>[] = [
+  {
+    accessorKey: "title",
+    header: ({ column }) => <TableColumnHeader column={column} title="Title" />,
+    cell: ({ row }) => <strong>{row.original.title}</strong>,
+  },
+]
+
+<TableProvider columns={columns} data={releases}>
+  <TableHeader>
+    {({ headerGroup }) => (
+      <TableHeaderGroup headerGroup={headerGroup}>
+        {({ header }) => <TableHead header={header} />}
+      </TableHeaderGroup>
+    )}
+  </TableHeader>
+  <TableBody>
+    {({ row }) => (
+      <TableRow row={row}>{({ cell }) => <TableCell cell={cell} />}</TableRow>
+    )}
+  </TableBody>
+</TableProvider>
+```
+
+Keep `columns` and `data` stable between renders, outside the component or in state, so rows aren’t recalculated each time.
+
+Use this when you want to lay out every part yourself. For search, filters, selection and paging out of the box, use the [Interactive Data Table](/docs/components/data-table). It requires TanStack Table 9.
+
+## API
+
+### TableProvider
+
+<PropsTable
+  of="TableProvider"
+  rows={[
+    { name: "columns", type: "TableColumn<Row>[]", default: "Required", description: "TanStack column definitions." },
+    { name: "data", type: "Row[]", default: "Required", description: "Rows to show." },
+    { name: "getRowId", type: "(row) => string", default: "index", description: "Returns a stable id." },
+    { name: "defaultSorting", type: "{ id, desc }[]", default: "[]", description: "Initial sorting." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+### TableColumnHeader
+
+<PropsTable
+  of="TableColumnHeader"
+  rows={[
+    { name: "column", type: "Column", default: "Required", description: "The column passed to the header function." },
+    { name: "title", type: "string", default: "Required", description: "Column heading." },
+    { name: "labels", type: "{ ascending, descending, clear }", description: "Text of the sort menu." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes." },
+  ]}
+/>
+
+`TableBody` takes an `emptyMessage`, and every part takes a `className`.
+
+## Accessibility
+
+The parts render a real `table`. The sorted column is exposed through `aria-sort`, and sorting opens in a keyboard-friendly menu.
+
+## Credit
+
+The part names and layout follow the [Kibo UI table](https://www.kibo-ui.com/components/table), which is MIT licensed. The implementation is our own.

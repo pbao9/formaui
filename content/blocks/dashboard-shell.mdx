@@ -1,0 +1,76 @@
+---
+title: "Dashboard Shell"
+description: "A page frame with sidebar, header and mobile navigation slots, three layouts and a remembered sidebar state."
+previewHeight: 720
+related: ["app-sidebar", "dashboard-header", "bottom-navigation"]
+---
+
+## Usage
+
+```tsx
+"use client"
+
+import Link from "next/link"
+import { usePathname } from "next/navigation"
+import { AppSidebar } from "@/components/forma-ui/app-sidebar"
+import { DashboardHeader } from "@/components/forma-ui/dashboard-header"
+import { DashboardShell } from "@/components/forma-ui/dashboard-shell"
+
+export function AppLayout({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname()
+
+  return (
+    <DashboardShell
+      storageKey="sidebar"
+      sidebar={({ collapsed, setCollapsed, isDrawer, closeDrawer }) => (
+        <AppSidebar
+          sections={sections}
+          activeHref={pathname}
+          linkComponent={Link}
+          collapsed={collapsed}
+          onCollapsedChange={setCollapsed}
+          collapsible={!isDrawer}
+          variant={isDrawer ? "plain" : "solid"}
+          className={isDrawer ? "w-full" : undefined}
+          onNavigate={closeDrawer}
+        />
+      )}
+      header={({ openDrawer }) => <DashboardHeader title="Bookings" onMenuClick={openDrawer} />}
+    >
+      {children}
+    </DashboardShell>
+  )
+}
+```
+
+The shell only knows about slots. Each slot takes a node, or a function that receives the shell's state, so you can replace the sidebar, the header or the mobile navigation with your own component. The install command includes the ones used in the preview.
+
+Below 64rem the sidebar slot renders inside a drawer with `isDrawer` set. Below 48rem the mobile navigation appears.
+
+## API
+
+### DashboardShell
+
+Also accepts every prop of a `div`.
+
+<PropsTable
+  of="DashboardShell"
+  rows={[
+    { name: "sidebar", type: "ReactNode | (state) => ReactNode", default: "Required", description: "Side navigation. Also fills the drawer on small screens." },
+    { name: "header", type: "ReactNode | (state) => ReactNode", description: "Bar above the content." },
+    { name: "mobileNavigation", type: "ReactNode | (state) => ReactNode", description: "Shown below 48rem, usually Bottom Navigation." },
+    { name: "variant", type: "\"classic\" | \"inset\" | \"floating\"", default: "\"classic\"", description: "How the sidebar and the content panel sit on the page." },
+    { name: "width", type: "\"full\" | \"contained\"", default: "\"full\"", description: "Limits the content to 72rem when contained." },
+    { name: "storageKey", type: "string", description: "Remembers the collapsed state in localStorage under this key." },
+    { name: "defaultCollapsed", type: "boolean", default: "false", description: "State before anything is stored." },
+    { name: "contentId", type: "string", default: "\"content\"", description: "Id of the main element, used by the skip link." },
+  ]}
+/>
+
+### State passed to slots
+
+`collapsed`, `setCollapsed(next)`, `isDrawer`, `openDrawer()` and `closeDrawer()`.
+
+## Accessibility
+
+The shell starts with a skip link and wraps the page in `main`, so don’t add another one. The drawer traps focus, closes with Escape and returns focus to the button that opened it.

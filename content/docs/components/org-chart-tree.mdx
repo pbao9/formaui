@@ -1,0 +1,37 @@
+---
+title: Org Chart Tree
+description: "Searchable hierarchical HRIS organization chart with collapsible reporting lines, headcount badges, and selectable employee cards in solid or glass finishes."
+previewHeight: 500
+related: ["leave-request-card", "performance-review-card", "glass-tree"]
+---
+
+## Usage
+
+```tsx
+import { OrgChartTree } from "@/components/forma-ui/org-chart-tree"
+
+<OrgChartTree
+  variant="solid"
+  root={{
+    id: "ceo",
+    name: "Le Minh Duc",
+    title: "Chief Executive Officer",
+    department: "Executive",
+    children: [
+      { id: "vp-eng", name: "Nguyen Thao Linh", title: "VP of Engineering", department: "Engineering" },
+    ],
+  }}
+/>
+```
+
+## API
+
+<PropsTable
+  of="OrgChartTree"
+  rows={[
+    { name: "root", type: "OrgNode", required: true, description: "Root node of the reporting hierarchy." },
+    { name: "selectedId", type: "string", description: "Highlights the currently selected employee node." },
+    { name: "onSelectNode", type: "(node: OrgNode) => void", description: "Fires when an employee card is clicked." },
+    { name: "variant", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Switches between normal solid card and frosted glass surface." },
+  ]}
+/>

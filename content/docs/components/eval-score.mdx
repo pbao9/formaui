@@ -1,0 +1,26 @@
+---
+title: Eval Score
+description: "Segmented evaluation score gauge with release gate marker and per-dimension progress breakdown."
+previewHeight: 380
+related: ["goal-rings", "area-trend-card"]
+---
+
+## Usage
+
+```tsx
+import { EvalScore } from "@/components/forma-ui/eval-score"
+
+<EvalScore title="Agent release benchmark" score={89} threshold={80} metrics={metrics} />
+```
+
+## API
+
+<PropsTable
+  of="EvalScore"
+  rows={[
+    { name: "score", type: "number", default: "Required", description: "Overall numeric score." },
+    { name: "maxScore", type: "number", default: "100", description: "Maximum score scale." },
+    { name: "threshold", type: "number", default: "80", description: "Passing gate marker rendered under the meter." },
+    { name: "metrics", type: "EvalMetric[]", default: "[]", description: "Optional sub-dimension scores." },
+  ]}
+/>

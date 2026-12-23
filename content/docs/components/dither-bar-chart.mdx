@@ -1,0 +1,31 @@
+---
+title: Dither Bar Chart
+description: "Ordered-dither Bayer 8x8 halftone stacked and grouped bar chart with dotted gridlines and toggleable series swatches."
+previewHeight: 440
+related: ["dither-line-chart", "dither-donut-chart"]
+---
+
+## Usage
+
+```tsx
+import { DitherBarChart } from "@/components/forma-ui/dither-bar-chart"
+
+<DitherBarChart
+  title="Weekly agent runs"
+  mode="stacked"
+  data={rows}
+  series={series}
+/>
+```
+
+## API
+
+<PropsTable
+  of="DitherBarChart"
+  rows={[
+    { name: "data", type: "DitherBarDatum[]", default: "Required", description: "Category rows mapping series keys to numeric values." },
+    { name: "series", type: "DitherBarSeries[]", default: "Required", description: "Series definitions with key, label, and color." },
+    { name: "mode", type: "\"stacked\" | \"grouped\"", default: "\"stacked\"", description: "Stacks or groups bars per category." },
+    { name: "pitch", type: "number", default: "4", description: "Dither cell size in CSS px." },
+  ]}
+/>

@@ -1,0 +1,47 @@
+---
+title: "Bottom Navigation"
+description: "A tab bar for phones with badges, safe-area spacing and a menu for extra pages."
+previewHeight: 680
+related: ["dashboard-shell", "glass-dock"]
+---
+
+## Usage
+
+```tsx
+import Link from "next/link"
+import { BottomNavigation } from "@/components/forma-ui/bottom-navigation"
+
+<BottomNavigation
+  className="md:hidden"
+  linkComponent={Link}
+  activeHref={pathname}
+  items={[
+    { label: "Today", href: "/", icon: <Home /> },
+    { label: "Bookings", href: "/bookings", icon: <CalendarRange />, badge: 3 },
+  ]}
+/>
+```
+
+The bar is fixed to the bottom of the window at every width, so hide it yourself on larger screens. Leave about 6rem of padding under the page content. To respect the home indicator, set `viewport-fit=cover` on the page.
+
+## API
+
+### BottomNavigation
+
+Also accepts every prop of a Motion `nav`.
+
+<PropsTable
+  of="BottomNavigation"
+  rows={[
+    { name: "items", type: "{ label, href, icon, badge? }[]", default: "Required", description: "Tabs in the bar." },
+    { name: "activeHref", type: "string", description: "Marks the current page." },
+    { name: "variant", type: "\"bar\" | \"floating\" | \"glass\"", default: "\"bar\"", description: "Attached to the edge, or floating above it." },
+    { name: "maxItems", type: "number", default: "5", description: "Items beyond this move into a “More” menu." },
+    { name: "linkComponent", type: "ElementType", default: "\"a\"", description: "Router link to render." },
+    { name: "onNavigate", type: "(item, event) => void", description: "Called when a tab is clicked." },
+  ]}
+/>
+
+## Accessibility
+
+Tabs are links inside a `nav`, each at least 56 pixels tall. The current one has `aria-current`. Badges are read as part of the tab’s name.

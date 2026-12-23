@@ -1,0 +1,46 @@
+---
+title: Payment Method Card
+description: "Saved payment method selector for credit cards and bank accounts with brand badge, masked last-four digits, expiry status, default indicator, and set-default or remove actions in solid or glass finishes."
+previewHeight: 460
+related: ["subscription-plan-card", "transaction-ledger", "invoice-summary"]
+---
+
+## Usage
+
+```tsx
+import { PaymentMethodCard } from "@/components/forma-ui/payment-method-card"
+
+<PaymentMethodCard
+  title="Saved payment methods"
+  methods={[
+    {
+      id: "pm-1",
+      type: "card",
+      brand: "visa",
+      label: "Corporate Visa",
+      last4: "4242",
+      expiry: "08/2028",
+      status: "active",
+      isDefault: true,
+    },
+  ]}
+  variant="solid"
+/>
+```
+
+## API
+
+<PropsTable
+  of="PaymentMethodCard"
+  rows={[
+    { name: "title", type: "string", default: "\"Payment methods\"", description: "Card heading text." },
+    { name: "subtitle", type: "string", description: "Optional helper text below the heading." },
+    { name: "methods", type: "PaymentMethodItem[]", required: true, description: "Saved credit cards and bank accounts to render." },
+    { name: "selectedId", type: "string", description: "Currently selected payment method ID." },
+    { name: "onSelect", type: "(id: string) => void", description: "Callback fired when a payment method row is clicked." },
+    { name: "onSetDefault", type: "(id: string) => void", description: "Callback fired when setting a method as the default." },
+    { name: "onRemove", type: "(id: string) => void", description: "Callback fired when removing a saved method." },
+    { name: "onAddMethod", type: "() => void", description: "Callback fired when clicking the add method button." },
+    { name: "variant", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Switches between normal solid card and frosted glass surface." },
+  ]}
+/>

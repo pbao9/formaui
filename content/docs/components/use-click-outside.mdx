@@ -1,0 +1,50 @@
+---
+title: useClickOutside
+description: "Detect pointer or touch interactions outside one or more refs to close popovers, menus, or inline editors."
+previewHeight: 280
+related: ["use-hotkeys", "use-media-query"]
+---
+
+## Usage
+
+```tsx
+import { useClickOutside } from "@/hooks/use-click-outside"
+
+const triggerRef = React.useRef<HTMLButtonElement>(null)
+const panelRef = React.useRef<HTMLDivElement>(null)
+
+useClickOutside(
+  [triggerRef, panelRef],
+  () => setOpen(false),
+  { enabled: open }
+)
+```
+
+Pass a single ref or an array of refs that should be treated as inside. Interactions targeting disconnected nodes are ignored so clicks that unmount elements inside a panel do not falsely dismiss it.
+
+## API
+
+### useClickOutside
+
+<PropsTable
+  of="useClickOutside"
+  rows={[
+    { name: "target", type: "RefObject<HTMLElement | null> | RefObject<HTMLElement | null>[]", description: "One or more element refs considered inside the active region." },
+    { name: "handler", type: "(event: PointerEvent | MouseEvent | TouchEvent) => void", description: "Callback invoked when an interaction occurs outside all target refs." },
+    { name: "options", type: "UseClickOutsideOptions", default: "{}", description: "Optional listener configuration." },
+  ]}
+/>
+
+### UseClickOutsideOptions
+
+<PropsTable
+  of="UseClickOutsideOptions"
+  rows={[
+    { name: "enabled", type: "boolean", default: "true", description: "Only attach document listeners while true." },
+    { name: "event", type: "\"pointerdown\" | \"mousedown\" | \"click\"", default: "\"pointerdown\"", description: "Document event used to detect outside interactions." },
+  ]}
+/>
+
+## Accessibility
+
+Pair outside-click dismissal with an `Escape` key handler (for example using `useHotkeys`) so keyboard users can close popovers and inline editors just as easily.

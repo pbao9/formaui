@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-click-outside",
+  "title": "useClickOutside",
+  "description": "Detect pointer or touch interactions outside one or more refs to close popovers, menus, or inline editors.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/hooks/use-click-outside/use-click-outside.ts",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport type ClickOutsideTarget =\n  | React.RefObject<HTMLElement | null>\n  | Array<React.RefObject<HTMLElement | null>>\n\nexport interface UseClickOutsideOptions {\n  enabled?: boolean\n  event?: \"pointerdown\" | \"mousedown\" | \"click\"\n}\n\nexport function useClickOutside(\n  target: ClickOutsideTarget,\n  handler: (event: PointerEvent | MouseEvent | TouchEvent) => void,\n  options: UseClickOutsideOptions = {}\n) {\n  const { enabled = true, event = \"pointerdown\" } = options\n  const handlerRef = React.useRef(handler)\n  const targetRef = React.useRef(target)\n\n  React.useEffect(() => {\n    handlerRef.current = handler\n  }, [handler])\n\n  React.useEffect(() => {\n    targetRef.current = target\n  }, [target])\n\n  React.useEffect(() => {\n    if (!enabled) return\n\n    const listener = (e: PointerEvent | MouseEvent | TouchEvent) => {\n      const node = e.target as Node | null\n      if (!node || !node.isConnected) return\n\n      const refs = Array.isArray(targetRef.current)\n        ? targetRef.current\n        : [targetRef.current]\n\n      const isInside = refs.some((ref) => {\n        const el = ref.current\n        return el !== null && (el === node || el.contains(node))\n      })\n\n      if (!isInside) {\n        handlerRef.current(e)\n      }\n    }\n\n    document.addEventListener(event, listener)\n    if (event === \"mousedown\") {\n      document.addEventListener(\"touchstart\", listener)\n    }\n\n    return () => {\n      document.removeEventListener(event, listener)\n      if (event === \"mousedown\") {\n        document.removeEventListener(\"touchstart\", listener)\n      }\n    }\n  }, [enabled, event])\n}\n",
+      "type": "registry:hook",
+      "target": "@hooks/use-click-outside.ts"
+    }
+  ],
+  "categories": [
+    "hooks"
+  ],
+  "type": "registry:hook"
+}

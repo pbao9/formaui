@@ -1,0 +1,37 @@
+---
+title: Leave Request Card
+description: "HRM time-off request card with date range, working days count, remaining PTO balance meter, team overlap warning, and manager actions in solid or glass finishes."
+previewHeight: 420
+related: ["approval-flow", "attendance-clock", "org-chart-tree"]
+---
+
+## Usage
+
+```tsx
+import { LeaveRequestCard } from "@/components/forma-ui/leave-request-card"
+
+<LeaveRequestCard
+  employeeName="Dang Minh Thu"
+  role="Senior Product Designer"
+  leaveType="Annual Leave"
+  dateRange="Jan 04 – Jan 08, 2027"
+  days={4}
+  remainingBalance={11}
+  totalEntitlement={15}
+  status="pending"
+  variant="solid"
+/>
+```
+
+## API
+
+<PropsTable
+  of="LeaveRequestCard"
+  rows={[
+    { name: "employeeName", type: "string", required: true, description: "Requesting employee name." },
+    { name: "days", type: "number", required: true, description: "Number of leave days requested." },
+    { name: "remainingBalance", type: "number", required: true, description: "Remaining leave days available." },
+    { name: "status", type: "\"pending\" | \"approved\" | \"declined\"", required: true, description: "Current review status." },
+    { name: "variant", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Switches between normal solid card and frosted glass surface." },
+  ]}
+/>

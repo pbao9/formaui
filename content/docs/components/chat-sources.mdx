@@ -1,0 +1,24 @@
+---
+title: Chat Sources
+description: "Expandable sources list and inline citation popovers supporting both solid and frosted glass surfaces."
+previewHeight: 380
+related: ["chat-message", "chat-screen"]
+---
+
+## Usage
+
+```tsx
+import { ChatInlineCitation, ChatSources } from "@/components/forma-ui/chat-sources"
+
+<ChatSources variant="solid" sources={sources} defaultOpen />
+```
+
+## API
+
+<PropsTable
+  of="ChatSources"
+  rows={[
+    { name: "variant", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Selects opaque solid or frosted glass styling." },
+    { name: "sources", type: "ChatSourceItem[]", default: "Required", description: "List of cited sources with URLs and optional excerpts." },
+  ]}
+/>

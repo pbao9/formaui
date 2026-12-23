@@ -1,0 +1,68 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glass-prompt-input",
+  "title": "Glass Prompt Input",
+  "description": "Frosted glass AI composer with auto-growing input, attachment chips, model popover, and prompt suggestions.",
+  "dependencies": [
+    "cn",
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/glass-prompt-input/glass-prompt-input.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { ArrowUp, Check, ChevronDown, Paperclip, Sparkles, Square, X } from \"lucide-react\"\nimport { Popover } from \"radix-ui\"\n\nexport type GlassPromptModel = {\n  id: string\n  name: string\n  badge?: string\n  description?: string\n}\n\nexport type GlassPromptAttachment = {\n  id: string\n  label: string\n}\n\nexport type GlassPromptInputProps = Omit<React.ComponentProps<\"form\">, \"children\" | \"onSubmit\"> & {\n  value?: string\n  onValueChange?: (value: string) => void\n  onSend: (text: string) => void\n  onStop?: () => void\n  running?: boolean\n  placeholder?: string\n  models?: GlassPromptModel[]\n  modelId?: string\n  onModelChange?: (id: string) => void\n  attachments?: GlassPromptAttachment[]\n  onRemoveAttachment?: (id: string) => void\n  onAddAttachment?: () => void\n  suggestions?: string[]\n  disabled?: boolean\n}\n\nconst focusClass =\n  \"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\"\n\nexport function GlassPromptInput({\n  value,\n  onValueChange,\n  onSend,\n  onStop,\n  running = false,\n  placeholder = \"Ask the agent anything...\",\n  models = [],\n  modelId,\n  onModelChange,\n  attachments = [],\n  onRemoveAttachment,\n  onAddAttachment,\n  suggestions = [],\n  disabled = false,\n  className,\n  ...props\n}: GlassPromptInputProps) {\n  const [internalValue, setInternalValue] = React.useState(\"\")\n  const [modelOpen, setModelOpen] = React.useState(false)\n  const draft = value !== undefined ? value : internalValue\n  const setDraft = (next: string) => {\n    if (value === undefined) setInternalValue(next)\n    onValueChange?.(next)\n  }\n\n  const activeModel = models.find((m) => m.id === modelId) ?? models[0]\n  const canSend = !disabled && !running && draft.trim().length > 0\n\n  const submit = () => {\n    if (!canSend) return\n    const text = draft.trim()\n    setDraft(\"\")\n    onSend(text)\n  }\n\n  return (\n    <div className={cn(\"w-full space-y-2.5\", className)}>\n      {suggestions.length > 0 && (\n        <div className=\"flex flex-wrap gap-1.5\" role=\"list\" aria-label=\"Prompt suggestions\">\n          {suggestions.map((item) => (\n            <button\n              key={item}\n              type=\"button\"\n              disabled={running || disabled}\n              onClick={() => onSend(item)}\n              className={cn(\n                \"glass glass-soft glass-hover inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-foreground/85 transition-transform active:scale-[0.98] disabled:cursor-default disabled:opacity-45\",\n                focusClass\n              )}\n            >\n              <Sparkles className=\"size-3 text-foreground/60\" aria-hidden />\n              <span>{item}</span>\n            </button>\n          ))}\n        </div>\n      )}\n\n      <form\n        data-slot=\"glass-prompt-input\"\n        onSubmit={(event) => {\n          event.preventDefault()\n          submit()\n        }}\n        className=\"glass glass-strong rounded-3xl p-2 text-foreground transition-shadow\"\n        {...props}\n      >\n        {attachments.length > 0 && (\n          <div className=\"flex flex-wrap gap-1.5 px-2 pt-1 pb-2\">\n            {attachments.map((file) => (\n              <span\n                key={file.id}\n                className=\"inline-flex items-center gap-1.5 rounded-full bg-foreground/8 px-2.5 py-1 text-xs font-medium text-foreground/90\"\n              >\n                <Paperclip className=\"size-3 opacity-70\" aria-hidden />\n                <span className=\"max-w-44 truncate\">{file.label}</span>\n                {onRemoveAttachment && (\n                  <button\n                    type=\"button\"\n                    aria-label={`Remove ${file.label}`}\n                    onClick={() => onRemoveAttachment(file.id)}\n                    className={cn(\n                      \"grid size-4 cursor-pointer place-items-center rounded-full hover:bg-foreground/12\",\n                      focusClass\n                    )}\n                  >\n                    <X className=\"size-3\" />\n                  </button>\n                )}\n              </span>\n            ))}\n          </div>\n        )}\n\n        <textarea\n          value={draft}\n          rows={1}\n          disabled={disabled}\n          aria-label={placeholder}\n          placeholder={placeholder}\n          onChange={(event) => setDraft(event.target.value)}\n          onKeyDown={(event) => {\n            if (event.key !== \"Enter\" || event.shiftKey || event.nativeEvent.isComposing) return\n            event.preventDefault()\n            submit()\n          }}\n          className=\"field-sizing-content block max-h-44 min-h-11 w-full resize-none bg-transparent px-3 py-2.5 text-sm leading-6 text-foreground placeholder:text-foreground/55 focus:outline-none sm:text-[0.9375rem]\"\n        />\n\n        <div className=\"flex items-center justify-between gap-2 pt-1\">\n          <div className=\"flex items-center gap-1\">\n            {onAddAttachment && (\n              <button\n                type=\"button\"\n                aria-label=\"Add context\"\n                title=\"Add context\"\n                disabled={disabled}\n                onClick={onAddAttachment}\n                className={cn(\n                  \"glass-hover grid size-9 cursor-pointer place-items-center rounded-full text-foreground/75 transition-colors hover:text-foreground disabled:opacity-40\",\n                  focusClass\n                )}\n              >\n                <Paperclip className=\"size-4\" />\n              </button>\n            )}\n\n            {activeModel && (\n              <Popover.Root open={modelOpen} onOpenChange={setModelOpen}>\n                <Popover.Trigger\n                  aria-label={`Model: ${activeModel.name}`}\n                  className={cn(\n                    \"glass-hover inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-medium text-foreground/85 transition-colors hover:text-foreground\",\n                    focusClass\n                  )}\n                >\n                  <span>{activeModel.name}</span>\n                  {activeModel.badge && (\n                    <span className=\"rounded-full bg-foreground/10 px-1.5 py-0.5 text-[10px] font-semibold\">\n                      {activeModel.badge}\n                    </span>\n                  )}\n                  <ChevronDown className=\"size-3.5 opacity-70\" aria-hidden />\n                </Popover.Trigger>\n                <Popover.Portal>\n                  <Popover.Content\n                    side=\"top\"\n                    align=\"start\"\n                    sideOffset={10}\n                    className=\"glass glass-strong z-50 w-68 rounded-2xl p-1.5 text-foreground\"\n                  >\n                    <div role=\"listbox\" aria-label=\"Models\" className=\"space-y-0.5\">\n                      {models.map((entry) => {\n                        const selected = entry.id === activeModel.id\n                        return (\n                          <button\n                            key={entry.id}\n                            type=\"button\"\n                            role=\"option\"\n                            aria-selected={selected}\n                            onClick={() => {\n                              onModelChange?.(entry.id)\n                              setModelOpen(false)\n                            }}\n                            className={cn(\n                              \"glass-hover flex w-full cursor-pointer items-start gap-2.5 rounded-xl px-2.5 py-2 text-left text-xs\",\n                              selected && \"bg-foreground/10\",\n                              focusClass\n                            )}\n                          >\n                            <span className=\"min-w-0 flex-1\">\n                              <span className=\"flex items-center gap-1.5 font-medium text-foreground\">\n                                {entry.name}\n                                {entry.badge && (\n                                  <span className=\"rounded-full bg-foreground/10 px-1.5 py-0.5 text-[10px]\">\n                                    {entry.badge}\n                                  </span>\n                                )}\n                              </span>\n                              {entry.description && (\n                                <span className=\"mt-0.5 block text-foreground/65\">\n                                  {entry.description}\n                                </span>\n                              )}\n                            </span>\n                            {selected && <Check className=\"mt-0.5 size-3.5 shrink-0\" aria-hidden />}\n                          </button>\n                        )\n                      })}\n                    </div>\n                  </Popover.Content>\n                </Popover.Portal>\n              </Popover.Root>\n            )}\n          </div>\n\n          {running && onStop ? (\n            <button\n              type=\"button\"\n              aria-label=\"Stop generating\"\n              onClick={onStop}\n              className={cn(\n                \"grid size-9 cursor-pointer place-items-center rounded-full bg-foreground text-background transition-transform active:scale-95\",\n                focusClass\n              )}\n            >\n              <Square className=\"size-3.5 fill-current\" />\n            </button>\n          ) : (\n            <button\n              type=\"submit\"\n              aria-label=\"Send message\"\n              disabled={!canSend}\n              className={cn(\n                \"grid size-9 cursor-pointer place-items-center rounded-full bg-primary text-primary-foreground transition-all hover:opacity-92 active:scale-95 disabled:cursor-default disabled:opacity-40\",\n                focusClass\n              )}\n            >\n              <ArrowUp className=\"size-4\" />\n            </button>\n          )}\n        </div>\n      </form>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/glass-prompt-input.tsx"
+    }
+  ],
+  "css": {
+    "@utility glass": {
+      "--glass-solid": "oklch(0.985 0.003 250)",
+      "--glass-tint": "oklch(1 0 0 / 0.66)",
+      "--glass-edge": "oklch(1 0 0 / 0.7)",
+      "--glass-rim": "oklch(0.3 0.03 260 / 0.1)",
+      "--glass-shade": "oklch(0.3 0.04 260 / 0.14)",
+      "background-color": "var(--glass-solid)",
+      "box-shadow": "inset 0 1px 0 0 var(--glass-edge), inset 0 0 0 1px color-mix(in oklab, var(--glass-edge) 45%, transparent), 0 0 0 1px var(--glass-rim), 0 1px 2px var(--glass-rim), 0 12px 32px -8px var(--glass-shade)",
+      "&:is(.dark *)": {
+        "--glass-solid": "oklch(0.27 0.014 260)",
+        "--glass-tint": "oklch(0.23 0.014 260 / 0.7)",
+        "--glass-edge": "oklch(1 0 0 / 0.16)",
+        "--glass-rim": "oklch(0 0 0 / 0.4)",
+        "--glass-shade": "oklch(0 0 0 / 0.5)"
+      },
+      "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+        "background-color": "var(--glass-tint)",
+        "-webkit-backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)",
+        "backdrop-filter": "blur(var(--glass-blur, 20px)) saturate(170%)"
+      },
+      "@media (prefers-reduced-transparency: reduce)": {
+        "background-color": "var(--glass-solid)",
+        "-webkit-backdrop-filter": "none",
+        "backdrop-filter": "none"
+      }
+    },
+    "@utility glass-strong": {
+      "--glass-blur": "36px"
+    },
+    "@utility glass-soft": {
+      "--glass-blur": "12px"
+    },
+    "@utility glass-hover": {
+      "transition": "background-color 160ms ease",
+      "&:hover, &:focus-visible, &[data-highlighted], &[data-selected=\"true\"]": {
+        "background-color": "oklch(0.35 0.03 260 / 0.09)"
+      },
+      "&:is(.dark *):hover, &:is(.dark *):focus-visible, &:is(.dark *)[data-highlighted], &:is(.dark *)[data-selected=\"true\"]": {
+        "background-color": "oklch(1 0 0 / 0.11)"
+      }
+    }
+  },
+  "categories": [
+    "glass-ai",
+    "glass"
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,36 @@
+---
+title: Sparkline
+description: "Lightweight responsive SVG sparkline with smooth line, soft gradient area fill, interactive hover point tooltip, and optional delta badge for KPI cards and tables."
+previewHeight: 420
+related: ["area-trend-card", "dither-line-chart", "gauge-chart"]
+---
+
+## Usage
+
+```tsx
+import { Sparkline } from "@/components/forma-ui/sparkline"
+
+<Sparkline
+  data={[68.4, 71.2, 70.6, 75.1, 79.4, 81.9, 84.2]}
+  color="#10b981"
+  showDelta
+/>
+```
+
+## API
+
+<PropsTable
+  of="Sparkline"
+  rows={[
+    { name: "data", type: "SparklinePoint[]", default: "Required", description: "Array of numbers or { value, label } objects." },
+    { name: "height", type: "number", default: "40", description: "Sparkline height in pixels." },
+    { name: "color", type: "string", default: '"#2563eb"', description: "Stroke, area gradient, and active point color." },
+    { name: "strokeWidth", type: "number", default: "1.75", description: "SVG line stroke width." },
+    { name: "showArea", type: "boolean", default: "true", description: "Renders a soft vertical gradient fill beneath the line." },
+    { name: "showTooltip", type: "boolean", default: "true", description: "Enables pointer and keyboard scrubbing with a floating value tooltip." },
+    { name: "showDelta", type: "boolean", default: "false", description: "Displays a percentage change badge computed from the series or delta prop." },
+    { name: "delta", type: "number", description: "Explicit percentage delta overriding automatic calculation." },
+    { name: "smooth", type: "boolean", default: "true", description: "Uses smooth cubic curve interpolation instead of straight segments." },
+    { name: "unit", type: "string", default: '""', description: "Unit suffix appended to tooltip values." },
+  ]}
+/>

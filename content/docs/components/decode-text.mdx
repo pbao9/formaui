@@ -1,0 +1,42 @@
+---
+title: Decode Text
+description: "Scrambling cipher reveal that resolves out of noise into the final string without layout shift."
+previewHeight: 560
+related: ["token-stream", "typewriter", "word-rotate"]
+---
+
+## Usage
+
+```tsx
+import { DecodeText } from "@/components/forma-ui/decode-text"
+
+<DecodeText
+  text="RELEASE_KEY · FORMA-2026"
+  charset="alnum"
+  direction="ltr"
+/>
+```
+
+Use `trigger="hover"` to keep the final string settled until the pointer enters, or switch `direction` between `"ltr"`, `"center"`, and `"random"`.
+
+## API
+
+<PropsTable
+  of="DecodeText"
+  rows={[
+    { name: "text", type: "string", default: "Required", description: "Final resolved text." },
+    { name: "duration", type: "number", default: "1100", description: "Decode duration in milliseconds." },
+    { name: "delay", type: "number", default: "0", description: "Delay before decoding starts in milliseconds." },
+    { name: "charset", type: '"alnum" | "hex" | "binary" | "symbols" | "katakana" | string', default: '"alnum"', description: "Glyph set used for unresolved characters." },
+    { name: "direction", type: '"ltr" | "center" | "random"', default: '"ltr"', description: "Order in which characters lock into place." },
+    { name: "trigger", type: '"mount" | "hover"', default: '"mount"', description: "Decode automatically on mount or replay on pointer hover." },
+    { name: "loop", type: "number", description: "Replays after the given delay in milliseconds (mount trigger only)." },
+    { name: "mono", type: "boolean", default: "false", description: "Renders in monospace font." },
+    { name: "paused", type: "boolean", default: "false", description: "Pauses decoding." },
+    { name: "onDone", type: "() => void", description: "Called when all characters finish locking." },
+  ]}
+/>
+
+## Accessibility
+
+An invisible copy of the final text reserves exact width and height so surrounding layout never shifts. Screen readers announce the final text immediately, and `prefers-reduced-motion: reduce` skips the scramble.

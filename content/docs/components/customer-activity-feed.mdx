@@ -1,0 +1,39 @@
+---
+title: Customer Activity Feed
+description: "Unified CRM timeline with type filters for emails, calls, meetings, and notes, pinned updates, and inline quick-note composer in solid or glass finishes."
+previewHeight: 500
+related: ["lead-score-card", "account-health-card", "audit-log-viewer"]
+---
+
+## Usage
+
+```tsx
+import { CustomerActivityFeed } from "@/components/forma-ui/customer-activity-feed"
+
+<CustomerActivityFeed
+  variant="solid"
+  items={[
+    {
+      id: "1",
+      type: "meeting",
+      title: "Executive Security Review",
+      body: "Approved for sandbox pilot.",
+      author: "Doan Khanh",
+      timestamp: "Today, 10:30",
+      pinned: true,
+    },
+  ]}
+  onAddNote={(text) => console.log(text)}
+/>
+```
+
+## API
+
+<PropsTable
+  of="CustomerActivityFeed"
+  rows={[
+    { name: "items", type: "CustomerActivityItem[]", required: true, description: "Interactions across email, call, meeting, and note channels." },
+    { name: "onAddNote", type: "(text: string) => void", description: "Enables the inline note composer and fires when a note is logged." },
+    { name: "variant", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Switches between normal solid card and frosted glass surface." },
+  ]}
+/>

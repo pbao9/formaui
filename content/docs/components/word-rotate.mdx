@@ -1,0 +1,42 @@
+---
+title: Word Rotate
+description: "Inline rotating headline slot with slide, blur morph, or 3D flip transitions that keeps the widest word's width."
+previewHeight: 520
+related: ["gradient-text", "typewriter", "decode-text"]
+---
+
+## Usage
+
+```tsx
+import { WordRotate } from "@/components/forma-ui/word-rotate"
+
+<p className="text-3xl font-semibold">
+  Build sharper{" "}
+  <WordRotate
+    words={["interfaces", "workflows", "design systems"]}
+    transition="slide"
+    wordClassName="text-primary"
+  />
+</p>
+```
+
+All words share one CSS Grid cell sized to the widest item, so surrounding copy never shifts horizontally.
+
+## API
+
+<PropsTable
+  of="WordRotate"
+  rows={[
+    { name: "words", type: "string[]", default: "Required", description: "Ordered list of words to cycle through." },
+    { name: "interval", type: "number", default: "2200", description: "Duration each word stays visible in milliseconds." },
+    { name: "transition", type: '"slide" | "morph" | "flip"', default: '"slide"', description: "Handover motion between outgoing and incoming words." },
+    { name: "align", type: '"start" | "center" | "end"', default: '"start"', description: "Horizontal alignment inside the widest word's slot." },
+    { name: "wordClassName", type: "string", description: "Classes applied to each word span." },
+    { name: "label", type: "string", description: "Custom screen reader label. Defaults to a disjunction list of all words." },
+    { name: "paused", type: "boolean", default: "false", description: "Pauses rotation." },
+  ]}
+/>
+
+## Accessibility
+
+Screen readers receive a natural list of all words via `Intl.ListFormat`. Under `prefers-reduced-motion: reduce`, only the first word renders statically.

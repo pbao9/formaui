@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-local-storage",
+  "title": "useLocalStorage",
+  "description": "SSR-safe React state synchronized with window.localStorage and cross-tab storage events.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/hooks/use-local-storage/use-local-storage.ts",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nconst keyListeners = new Map<string, Set<() => void>>()\n\nfunction emitKeyChange(key: string) {\n  const listeners = keyListeners.get(key)\n  if (!listeners) return\n  for (const listener of listeners) {\n    listener()\n  }\n}\n\nfunction readRawStorage(key: string): string | null {\n  if (typeof window === \"undefined\") return null\n  try {\n    return window.localStorage.getItem(key)\n  } catch {\n    return null\n  }\n}\n\nfunction parseStorageValue<T>(raw: string | null, fallback: T): T {\n  if (raw === null) return fallback\n  try {\n    return JSON.parse(raw) as T\n  } catch {\n    return fallback\n  }\n}\n\nexport function useLocalStorage<T>(key: string, initialValue: T) {\n  const initialRef = React.useRef(initialValue)\n\n  React.useEffect(() => {\n    initialRef.current = initialValue\n  }, [initialValue])\n\n  const subscribe = React.useCallback(\n    (onStoreChange: () => void) => {\n      let listeners = keyListeners.get(key)\n      if (!listeners) {\n        listeners = new Set()\n        keyListeners.set(key, listeners)\n      }\n      listeners.add(onStoreChange)\n\n      const onStorage = (event: StorageEvent) => {\n        if (event.key === null || event.key === key) {\n          onStoreChange()\n        }\n      }\n\n      if (typeof window !== \"undefined\") {\n        window.addEventListener(\"storage\", onStorage)\n      }\n\n      return () => {\n        listeners.delete(onStoreChange)\n        if (listeners.size === 0) {\n          keyListeners.delete(key)\n        }\n        if (typeof window !== \"undefined\") {\n          window.removeEventListener(\"storage\", onStorage)\n        }\n      }\n    },\n    [key]\n  )\n\n  const getSnapshot = React.useCallback(() => readRawStorage(key), [key])\n  const getServerSnapshot = React.useCallback(() => null, [])\n\n  const raw = React.useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)\n\n  const value = React.useMemo(\n    () => parseStorageValue(raw, initialValue),\n    [raw, initialValue]\n  )\n\n  const setValue = React.useCallback(\n    (next: T | ((prev: T) => T)) => {\n      if (typeof window === \"undefined\") return\n      const current = parseStorageValue(readRawStorage(key), initialRef.current)\n      const resolved =\n        typeof next === \"function\" ? (next as (prev: T) => T)(current) : next\n      try {\n        window.localStorage.setItem(key, JSON.stringify(resolved))\n      } catch {\n        return\n      }\n      emitKeyChange(key)\n    },\n    [key]\n  )\n\n  const removeValue = React.useCallback(() => {\n    if (typeof window === \"undefined\") return\n    try {\n      window.localStorage.removeItem(key)\n    } catch {\n      return\n    }\n    emitKeyChange(key)\n  }, [key])\n\n  return [value, setValue, removeValue] as const\n}\n",
+      "type": "registry:hook",
+      "target": "@hooks/use-local-storage.ts"
+    }
+  ],
+  "categories": [
+    "hooks"
+  ],
+  "type": "registry:hook"
+}

@@ -1,0 +1,35 @@
+---
+title: Signature Pad
+description: "Smooth HTML5 canvas signature pad with pointer events, DPR scaling, undo, clear, pen color and width controls, PNG data URL export, and solid or glass finishes."
+previewHeight: 340
+related: ["file-upload", "textarea", "input"]
+---
+
+## Usage
+
+```tsx
+import { SignaturePad } from "@/components/forma-ui/signature-pad"
+
+<SignaturePad
+  height={200}
+  penWidth={2.5}
+  onChange={(pngDataUrl) => console.log(pngDataUrl)}
+  variant="solid"
+/>
+```
+
+## API
+
+<PropsTable
+  of="SignaturePad"
+  rows={[
+    { name: "onChange", type: "(dataUrl: string | null) => void", description: "Emits a PNG data URL after each stroke, undo, or clear (null when empty)." },
+    { name: "penColor", type: "string", description: "Stroke color. Defaults to the current foreground text color." },
+    { name: "penWidth", type: "number", default: "2.5", description: "Base stroke width in CSS pixels." },
+    { name: "height", type: "number", default: "200", description: "Canvas height in CSS pixels." },
+    { name: "placeholder", type: "string", default: "\"Sign here\"", description: "Prompt text displayed when the pad is empty." },
+    { name: "showToolbar", type: "boolean", default: "true", description: "Displays the bottom stroke counter with Undo and Clear controls." },
+    { name: "disabled", type: "boolean", default: "false", description: "Prevents drawing and disables toolbar actions." },
+    { name: "variant", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Switches between normal solid card and frosted glass surface." },
+  ]}
+/>

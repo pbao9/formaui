@@ -1,0 +1,34 @@
+---
+title: Gradebook Summary
+description: "LMS student gradebook card computing weighted category totals, letter grade badge, pass/fail status, and progress meters in solid or glass finishes."
+previewHeight: 420
+related: ["quiz-question-card", "certificate-card", "performance-review-card"]
+---
+
+## Usage
+
+```tsx
+import { GradebookSummary } from "@/components/forma-ui/gradebook-summary"
+
+<GradebookSummary
+  studentName="Le Phuong Anh"
+  courseName="Enterprise Systems & CRM Strategy"
+  term="Fall Cohort 2026"
+  variant="solid"
+  categories={[
+    { id: "1", name: "Weekly Quizzes", weight: 20, score: 185, maxScore: 200 },
+    { id: "2", name: "Final Capstone", weight: 30, score: 94, maxScore: 100 },
+  ]}
+/>
+```
+
+## API
+
+<PropsTable
+  of="GradebookSummary"
+  rows={[
+    { name: "categories", type: "GradeCategory[]", required: true, description: "Weighted assessment categories used to calculate the final grade." },
+    { name: "passingThreshold", type: "number", default: "70", description: "Minimum percentage required to pass." },
+    { name: "variant", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Switches between normal solid card and frosted glass surface." },
+  ]}
+/>

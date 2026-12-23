@@ -1,0 +1,40 @@
+---
+title: Agent Plan
+description: "Multi-step AI agent execution checklist with live progress, collapsible step details, duration badges, and retry support in solid or glass modes."
+previewHeight: 520
+related: ["chat-thinking", "chat-tool-call", "token-meter"]
+---
+
+## Usage
+
+```tsx
+import { AgentPlan, type AgentPlanStep } from "@/components/forma-ui/agent-plan"
+
+const steps: AgentPlanStep[] = [
+  { id: "1", title: "Inspect repository", status: "done", durationMs: 420 },
+  { id: "2", title: "Apply refactor", status: "running", detail: "Updating webhook route..." },
+  { id: "3", title: "Run tests", status: "pending" },
+]
+
+<AgentPlan
+  variant="solid"
+  title="Migrate billing webhooks"
+  steps={steps}
+  onRetryStep={(id) => console.log("Retry", id)}
+/>
+```
+
+## API
+
+<PropsTable
+  of="AgentPlan"
+  rows={[
+    { name: "variant", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Selects opaque solid or frosted glass styling." },
+    { name: "title", type: "string", default: "\"Execution Plan\"", description: "Heading displayed at the top of the plan card." },
+    { name: "subtitle", type: "string", default: "undefined", description: "Optional secondary summary line under the title." },
+    { name: "steps", type: "AgentPlanStep[]", default: "Required", description: "Ordered execution steps with status, optional duration, detail, and substeps." },
+    { name: "totalDurationMs", type: "number", default: "Sum of steps", description: "Optional explicit total execution duration in milliseconds." },
+    { name: "defaultExpandedIds", type: "string[]", default: "undefined", description: "Step IDs expanded by default." },
+    { name: "onRetryStep", type: "(stepId: string) => void", default: "undefined", description: "Callback invoked when the user clicks Retry on a failed step." },
+  ]}
+/>

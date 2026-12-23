@@ -2,7 +2,7 @@ export const site = {
   name: "Forma UI",
   description:
     "Open-source React components built on shadcn/ui. Preview them live, then install the source into your own project.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://formaui.devro-tech.com").replace(/\/$/, ""),
   github: process.env.NEXT_PUBLIC_GITHUB_URL ?? "https://github.com/devrosoftware/formaui",
 }
 

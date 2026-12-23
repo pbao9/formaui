@@ -1,0 +1,50 @@
+---
+title: "Workspace Sidebar"
+description: "A sidebar with a workspace switcher, a project list and an account menu."
+previewHeight: 640
+related: ["app-sidebar", "dashboard-shell"]
+---
+
+## Usage
+
+```tsx
+import { WorkspaceSidebar } from "@/components/forma-ui/workspace-sidebar"
+
+<WorkspaceSidebar
+  workspaces={workspaces}
+  workspaceId={workspaceId}
+  onWorkspaceChange={setWorkspaceId}
+  sections={sections}
+  activeHref={pathname}
+  projects={[{ name: "Pontoon repair", href: "/projects/1", color: "#3b6ef5" }]}
+  user={{ name: "Sara Lind", email: "sara@example.com" }}
+  userActions={[{ label: "Sign out", onSelect: signOut }]}
+/>
+```
+
+It is App Sidebar with the header and footer filled in, and accepts the rest of its props.
+
+## API
+
+### WorkspaceSidebar
+
+Also accepts every App Sidebar prop except `header` and `footer`.
+
+<PropsTable
+  of="WorkspaceSidebar"
+  rows={[
+    { name: "workspaces", type: "{ id, name, detail?, logo? }[]", default: "Required", description: "Entries in the switcher." },
+    { name: "workspaceId", type: "string", default: "Required", description: "Selected workspace." },
+    { name: "onWorkspaceChange", type: "(id: string) => void", default: "Required", description: "Called when another workspace is chosen." },
+    { name: "onCreateWorkspace", type: "() => void", description: "Adds a “New workspace” entry." },
+    { name: "projects", type: "{ name, href, color, badge? }[]", default: "[]", description: "Links with a colour mark." },
+    { name: "projectsLabel", type: "string", default: "\"Projects\"", description: "Heading above the projects." },
+    { name: "onCreateProject", type: "() => void", description: "Adds a button next to the heading." },
+    { name: "user", type: "{ name, email, avatar? }", default: "Required", description: "Person shown at the bottom." },
+    { name: "userActions", type: "{ label, icon?, tone?, onSelect }[]", default: "Required", description: "Entries in the account menu." },
+  ]}
+/>
+
+## Accessibility
+
+Both menus follow the menu keyboard pattern: arrow keys move, typing jumps, Escape closes. The colour mark is decorative, because the project name already identifies it.

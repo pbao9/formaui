@@ -1,0 +1,33 @@
+---
+title: Attendance Clock
+description: "Interactive HRIS time-clock widget with live shift timer, Clock In / Break / Clock Out state machine, location indicator, and weekly hours progress in solid or glass finishes."
+previewHeight: 400
+related: ["leave-request-card", "payslip-summary", "org-chart-tree"]
+---
+
+## Usage
+
+```tsx
+import { AttendanceClock } from "@/components/forma-ui/attendance-clock"
+
+<AttendanceClock
+  employeeName="Vu Hai Nam"
+  shiftLabel="09:00 – 18:00 · Core Engineering"
+  location="Remote · Ho Chi Minh City"
+  weeklyHours={34.5}
+  weeklyTarget={40}
+  variant="solid"
+/>
+```
+
+## API
+
+<PropsTable
+  of="AttendanceClock"
+  rows={[
+    { name: "employeeName", type: "string", required: true, description: "Employee displayed on the time clock." },
+    { name: "initialState", type: "\"clocked-out\" | \"working\" | \"on-break\"", default: "\"working\"", description: "Starting shift state." },
+    { name: "weeklyHours", type: "number", default: "32.5", description: "Hours already logged this week." },
+    { name: "variant", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Switches between normal solid card and frosted glass surface." },
+  ]}
+/>
