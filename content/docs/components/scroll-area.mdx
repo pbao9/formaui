@@ -1,0 +1,32 @@
+---
+title: Scroll Area
+description: "A scrolling box with the same slim scrollbar on every system."
+previewHeight: 480
+related: ["resizable", "table"]
+---
+
+## Usage
+
+```tsx
+import { ScrollArea } from "@/components/forma-ui/scroll-area"
+
+<ScrollArea className="h-64">{list}</ScrollArea>
+```
+
+Give it a height or width. Scrolling stays native.
+
+## API
+
+### ScrollArea
+
+<PropsTable
+  of="ScrollArea"
+  rows={[
+    { name: "type", type: "\"hover\" | \"scroll\" | \"auto\" | \"always\"", default: "\"hover\"", description: "When the scrollbar shows." },
+    { name: "className", type: "string", description: "Size of the box." },
+  ]}
+/>
+
+## Accessibility
+
+The viewport can be focused and scrolled with the keyboard.

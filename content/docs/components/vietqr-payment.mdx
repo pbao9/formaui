@@ -1,0 +1,43 @@
+---
+title: VietQR Payment
+description: "A bank transfer QR code with copyable details."
+previewHeight: 640
+related: ["currency-input", "copy-button"]
+---
+
+## Usage
+
+```tsx
+import { VietQrPayment } from "@/components/forma-ui/vietqr-payment"
+
+<VietQrPayment
+  bankBin="970436"
+  bankName="Vietcombank"
+  account="0123456789"
+  accountName="NGUYEN VAN A"
+  amount={250000}
+  note="Don 1024"
+/>
+```
+
+The code is built in the browser, so no account details are sent to a QR service. The note loses its accents and is cut to 25 characters. It does not tell you when money arrives. Check the code with your banking app before using it with customers.
+
+## API
+
+### VietQrPayment
+
+<PropsTable
+  of="VietQrPayment"
+  rows={[
+    { name: "bankBin", type: "string", default: "Required", description: "NAPAS bank identifier." },
+    { name: "bankName", type: "string", default: "Required", description: "Name shown." },
+    { name: "account", type: "string", default: "Required", description: "Account number." },
+    { name: "accountName", type: "string", default: "Required", description: "Account holder." },
+    { name: "amount", type: "number", description: "Amount in VND." },
+    { name: "note", type: "string", description: "Transfer description." },
+  ]}
+/>
+
+## Accessibility
+
+The code is an image with a name, and every detail is also written as text.

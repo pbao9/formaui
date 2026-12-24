@@ -1,0 +1,36 @@
+---
+title: Filter Builder
+description: "Build conditions on fields and apply them to rows."
+previewHeight: 560
+related: ["data-table", "multi-select"]
+---
+
+## Usage
+
+```tsx
+import { applyFilters, FilterBuilder } from "@/components/forma-ui/filter-builder"
+
+const [filters, setFilters] = useState<Filter[]>([])
+
+<FilterBuilder fields={fields} value={filters} onValueChange={setFilters} />
+const visible = applyFilters(rows, filters)
+```
+
+All conditions must match. An empty value is ignored. For server filtering, send `filters` to your API.
+
+## API
+
+### FilterBuilder
+
+<PropsTable
+  of="FilterBuilder"
+  rows={[
+    { name: "fields", type: "{ id; label; type?: \"text\" | \"number\" | \"select\"; options?: string[] }[]", default: "Required", description: "What can be filtered." },
+    { name: "value", type: "Filter[]", default: "Required", description: "Current conditions." },
+    { name: "onValueChange", type: "(filters: Filter[]) => void", default: "Required", description: "Called on each change." },
+  ]}
+/>
+
+## Accessibility
+
+Each control is named, and all are native.

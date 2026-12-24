@@ -1,0 +1,49 @@
+---
+title: "HRM Dashboard"
+description: "Today’s shifts, leave requests to answer and a time clock."
+previewHeight: 900
+related: ["hrm-sidebar", "hris-dashboard"]
+---
+
+## Usage
+
+```tsx
+import { HrmDashboard } from "@/components/forma-ui/hrm-dashboard"
+
+<HrmDashboard
+  sidebar={{ brand, sections, user, userActions, ...sidebarData }}
+  title="Overview"
+  kpis={kpis}
+  shifts={shifts}
+  requests={requests}
+  attendance={attendance}
+/>
+```
+
+`sidebar` takes the props of HRM Sidebar, except the ones for its collapsed state, which the page controls. Below 64rem the sidebar becomes a drawer.
+
+The install command includes the sidebar and every component on the page. The demo shows the full data.
+
+## API
+
+### HrmDashboard
+
+<PropsTable
+  of="HrmDashboard"
+  rows={[
+    { name: "sidebar", type: "HrmDashboardProps[\"sidebar\"]", default: "Required", description: "Props for the sidebar." },
+    { name: "title", type: "string", default: "Required", description: "Page heading." },
+    { name: "description", type: "string", description: "Line under the heading, announced when it changes." },
+    { name: "actions", type: "ReactNode", description: "Area next to the heading." },
+    { name: "kpis", type: "Kpi[]", default: "Required", description: "Figures for KPI Cards." },
+    { name: "comparison", type: "string", default: "\"vs previous period\"", description: "Text after each change." },
+    { name: "storageKey", type: "string", description: "Remembers whether the sidebar is collapsed." },
+    { name: "shifts", type: "HrmShift[]", default: "Required", description: "People working today and their status." },
+    { name: "requests", type: "(LeaveRequestCardProps & { id })[]", default: "Required", description: "Leave requests." },
+    { name: "attendance", type: "AttendanceClockProps", default: "Required", description: "Time clock." },
+  ]}
+/>
+
+## Accessibility
+
+The page starts with a skip link and its content sits in `main`. Tables scroll sideways on small screens and can be reached with the keyboard. Status is always written out, never shown by colour alone.

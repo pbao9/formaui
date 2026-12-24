@@ -1,0 +1,37 @@
+---
+title: Resizable Panels
+description: "Two panels with a handle to drag between them."
+previewHeight: 480
+related: ["glass-splitter", "scroll-area"]
+---
+
+## Usage
+
+```tsx
+import { ResizablePanels } from "@/components/forma-ui/resizable"
+
+<ResizablePanels start={<Nav />} end={<Page />} defaultSize={30} />
+```
+
+Nest one inside another for three panels. Give the parent a height.
+
+## API
+
+### ResizablePanels
+
+<PropsTable
+  of="ResizablePanels"
+  rows={[
+    { name: "start", type: "ReactNode", default: "Required", description: "First panel." },
+    { name: "end", type: "ReactNode", default: "Required", description: "Second panel." },
+    { name: "orientation", type: "\"horizontal\" | \"vertical\"", default: "\"horizontal\"", description: "Side by side or stacked." },
+    { name: "defaultSize", type: "number", default: "50", description: "Percent taken by the first panel." },
+    { name: "min", type: "number", default: "20", description: "Smallest percent." },
+    { name: "max", type: "number", default: "80", description: "Largest percent." },
+    { name: "onSizeChange", type: "(size: number) => void", description: "Called while resizing." },
+  ]}
+/>
+
+## Accessibility
+
+The handle is a focusable separator. Arrow keys move it 5 percent, Home and End jump to the limits.

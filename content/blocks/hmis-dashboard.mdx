@@ -1,0 +1,51 @@
+---
+title: "HMIS Dashboard"
+description: "The emergency queue, a ward bed map, admissions and doctors on call."
+previewHeight: 900
+related: ["hmis-sidebar", "erp-dashboard"]
+---
+
+## Usage
+
+```tsx
+import { HmisDashboard } from "@/components/forma-ui/hmis-dashboard"
+
+<HmisDashboard
+  sidebar={{ brand, sections, user, userActions, ...sidebarData }}
+  title="Overview"
+  kpis={kpis}
+  queue={queue}
+  ward={ward}
+  admissions={admissions}
+  onCall={onCall}
+/>
+```
+
+`sidebar` takes the props of HMIS Sidebar, except the ones for its collapsed state, which the page controls. Below 64rem the sidebar becomes a drawer.
+
+The install command includes the sidebar and every component on the page. The demo shows the full data.
+
+## API
+
+### HmisDashboard
+
+<PropsTable
+  of="HmisDashboard"
+  rows={[
+    { name: "sidebar", type: "HmisDashboardProps[\"sidebar\"]", default: "Required", description: "Props for the sidebar." },
+    { name: "title", type: "string", default: "Required", description: "Page heading." },
+    { name: "description", type: "string", description: "Line under the heading, announced when it changes." },
+    { name: "actions", type: "ReactNode", description: "Area next to the heading." },
+    { name: "kpis", type: "Kpi[]", default: "Required", description: "Figures for KPI Cards." },
+    { name: "comparison", type: "string", default: "\"vs previous period\"", description: "Text after each change." },
+    { name: "storageKey", type: "string", description: "Remembers whether the sidebar is collapsed." },
+    { name: "queue", type: "HmisPatient[]", default: "Required", description: "Patients waiting, with their triage level." },
+    { name: "ward", type: "{ name, beds }", default: "Required", description: "Beds shown in the map." },
+    { name: "admissions", type: "AreaTrendCardProps", default: "Required", description: "Admissions over time." },
+    { name: "onCall", type: "{ name, role, until }[]", default: "Required", description: "Doctors on call." },
+  ]}
+/>
+
+## Accessibility
+
+The page starts with a skip link and its content sits in `main`. Tables scroll sideways on small screens and can be reached with the keyboard. Status is always written out, never shown by colour alone.

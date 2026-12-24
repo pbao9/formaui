@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "image",
+  "title": "Image",
+  "description": "A picture with a fixed ratio, lazy loading and a fallback.",
+  "dependencies": [
+    "cn",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/image/image.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { ImageOff } from \"lucide-react\"\n\nexport type ImageProps = Omit<React.ComponentProps<\"img\">, \"src\" | \"alt\"> & {\n  src: string\n  alt: string\n  ratio?: number\n  fit?: \"cover\" | \"contain\"\n  caption?: React.ReactNode\n  fallbackSrc?: string\n}\n\nexport function Image({\n  src,\n  alt,\n  ratio = 4 / 3,\n  fit = \"cover\",\n  caption,\n  fallbackSrc,\n  className,\n  onLoad,\n  onError,\n  ...props\n}: ImageProps) {\n  const [result, setResult] = React.useState({ src: \"\", status: \"loading\" })\n  const [broken, setBroken] = React.useState(\"\")\n  const source = broken === src && fallbackSrc ? fallbackSrc : src\n  const status = result.src === source ? result.status : \"loading\"\n\n  const settle = React.useCallback(\n    (next: \"loaded\" | \"failed\") => {\n      if (next === \"failed\") setBroken(src)\n      setResult((current) =>\n        current.src === source && current.status === next\n          ? current\n          : { src: source, status: next }\n      )\n    },\n    [src, source]\n  )\n\n  const checkCached = React.useCallback(\n    (node: HTMLImageElement | null) => {\n      if (!node?.complete) return\n      if (node.naturalWidth > 0) settle(\"loaded\")\n      else node.decode().then(() => settle(\"loaded\"), () => settle(\"failed\"))\n    },\n    [settle]\n  )\n\n  return (\n    <figure data-slot=\"image\" className={cn(\"w-full\", className)}>\n      <div\n        className=\"relative overflow-hidden rounded-2xl bg-muted after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-foreground/10 after:ring-inset\"\n        style={{ aspectRatio: ratio }}\n      >\n        {status === \"failed\" ? (\n          <span\n            role=\"img\"\n            aria-label={alt}\n            className=\"absolute inset-0 grid place-items-center text-muted-foreground\"\n          >\n            <ImageOff aria-hidden className=\"size-6\" />\n          </span>\n        ) : (\n          <img\n            key={source}\n            ref={checkCached}\n            src={source}\n            alt={alt}\n            loading=\"lazy\"\n            decoding=\"async\"\n            onLoad={(event) => {\n              settle(\"loaded\")\n              onLoad?.(event)\n            }}\n            onError={(event) => {\n              settle(\"failed\")\n              onError?.(event)\n            }}\n            className={cn(\n              \"size-full\",\n              fit === \"cover\" ? \"object-cover\" : \"object-contain\",\n              status === \"loading\" && \"opacity-0\"\n            )}\n            {...props}\n          />\n        )}\n      </div>\n      {caption && (\n        <figcaption className=\"mt-2 text-sm text-muted-foreground\">{caption}</figcaption>\n      )}\n    </figure>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/image.tsx"
+    }
+  ],
+  "categories": [
+    "components"
+  ],
+  "type": "registry:component"
+}

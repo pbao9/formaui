@@ -1,0 +1,53 @@
+---
+title: "Framed Shell"
+description: "A page frame with an icon rail beside a rounded content panel and a labelled drawer on small screens."
+previewHeight: 860
+related: ["dashboard-shell", "space-sidebar"]
+---
+
+## Usage
+
+```tsx
+import Link from "next/link"
+import { FramedShell } from "@/components/forma-ui/framed-shell"
+
+<FramedShell
+  brand={{ name: "Mosaic", logo: "tabler:hexagons" }}
+  items={[{ label: "Goals", href: "/goals", icon: "solar:clipboard-list-linear", badge: 3 }]}
+  activeHref={pathname}
+  linkComponent={Link}
+>
+  {children}
+</FramedShell>
+```
+
+It is Dashboard Shell in its `framed` layout with the sidebar and header filled in. The rail expands to show labels. Set `storageKey` to remember that choice, or `defaultCollapsed={false}` to start expanded. Below 64rem the rail becomes a drawer with labels.
+
+Icons are [Iconify](https://icon-sets.iconify.design) names such as `solar:home-2-linear`, or any React element. Iconify loads named icons from its public API in the browser. Pass elements, or register the icons with `addCollection`, if your app can’t call it.
+
+## API
+
+### FramedShell
+
+Also accepts `children` and the other Dashboard Shell props, except `sidebar`, `header` and `variant`.
+
+<PropsTable
+  of="FramedShell"
+  rows={[
+    { name: "brand", type: "{ name, logo, logoClassName? }", default: "Required", description: "Product mark and name." },
+    { name: "items", type: "NavItem[]", default: "Required", description: "Pages on the rail." },
+    { name: "shortcuts", type: "NavItem[]", default: "[]", description: "Tiles under the pages." },
+    { name: "shortcutsLabel", type: "string", default: "\"Shortcuts\"", description: "Name of that group." },
+    { name: "shortcutAction", type: "SidebarAction", description: "Button under the tiles." },
+    { name: "actions", type: "SidebarAction[]", default: "[]", description: "Icon buttons with a label, an optional dot and `href` or `onSelect`." },
+    { name: "activeHref", type: "string", description: "Marks the current page and opens the group that holds it." },
+    { name: "linkComponent", type: "ElementType", default: "\"a\"", description: "Router link to render." },
+    { name: "onNavigate", type: "(item, event) => void", description: "Called when a link is clicked." },
+  ]}
+/>
+
+An item takes `label`, `href`, `icon`, `activeIcon`, `iconClassName`, `badge`, `dot` and nested `items`.
+
+## Accessibility
+
+Every icon on the rail has a name and a tooltip, and the current page has `aria-current`. The skip link and the drawer come from Dashboard Shell.

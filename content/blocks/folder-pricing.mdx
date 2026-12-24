@@ -1,0 +1,62 @@
+---
+title: "Folder Pricing"
+description: "Folder-shaped plans with discounts for longer billing cycles and a framed popular choice."
+previewHeight: 900
+related: ["pricing-cards", "faq-section"]
+---
+
+## Usage
+
+```tsx
+import { FolderPricing } from "@/components/forma-ui/folder-pricing"
+
+<FolderPricing
+  title="Hosting that grows with your site"
+  plans={[
+    {
+      id: "business",
+      name: "Business Hosting",
+      monthly: 12,
+      badge: "Most popular",
+      specs: [{ text: "2 CPU cores" }, { text: "4 GB RAM" }],
+      cta: "Get Business",
+      href: "/signup?plan=business",
+    },
+  ]}
+  cycles={[
+    { id: "2y", label: "2 years", months: 24, discount: 30 },
+    { id: "1y", label: "1 year", months: 12, discount: 20 },
+  ]}
+/>
+```
+
+`monthly` is the regular price. The block takes the discount of the selected cycle off it and multiplies the result by `months` for the total. Set `monthly` to `null` for a plan without a public price. A plan with a `badge` gets the coloured frame.
+
+The accent is orange by default. Change it with `className="[--folder-accent:var(--primary)] dark:[--folder-accent:var(--primary)]"`, and set `--folder-glow` for the lighter end of the frame.
+
+## API
+
+### FolderPricing
+
+Also accepts every prop of a `section`.
+
+<PropsTable
+  of="FolderPricing"
+  rows={[
+    { name: "title", type: "ReactNode", default: "Required", description: "Section heading." },
+    { name: "plans", type: "FolderPricingPlan[]", default: "Required", description: "Plans in the order they appear." },
+    { name: "eyebrow", type: "ReactNode", description: "Short line above the heading." },
+    { name: "description", type: "ReactNode", description: "Text under the heading." },
+    { name: "cycles", type: "FolderPricingCycle[]", default: "1 to 5 years", description: "Billing cycles with their length in months and discount in percent." },
+    { name: "defaultCycle", type: "string", default: "First cycle", description: "Id of the cycle selected at first." },
+    { name: "currency", type: "string", default: "\"USD\"", description: "ISO 4217 code." },
+    { name: "locale", type: "string", default: "\"en-US\"", description: "Number format." },
+    { name: "customPriceLabel", type: "string", default: "\"Let’s talk\"", description: "Shown when a price is `null`." },
+    { name: "linkComponent", type: "ElementType", default: "\"a\"", description: "Router link to render." },
+    { name: "onSelectPlan", type: "(plan, cycle, event) => void", description: "Called when a plan’s button is clicked." },
+  ]}
+/>
+
+## Accessibility
+
+The billing cycles are a radio group. Prices are live regions, so a change of cycle is announced. The digits stop rolling when reduced motion is on. In narrow containers the plans scroll sideways.

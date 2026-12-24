@@ -1,0 +1,47 @@
+---
+title: "Notch Navbar"
+description: "A site header that starts wide and clear, then folds into a glass notch at the top edge on scroll."
+previewHeight: 620
+related: ["marketing-navbar", "saas-hero", "multi-column-footer"]
+---
+
+## Usage
+
+```tsx
+import Link from "next/link"
+import { NotchNavbar } from "@/components/forma-ui/notch-navbar"
+
+<NotchNavbar
+  linkComponent={Link}
+  activeHref={pathname}
+  brand={<Link href="/">Fernway</Link>}
+  items={[
+    { label: "Features", groups: [{ links }] },
+    { label: "Pricing", href: "/pricing" },
+  ]}
+  actions={<Link href="/trial">Try it for 7 days</Link>}
+/>
+```
+
+The header is fixed to the top of the window and 4rem tall, so give the first section at least that much top padding. It follows the scroll position of the window, not of a nested scroll container.
+
+## API
+
+### NotchNavbar
+
+Also accepts every prop of [`MarketingNavbar`](/blocks/marketing-navbar) except `variant`.
+
+<PropsTable
+  of="NotchNavbar"
+  rows={[
+    { name: "brand", type: "ReactNode", default: "Required", description: "Logo or name at the start." },
+    { name: "items", type: "NavbarItem[]", default: "Required", description: "Either `{ label, href }` or `{ label, groups, featured? }`." },
+    { name: "actions", type: "ReactNode", description: "Buttons at the end of the bar." },
+    { name: "mobileActions", type: "ReactNode", description: "Extra buttons at the bottom of the small-screen menu." },
+    { name: "scrollOffset", type: "number", default: "24", description: "Pixels to scroll before the notch appears." },
+  ]}
+/>
+
+## Accessibility
+
+Menus work with the keyboard as in `MarketingNavbar`. With reduced motion the notch appears without the width and fade transitions.

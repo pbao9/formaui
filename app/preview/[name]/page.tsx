@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
 import { DemoStage } from "@/components/component-preview/demo-stage"
+import { InlineScript } from "@/components/layout/inline-script"
 import { MotionPreferences } from "@/components/layout/motion-preferences"
 import { getRegistryItem, registryItems } from "@/lib/registry"
 
@@ -24,7 +25,7 @@ export default async function PreviewPage({ params }: Props) {
 
   return (
     <MotionPreferences>
-      <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      <InlineScript html={themeScript} />
       {item.type === "registry:block" ? (
         <DemoStage item={item} className="min-h-dvh overflow-visible" />
       ) : (

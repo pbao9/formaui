@@ -373,28 +373,30 @@ export function DitherDonutChart({
         </ul>
       </div>
 
-      <table className="sr-only">
-        <caption>{title ?? "Dither Donut Chart data"}</caption>
-        <thead>
-          <tr>
-            <th>Label</th>
-            <th>Value</th>
-            <th>Share</th>
-          </tr>
-        </thead>
-        <tbody>
-          {visibleData.map((item) => (
-            <tr key={item.id}>
-              <th>{item.label}</th>
-              <td>
-                {formatValue(item.value)}
-                {unit}
-              </td>
-              <td>{total > 0 ? `${Math.round((item.effectiveValue / total) * 100)}%` : "0%"}</td>
+      <div className="sr-only">
+        <table>
+          <caption>{title ?? "Dither Donut Chart data"}</caption>
+          <thead>
+            <tr>
+              <th>Label</th>
+              <th>Value</th>
+              <th>Share</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {visibleData.map((item) => (
+              <tr key={item.id}>
+                <th>{item.label}</th>
+                <td>
+                  {formatValue(item.value)}
+                  {unit}
+                </td>
+                <td>{total > 0 ? `${Math.round((item.effectiveValue / total) * 100)}%` : "0%"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </figure>
   )
 }

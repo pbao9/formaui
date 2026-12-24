@@ -1,0 +1,47 @@
+---
+title: "Overlay Layout"
+description: "Tết blossoms, envelopes, fireworks or snow over a page you already have."
+previewHeight: 620
+---
+
+## Usage
+
+Put it once anywhere in your layout. It draws no background and clicks pass through.
+
+```tsx
+import { OverlayLayout } from "@/components/forma-ui/overlay-layout"
+
+export default function Layout({ children }) {
+  return (
+    <>
+      {children}
+      <OverlayLayout items={["mai", "lixi"]} />
+    </>
+  )
+}
+```
+
+## API
+
+### OverlayLayout
+
+Also accepts every prop of a `canvas`.
+
+<PropsTable
+  of="OverlayLayout"
+  rows={[
+    { name: "items", type: "OverlayItem[]", default: "Required", description: "What appears. Pick one or several from the list below." },
+    { name: "density", type: "number", default: "1", description: "Multiplies the number of pieces." },
+    { name: "fallTime", type: "number", default: "14", description: "Seconds a piece takes to cross the screen." },
+    { name: "duration", type: "number", default: "0", description: "Seconds before new pieces stop. 0 never stops." },
+  ]}
+/>
+
+## Items
+
+- Tết: `mai`, `dao`, `petal`, `lixi`, `lantern`, `coin`, `ingot`, `firecracker`, `banhchung`, `watermelon`, `kumquat`, `phuc`, `confetti`, `fireworks`
+- Winter: `snow`, `tree`, `gift`, `snowman`, `bell`, `candy`, `bauble`, `star`, `hat`
+
+## Accessibility
+
+Hidden from screen readers. With reduced motion the pieces stand still and fireworks are not drawn.

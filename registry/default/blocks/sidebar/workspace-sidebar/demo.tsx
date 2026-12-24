@@ -70,11 +70,13 @@ export default function WorkspaceSidebarDemo() {
           },
         ]}
       />
-      <div className="min-w-0 flex-1 p-4 sm:p-10">
-        <h1 className="text-lg font-semibold sm:text-2xl tracking-tight">{workspace?.name}</h1>
-        <p role="status" className="mt-2 text-muted-foreground">
-          {message}
-        </p>
+      <div className="min-w-0 flex-1 p-2 sm:p-5">
+        <div className="h-full overflow-y-auto rounded-lg border bg-card p-4 sm:p-8">
+          <h1 className="text-lg font-semibold sm:text-2xl tracking-tight">{workspace?.name}</h1>
+          <p role="status" className="mt-2 text-muted-foreground">
+            {message}
+          </p>
+        </div>
       </div>
     </div>
   )

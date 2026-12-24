@@ -1,0 +1,54 @@
+---
+title: "HRM Sidebar"
+description: "A warm sidebar for people teams with a clock-in card and who is away today."
+previewHeight: 900
+related: ["hrm-dashboard", "hris-sidebar"]
+---
+
+## Usage
+
+```tsx
+import { HrmSidebar } from "@/components/forma-ui/hrm-sidebar"
+
+<HrmSidebar
+  brand={{ name: "Acme", logo: "tabler:hexagons" }}
+  sections={sections}
+  shift={{ label: "09:00 to 17:30", clockedIn, onToggle: toggleClock }}
+  user={{ name: "Sara Lind", email: "sara@example.com" }}
+  userActions={[{ label: "Sign out", onSelect: signOut }]}
+  activeHref={pathname}
+/>
+```
+
+The clock button stays available while the sidebar is collapsed.
+
+Icons are [Iconify](https://icon-sets.iconify.design) names such as `solar:home-smile-linear`, or any React element. Iconify loads named icons from its public API in the browser.
+
+## API
+
+### HrmSidebar
+
+Also accepts every prop of a `div`.
+
+<PropsTable
+  of="HrmSidebar"
+  rows={[
+    { name: "sections", type: "NavSection[]", default: "Required", description: "Groups of links." },
+    { name: "shift", type: "{ label, clockedIn, onToggle }", description: "Card with a clock in or clock out button." },
+    { name: "away", type: "{ name, src? }[]", default: "[]", description: "People who are away today." },
+    { name: "brand", type: "{ name, detail?, logo, logoClassName? }", default: "Required", description: "Product mark, name and a second line." },
+    { name: "user", type: "{ name, email, avatar? }", default: "Required", description: "Person shown at the bottom." },
+    { name: "userActions", type: "{ label, icon?, tone?, onSelect }[]", default: "Required", description: "Entries in the account menu." },
+    { name: "activeHref", type: "string", description: "Marks the current page and opens the group that holds it." },
+    { name: "linkComponent", type: "ElementType", default: "\"a\"", description: "Router link to render." },
+    { name: "onNavigate", type: "(item, event) => void", description: "Called when a link is clicked." },
+    { name: "collapsible", type: "boolean", default: "true", description: "Shows the button that shrinks the sidebar." },
+    { name: "collapsed", type: "boolean", description: "Controlled collapsed state." },
+    { name: "defaultCollapsed", type: "boolean", default: "false", description: "Initial state when uncontrolled." },
+    { name: "onCollapsedChange", type: "(collapsed: boolean) => void", description: "Called when the sidebar shrinks or grows." },
+  ]}
+/>
+
+## Accessibility
+
+Links sit in a `nav` and the current page has `aria-current`. While collapsed, labels become tooltips and stay available to screen readers.

@@ -42,6 +42,7 @@ export type SelectSearchProps = {
   "aria-labelledby"?: string
   "aria-describedby"?: string
   "aria-invalid"?: boolean
+  "aria-busy"?: boolean
 }
 
 function normalize(text: string) {
@@ -99,14 +100,17 @@ export function SelectSearch({
         data-slot="select-search"
         data-placeholder={selected ? undefined : ""}
         disabled={disabled}
-        className={cn(selectTriggerClass, className)}
+        className={cn(selectTriggerClass, "group", className)}
         {...props}
       >
         <span className="flex min-w-0 items-center gap-2.5">
           {selected?.icon}
           <span className="truncate">{selected?.label ?? placeholder}</span>
         </span>
-        <ChevronDown className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+        <ChevronDown
+          className="size-4 shrink-0 text-muted-foreground transition-transform duration-150 group-data-[state=open]:rotate-180"
+          aria-hidden
+        />
       </Popover.Trigger>
       {name && <input type="hidden" name={name} value={current} disabled={disabled} />}
       <Popover.Portal>

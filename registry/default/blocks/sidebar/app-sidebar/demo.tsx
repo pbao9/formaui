@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { cn } from "cn"
 import { Anchor, CalendarRange, LayoutDashboard, Receipt, Sailboat, Settings, Users } from "lucide-react"
 
 import { AppSidebar, type AppSidebarProps } from "./app-sidebar"
@@ -38,6 +39,8 @@ const sections = [
   },
 ]
 
+const scene = "bg-[url(/scenes/harbor.svg)] bg-cover bg-center"
+
 const variants = ["solid", "floating", "glass", "plain"] as const
 
 export default function AppSidebarDemo() {
@@ -46,8 +49,8 @@ export default function AppSidebarDemo() {
   const detached = variant === "floating" || variant === "glass"
 
   return (
-    <div className="flex h-dvh w-full bg-[url(/scenes/harbor.svg)] bg-cover bg-center">
-      <div className={detached ? "p-3" : "bg-background"}>
+    <div className={cn("flex h-dvh w-full bg-background", detached && scene)}>
+      <div className={cn(detached && "p-3")}>
         <AppSidebar
           sections={sections}
           activeHref={activeHref}
@@ -64,24 +67,28 @@ export default function AppSidebarDemo() {
           }
         />
       </div>
-      <fieldset className="m-auto flex flex-col gap-1 rounded-2xl border bg-card p-3 text-sm sm:flex-row">
-        <legend className="sr-only">Sidebar variant</legend>
-        {variants.map((name) => (
-          <label
-            key={name}
-            className="cursor-pointer rounded-lg px-3 py-2 capitalize has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring"
-          >
-            <input
-              type="radio"
-              name="variant"
-              className="sr-only"
-              checked={variant === name}
-              onChange={() => setVariant(name)}
-            />
-            {name}
-          </label>
-        ))}
-      </fieldset>
+      <div className="min-w-0 flex-1 p-2 sm:p-5">
+        <div className={cn("flex h-full rounded-lg", !detached && scene)}>
+          <fieldset className="m-auto flex flex-col gap-1 rounded-2xl border bg-card p-3 text-sm sm:flex-row">
+            <legend className="sr-only">Sidebar variant</legend>
+            {variants.map((name) => (
+              <label
+                key={name}
+                className="cursor-pointer rounded-lg px-3 py-2 capitalize has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring"
+              >
+                <input
+                  type="radio"
+                  name="variant"
+                  className="sr-only"
+                  checked={variant === name}
+                  onChange={() => setVariant(name)}
+                />
+                {name}
+              </label>
+            ))}
+          </fieldset>
+        </div>
+      </div>
     </div>
   )
 }

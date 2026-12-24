@@ -23,6 +23,12 @@
       }
     ],
     "paths": {
+      "@/components/forma-ui/overlay-sprites": [
+        "./registry/default/blocks/marketing/overlay-layout/overlay-sprites"
+      ],
+      "@/components/forma-ui/marketing-navbar": [
+        "./registry/default/blocks/headers/marketing-navbar/marketing-navbar"
+      ],
       "@/components/forma-ui/glass-calendar": [
         "./registry/default/components/glass-calendar/glass-calendar"
       ],
@@ -34,6 +40,9 @@
       ],
       "@/components/forma-ui/select": [
         "./registry/default/components/select/select"
+      ],
+      "@/components/forma-ui/select-search": [
+        "./registry/default/components/select/select-search"
       ],
       "@/components/forma-ui/checkbox": [
         "./registry/default/components/checkbox/checkbox"
@@ -68,6 +77,9 @@
       "@/components/forma-ui/dashboard-header": [
         "./registry/default/blocks/headers/dashboard-header/dashboard-header"
       ],
+      "@/components/forma-ui/dropdown": [
+        "./registry/default/components/dropdown/dropdown"
+      ],
       "@/components/forma-ui/dropdown-menu": [
         "./registry/default/components/dropdown-menu/dropdown-menu"
       ],
@@ -82,6 +94,126 @@
       ],
       "@/components/forma-ui/user-menu": [
         "./registry/default/blocks/shared/user-menu"
+      ],
+      "@/components/forma-ui/dashboard-shell": [
+        "./registry/default/blocks/app-shell/dashboard-shell/dashboard-shell"
+      ],
+      "@/components/forma-ui/sidebar-kit": [
+        "./registry/default/blocks/shared/sidebar-kit"
+      ],
+      "@/components/forma-ui/workspace-switcher": [
+        "./registry/default/blocks/shared/workspace-switcher"
+      ],
+      "@/components/forma-ui/crm-sidebar": [
+        "./registry/default/blocks/sidebar/crm-sidebar/crm-sidebar"
+      ],
+      "@/components/forma-ui/hrm-sidebar": [
+        "./registry/default/blocks/sidebar/hrm-sidebar/hrm-sidebar"
+      ],
+      "@/components/forma-ui/hris-sidebar": [
+        "./registry/default/blocks/sidebar/hris-sidebar/hris-sidebar"
+      ],
+      "@/components/forma-ui/hmis-sidebar": [
+        "./registry/default/blocks/sidebar/hmis-sidebar/hmis-sidebar"
+      ],
+      "@/components/forma-ui/lms-sidebar": [
+        "./registry/default/blocks/sidebar/lms-sidebar/lms-sidebar"
+      ],
+      "@/components/forma-ui/erp-sidebar": [
+        "./registry/default/blocks/sidebar/erp-sidebar/erp-sidebar"
+      ],
+      "@/components/forma-ui/sidebar-frame": [
+        "./registry/default/blocks/shared/sidebar-frame"
+      ],
+      "@/components/forma-ui/fintech-sidebar": [
+        "./registry/default/blocks/sidebar/fintech-sidebar/fintech-sidebar"
+      ],
+      "@/components/forma-ui/finance-sidebar": [
+        "./registry/default/blocks/sidebar/finance-sidebar/finance-sidebar"
+      ],
+      "@/components/forma-ui/tracking-sidebar": [
+        "./registry/default/blocks/sidebar/tracking-sidebar/tracking-sidebar"
+      ],
+      "@/components/forma-ui/log-sidebar": [
+        "./registry/default/blocks/sidebar/log-sidebar/log-sidebar"
+      ],
+      "@/components/forma-ui/dither-donut-chart": [
+        "./registry/default/components/dither-donut-chart/dither-donut-chart"
+      ],
+      "@/components/forma-ui/payment-method-card": [
+        "./registry/default/components/payment-method-card/payment-method-card"
+      ],
+      "@/components/forma-ui/transaction-ledger": [
+        "./registry/default/components/transaction-ledger/transaction-ledger"
+      ],
+      "@/components/forma-ui/dither-bar-chart": [
+        "./registry/default/components/dither-bar-chart/dither-bar-chart"
+      ],
+      "@/components/forma-ui/invoice-summary": [
+        "./registry/default/components/invoice-summary/invoice-summary"
+      ],
+      "@/components/forma-ui/gauge-chart": [
+        "./registry/default/components/gauge-chart/gauge-chart"
+      ],
+      "@/components/forma-ui/glass-timeline": [
+        "./registry/default/components/glass-timeline/glass-timeline"
+      ],
+      "@/components/forma-ui/terminal-stream": [
+        "./registry/default/components/terminal-stream/terminal-stream"
+      ],
+      "@/components/forma-ui/dashboard-frame": [
+        "./registry/default/blocks/shared/dashboard-frame"
+      ],
+      "@/components/forma-ui/kpi-cards": [
+        "./registry/default/blocks/dashboard/kpi-cards/kpi-cards"
+      ],
+      "@/components/forma-ui/approval-flow": [
+        "./registry/default/components/approval-flow/approval-flow"
+      ],
+      "@/components/forma-ui/budget-tracker": [
+        "./registry/default/components/budget-tracker/budget-tracker"
+      ],
+      "@/components/forma-ui/inventory-level-card": [
+        "./registry/default/components/inventory-level-card/inventory-level-card"
+      ],
+      "@/components/forma-ui/customer-activity-feed": [
+        "./registry/default/components/customer-activity-feed/customer-activity-feed"
+      ],
+      "@/components/forma-ui/deal-pipeline-bar": [
+        "./registry/default/components/deal-pipeline-bar/deal-pipeline-bar"
+      ],
+      "@/components/forma-ui/sales-quota-card": [
+        "./registry/default/components/sales-quota-card/sales-quota-card"
+      ],
+      "@/components/forma-ui/attendance-clock": [
+        "./registry/default/components/attendance-clock/attendance-clock"
+      ],
+      "@/components/forma-ui/leave-request-card": [
+        "./registry/default/components/leave-request-card/leave-request-card"
+      ],
+      "@/components/forma-ui/area-trend-card": [
+        "./registry/default/components/area-trend-card/area-trend-card"
+      ],
+      "@/components/forma-ui/audit-log-viewer": [
+        "./registry/default/components/audit-log-viewer/audit-log-viewer"
+      ],
+      "@/components/forma-ui/org-chart-tree": [
+        "./registry/default/components/org-chart-tree/org-chart-tree"
+      ],
+      "@/components/forma-ui/course-progress-card": [
+        "./registry/default/components/course-progress-card/course-progress-card"
+      ],
+      "@/components/forma-ui/curriculum-outline": [
+        "./registry/default/components/curriculum-outline/curriculum-outline"
+      ],
+      "@/components/forma-ui/gradebook-summary": [
+        "./registry/default/components/gradebook-summary/gradebook-summary"
+      ],
+      "@/components/forma-ui/bubble-surface": [
+        "./registry/default/components/bubble-dialog/bubble-surface"
+      ],
+      "@/components/forma-ui/empty-illustration": [
+        "./registry/default/components/empty-illustration/empty-illustration"
       ],
       "@/components/forma-ui/tooltip": [
         "./registry/default/components/tooltip/tooltip"
@@ -128,6 +260,9 @@
       "@/components/forma-ui/image-generation": [
         "./registry/default/components/image-generation/image-generation"
       ],
+      "@/components/forma-ui/number-ticker": [
+        "./registry/default/components/number-ticker/number-ticker"
+      ],
       "@/components/forma-ui/text-motion": [
         "./registry/default/components/token-stream/text-motion"
       ],
@@ -146,8 +281,26 @@
       "@/components/forma-ui/glass-sources": [
         "./registry/default/components/glass-sources/glass-sources"
       ],
+      "@/components/forma-ui/alert-dialog": [
+        "./registry/default/components/alert-dialog/alert-dialog"
+      ],
+      "@/components/forma-ui/copy-button": [
+        "./registry/default/components/copy-button/copy-button"
+      ],
+      "@/components/forma-ui/vietqr": [
+        "./registry/default/components/vietqr-payment/vietqr"
+      ],
       "@/*": [
         "./*"
+      ],
+      "@/components/forma-ui/designme/*": [
+        "./registry/default/components/designme/*"
+      ],
+      "@/components/forma-ui/agent-toast": [
+        "./registry/default/components/agent-toast/agent-toast"
+      ],
+      "@/components/forma-ui/phone-countries": [
+        "./registry/default/components/phone-input/countries"
       ]
     }
   },

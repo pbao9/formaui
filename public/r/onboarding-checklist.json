@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "onboarding-checklist",
+  "title": "Onboarding Checklist",
+  "description": "First steps with progress.",
+  "dependencies": [
+    "cn",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/onboarding-checklist/onboarding-checklist.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { Check } from \"lucide-react\"\n\nexport type ChecklistItem = {\n  id: string\n  title: string\n  description?: string\n  done: boolean\n  action?: React.ReactNode\n}\n\nexport type OnboardingChecklistProps = Omit<React.ComponentProps<\"section\">, \"onToggle\"> & {\n  title: string\n  items: ChecklistItem[]\n  onToggle?: (id: string, done: boolean) => void\n}\n\nexport function OnboardingChecklist({\n  title,\n  items,\n  onToggle,\n  className,\n  ...props\n}: OnboardingChecklistProps) {\n  const completed = items.filter((item) => item.done).length\n\n  return (\n    <section\n      data-slot=\"onboarding-checklist\"\n      className={cn(\"w-full rounded-2xl border bg-card p-5 text-card-foreground shadow-[0_1px_2px_oklch(0.2_0.03_262/0.05),0_8px_24px_-16px_oklch(0.2_0.03_262/0.18)]\", className)}\n      {...props}\n    >\n      <div className=\"flex items-baseline justify-between gap-3\">\n        <h3 className=\"font-semibold\">{title}</h3>\n        <p className=\"text-sm text-muted-foreground\">\n          {completed} of {items.length}\n        </p>\n      </div>\n      <progress\n        value={completed}\n        max={items.length || 1}\n        aria-label={`${title} progress`}\n        className=\"mt-3 block h-2 w-full appearance-none overflow-hidden rounded-full bg-muted [&::-moz-progress-bar]:bg-primary [&::-webkit-progress-bar]:bg-muted [&::-webkit-progress-value]:bg-primary\"\n      />\n      <ul className=\"mt-2 divide-y\">\n        {items.map((item) => (\n          <li key={item.id} className=\"flex gap-3 py-3\">\n            <button\n              type=\"button\"\n              role=\"checkbox\"\n              aria-checked={item.done}\n              aria-label={item.title}\n              disabled={!onToggle}\n              onClick={() => onToggle?.(item.id, !item.done)}\n              className={cn(\n                \"mt-0.5 grid size-5 shrink-0 cursor-pointer place-items-center rounded-full border border-input disabled:cursor-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\",\n                item.done && \"border-primary bg-primary text-primary-foreground\"\n              )}\n            >\n              {item.done && <Check aria-hidden className=\"size-3\" />}\n            </button>\n            <div className=\"min-w-0 flex-1 text-sm\">\n              <p className={cn(\"font-medium\", item.done && \"text-muted-foreground line-through\")}>\n                {item.title}\n              </p>\n              {item.description && !item.done && (\n                <p className=\"text-muted-foreground\">{item.description}</p>\n              )}\n              {item.action && !item.done && <div className=\"mt-2\">{item.action}</div>}\n            </div>\n          </li>\n        ))}\n      </ul>\n    </section>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/onboarding-checklist.tsx"
+    }
+  ],
+  "categories": [
+    "components"
+  ],
+  "type": "registry:component"
+}

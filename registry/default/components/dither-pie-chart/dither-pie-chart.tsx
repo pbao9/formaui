@@ -340,28 +340,30 @@ export function DitherPieChart({
         </ul>
       </div>
 
-      <table className="sr-only">
-        <caption>{title ?? "Dither Pie Chart data"}</caption>
-        <thead>
-          <tr>
-            <th>Label</th>
-            <th>Value</th>
-            <th>Share</th>
-          </tr>
-        </thead>
-        <tbody>
-          {resolvedData.map((item) => (
-            <tr key={item.id}>
-              <th>{item.label}</th>
-              <td>
-                {formatValue(item.safeValue)}
-                {unit}
-              </td>
-              <td>{total > 0 ? `${Math.round((item.safeValue / total) * 100)}%` : "0%"}</td>
+      <div className="sr-only">
+        <table>
+          <caption>{title ?? "Dither Pie Chart data"}</caption>
+          <thead>
+            <tr>
+              <th>Label</th>
+              <th>Value</th>
+              <th>Share</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {resolvedData.map((item) => (
+              <tr key={item.id}>
+                <th>{item.label}</th>
+                <td>
+                  {formatValue(item.safeValue)}
+                  {unit}
+                </td>
+                <td>{total > 0 ? `${Math.round((item.safeValue / total) * 100)}%` : "0%"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </figure>
   )
 }

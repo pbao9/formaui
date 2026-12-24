@@ -1,0 +1,64 @@
+---
+title: "Space Sidebar"
+description: "A labelled rail and a rounded panel under a shared workspace bar, with an upgrade card."
+previewHeight: 960
+related: ["project-sidebar", "framed-shell"]
+---
+
+## Usage
+
+```tsx
+import Link from "next/link"
+import { SpaceSidebar } from "@/components/forma-ui/space-sidebar"
+
+<SpaceSidebar
+  workspaces={workspaces}
+  workspaceId={workspaceId}
+  onWorkspaceChange={setWorkspaceId}
+  modules={[
+    {
+      id: "work",
+      label: "Work",
+      icon: "solar:notes-bold",
+      sections: [{ items: [{ label: "Goals", href: "/goals", icon: "solar:clipboard-list-linear", badge: 3 }] }],
+    },
+  ]}
+  activeHref={pathname}
+  linkComponent={Link}
+/>
+```
+
+Choosing a module on the rail swaps the links in the panel. The first module shown is the one that holds `activeHref`. When the panel is hidden, any module on the rail opens it again.
+
+Icons are [Iconify](https://icon-sets.iconify.design) names such as `solar:home-2-linear`, or any React element. Iconify loads named icons from its public API in the browser. Pass elements, or register the icons with `addCollection`, if your app can’t call it.
+
+## API
+
+### SpaceSidebar
+
+Also accepts every prop of a `div`.
+
+<PropsTable
+  of="SpaceSidebar"
+  rows={[
+    { name: "modules", type: "NavModule[]", default: "Required", description: "Buttons on the rail, each with its own sections for the panel." },
+    { name: "workspaces", type: "{ id, name, logo, logoClassName? }[]", default: "Required", description: "Entries in the switcher." },
+    { name: "workspaceId", type: "string", default: "Required", description: "Selected workspace." },
+    { name: "onWorkspaceChange", type: "(id: string) => void", default: "Required", description: "Called when another workspace is chosen." },
+    { name: "actions", type: "SidebarAction[]", default: "[]", description: "Icon buttons with a label, an optional dot and `href` or `onSelect`." },
+    { name: "createAction", type: "SidebarAction", description: "Button above the links." },
+    { name: "upgrade", type: "{ badge?, title, description, action }", description: "Card at the bottom of the panel." },
+    { name: "collapsed", type: "boolean", description: "Controlled collapsed state." },
+    { name: "defaultCollapsed", type: "boolean", default: "false", description: "Initial state when uncontrolled." },
+    { name: "onCollapsedChange", type: "(collapsed: boolean) => void", description: "Called when the sidebar shrinks or grows." },
+    { name: "activeHref", type: "string", description: "Marks the current page and opens the group that holds it." },
+    { name: "linkComponent", type: "ElementType", default: "\"a\"", description: "Router link to render." },
+    { name: "onNavigate", type: "(item, event) => void", description: "Called when a link is clicked." },
+  ]}
+/>
+
+An item takes `label`, `href`, `icon`, `activeIcon`, `iconClassName`, `badge`, `dot` and nested `items`.
+
+## Accessibility
+
+Links sit in a `nav` and the current page has `aria-current`. Groups report `aria-expanded`. Rail buttons report `aria-pressed`, and a hidden panel is out of the tab order.

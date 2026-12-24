@@ -1,0 +1,35 @@
+---
+title: Phone Input
+description: "A phone field with searchable country flags (all 243 countries as SVG) and E.164 output."
+previewHeight: 380
+related: ["input", "otp-input"]
+---
+
+## Usage
+
+```tsx
+import { PhoneInput } from "@/components/forma-ui/phone-input"
+
+<PhoneInput name="phone" onValueChange={(value, valid) => save(value, valid)} />
+```
+
+Values look like `+84912345678`. Validation checks the shape only, so confirm the number by SMS when it matters. All 243 ISO countries are included with local SVG flags stored under `/flags/{code}.svg`.
+
+## API
+
+### PhoneInput
+
+<PropsTable
+  of="PhoneInput"
+  rows={[
+    { name: "defaultCountry", type: "PhoneCountry", default: "\"VN\"", description: "Starting ISO country code." },
+    { name: "defaultValue", type: "string", description: "Starting number." },
+    { name: "flagBaseUrl", type: "string", default: "\"/flags\"", description: "Base path for country SVG flag files." },
+    { name: "onValueChange", type: "(value: string, valid: boolean) => void", description: "Called on each change." },
+    { name: "name", type: "string", description: "Form field name." },
+  ]}
+/>
+
+## Accessibility
+
+The country picker, search field, and phone number input are separate, named controls with full keyboard navigation.

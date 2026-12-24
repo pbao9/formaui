@@ -1,0 +1,55 @@
+---
+title: Toast
+description: "Brief messages stacked in a corner, called from anywhere."
+previewHeight: 520
+inlinePreview: true
+related: ["alert", "glass-notification"]
+---
+
+## Usage
+
+```tsx
+import { Toaster, toast } from "@/components/forma-ui/toast"
+
+<Toaster position="top-right" />
+
+toast.success("Changes saved")
+
+const id = toast.loading("Uploading")
+toast.success("Uploaded", { id })
+```
+
+Put one `Toaster` near the root and call `toast` from any client code. At most five are shown. Passing the `id` of a shown toast replaces it.
+
+## API
+
+### Toaster
+
+
+
+<PropsTable
+  of="Toaster"
+  rows={[
+    { name: "position", type: "\"top-left\" | \"top-center\" | \"top-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\"", default: "\"bottom-right\"", description: "Corner or edge of the stack." },
+    { name: "duration", type: "number", default: "4000", description: "Milliseconds before a toast leaves." },
+    { name: "className", type: "string", description: "Classes of the stack." },
+  ]}
+/>
+
+### toast
+
+`toast(title, options)`, plus `toast.success`, `info`, `warning`, `error`, `loading` and `dismiss(id?)`.
+
+<PropsTable
+  of="toast"
+  rows={[
+    { name: "description", type: "string", description: "A second line." },
+    { name: "action", type: "{ label: string; onClick: () => void }", description: "A button, such as Undo." },
+    { name: "duration", type: "number", description: "Overrides the Toaster. `loading` stays until replaced." },
+    { name: "id", type: "string", description: "Replaces the toast with the same id." },
+  ]}
+/>
+
+## Accessibility
+
+Built on Radix Toast. Messages are announced to screen readers, the timer pauses on hover and focus, and F8 moves focus to the stack. Errors are announced immediately.

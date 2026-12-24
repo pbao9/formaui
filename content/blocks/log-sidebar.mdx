@@ -1,0 +1,55 @@
+---
+title: "Log Sidebar"
+description: "A dark observability sidebar with log search and the health of each service."
+previewHeight: 900
+related: ["log-dashboard", "crm-sidebar"]
+---
+
+## Usage
+
+```tsx
+import { LogSidebar } from "@/components/forma-ui/log-sidebar"
+
+<LogSidebar
+  brand={{ name: "Acme", logo: "tabler:hexagons" }}
+  sections={sections}
+  services={[{ label: "api", href: "/logs/api", status: "healthy" }]}
+  user={{ name: "Sara Lind", email: "sara@example.com" }}
+  userActions={[{ label: "Sign out", onSelect: signOut }]}
+  activeHref={pathname}
+/>
+```
+
+The sidebar carries the `dark` class, so it stays dark in both themes.
+
+Icons are [Iconify](https://icon-sets.iconify.design) names such as `solar:home-smile-linear`, or any React element. Iconify loads named icons from its public API in the browser.
+
+## API
+
+### LogSidebar
+
+Also accepts every prop of a `div`.
+
+<PropsTable
+  of="LogSidebar"
+  rows={[
+    { name: "sections", type: "NavSection[]", default: "Required", description: "Groups of links." },
+    { name: "services", type: "{ label, href, status }[]", default: "Required", description: "Monitored services. Status is healthy, degraded or down." },
+    { name: "servicesLabel", type: "string", default: "\"Services\"", description: "Heading above the services." },
+    { name: "onSearch", type: "() => void", description: "Adds the search button." },
+    { name: "brand", type: "{ name, detail?, logo, logoClassName? }", default: "Required", description: "Product mark, name and a second line." },
+    { name: "user", type: "{ name, email, avatar? }", default: "Required", description: "Person shown at the bottom." },
+    { name: "userActions", type: "{ label, icon?, tone?, onSelect }[]", default: "Required", description: "Entries in the account menu." },
+    { name: "activeHref", type: "string", description: "Marks the current page and opens the group that holds it." },
+    { name: "linkComponent", type: "ElementType", default: "\"a\"", description: "Router link to render." },
+    { name: "onNavigate", type: "(item, event) => void", description: "Called when a link is clicked." },
+    { name: "collapsible", type: "boolean", default: "true", description: "Shows the button that shrinks the sidebar." },
+    { name: "collapsed", type: "boolean", description: "Controlled collapsed state." },
+    { name: "defaultCollapsed", type: "boolean", default: "false", description: "Initial state when uncontrolled." },
+    { name: "onCollapsedChange", type: "(collapsed: boolean) => void", description: "Called when the sidebar shrinks or grows." },
+  ]}
+/>
+
+## Accessibility
+
+Links sit in a `nav` and the current page has `aria-current`. While collapsed, labels become tooltips and stay available to screen readers.

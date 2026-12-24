@@ -1,0 +1,33 @@
+---
+title: Onboarding Checklist
+description: "First steps with progress."
+previewHeight: 520
+related: ["progress", "empty-state"]
+---
+
+## Usage
+
+```tsx
+import { OnboardingChecklist } from "@/components/forma-ui/onboarding-checklist"
+
+<OnboardingChecklist title="Get started" items={items} onToggle={save} />
+```
+
+Leave `onToggle` out when steps are completed by the app itself.
+
+## API
+
+### OnboardingChecklist
+
+<PropsTable
+  of="OnboardingChecklist"
+  rows={[
+    { name: "title", type: "string", default: "Required", description: "Heading." },
+    { name: "items", type: "{ id; title; description?; done; action? }[]", default: "Required", description: "The steps." },
+    { name: "onToggle", type: "(id: string, done: boolean) => void", description: "Lets the reader tick steps." },
+  ]}
+/>
+
+## Accessibility
+
+Progress is a native element and each mark is a checkbox.

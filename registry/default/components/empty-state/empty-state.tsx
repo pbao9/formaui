@@ -16,6 +16,7 @@ export type EmptyStateAction = {
 
 export type EmptyStateProps = React.ComponentProps<"div"> & {
   icon?: React.ReactNode
+  illustration?: React.ReactNode
   title: string
   description?: string
   primaryAction?: EmptyStateAction
@@ -62,6 +63,7 @@ function ActionControl({
 
 export function EmptyState({
   icon,
+  illustration,
   title,
   description,
   primaryAction,
@@ -88,7 +90,11 @@ export function EmptyState({
       )}
       {...props}
     >
-      {icon && (
+      {illustration && (
+        <div className={isCompact ? "mb-3 [&_svg]:h-24" : "mb-5"}>{illustration}</div>
+      )}
+
+      {icon && !illustration && (
         <div
           aria-hidden
           className={cn(

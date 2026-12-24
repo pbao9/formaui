@@ -67,14 +67,16 @@ export default function CollapsibleSidebarDemo() {
           </div>
         }
       />
-      <div className="min-w-0 flex-1 p-6 sm:p-10">
-        <h1 className="text-2xl font-semibold tracking-tight">
-          {pages.find((page) => page.href === active)?.label}
-        </h1>
-        <p className="mt-2 max-w-[48ch] text-muted-foreground">
-          Collapse the sidebar to leave only icons. Opening a group from there brings the labels
-          back.
-        </p>
+      <div className="min-w-0 flex-1 p-2 sm:p-5">
+        <div className="h-full overflow-y-auto rounded-lg border bg-card p-4 sm:p-8">
+          <h1 className="text-2xl font-semibold tracking-tight">
+            {pages.find((page) => page.href === active)?.label}
+          </h1>
+          <p className="mt-2 max-w-[48ch] text-muted-foreground">
+            Collapse the sidebar to leave only icons. Opening a group from there brings the labels
+            back.
+          </p>
+        </div>
       </div>
     </div>
   )

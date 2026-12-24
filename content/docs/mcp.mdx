@@ -3,13 +3,85 @@ title: MCP
 description: Let your coding agent find Forma UI components and install them for you.
 ---
 
-Forma UI works with the [shadcn MCP server](https://ui.shadcn.com/docs/mcp). Once it is connected, your agent can search the registry, read what an item needs and get the command that installs it.
+Forma UI has an MCP server. Once it is connected, your agent can search the library, read how a component is used and install it with the shadcn CLI. It needs no account or key.
 
-Your project needs a `components.json` file. If it doesn’t have one, follow [Installation](/docs/installation) first.
+```text title="Server URL"
+https://formaui.devro-tech.com/mcp
+```
 
-## Register Forma UI
+Installing needs a project with a `components.json` file. If yours doesn’t have one, follow [Installation](/docs/installation) first.
 
-Add the `@forma` namespace to `components.json`. The server reads this file to know which registries it may search.
+## Connect your agent
+
+### Claude Code
+
+```bash
+claude mcp add --transport http formaui https://formaui.devro-tech.com/mcp
+```
+
+Start Claude Code in the same project and type `/mcp`. The `formaui` server should be listed as connected. Add `--scope user` to the command to have it in every project.
+
+### Cursor
+
+```json title=".cursor/mcp.json"
+{
+  "mcpServers": {
+    "formaui": {
+      "url": "https://formaui.devro-tech.com/mcp"
+    }
+  }
+}
+```
+
+### VS Code
+
+```json title=".vscode/mcp.json"
+{
+  "servers": {
+    "formaui": {
+      "type": "http",
+      "url": "https://formaui.devro-tech.com/mcp"
+    }
+  }
+}
+```
+
+### Codex
+
+```bash
+codex mcp add formaui --url https://formaui.devro-tech.com/mcp
+```
+
+### OpenCode
+
+```json title="opencode.json"
+{
+  "mcp": {
+    "formaui": {
+      "type": "remote",
+      "url": "https://formaui.devro-tech.com/mcp",
+      "enabled": true
+    }
+  }
+}
+```
+
+## Ask for a component
+
+- “Add the Forma UI glass dock to my home page.”
+- “Which charts does Forma UI have?”
+- “Build a login page with the Forma UI login form.”
+
+The server only answers questions about the library. Your agent runs the install command itself, so you can review it first.
+
+## Tools
+
+- `search_components` finds components, blocks and hooks by keyword or category.
+- `get_component` returns the install command, dependencies, props, usage and demo of one item. It can include the source too.
+
+## Use the shadcn MCP server
+
+If you already use the [shadcn MCP server](https://ui.shadcn.com/docs/mcp), it can search Forma UI as well. Add the registry to `components.json`, restart the server and mention `@forma` when you ask.
 
 ```json title="components.json"
 {
@@ -18,66 +90,3 @@ Add the `@forma` namespace to `components.json`. The server reads this file to k
   }
 }
 ```
-
-## Connect your agent
-
-Run the command for your client from the root of the project. It also adds `shadcn` to your dev dependencies.
-
-### Claude Code
-
-```bash
-pnpm dlx shadcn@latest mcp init --client claude
-```
-
-This writes `.mcp.json`. Restart Claude Code, approve the server when asked, then type `/mcp`. The `shadcn` server should be listed as connected.
-
-### Cursor
-
-```bash
-pnpm dlx shadcn@latest mcp init --client cursor
-```
-
-This writes `.cursor/mcp.json`. Enable the `shadcn` server in Cursor’s settings.
-
-### VS Code
-
-```bash
-pnpm dlx shadcn@latest mcp init --client vscode
-```
-
-This writes `.vscode/mcp.json`. Open that file and start the `shadcn` server.
-
-### OpenCode
-
-```bash
-pnpm dlx shadcn@latest mcp init --client opencode
-```
-
-This writes `opencode.json`. Restart OpenCode.
-
-### Codex
-
-Codex keeps its servers in your home folder, so add this yourself and restart it.
-
-```toml title="~/.codex/config.toml"
-[mcp_servers.shadcn]
-command = "npx"
-args = ["shadcn@latest", "mcp"]
-```
-
-## Ask for a component
-
-Mention `@forma` so the agent searches this registry.
-
-- “Add the glass dock from @forma to my home page.”
-- “Which charts does @forma have?”
-- “Build a login page with the login-form block from @forma.”
-
-The agent runs the shadcn CLI to install, so the files land in `components/forma-ui`, the same as when you run the command yourself.
-
-## If something doesn’t work
-
-- **The server isn’t listed.** Start your agent from the folder that holds the configuration file, and restart it after running `mcp init`.
-- **The server fails to start.** Run `npx shadcn@latest mcp` in a terminal. It should wait without printing an error.
-- **The agent can’t find Forma UI.** Check that `@forma` is under `registries` in `components.json`, then restart the server.
-- **The agent finds no examples.** Demos aren’t part of the registry. Point the agent to [llms.txt](https://formaui.devro-tech.com/llms.txt), which links to every component’s page.

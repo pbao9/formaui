@@ -1,0 +1,48 @@
+---
+title: Hover Card
+description: "A preview that bubbles out of a link, on a solid or glass surface."
+previewHeight: 440
+related: ["tooltip", "glass-popover"]
+---
+
+## Usage
+
+```tsx
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/forma-ui/hover-card"
+
+<HoverCard>
+  <HoverCardTrigger href="/people/sara">Sara Lind</HoverCardTrigger>
+  <HoverCardContent finish="glass">Travel editor</HoverCardContent>
+</HoverCard>
+```
+
+## API
+
+### HoverCard
+
+<PropsTable
+  of="HoverCard"
+  rows={[
+    { name: "open", type: "boolean", description: "Controls the open state. Leave it out to let the component manage itself." },
+    { name: "defaultOpen", type: "boolean", default: "false", description: "Initial state when uncontrolled." },
+    { name: "onOpenChange", type: "(open: boolean) => void", description: "Called when it opens or closes." },
+    { name: "openDelay", type: "number", default: "250", description: "Milliseconds before it opens." },
+    { name: "closeDelay", type: "number", default: "150", description: "Milliseconds before it closes." },
+  ]}
+/>
+
+### HoverCardContent
+
+Also accepts every prop of Radix `HoverCard.Content`, such as `side` and `align`.
+
+<PropsTable
+  of="HoverCardContent"
+  rows={[
+    { name: "finish", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Surface of the card." },
+    { name: "bubbles", type: "boolean", default: "true", description: "Shows the two bubbles between the trigger and the card." },
+  ]}
+/>
+
+## Accessibility
+
+Built on Radix Hover Card. It opens on hover and on keyboard focus, and stays closed on touch screens. Treat it as a preview: everything in it should also be on the page the link opens. With reduced motion it only fades.

@@ -2,7 +2,7 @@
 title: Avatar
 description: "A person’s photo or initials, alone or in an overlapping group."
 previewHeight: 340
-related: ["badge", "skeleton"]
+related: ["avatar-upload", "badge"]
 ---
 
 ## Usage
@@ -26,7 +26,8 @@ Initials appear when there is no photo or it fails to load. Names in a group mus
     { name: "name", type: "string", default: "Required", description: "Used for the initials and the accessible name." },
     { name: "src", type: "string", description: "Address of the photo." },
     { name: "size", type: "\"sm\" | \"default\" | \"lg\"", default: "\"default\"", description: "32, 40 or 56 pixels." },
-    { name: "status", type: "\"online\" | \"away\" | \"offline\"", description: "Shows a coloured dot." },
+    { name: "status", type: "\"online\" | \"busy\" | \"away\" | \"offline\"", description: "Shows a coloured dot." },
+    { name: "shape", type: "\"circle\" | \"square\"", default: "\"circle\"", description: "Round or rounded square." },
     { name: "className", type: "string", description: "Merged with the component’s own classes." },
   ]}
 />

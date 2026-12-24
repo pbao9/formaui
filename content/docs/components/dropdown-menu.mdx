@@ -1,7 +1,7 @@
 ---
 title: Dropdown Menu
 description: "A list of actions behind a button."
-previewHeight: 420
+previewHeight: 600
 related: ["context-menu", "select", "command-menu"]
 ---
 
@@ -39,9 +39,21 @@ Also accepts every prop of Radix `DropdownMenu.Item`.
   ]}
 />
 
+### DropdownMenuContent
+
+Also accepts every prop of Radix `DropdownMenu.Content`.
+
+<PropsTable
+  of="DropdownMenuContent"
+  rows={[
+    { name: "arrow", type: "boolean", default: "false", description: "Draws a pointer toward the trigger." },
+    { name: "finish", type: "\"solid\" | \"glass\" | \"dark\"", default: "\"solid\"", description: "Surface of the menu." },
+  ]}
+/>
+
 ### Parts
 
-`DropdownMenuContent`, `DropdownMenuCheckboxItem`, `DropdownMenuLabel`, `DropdownMenuSeparator` and `DropdownMenuGroup` accept the props of their Radix counterparts.
+`DropdownMenuCheckboxItem`, `DropdownMenuLabel`, `DropdownMenuSeparator` and `DropdownMenuGroup` accept the props of their Radix counterparts.
 
 ## Accessibility
 

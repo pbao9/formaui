@@ -1,0 +1,53 @@
+---
+title: "ERP Dashboard"
+description: "Sales orders, a purchase approval, stock levels and a budget."
+previewHeight: 900
+related: ["erp-sidebar", "crm-dashboard"]
+---
+
+## Usage
+
+```tsx
+import { ErpDashboard } from "@/components/forma-ui/erp-dashboard"
+
+<ErpDashboard
+  sidebar={{ brand, sections, user, userActions, ...sidebarData }}
+  title="Overview"
+  kpis={kpis}
+  orders={orders}
+  approval={approval}
+  inventory={inventory}
+  budget={budget}
+/>
+```
+
+`sidebar` takes the props of ERP Sidebar, except the ones for its collapsed state, which the page controls. Below 64rem the sidebar becomes a drawer.
+
+The install command includes the sidebar and every component on the page. The demo shows the full data.
+
+## API
+
+### ErpDashboard
+
+<PropsTable
+  of="ErpDashboard"
+  rows={[
+    { name: "sidebar", type: "ErpDashboardProps[\"sidebar\"]", default: "Required", description: "Props for the sidebar." },
+    { name: "title", type: "string", default: "Required", description: "Page heading." },
+    { name: "description", type: "string", description: "Line under the heading, announced when it changes." },
+    { name: "actions", type: "ReactNode", description: "Area next to the heading." },
+    { name: "kpis", type: "Kpi[]", default: "Required", description: "Figures for KPI Cards." },
+    { name: "comparison", type: "string", default: "\"vs previous period\"", description: "Text after each change." },
+    { name: "storageKey", type: "string", description: "Remembers whether the sidebar is collapsed." },
+    { name: "orders", type: "ErpOrder[]", default: "Required", description: "Rows of the orders table." },
+    { name: "approval", type: "ApprovalFlowProps", default: "Required", description: "A purchase waiting for approval." },
+    { name: "inventory", type: "InventoryLevelCardProps", default: "Required", description: "Stock of one product." },
+    { name: "budget", type: "BudgetTrackerProps", default: "Required", description: "Budget of one cost centre." },
+    { name: "currency", type: "string", default: "\"USD\"", description: "ISO 4217 code." },
+    { name: "locale", type: "string", default: "\"en-US\"", description: "Number format." },
+  ]}
+/>
+
+## Accessibility
+
+The page starts with a skip link and its content sits in `main`. Tables scroll sideways on small screens and can be reached with the keyboard. Status is always written out, never shown by colour alone.

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kbd",
+  "title": "Kbd",
+  "description": "Keyboard keys and shortcuts.",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/kbd/kbd.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\nexport function Kbd({ className, ...props }: React.ComponentProps<\"kbd\">) {\n  return (\n    <kbd\n      data-slot=\"kbd\"\n      className={cn(\n        \"inline-flex h-6 min-w-6 items-center justify-center rounded-md border border-input bg-card px-1.5 font-sans text-xs font-medium text-muted-foreground shadow-[0_2px_0_var(--border)]\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport type KbdGroupProps = React.ComponentProps<\"span\"> & { keys: string[] }\n\nexport function KbdGroup({ keys, className, ...props }: KbdGroupProps) {\n  return (\n    <span data-slot=\"kbd-group\" className={cn(\"inline-flex gap-1\", className)} {...props}>\n      {keys.map((key) => (\n        <Kbd key={key}>{key}</Kbd>\n      ))}\n    </span>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/kbd.tsx"
+    }
+  ],
+  "categories": [
+    "components"
+  ],
+  "type": "registry:component"
+}

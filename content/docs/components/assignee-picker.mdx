@@ -1,0 +1,69 @@
+---
+title: Assignee Picker
+description: "Assign people from a spring-animated dropdown while their avatars stack in the pill as a growing row or a packed grid."
+previewHeight: 480
+related: ["dropdown", "multi-select", "avatar"]
+---
+
+## Usage
+
+```tsx
+import { AssigneePicker, type AssigneeOption } from "@/components/forma-ui/assignee-picker"
+
+const team: AssigneeOption[] = [
+  { id: "adam", name: "Adam Marsh", role: "Design" },
+  { id: "priya", name: "Priya Raman", role: "Research" },
+  { id: "nora", name: "Nora Wilder", role: "Engineering" },
+  { id: "marco", name: "Marco Bellini", role: "Product" },
+]
+
+<AssigneePicker
+  assignees={team}
+  defaultValue={["adam", "priya"]}
+  onValueChange={setAssignees}
+/>
+```
+
+Pass `avatar` image URLs for real photos, or omit `avatar` to use the built-in soft radial gradient orbs.
+
+## API
+
+### AssigneePicker
+
+<PropsTable
+  of="AssigneePicker"
+  rows={[
+    { name: "assignees", type: "AssigneeOption[]", default: "Required", description: "People available to assign." },
+    { name: "value", type: "string[]", description: "Controlled list of selected assignee IDs." },
+    { name: "defaultValue", type: "string[]", default: "[]", description: "Initial selection when uncontrolled." },
+    { name: "onValueChange", type: "(ids: string[]) => void", description: "Called whenever assignees are toggled." },
+    { name: "stack", type: "\"row\" | \"grid\"", default: "\"row\"", description: "Growing overlapping row or up to four faces subdivided inside one slot." },
+    { name: "overlap", type: "number", default: "10", description: "Overlap in pixels (0–22) in row mode, or packing tightness in grid mode." },
+    { name: "corner", type: "number", default: "20", description: "Corner radius in pixels (0–26) for both pill and panel." },
+    { name: "stroke", type: "boolean", default: "true", description: "Draws a 1px border ring around the pill and panel." },
+    { name: "placeholder", type: "string", default: "\"Unassigned\"", description: "Label shown in the pill when nobody is selected." },
+    { name: "open", type: "boolean", description: "Controls whether the dropdown is open." },
+    { name: "defaultOpen", type: "boolean", default: "false", description: "Initial open state when uncontrolled." },
+    { name: "onOpenChange", type: "(open: boolean) => void", description: "Called when the dropdown opens or closes." },
+    { name: "align", type: "\"start\" | \"end\"", default: "\"start\"", description: "Edge the panel unfolds from." },
+    { name: "closeOnOutsideClick", type: "boolean", default: "true", description: "Closes the panel when clicking outside." },
+  ]}
+/>
+
+### AssigneeOption
+
+<PropsTable
+  of="AssigneeOption"
+  rows={[
+    { name: "id", type: "string", default: "Required", description: "Unique identifier." },
+    { name: "name", type: "string", default: "Required", description: "Display name." },
+    { name: "role", type: "string", description: "Secondary line shown under the name." },
+    { name: "avatar", type: "string", description: "Optional image URL; falls back to a soft gradient orb." },
+    { name: "color", type: "string", description: "Custom CSS background or gradient when no avatar image is set." },
+    { name: "disabled", type: "boolean", default: "false", description: "Prevents toggling this person." },
+  ]}
+/>
+
+## Accessibility
+
+Built on `Dropdown` with `role="listbox"` and `aria-multiselectable="true"`. Arrow keys navigate between people, Enter or Space toggles selection, and Escape closes the list and returns focus to the pill.

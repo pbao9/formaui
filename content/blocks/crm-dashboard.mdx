@@ -1,0 +1,53 @@
+---
+title: "CRM Dashboard"
+description: "Sales figures, a deal in progress, open deals, team quota and recent activity."
+previewHeight: 900
+related: ["crm-sidebar", "erp-dashboard"]
+---
+
+## Usage
+
+```tsx
+import { CrmDashboard } from "@/components/forma-ui/crm-dashboard"
+
+<CrmDashboard
+  sidebar={{ brand, sections, user, userActions, ...sidebarData }}
+  title="Overview"
+  kpis={kpis}
+  pipeline={pipeline}
+  deals={deals}
+  quota={quota}
+  activity={activity}
+/>
+```
+
+`sidebar` takes the props of CRM Sidebar, except the ones for its collapsed state, which the page controls. Below 64rem the sidebar becomes a drawer.
+
+The install command includes the sidebar and every component on the page. The demo shows the full data.
+
+## API
+
+### CrmDashboard
+
+<PropsTable
+  of="CrmDashboard"
+  rows={[
+    { name: "sidebar", type: "CrmDashboardProps[\"sidebar\"]", default: "Required", description: "Props for the sidebar." },
+    { name: "title", type: "string", default: "Required", description: "Page heading." },
+    { name: "description", type: "string", description: "Line under the heading, announced when it changes." },
+    { name: "actions", type: "ReactNode", description: "Area next to the heading." },
+    { name: "kpis", type: "Kpi[]", default: "Required", description: "Figures for KPI Cards." },
+    { name: "comparison", type: "string", default: "\"vs previous period\"", description: "Text after each change." },
+    { name: "storageKey", type: "string", description: "Remembers whether the sidebar is collapsed." },
+    { name: "pipeline", type: "DealPipelineBarProps", default: "Required", description: "The deal in progress." },
+    { name: "deals", type: "CrmDeal[]", default: "Required", description: "Rows of the deals table." },
+    { name: "quota", type: "SalesQuotaCardProps", default: "Required", description: "Team quota." },
+    { name: "activity", type: "CustomerActivityFeedProps", default: "Required", description: "Notes, calls and emails." },
+    { name: "currency", type: "string", default: "\"USD\"", description: "ISO 4217 code." },
+    { name: "locale", type: "string", default: "\"en-US\"", description: "Number format." },
+  ]}
+/>
+
+## Accessibility
+
+The page starts with a skip link and its content sits in `main`. Tables scroll sideways on small screens and can be reached with the keyboard. Status is always written out, never shown by colour alone.

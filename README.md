@@ -5,8 +5,8 @@
 Preview every piece live at **[formaui.devro-tech.com](https://formaui.devro-tech.com)** and install the source directly into your project with the shadcn CLI — no runtime lock-in, full ownership of the code.
 
 [![Live Docs](https://img.shields.io/badge/Docs-formaui.devro--tech.com-black?style=flat-square)](https://formaui.devro-tech.com)
-[![Components](https://img.shields.io/badge/Components-150-blue?style=flat-square)](https://formaui.devro-tech.com/components)
-[![Blocks](https://img.shields.io/badge/Blocks-21-violet?style=flat-square)](https://formaui.devro-tech.com/blocks)
+[![Components](https://img.shields.io/badge/Components-184-blue?style=flat-square)](https://formaui.devro-tech.com/components)
+[![Blocks](https://img.shields.io/badge/Blocks-43-violet?style=flat-square)](https://formaui.devro-tech.com/blocks)
 [![Hooks](https://img.shields.io/badge/Hooks-6-emerald?style=flat-square)](https://formaui.devro-tech.com/components)
 [![License: MIT](https://img.shields.io/badge/License-MIT-gray?style=flat-square)](LICENSE)
 
@@ -14,12 +14,12 @@ Preview every piece live at **[formaui.devro-tech.com](https://formaui.devro-tec
 
 ## Highlights
 
-- **150 Components** — core UI, rich form controls, data tables, Kanban & Gantt, kinetic text, Bayer-dither charts, AI chat primitives, business suites (ERP, CRM, HR, LMS, Billing), and a full frosted-glass design system.
-- **21 Blocks** — production-ready page shells, sidebars, headers, auth flows, marketing sections, dashboards, and AI chat screens.
+- **184 Components** — core UI, rich form controls, data tables, Kanban & Gantt, kinetic text, Bayer-dither charts, AI chat primitives, business suites (ERP, CRM, HR, LMS, Billing), and a full frosted-glass design system.
+- **43 Blocks** — production-ready page shells, sidebars, headers, auth flows, marketing sections, dashboards, and AI chat screens.
 - **6 Hooks** — lightweight React utilities for clipboard, debouncing, hotkeys, local storage, media queries, and outside clicks.
 - **Templates** — complete multi-section pages and starter kits built from Forma UI blocks *(coming soon)*.
 - **Copy-and-own via shadcn CLI** — installs directly into `components/forma-ui`, automatically pulling npm dependencies, base shadcn/ui primitives, and glass CSS utilities.
-- **Installable by AI agents** — Claude Code, Cursor, VS Code, Codex, and OpenCode can search and install items through the shadcn MCP server. See the [MCP guide](https://formaui.devro-tech.com/docs/mcp).
+- **Installable by AI agents** — Claude Code, Cursor, VS Code, Codex, and OpenCode can search the library and install items through the hosted MCP server. See the [MCP guide](https://formaui.devro-tech.com/docs/mcp).
 - **Accessible & theme-ready** — light/dark modes driven by shadcn/ui CSS variables, full keyboard navigation, and automatic solid fallbacks for `prefers-reduced-transparency`.
 
 ## Preview
@@ -79,26 +79,26 @@ The CLI writes the source into `components/forma-ui`, installs required packages
 
 ### Install with an AI agent (MCP)
 
-With `@forma` in your `components.json`, connect the shadcn MCP server:
+Forma UI hosts an MCP server at `https://formaui.devro-tech.com/mcp`. It needs no account or key.
 
 ```bash
-pnpm dlx shadcn@latest mcp init --client claude
+claude mcp add --transport http formaui https://formaui.devro-tech.com/mcp
 ```
 
-Restart Claude Code, check the connection with `/mcp`, then ask for what you need, such as "Add the glass dock from @forma". Cursor, VS Code, Codex and OpenCode are covered in the [MCP guide](https://formaui.devro-tech.com/docs/mcp).
+Start Claude Code, check the connection with `/mcp`, then ask for what you need, such as "Add the Forma UI glass dock". Cursor, VS Code, Codex and OpenCode are covered in the [MCP guide](https://formaui.devro-tech.com/docs/mcp).
 
 ---
 
 ## Library Catalog
 
-### Components (150)
+### Components (184)
 
 | Category | Count | Included Items |
 | --- | :---: | --- |
-| **Form Components** | 19 | `button`, `label`, `input`, `textarea`, `rich-textarea`, `checkbox`, `radio-group`, `switch`, `select`, `slider`, `file-upload`, `calendar`, `date-picker`, `date-range-picker`, `time-picker`, `otp-input`, `multi-select`, `tag-input`, `signature-pad` |
-| **Core UI** | 15 | `badge`, `avatar`, `alert`, `progress`, `skeleton`, `tabs`, `accordion`, `tooltip`, `dropdown-menu`, `context-menu`, `breadcrumb`, `pagination`, `bento-grid`, `code-block`, `empty-state` |
-| **Interactive** | 6 | `data-table`, `command-menu`, `gantt`, `kanban`, `list`, `table` |
-| **Animated** | 12 | `animated-card`, `gooey-notification`, `thinking-orbs`, `gooey`, `voice-visualizer`, `voice-ring`, `distortion-waves`, `bot-avatars`, `metal-surface`, `image-generation`, `border-beam`, `grain-gradient` |
+| **Form Components** | 26 | `button`, `label`, `input`, `textarea`, `rich-textarea`, `checkbox`, `radio-group`, `switch`, `select`, `slider`, `file-upload`, `calendar`, `date-picker`, `date-range-picker`, `time-picker`, `otp-input`, `multi-select`, `tag-input`, `signature-pad`, `avatar-upload`, `currency-input`, `phone-input`, `address-picker`, `image-cropper`, `filter-builder`, `form-wizard` |
+| **Core UI** | 37 | `badge`, `avatar`, `image`, `lightbox`, `alert`, `dialog`, `alert-dialog`, `confirm-dialog`, `sheet`, `toast`, `progress`, `skeleton`, `tabs`, `accordion`, `tooltip`, `dropdown-menu`, `context-menu`, `breadcrumb`, `pagination`, `bento-grid`, `code-block`, `empty-state`, `empty-illustration`, `hover-card`, `popover`, `spinner`, `separator`, `kbd`, `copy-button`, `scroll-area`, `image-compare`, `pdf-viewer`, `vietqr-payment`, `comment-thread`, `onboarding-checklist`, `announcement-bar`, `cookie-consent` |
+| **Interactive** | 9 | `data-table`, `command-menu`, `gantt`, `kanban`, `list`, `table`, `video-player`, `resizable`, `file-manager` |
+| **Animated** | 14 | `animated-card`, `gooey-notification`, `thinking-orbs`, `gooey`, `voice-visualizer`, `voice-ring`, `distortion-waves`, `bot-avatars`, `metal-surface`, `image-generation`, `border-beam`, `grain-gradient`, `bubble-dialog`, `bubble-alert-dialog` |
 | **Text Animations** | 7 | `token-stream`, `shimmer-text`, `gradient-text`, `decode-text`, `word-rotate`, `number-ticker`, `typewriter` |
 | **Glass Components** | 13 | `glass-card`, `glass-navigation`, `glass-dialog`, `glass-popover`, `glass-button`, `glass-dock`, `glass-notification`, `glass-command-menu`, `glass-steps`, `glass-anchor`, `glass-menu`, `glass-float-button`, `glass-splitter` |
 | **Glass Inputs** | 12 | `glass-segmented`, `glass-rate`, `glass-input-number`, `glass-calendar`, `glass-date-picker`, `glass-time-picker`, `glass-color-picker`, `glass-cascader`, `glass-autocomplete`, `glass-mentions`, `glass-tree-select`, `glass-transfer` |
@@ -115,20 +115,20 @@ Restart Claude Code, check the connection with `/mcp`, then ask for what you nee
 
 Browse live interactive previews and props tables at [/components](https://formaui.devro-tech.com/components) and [/docs](https://formaui.devro-tech.com/docs).
 
-### Blocks (21)
+### Blocks (43)
 
 Complete sections and application layouts with responsive previews (desktop, tablet, mobile) and single-command installation.
 
 | Category | Blocks |
 | --- | --- |
-| **Application Shells** | `dashboard-shell` |
-| **Sidebars** | `app-sidebar`, `workspace-sidebar` |
-| **Headers** | `dashboard-header`, `marketing-navbar` |
+| **Application Shells** | `dashboard-shell`, `framed-shell` |
+| **Sidebars** | `app-sidebar`, `workspace-sidebar`, `grouped-sidebar`, `tree-sidebar`, `module-sidebar`, `project-sidebar`, `studio-sidebar`, `space-sidebar`, `crm-sidebar`, `hrm-sidebar`, `hris-sidebar`, `hmis-sidebar`, `lms-sidebar`, `erp-sidebar` |
+| **Headers** | `dashboard-header`, `marketing-navbar`, `notch-navbar` |
 | **Mobile Navigation** | `bottom-navigation` |
 | **Floating UI** | `notification-center`, `support-chat` |
-| **Marketing** | `saas-hero`, `pricing-cards`, `faq-section` |
+| **Marketing** | `saas-hero`, `pricing-cards`, `folder-pricing`, `faq-section`, `overlay-layout` |
 | **Footers** | `multi-column-footer` |
-| **Dashboard** | `kpi-cards`, `revenue-analytics`, `billing-settings` |
+| **Dashboard** | `kpi-cards`, `revenue-analytics`, `billing-settings`, `crm-dashboard`, `hrm-dashboard`, `hris-dashboard`, `hmis-dashboard`, `lms-dashboard`, `erp-dashboard` |
 | **Authentication** | `login-form`, `signup-form`, `otp-verification` |
 | **AI Applications** | `ai-chat`, `glass-ai-chat`, `chat-screen` |
 
@@ -148,7 +148,7 @@ Full-page templates and starter projects composed from Forma UI components and b
 
 - **Framework:** Next.js App Router (static export) & React 19
 - **Styling:** Tailwind CSS v4, shadcn/ui, Radix UI
-- **Motion & Icons:** Motion, Lucide React
+- **Motion & Icons:** Motion, Lucide React, Iconify
 - **Specialized:** TanStack Table, dnd-kit, Lexical, cmdk, Shiki
 - **Docs:** Fumadocs Core & MDX
 
@@ -174,6 +174,7 @@ Open [http://localhost:3000](http://localhost:3000).
 | `pnpm build` | Build the shadcn registry and static Next.js output (`./out`) |
 | `pnpm registry:build` | Sync glass CSS utilities into `registry.json` and generate `public/r/*.json` |
 | `pnpm registry:check` | Validate registry metadata, imports, demos, docs pages, and generated JSON |
+| `pnpm mcp:check <url>` | Check a running MCP server, `http://localhost:8787/mcp` by default (start it with `npx wrangler dev` after a build) |
 | `pnpm typecheck` | Run Next.js typegen and TypeScript check |
 | `pnpm lint` | Run ESLint |
 
@@ -191,6 +192,7 @@ content/docs/                 Guides and component documentation (MDX)
 content/blocks/               Block documentation (MDX)
 app/(site)/                   Homepage, catalogs, docs, and templates
 app/preview/[name]/           Isolated live preview routes
+worker/                       MCP server, served at /mcp
 public/r/                     Generated shadcn registry JSON
 ```
 

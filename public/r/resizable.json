@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "resizable",
+  "title": "Resizable Panels",
+  "description": "Two panels with a handle to drag between them.",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/resizable/resizable.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\nexport type ResizablePanelsProps = Omit<React.ComponentProps<\"div\">, \"children\"> & {\n  start: React.ReactNode\n  end: React.ReactNode\n  orientation?: \"horizontal\" | \"vertical\"\n  defaultSize?: number\n  min?: number\n  max?: number\n  onSizeChange?: (size: number) => void\n}\n\nexport function ResizablePanels({\n  start,\n  end,\n  orientation = \"horizontal\",\n  defaultSize = 50,\n  min = 20,\n  max = 80,\n  onSizeChange,\n  className,\n  ...props\n}: ResizablePanelsProps) {\n  const root = React.useRef<HTMLDivElement>(null)\n  const [size, setSize] = React.useState(defaultSize)\n  const horizontal = orientation === \"horizontal\"\n\n  const resize = (next: number) => {\n    const clamped = Math.min(max, Math.max(min, next))\n    setSize(clamped)\n    onSizeChange?.(clamped)\n  }\n\n  return (\n    <div\n      ref={root}\n      data-slot=\"resizable\"\n      className={cn(\n        \"flex size-full overflow-hidden rounded-2xl border bg-card shadow-[0_1px_2px_oklch(0.2_0.03_262/0.05),0_8px_24px_-16px_oklch(0.2_0.03_262/0.18)]\",\n        !horizontal && \"flex-col\",\n        className\n      )}\n      {...props}\n    >\n      <div className=\"min-h-0 min-w-0 overflow-auto\" style={{ flexBasis: `${size}%` }}>\n        {start}\n      </div>\n      <div\n        role=\"separator\"\n        tabIndex={0}\n        aria-label=\"Resize panels\"\n        aria-orientation={horizontal ? \"vertical\" : \"horizontal\"}\n        aria-valuenow={Math.round(size)}\n        aria-valuemin={min}\n        aria-valuemax={max}\n        onPointerDown={(event) => event.currentTarget.setPointerCapture(event.pointerId)}\n        onPointerMove={(event) => {\n          if (!event.currentTarget.hasPointerCapture(event.pointerId) || !root.current) return\n          const rect = root.current.getBoundingClientRect()\n          resize(\n            horizontal\n              ? ((event.clientX - rect.left) / rect.width) * 100\n              : ((event.clientY - rect.top) / rect.height) * 100\n          )\n        }}\n        onKeyDown={(event) => {\n          const next = {\n            [horizontal ? \"ArrowLeft\" : \"ArrowUp\"]: size - 5,\n            [horizontal ? \"ArrowRight\" : \"ArrowDown\"]: size + 5,\n            Home: min,\n            End: max,\n          }[event.key]\n          if (next === undefined) return\n          event.preventDefault()\n          resize(next)\n        }}\n        className={cn(\n          \"relative shrink-0 touch-none bg-border hover:bg-ring focus-visible:bg-ring focus-visible:outline-2 focus-visible:outline-ring after:absolute\",\n          horizontal\n            ? \"w-px cursor-col-resize after:inset-y-0 after:-inset-x-2\"\n            : \"h-px cursor-row-resize after:inset-x-0 after:-inset-y-2\"\n        )}\n      >\n        <span\n          aria-hidden\n          className={cn(\n            \"absolute top-1/2 left-1/2 z-10 -translate-1/2 rounded-full border border-input bg-card\",\n            horizontal ? \"h-8 w-1.5\" : \"h-1.5 w-8\"\n          )}\n        />\n      </div>\n      <div className=\"min-h-0 min-w-0 flex-1 overflow-auto\">{end}</div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/resizable.tsx"
+    }
+  ],
+  "categories": [
+    "interactive"
+  ],
+  "type": "registry:component"
+}

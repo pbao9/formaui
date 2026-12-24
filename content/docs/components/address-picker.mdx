@@ -1,0 +1,42 @@
+---
+title: Address Picker
+description: "Searchable province, ward and street fields for Vietnam’s two-level addresses."
+previewHeight: 480
+related: ["select", "phone-input"]
+---
+
+## Usage
+
+```tsx
+import { AddressPicker } from "@/components/forma-ui/address-picker"
+
+<AddressPicker
+  provinces={provinces}
+  loadWards={(code) => fetch(`/api/wards?province=${code}`).then((r) => r.json())}
+  onValueChange={setAddress}
+/>
+```
+
+It ships no address data. Pass the official list from your own source, so it stays current when units change. Both dropdowns use `SelectSearch` with Vietnamese diacritic-insensitive filtering.
+
+## API
+
+### AddressPicker
+
+<PropsTable
+  of="AddressPicker"
+  rows={[
+    { name: "provinces", type: "{ code: string; name: string }[]", default: "Required", description: "Province and municipality list." },
+    { name: "loadWards", type: "(provinceCode) => AddressUnit[] | Promise<AddressUnit[]>", default: "Required", description: "Loads wards for the selected province." },
+    { name: "value", type: "Address", description: "Controlled address value." },
+    { name: "defaultValue", type: "Address", description: "Initial uncontrolled address." },
+    { name: "onValueChange", type: "(address: Address) => void", description: "Called on each field change." },
+    { name: "labels", type: "Partial<{ province; ward; street }>", default: "Vietnamese", description: "Field labels." },
+    { name: "placeholders", type: "Partial<{ province; provinceSearch; ward; wardSearch; street; empty; loading }>", default: "Vietnamese", description: "Trigger, search and input placeholders." },
+    { name: "disabled", type: "boolean", default: "false", description: "Disables all fields." },
+  ]}
+/>
+
+## Accessibility
+
+Uses searchable `combobox` popovers with arrow-key navigation, Escape to dismiss, diacritic-insensitive Vietnamese search, `aria-busy` while loading wards, and an inline retry alert when ward loading fails.

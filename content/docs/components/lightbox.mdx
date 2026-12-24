@@ -1,0 +1,33 @@
+---
+title: Lightbox
+description: "Thumbnails that open a full screen viewer, with swipe and zoom."
+previewHeight: 420
+related: ["image", "glass-image"]
+---
+
+## Usage
+
+```tsx
+import { Lightbox } from "@/components/forma-ui/lightbox"
+
+<Lightbox images={[{ src: "/a.jpg", alt: "Harbor", caption: "Morning" }]} />
+```
+
+Arrows, swiping and the thumbnail strip move between pictures. Zoom doubles the width and lets you scroll. It has no animation; for a glass viewer with rotation use [Glass Image](/docs/components/glass-image).
+
+## API
+
+### Lightbox
+
+<PropsTable
+  of="Lightbox"
+  rows={[
+    { name: "images", type: "{ src: string; alt: string; thumbnail?: string; caption?: string }[]", default: "Required", description: "Pictures in order. Addresses must be unique." },
+    { name: "className", type: "string", description: "Classes of the thumbnail list." },
+    { name: "thumbnailClassName", type: "string", description: "Classes of each thumbnail." },
+  ]}
+/>
+
+## Accessibility
+
+Built on Radix Dialog. Arrow keys move between pictures and Escape closes the viewer.

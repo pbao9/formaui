@@ -31,6 +31,9 @@ type Entry = {
   error?: string
 }
 
+const ringRadius = 15
+const ringCircumference = 2 * Math.PI * ringRadius
+
 function formatBytes(bytes: number) {
   if (bytes < 1024) return `${bytes} B`
   const exponent = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), 4)
@@ -151,13 +154,14 @@ export function FileUpload({
           add([...event.dataTransfer.files])
         }}
         className={cn(
-          "flex w-full flex-col items-center gap-1 rounded-2xl border border-dashed border-input bg-card px-6 py-9 text-center text-card-foreground transition-colors hover:border-ring hover:bg-accent/40 focus-visible:border-ring focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50",
+          "flex w-full cursor-pointer flex-col items-center gap-1 rounded-2xl border border-dashed border-input bg-card px-6 py-9 text-center text-card-foreground transition-colors hover:border-ring hover:bg-accent/40 focus-visible:border-ring focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50",
           dragging && "border-solid border-ring bg-accent"
         )}
       >
         <motion.span
           aria-hidden
-          animate={{ y: dragging ? -4 : 0 }}
+          animate={{ y: dragging ? -4 : 0, scale: dragging ? 1.06 : 1 }}
+          transition={{ type: "spring", stiffness: 420, damping: 28 }}
           className="mb-2 grid size-10 place-items-center rounded-full bg-primary text-primary-foreground"
         >
           <Upload className="size-4.5" />
@@ -193,76 +197,193 @@ export function FileUpload({
 
       <ul aria-label="Selected files" className="space-y-2 empty:hidden">
         <AnimatePresence initial={false}>
-          {entries.map((entry) => (
-            <motion.li
-              key={entry.id}
-              layout
-              initial={{ opacity: 0, y: -6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.98 }}
-              transition={{ duration: 0.18 }}
-              className="flex items-center gap-3 rounded-xl border bg-card p-3 text-card-foreground"
-            >
-              <span
-                aria-hidden
-                className="grid size-9 shrink-0 place-items-center rounded-lg bg-muted"
-              >
-                {entry.status === "done" ? (
-                  <Check className="size-4" />
-                ) : (
-                  <FileIcon className="size-4" />
+          {entries.map((entry) => {
+            const percent = Math.round(entry.progress * 100)
+            const uploading = entry.status === "uploading"
+            const done = entry.status === "done"
+            const errored = entry.status === "error"
+
+            return (
+              <motion.li
+                key={entry.id}
+                layout
+                initial={{ opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.98 }}
+                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                className={cn(
+                  "relative flex items-center gap-3 overflow-hidden rounded-xl border bg-card p-3 text-card-foreground transition-colors",
+                  errored && "border-destructive/40"
                 )}
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-medium">{entry.file.name}</p>
-                <p
+              >
+                <motion.div
+                  aria-hidden
+                  initial={{ scaleX: 0, opacity: 0 }}
+                  animate={{
+                    scaleX: uploading ? entry.progress : done ? 1 : 0,
+                    opacity: uploading ? 1 : 0,
+                  }}
+                  transition={{
+                    scaleX: { duration: 0.24, ease: [0.22, 1, 0.36, 1] },
+                    opacity: { duration: 0.35, ease: "easeOut" },
+                  }}
+                  className="pointer-events-none absolute inset-0 origin-left bg-primary/[0.06] dark:bg-primary/[0.1]"
+                />
+
+                <span
+                  aria-hidden
                   className={cn(
-                    "text-xs text-muted-foreground tabular-nums",
-                    entry.status === "error" && "text-destructive"
+                    "relative z-10 grid size-9 shrink-0 place-items-center rounded-lg transition-colors duration-200",
+                    done
+                      ? "bg-emerald-500/14 text-emerald-600 dark:text-emerald-400"
+                      : errored
+                        ? "bg-destructive/12 text-destructive"
+                        : "bg-muted text-muted-foreground"
                   )}
                 >
-                  {entry.status === "error"
-                    ? entry.error
-                    : entry.status === "uploading"
-                      ? `${Math.round(entry.progress * 100)}% of ${formatBytes(entry.file.size)}`
-                      : formatBytes(entry.file.size)}
-                </p>
-                {entry.status === "uploading" && (
-                  <div
-                    role="progressbar"
-                    aria-label={`Uploading ${entry.file.name}`}
-                    aria-valuenow={Math.round(entry.progress * 100)}
-                    className="mt-1.5 h-1 overflow-hidden rounded-full bg-muted"
-                  >
-                    <div
-                      className="h-full origin-left bg-primary transition-transform"
-                      style={{ transform: `scaleX(${entry.progress})` }}
-                    />
+                  {uploading && (
+                    <svg
+                      viewBox="0 0 36 36"
+                      className="pointer-events-none absolute inset-0 size-full -rotate-90"
+                    >
+                      <circle
+                        cx="18"
+                        cy="18"
+                        r={ringRadius}
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        className="opacity-15"
+                      />
+                      <motion.circle
+                        cx="18"
+                        cy="18"
+                        r={ringRadius}
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeDasharray={ringCircumference}
+                        initial={{ strokeDashoffset: ringCircumference }}
+                        animate={{
+                          strokeDashoffset: ringCircumference * (1 - entry.progress),
+                        }}
+                        transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                        className="text-primary"
+                      />
+                    </svg>
+                  )}
+                  <AnimatePresence mode="wait" initial={false}>
+                    {done ? (
+                      <motion.span
+                        key="done"
+                        initial={{ scale: 0.5, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        exit={{ scale: 0.5, opacity: 0 }}
+                        transition={{ type: "spring", stiffness: 520, damping: 28 }}
+                        className="grid place-items-center"
+                      >
+                        <Check className="size-4" strokeWidth={2.4} />
+                      </motion.span>
+                    ) : (
+                      <motion.span
+                        key="file"
+                        initial={{ scale: 0.85, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        exit={{ scale: 0.85, opacity: 0 }}
+                        transition={{ duration: 0.14 }}
+                        className="grid place-items-center"
+                      >
+                        <FileIcon className="size-4" />
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
+                </span>
+
+                <div className="relative z-10 min-w-0 flex-1">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <p className="truncate text-sm font-medium">{entry.file.name}</p>
+                    {uploading && (
+                      <span className="shrink-0 text-xs font-medium text-primary tabular-nums">
+                        {percent}%
+                      </span>
+                    )}
                   </div>
-                )}
-              </div>
-              {entry.status === "error" && (
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon"
-                  aria-label={`Retry ${entry.file.name}`}
-                  onClick={() => start(entry)}
-                >
-                  <RotateCcw />
-                </Button>
-              )}
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon"
-                aria-label={`Remove ${entry.file.name}`}
-                onClick={() => remove(entry.id)}
-              >
-                <X />
-              </Button>
-            </motion.li>
-          ))}
+                  <p
+                    className={cn(
+                      "text-xs text-muted-foreground tabular-nums",
+                      errored && "text-destructive"
+                    )}
+                  >
+                    {errored
+                      ? entry.error
+                      : uploading
+                        ? `${formatBytes(Math.round(entry.file.size * entry.progress))} / ${formatBytes(entry.file.size)}`
+                        : formatBytes(entry.file.size)}
+                  </p>
+                  <AnimatePresence initial={false}>
+                    {uploading && (
+                      <motion.div
+                        key="progress"
+                        initial={{ opacity: 0, height: 0, marginTop: 0 }}
+                        animate={{ opacity: 1, height: 6, marginTop: 8 }}
+                        exit={{ opacity: 0, height: 0, marginTop: 0 }}
+                        transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                        role="progressbar"
+                        aria-label={`Uploading ${entry.file.name}`}
+                        aria-valuemin={0}
+                        aria-valuemax={100}
+                        aria-valuenow={percent}
+                        className="overflow-hidden rounded-full bg-muted"
+                      >
+                        <motion.div
+                          initial={{ scaleX: 0 }}
+                          animate={{ scaleX: entry.progress }}
+                          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                          className="relative h-full origin-left overflow-hidden rounded-full bg-primary"
+                        >
+                          <motion.span
+                            aria-hidden
+                            initial={{ x: "-100%" }}
+                            animate={{ x: "200%" }}
+                            transition={{
+                              repeat: Infinity,
+                              duration: 1.15,
+                              ease: "linear",
+                            }}
+                            className="absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-primary-foreground/35 to-transparent"
+                          />
+                        </motion.div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+
+                <div className="relative z-10 flex shrink-0 items-center gap-0.5">
+                  {errored && (
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      aria-label={`Retry ${entry.file.name}`}
+                      onClick={() => start(entry)}
+                    >
+                      <RotateCcw />
+                    </Button>
+                  )}
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    aria-label={`Remove ${entry.file.name}`}
+                    onClick={() => remove(entry.id)}
+                  >
+                    <X />
+                  </Button>
+                </div>
+              </motion.li>
+            )
+          })}
         </AnimatePresence>
       </ul>
     </div>

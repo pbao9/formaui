@@ -1,0 +1,39 @@
+---
+title: Empty Illustration
+description: "Small animated pictures for empty inboxes, searches, folders and lost connections."
+previewHeight: 560
+related: ["empty-state", "glass-result"]
+---
+
+## Usage
+
+```tsx
+import { EmptyIllustration } from "@/components/forma-ui/empty-illustration"
+
+<EmptyIllustration scene="search" />
+```
+
+Change the color with one variable:
+
+```tsx
+<EmptyIllustration scene="folder" className="[--empty-accent:oklch(0.7_0.15_65)]" />
+```
+
+Or place it in an [Empty State](/docs/components/empty-state) through its `illustration` prop.
+
+## API
+
+Also accepts every prop of a native `svg`.
+
+<PropsTable
+  of="EmptyIllustration"
+  rows={[
+    { name: "scene", type: "\"inbox\" | \"search\" | \"folder\" | \"offline\"", default: "\"inbox\"", description: "Which picture to draw." },
+    { name: "animated", type: "boolean", default: "true", description: "Lets the paper rise and the bubbles drift." },
+    { name: "className", type: "string", description: "Merged with the component’s own classes. Sets the size and accent color." },
+  ]}
+/>
+
+## Accessibility
+
+The picture is hidden from screen readers, because the text beside it says the same thing. Pass an `aria-label` if it stands alone. It stays still with reduced motion.

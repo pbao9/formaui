@@ -1,8 +1,8 @@
 ---
 title: "Dashboard Shell"
-description: "A page frame with sidebar, header and mobile navigation slots, three layouts and a remembered sidebar state."
+description: "A page frame with sidebar, header and mobile navigation slots, four layouts and a remembered sidebar state."
 previewHeight: 720
-related: ["app-sidebar", "dashboard-header", "bottom-navigation"]
+related: ["app-sidebar", "framed-shell", "dashboard-header", "bottom-navigation"]
 ---
 
 ## Usage
@@ -59,7 +59,7 @@ Also accepts every prop of a `div`.
     { name: "sidebar", type: "ReactNode | (state) => ReactNode", default: "Required", description: "Side navigation. Also fills the drawer on small screens." },
     { name: "header", type: "ReactNode | (state) => ReactNode", description: "Bar above the content." },
     { name: "mobileNavigation", type: "ReactNode | (state) => ReactNode", description: "Shown below 48rem, usually Bottom Navigation." },
-    { name: "variant", type: "\"classic\" | \"inset\" | \"floating\"", default: "\"classic\"", description: "How the sidebar and the content panel sit on the page." },
+    { name: "variant", type: "\"classic\" | \"inset\" | \"floating\" | \"framed\"", default: "\"classic\"", description: "How the sidebar and the content panel sit on the page." },
     { name: "width", type: "\"full\" | \"contained\"", default: "\"full\"", description: "Limits the content to 72rem when contained." },
     { name: "storageKey", type: "string", description: "Remembers the collapsed state in localStorage under this key." },
     { name: "defaultCollapsed", type: "boolean", default: "false", description: "State before anything is stored." },

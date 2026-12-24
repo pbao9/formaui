@@ -1,0 +1,57 @@
+---
+title: "CRM Sidebar"
+description: "A dark sales sidebar with search, deal stages and the value of the open pipeline."
+previewHeight: 900
+related: ["crm-dashboard", "erp-sidebar"]
+---
+
+## Usage
+
+```tsx
+import { CrmSidebar } from "@/components/forma-ui/crm-sidebar"
+
+<CrmSidebar
+  brand={{ name: "Acme", logo: "tabler:hexagons" }}
+  sections={sections}
+  stages={[{ label: "Proposal", href: "/deals/proposal", deals: 9, value: 148000, color: "#a78bfa" }]}
+  user={{ name: "Sara Lind", email: "sara@example.com" }}
+  userActions={[{ label: "Sign out", onSelect: signOut }]}
+  activeHref={pathname}
+/>
+```
+
+The sidebar carries the `dark` class, so it stays dark in both themes.
+
+Icons are [Iconify](https://icon-sets.iconify.design) names such as `solar:home-smile-linear`, or any React element. Iconify loads named icons from its public API in the browser.
+
+## API
+
+### CrmSidebar
+
+Also accepts every prop of a `div`.
+
+<PropsTable
+  of="CrmSidebar"
+  rows={[
+    { name: "sections", type: "NavSection[]", default: "Required", description: "Groups of links." },
+    { name: "stages", type: "{ label, href, deals, value, color }[]", default: "Required", description: "Deal stages. Their values add up to the total." },
+    { name: "stagesLabel", type: "string", default: "\"Pipeline\"", description: "Heading above the stages." },
+    { name: "currency", type: "string", default: "\"USD\"", description: "ISO 4217 code." },
+    { name: "locale", type: "string", default: "\"en-US\"", description: "Number format." },
+    { name: "onSearch", type: "() => void", description: "Adds the search button." },
+    { name: "brand", type: "{ name, detail?, logo, logoClassName? }", default: "Required", description: "Product mark, name and a second line." },
+    { name: "user", type: "{ name, email, avatar? }", default: "Required", description: "Person shown at the bottom." },
+    { name: "userActions", type: "{ label, icon?, tone?, onSelect }[]", default: "Required", description: "Entries in the account menu." },
+    { name: "activeHref", type: "string", description: "Marks the current page and opens the group that holds it." },
+    { name: "linkComponent", type: "ElementType", default: "\"a\"", description: "Router link to render." },
+    { name: "onNavigate", type: "(item, event) => void", description: "Called when a link is clicked." },
+    { name: "collapsible", type: "boolean", default: "true", description: "Shows the button that shrinks the sidebar." },
+    { name: "collapsed", type: "boolean", description: "Controlled collapsed state." },
+    { name: "defaultCollapsed", type: "boolean", default: "false", description: "Initial state when uncontrolled." },
+    { name: "onCollapsedChange", type: "(collapsed: boolean) => void", description: "Called when the sidebar shrinks or grows." },
+  ]}
+/>
+
+## Accessibility
+
+Links sit in a `nav` and the current page has `aria-current`. While collapsed, labels become tooltips and stay available to screen readers.

@@ -1,0 +1,35 @@
+---
+title: Separator
+description: "A line between groups, with an optional word in the middle."
+previewHeight: 360
+related: ["popover", "kbd"]
+---
+
+## Usage
+
+```tsx
+import { Separator } from "@/components/forma-ui/separator"
+
+<Separator />
+<Separator orientation="vertical" />
+<Separator label="or" />
+```
+
+A vertical separator stretches to the height of its row.
+
+## API
+
+### Separator
+
+<PropsTable
+  of="Separator"
+  rows={[
+    { name: "orientation", type: "\"horizontal\" | \"vertical\"", default: "\"horizontal\"", description: "Direction of the line." },
+    { name: "label", type: "ReactNode", description: "Text in the middle of a horizontal line." },
+    { name: "decorative", type: "boolean", default: "true", description: "Set false when the split has meaning." },
+  ]}
+/>
+
+## Accessibility
+
+Decorative separators are hidden from screen readers.

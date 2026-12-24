@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spinner",
+  "title": "Spinner",
+  "description": "A turning mark for work of unknown length.",
+  "dependencies": [
+    "cn",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/spinner/spinner.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\nimport { LoaderCircle } from \"lucide-react\"\n\nconst sizes = {\n  sm: \"size-4\",\n  default: \"size-6\",\n  lg: \"size-10\",\n}\n\nexport type SpinnerProps = React.ComponentProps<\"span\"> & {\n  size?: keyof typeof sizes\n  label?: string\n}\n\nexport function Spinner({ size = \"default\", label = \"Loading\", className, ...props }: SpinnerProps) {\n  return (\n    <span data-slot=\"spinner\" role=\"status\" className={cn(\"inline-flex\", className)} {...props}>\n      <LoaderCircle\n        aria-hidden\n        className={cn(\"animate-spin motion-reduce:animate-none\", sizes[size])}\n      />\n      <span className=\"sr-only\">{label}</span>\n    </span>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/spinner.tsx"
+    }
+  ],
+  "categories": [
+    "components"
+  ],
+  "type": "registry:component"
+}

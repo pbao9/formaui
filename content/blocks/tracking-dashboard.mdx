@@ -1,0 +1,49 @@
+---
+title: "Tracking Dashboard"
+description: "Shipments with the journey of the selected one, weekly deliveries and the on-time rate."
+previewHeight: 900
+related: ["tracking-sidebar", "crm-dashboard"]
+---
+
+## Usage
+
+```tsx
+import { TrackingDashboard } from "@/components/forma-ui/tracking-dashboard"
+
+<TrackingDashboard
+  sidebar={{ brand, sections, user, userActions, ...sidebarData }}
+  title="Overview"
+  kpis={kpis}
+  shipments={shipments}
+  deliveries={deliveries}
+  onTime={onTime}
+/>
+```
+
+`sidebar` takes the props of Tracking Sidebar, except the ones for its collapsed state, which the page controls. Below 64rem the sidebar becomes a drawer.
+
+The install command includes the sidebar and every component on the page. The demo shows the full data.
+
+## API
+
+### TrackingDashboard
+
+<PropsTable
+  of="TrackingDashboard"
+  rows={[
+    { name: "sidebar", type: "TrackingDashboardProps[\"sidebar\"]", default: "Required", description: "Props for the sidebar." },
+    { name: "title", type: "string", default: "Required", description: "Page heading." },
+    { name: "description", type: "string", description: "Line under the heading, announced when it changes." },
+    { name: "actions", type: "ReactNode", description: "Area next to the heading." },
+    { name: "kpis", type: "Kpi[]", default: "Required", description: "Figures for KPI Cards." },
+    { name: "comparison", type: "string", default: "\"vs previous period\"", description: "Text after each change." },
+    { name: "storageKey", type: "string", description: "Remembers whether the sidebar is collapsed." },
+    { name: "shipments", type: "Shipment[]", default: "Required", description: "Rows of the table, each with its journey." },
+    { name: "deliveries", type: "DitherBarChartProps", default: "Required", description: "Deliveries chart." },
+    { name: "onTime", type: "GaugeChartProps", default: "Required", description: "On-time rate." },
+  ]}
+/>
+
+## Accessibility
+
+The page starts with a skip link and its content sits in `main`. Tables scroll sideways on small screens and can be reached with the keyboard. Status is always written out, never shown by colour alone.

@@ -1,0 +1,36 @@
+---
+title: Form Wizard
+description: "One form split into steps, checked step by step."
+previewHeight: 480
+related: ["glass-steps", "input"]
+---
+
+## Usage
+
+```tsx
+import { FormWizard } from "@/components/forma-ui/form-wizard"
+
+<FormWizard
+  steps={[{ title: "Account", content: <input name="email" type="email" required /> }]}
+  onComplete={(data) => save(data)}
+/>
+```
+
+Steps stay mounted, so values survive going back. It uses the browser’s validation; validate again on the server.
+
+## API
+
+### FormWizard
+
+<PropsTable
+  of="FormWizard"
+  rows={[
+    { name: "steps", type: "{ title: string; content: ReactNode }[]", default: "Required", description: "Steps in order. Titles must be unique." },
+    { name: "onComplete", type: "(data: FormData) => void", default: "Required", description: "Called after the last step." },
+    { name: "submitLabel", type: "string", default: "\"Submit\"", description: "Text of the last button." },
+  ]}
+/>
+
+## Accessibility
+
+The current step is marked, and invalid fields are focused with the browser’s message.

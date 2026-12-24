@@ -1,0 +1,35 @@
+---
+title: Avatar Upload
+description: "Choose, preview and remove a profile photo."
+previewHeight: 320
+related: ["avatar", "file-upload"]
+---
+
+## Usage
+
+```tsx
+import { AvatarUpload } from "@/components/forma-ui/avatar-upload"
+
+<AvatarUpload name="Mai Tran" src={user.photo} onChange={save} />
+```
+
+It previews the picture and hands you the `File`; uploading it is up to you. The type and size checks are a convenience, so check them again on the server.
+
+## API
+
+### AvatarUpload
+
+<PropsTable
+  of="AvatarUpload"
+  rows={[
+    { name: "name", type: "string", default: "Required", description: "Used for the initials." },
+    { name: "src", type: "string", description: "Current photo." },
+    { name: "maxSizeMb", type: "number", default: "2", description: "Largest file accepted." },
+    { name: "onChange", type: "(file: File | null) => void", description: "Called with the chosen file, or null on removal." },
+    { name: "className", type: "string", description: "Classes of the wrapper." },
+  ]}
+/>
+
+## Accessibility
+
+Both actions are buttons, and errors are announced.

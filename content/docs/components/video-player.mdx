@@ -1,0 +1,50 @@
+---
+title: Video Player
+description: "A native video with captions, shortcuts and three control styles."
+previewHeight: 560
+related: ["glass-image", "image-generation"]
+---
+
+## Usage
+
+```tsx
+import { VideoPlayer } from "@/components/forma-ui/video-player"
+
+<VideoPlayer
+  title="Along the coastline"
+  src="/videos/coastline.mp4"
+  poster="/images/coastline.jpg"
+  captions={{ src: "/videos/coastline.vtt", label: "English", srcLang: "en" }}
+  variant="glass"
+/>
+```
+
+Pass `<source>` elements as children to offer several formats.
+
+## API
+
+Also accepts every prop of a native `video` except `controls`.
+
+<PropsTable
+  of="VideoPlayer"
+  rows={[
+    { name: "title", type: "string", required: true, description: "Names the player and shows above the video." },
+    { name: "variant", type: "\"default\" | \"glass\" | \"minimal\"", default: "\"default\"", description: "Full controls on a shade, a floating glass bar, or only a play button and a progress line." },
+    { name: "captions", type: "{ src: string; label: string; srcLang: string }", description: "A WebVTT file, drawn above the controls." },
+    { name: "className", type: "string", description: "Merged with the frame’s own classes." },
+    { name: "videoClassName", type: "string", description: "Classes for the video itself, such as object-cover." },
+  ]}
+/>
+
+## Keyboard
+
+With focus anywhere in the player:
+
+- <kbd>Space</kbd> or <kbd>K</kbd> plays and pauses.
+- <kbd>←</kbd> and <kbd>→</kbd> move five seconds.
+- <kbd>↑</kbd> and <kbd>↓</kbd> change the volume.
+- <kbd>M</kbd> mutes, <kbd>F</kbd> toggles full screen and <kbd>C</kbd> toggles captions.
+
+## Notes
+
+Picture in picture appears only in browsers that support it. iPhones may open their own full screen player and set the volume with the hardware buttons.

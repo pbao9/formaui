@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert-dialog",
+  "title": "Alert Dialog",
+  "description": "A modal that waits for an answer, with a tone icon.",
+  "dependencies": [
+    "cn",
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/alert-dialog/alert-dialog.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { CircleAlert, CircleCheck, Info, TriangleAlert } from \"lucide-react\"\nimport { AlertDialog as AlertDialogPrimitive } from \"radix-ui\"\n\nconst tones = {\n  info: { icon: Info, className: \"bg-sky-500/14 ring-sky-500/7 text-sky-700 dark:text-sky-300\" },\n  success: { icon: CircleCheck, className: \"bg-emerald-500/14 ring-emerald-500/7 text-emerald-700 dark:text-emerald-300\" },\n  warning: { icon: TriangleAlert, className: \"bg-amber-500/14 ring-amber-500/7 text-amber-700 dark:text-amber-300\" },\n  danger: { icon: CircleAlert, className: \"bg-red-500/14 ring-red-500/7 text-red-700 dark:text-red-300\" },\n}\n\nconst button =\n  \"inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-lg px-5 text-sm font-medium active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\"\n\nexport const AlertDialog = AlertDialogPrimitive.Root\nexport const AlertDialogTrigger = AlertDialogPrimitive.Trigger\n\nexport function AlertDialogContent({\n  className,\n  ...props\n}: React.ComponentProps<typeof AlertDialogPrimitive.Content>) {\n  return (\n    <AlertDialogPrimitive.Portal>\n      <AlertDialogPrimitive.Overlay className=\"fixed inset-0 z-50 bg-[oklch(0.22_0.03_262/0.45)] dark:bg-[oklch(0.08_0.01_260/0.7)]\" />\n      <div className=\"pointer-events-none fixed inset-0 z-50 grid grid-rows-[minmax(0,1fr)] place-items-center p-4\">\n        <AlertDialogPrimitive.Content\n          data-slot=\"alert-dialog-content\"\n          className={cn(\n            \"pointer-events-auto max-h-full w-full max-w-sm overflow-y-auto rounded-2xl border bg-card p-6 text-center text-card-foreground shadow-[0_2px_8px_oklch(0.2_0.03_262/0.1),0_32px_72px_-20px_oklch(0.2_0.03_262/0.4)] outline-none\",\n            className\n          )}\n          {...props}\n        />\n      </div>\n    </AlertDialogPrimitive.Portal>\n  )\n}\n\nexport function AlertDialogIcon({ tone = \"info\" }: { tone?: keyof typeof tones }) {\n  const { icon: Icon, className } = tones[tone]\n  return (\n    <span className={cn(\"mx-auto mt-2 mb-5 grid size-12 place-items-center rounded-full ring-8\", className)}>\n      <Icon aria-hidden className=\"size-6\" />\n    </span>\n  )\n}\n\nexport function AlertDialogTitle({\n  className,\n  ...props\n}: React.ComponentProps<typeof AlertDialogPrimitive.Title>) {\n  return (\n    <AlertDialogPrimitive.Title className={cn(\"text-lg font-semibold\", className)} {...props} />\n  )\n}\n\nexport function AlertDialogDescription({\n  className,\n  ...props\n}: React.ComponentProps<typeof AlertDialogPrimitive.Description>) {\n  return (\n    <AlertDialogPrimitive.Description\n      className={cn(\"mt-2 text-sm leading-6 text-muted-foreground\", className)}\n      {...props}\n    />\n  )\n}\n\nexport function AlertDialogFooter({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      className={cn(\"mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:*:flex-1\", className)}\n      {...props}\n    />\n  )\n}\n\nexport function AlertDialogCancel({\n  className,\n  ...props\n}: React.ComponentProps<typeof AlertDialogPrimitive.Cancel>) {\n  return (\n    <AlertDialogPrimitive.Cancel\n      className={cn(button, \"border border-input bg-card hover:bg-accent\", className)}\n      {...props}\n    />\n  )\n}\n\nexport function AlertDialogAction({\n  tone = \"default\",\n  className,\n  ...props\n}: React.ComponentProps<typeof AlertDialogPrimitive.Action> & { tone?: \"default\" | \"danger\" }) {\n  return (\n    <AlertDialogPrimitive.Action\n      className={cn(\n        button,\n        tone === \"danger\"\n          ? \"bg-red-700 text-white hover:bg-red-800\"\n          : \"bg-primary text-primary-foreground shadow-[inset_0_1px_0_oklch(1_0_0/0.16),0_1px_2px_oklch(0_0_0/0.16)] hover:bg-primary/90\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/alert-dialog.tsx"
+    }
+  ],
+  "categories": [
+    "components"
+  ],
+  "type": "registry:component"
+}

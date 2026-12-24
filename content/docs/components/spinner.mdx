@@ -1,0 +1,32 @@
+---
+title: Spinner
+description: "A turning mark for work of unknown length."
+previewHeight: 320
+related: ["progress", "skeleton"]
+---
+
+## Usage
+
+```tsx
+import { Spinner } from "@/components/forma-ui/spinner"
+
+<Spinner size="sm" label="Saving" />
+```
+
+The turning is the only movement, and it stops when the reader asks for reduced motion.
+
+## API
+
+### Spinner
+
+<PropsTable
+  of="Spinner"
+  rows={[
+    { name: "size", type: "\"sm\" | \"default\" | \"lg\"", default: "\"default\"", description: "16, 24 or 40 pixels." },
+    { name: "label", type: "string", default: "\"Loading\"", description: "Read by screen readers." },
+  ]}
+/>
+
+## Accessibility
+
+It is a live status region named by its label.

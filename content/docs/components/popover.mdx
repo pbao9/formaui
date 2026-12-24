@@ -1,0 +1,36 @@
+---
+title: Popover
+description: "A small floating panel opened from a button."
+previewHeight: 480
+related: ["glass-popover", "tooltip"]
+---
+
+## Usage
+
+```tsx
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/forma-ui/popover"
+
+<Popover>
+  <PopoverTrigger>Open</PopoverTrigger>
+  <PopoverContent>Details</PopoverContent>
+</Popover>
+```
+
+It appears without animation and stays inside the window.
+
+## API
+
+### PopoverContent
+
+<PropsTable
+  of="PopoverContent"
+  rows={[
+    { name: "side", type: "\"top\" | \"right\" | \"bottom\" | \"left\"", default: "\"bottom\"", description: "Preferred side." },
+    { name: "align", type: "\"start\" | \"center\" | \"end\"", default: "\"center\"", description: "Alignment with the trigger." },
+    { name: "sideOffset", type: "number", default: "8", description: "Gap in pixels." },
+  ]}
+/>
+
+## Accessibility
+
+Built on Radix Popover. Focus moves in on open and Escape closes it.

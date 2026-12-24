@@ -1,0 +1,40 @@
+---
+title: Comment Thread
+description: "Threaded comments with connector lines, reactions and replies."
+previewHeight: 720
+related: ["avatar", "chat-message"]
+---
+
+## Usage
+
+```tsx
+import { CommentThread } from "@/components/forma-ui/comment-thread"
+
+<CommentThread
+  comments={comments}
+  currentUser={user}
+  onAdd={(body, parentId) => create(body, parentId)}
+  onAction={(id, action) => react(id, action)}
+/>
+```
+
+You own the data: change it in `onAdd` and `onAction` and pass the new list. Deeper replies are shown in one chain under their first comment. Without `onAction`, only the reply button shows. `translation` adds a Translate button; you supply the translated text. Ctrl or Cmd with Enter sends.
+
+## API
+
+### CommentThread
+
+<PropsTable
+  of="CommentThread"
+  rows={[
+    { name: "comments", type: "ThreadComment[]", default: "Required", description: "id, author, body, time, and optionally translation, badge, likedBy, likes, reposts, shares, liked, reposted, saved and replies." },
+    { name: "currentUser", type: "{ name: string; avatar?: string }", default: "Required", description: "Shown in the composer." },
+    { name: "onAdd", type: "(body: string, parentId?: string) => void", default: "Required", description: "A comment or reply was sent." },
+    { name: "onAction", type: "(id: string, action: \"like\" | \"repost\" | \"share\" | \"save\" | \"more\") => void", description: "Shows the reaction and menu buttons." },
+    { name: "placeholder", type: "string", default: "\"Write a comment\"", description: "Hint in the top composer." },
+  ]}
+/>
+
+## Accessibility
+
+Every icon button is named with its count, toggles report whether they are pressed, and fields are labelled.

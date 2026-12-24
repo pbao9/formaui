@@ -1,0 +1,34 @@
+---
+title: File Manager
+description: "Folders and files with search, selection and two layouts."
+previewHeight: 480
+related: ["file-upload", "pdf-viewer"]
+---
+
+## Usage
+
+```tsx
+import { FileManager } from "@/components/forma-ui/file-manager"
+
+<FileManager items={items} onOpen={preview} onDelete={remove} />
+```
+
+It is a flat list linked by `parentId`. You own the data, so deleting means passing new items. Deleting a folder should delete what is inside.
+
+## API
+
+### FileManager
+
+<PropsTable
+  of="FileManager"
+  rows={[
+    { name: "items", type: "{ id; name; type: \"folder\" | \"file\"; parentId: string | null; size?: number }[]", default: "Required", description: "Everything." },
+    { name: "rootLabel", type: "string", default: "\"Files\"", description: "Name of the top level." },
+    { name: "onOpen", type: "(file) => void", description: "A file was chosen." },
+    { name: "onDelete", type: "(ids: string[]) => void", description: "Shows the delete button." },
+  ]}
+/>
+
+## Accessibility
+
+Every entry is a button with its own checkbox.

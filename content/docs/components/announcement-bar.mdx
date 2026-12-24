@@ -1,0 +1,35 @@
+---
+title: Announcement Bar
+description: "A dismissible strip for news at the top of a page."
+previewHeight: 360
+related: ["alert", "toast"]
+---
+
+## Usage
+
+```tsx
+import { AnnouncementBar } from "@/components/forma-ui/announcement-bar"
+
+<AnnouncementBar id="v2" action={<a href="/changelog">Read more</a>}>
+  Version 2 is out.
+</AnnouncementBar>
+```
+
+Dismissal is remembered per `id` in the browser. Change the id for a new message. It renders after the page loads for readers who have not dismissed it.
+
+## API
+
+### AnnouncementBar
+
+<PropsTable
+  of="AnnouncementBar"
+  rows={[
+    { name: "id", type: "string", default: "Required", description: "Identifies the message." },
+    { name: "tone", type: "\"default\" | \"primary\" | \"warning\"", default: "\"primary\"", description: "Colour." },
+    { name: "action", type: "ReactNode", description: "Link or button." },
+  ]}
+/>
+
+## Accessibility
+
+A named region with a named dismiss button.

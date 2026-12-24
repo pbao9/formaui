@@ -1,0 +1,62 @@
+---
+title: "Project Sidebar"
+description: "A tool rail and a project panel with a nested tree, a create button and a trial card."
+previewHeight: 960
+related: ["module-sidebar", "space-sidebar"]
+---
+
+## Usage
+
+```tsx
+import Link from "next/link"
+import { ProjectSidebar } from "@/components/forma-ui/project-sidebar"
+
+<ProjectSidebar
+  brand={{ name: "Mosaic", logo: "tabler:hexagons" }}
+  modules={[
+    {
+      id: "work",
+      label: "Work",
+      icon: "solar:notes-bold",
+      sections: [{ items: [{ label: "Goals", href: "/goals", icon: "solar:clipboard-list-linear", badge: 3 }] }],
+    },
+  ]}
+  activeHref={pathname}
+  linkComponent={Link}
+/>
+```
+
+Choosing a module on the rail swaps the links in the panel. The first module shown is the one that holds `activeHref`. When the panel is hidden, any module on the rail opens it again.
+
+Icons are [Iconify](https://icon-sets.iconify.design) names such as `solar:home-2-linear`, or any React element. Iconify loads named icons from its public API in the browser. Pass elements, or register the icons with `addCollection`, if your app can’t call it.
+
+## API
+
+### ProjectSidebar
+
+Also accepts every prop of a `div`.
+
+<PropsTable
+  of="ProjectSidebar"
+  rows={[
+    { name: "brand", type: "{ name, logo, logoClassName? }", default: "Required", description: "Product mark and name." },
+    { name: "modules", type: "NavModule[]", default: "Required", description: "Buttons on the rail, each with its own sections for the panel." },
+    { name: "actions", type: "SidebarAction[]", default: "[]", description: "Icon buttons with a label, an optional dot and `href` or `onSelect`." },
+    { name: "createAction", type: "SidebarAction", description: "Button above the links." },
+    { name: "filterAction", type: "SidebarAction", description: "Icon button next to the panel title." },
+    { name: "suggestions", type: "NavSection", description: "Extra group shown under every module." },
+    { name: "trial", type: "SidebarProgress", description: "Card with a bar, a badge and an action." },
+    { name: "collapsed", type: "boolean", description: "Controlled collapsed state." },
+    { name: "defaultCollapsed", type: "boolean", default: "false", description: "Initial state when uncontrolled." },
+    { name: "onCollapsedChange", type: "(collapsed: boolean) => void", description: "Called when the sidebar shrinks or grows." },
+    { name: "activeHref", type: "string", description: "Marks the current page and opens the group that holds it." },
+    { name: "linkComponent", type: "ElementType", default: "\"a\"", description: "Router link to render." },
+    { name: "onNavigate", type: "(item, event) => void", description: "Called when a link is clicked." },
+  ]}
+/>
+
+An item takes `label`, `href`, `icon`, `activeIcon`, `iconClassName`, `badge`, `dot` and nested `items`.
+
+## Accessibility
+
+Links sit in a `nav` and the current page has `aria-current`. Groups report `aria-expanded`. Rail buttons report `aria-pressed`, and a hidden panel is out of the tab order.

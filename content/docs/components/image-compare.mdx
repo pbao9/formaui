@@ -1,0 +1,34 @@
+---
+title: Image Compare
+description: "Slide between a before and an after picture."
+previewHeight: 480
+related: ["image", "lightbox"]
+---
+
+## Usage
+
+```tsx
+import { ImageCompare } from "@/components/forma-ui/image-compare"
+
+<ImageCompare before="/old.jpg" after="/new.jpg" alt="Kitchen" />
+```
+
+Both pictures should have the same framing.
+
+## API
+
+### ImageCompare
+
+<PropsTable
+  of="ImageCompare"
+  rows={[
+    { name: "before", type: "string", default: "Required", description: "Left picture." },
+    { name: "after", type: "string", default: "Required", description: "Right picture." },
+    { name: "alt", type: "string", default: "Required", description: "What both show." },
+    { name: "defaultPosition", type: "number", default: "50", description: "Percent of the before picture." },
+  ]}
+/>
+
+## Accessibility
+
+The handle is a native range input, so arrow keys work.

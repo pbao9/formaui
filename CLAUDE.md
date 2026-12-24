@@ -23,6 +23,11 @@ Commands and the steps for adding a component are in README.md. This file record
 - `GlassNotification` counts down with a motion value that also drives the progress bar. The bar stays mounted and is hidden with CSS, because Motion stops a value's animation when its last subscriber unmounts, and the notification would never close.
 - `RichTextarea` is separate from `Textarea`, which stays a native field with native props and no editor dependency. It commits its initial content synchronously (`discrete`), because Lexical otherwise commits in a microtask and the server renders an empty editor that fails hydration.
 - `GooeyNotification` is opaque and separate from `GlassNotification`. Its drop and card merge through an SVG blur and alpha threshold, which would erase a translucent surface. The text sits outside the filtered layer to stay sharp.
+- `BubbleDialog` and `BubbleAlertDialog` share `bubble-surface.tsx`. The surface, bubbles and text are siblings that each fade on their own, because an opacity on the panel would switch off the glass blur during the entrance. The `gooey` effect is always solid, and its filter is removed once the shape settles.
+- `HoverCard` draws its two bubbles through Radix's arrow with `React.createElement`, so they stay between the card and the trigger on every side.
+- `DropdownMenuContent` scrolls an inner element, because overflow on the content itself would clip the arrow. The glass arrow is a flat tint, since a child of a `backdrop-filter` element can't blur the page.
+- `VideoPlayer` reads its state from the element's own events, so callers keep every native event prop. Captions are drawn from a hidden text track, because native cues sit under the controls.
+- The dither charts put their screen reader table inside a `sr-only` div. A `table` ignores the 1 pixel size, so `sr-only` on the table itself stretched the page and let the sticky sidebar scroll away.
 - `vietnamese-lunar.ts` computes lunar dates for UTC+7 instead of using the `chinese` calendar in `Intl`, which follows UTC+8 and puts Tết on the wrong day in some years, such as 2007 and 2030. `scripts/check-lunar.mjs` guards it.
 - `Gantt`, `Kanban`, `List`, `Table` and `CodeBlock` follow the part names of Kibo UI but are our own code. State lives in each provider, because Kibo's Jotai atoms are global and make two tables on a page share their sorting.
 - `Kanban` and `List` share `sortable-groups.tsx`. Droppable group ids get a `group:` prefix so they can't collide with item ids.
@@ -30,8 +35,15 @@ Commands and the steps for adding a component are in README.md. This file record
 - `Table` sorts text with `Intl.Collator`. TanStack's own text sort compares character codes and puts Đ after Z.
 - Blocks bundle every Forma UI file they or their demo import, for the same reason components do. `/blocks/[slug]` serves both categories and blocks, because Next.js can't tell two dynamic segments apart at one level. `registry:check` rejects a block named like a category.
 - `DashboardShell` imports no other block. Slots take a node or a function of the shell state, so any sidebar or header fits.
+- The sidebars with Iconify icons and `FramedShell` share `blocks/shared/sidebar-kit.tsx`. They take icons as Iconify names (Solar and Tabler) and older blocks stay on Lucide. `Glyph` reserves the icon's size, because Iconify fetches icons in the browser and renders nothing until they arrive.
+- The CRM, HRM, HRIS, HMIS, LMS, ERP, Fintech, Finance, Tracking and Log sidebars wrap `sidebar-frame.tsx`, and their dashboards wrap `dashboard-frame.tsx` and pass props straight to the existing business components. The dark ones put the `dark` class on the sidebar itself, so tokens and `dark:` utilities inside it switch without new colours.
 - `MarketingNavbar` panels are opaque, because they sit inside the glass bar and could only blur the bar itself.
+- `NotchNavbar` wraps the plain `MarketingNavbar`. Its glass is a sibling behind the bar and is cut with a measured `clip-path`, because the outward top corners can't be made with `border-radius`.
 - Block thumbnails are iframes scaled down from 1280 pixels, because blocks use media queries that would otherwise see the catalog's width.
-- Agents install through the shadcn MCP server, which already searches any registry listed in `components.json`. There is no server of our own, because the site is a static export and hosting one would need a Worker.
+- `worker/index.ts` serves the MCP server at `/mcp`, and `run_worker_first` keeps every other path a plain static asset. It is stateless, so it needs no Durable Object. It only reads public data and returns install commands, because the agent's own shell has to run them.
+- The MCP server reads usage and demos from `/md/<name>.md`, which `app/md` exports at build time, because the registry JSON has neither.
+- `Dialog`, `AlertDialog`, `Sheet`, `Toast`, `Image` and `Lightbox` have no enter or exit animation on purpose. The animated modals are the `glass-*` and `bubble-*` items.
+- `VietQrPayment` builds the EMVCo payload itself and draws it with `uqr`, so account details never go to an image service. `scripts/check-vietqr.mjs` guards the payload. `AddressPicker` ships no province or ward data, because it changes and must come from an official source.
 - TypeScript stays on 6.0 and ESLint on 9 until `eslint-config-next` supports newer majors.
+- `OverlayLayout` draws on a canvas rather than CSS keyframes, so it installs without a `css` field. Each item in `overlay-sprites.ts` is drawn once to an offscreen canvas and then copied, so gradients cost nothing per frame.
 - No code comments. Put reasoning here or in commit messages.

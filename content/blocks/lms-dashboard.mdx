@@ -1,0 +1,51 @@
+---
+title: "LMS Dashboard"
+description: "The current course, its lessons, deadlines and grades for a learner."
+previewHeight: 900
+related: ["lms-sidebar", "hrm-dashboard"]
+---
+
+## Usage
+
+```tsx
+import { LmsDashboard } from "@/components/forma-ui/lms-dashboard"
+
+<LmsDashboard
+  sidebar={{ brand, sections, user, userActions, ...sidebarData }}
+  title="Overview"
+  kpis={kpis}
+  course={course}
+  curriculum={curriculum}
+  deadlines={deadlines}
+  grades={grades}
+/>
+```
+
+`sidebar` takes the props of LMS Sidebar, except the ones for its collapsed state, which the page controls. Below 64rem the sidebar becomes a drawer.
+
+The install command includes the sidebar and every component on the page. The demo shows the full data.
+
+## API
+
+### LmsDashboard
+
+<PropsTable
+  of="LmsDashboard"
+  rows={[
+    { name: "sidebar", type: "LmsDashboardProps[\"sidebar\"]", default: "Required", description: "Props for the sidebar." },
+    { name: "title", type: "string", default: "Required", description: "Page heading." },
+    { name: "description", type: "string", description: "Line under the heading, announced when it changes." },
+    { name: "actions", type: "ReactNode", description: "Area next to the heading." },
+    { name: "kpis", type: "Kpi[]", default: "Required", description: "Figures for KPI Cards." },
+    { name: "comparison", type: "string", default: "\"vs previous period\"", description: "Text after each change." },
+    { name: "storageKey", type: "string", description: "Remembers whether the sidebar is collapsed." },
+    { name: "course", type: "CourseProgressCardProps", default: "Required", description: "The current course." },
+    { name: "curriculum", type: "CurriculumOutlineProps", default: "Required", description: "Its modules and lessons." },
+    { name: "deadlines", type: "LmsDeadline[]", default: "Required", description: "Work that is due." },
+    { name: "grades", type: "GradebookSummaryProps", default: "Required", description: "Grades by category." },
+  ]}
+/>
+
+## Accessibility
+
+The page starts with a skip link and its content sits in `main`. Tables scroll sideways on small screens and can be reached with the keyboard. Status is always written out, never shown by colour alone.

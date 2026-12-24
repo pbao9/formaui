@@ -1,0 +1,99 @@
+---
+title: Dropdown
+description: "A pill trigger that unfolds a spring-animated card with staggered rows and animated checkboxes."
+previewHeight: 420
+related: ["assignee-picker", "dropdown-menu", "select"]
+---
+
+## Usage
+
+```tsx
+import {
+  Dropdown,
+  DropdownCheckbox,
+  DropdownContent,
+  DropdownItem,
+  DropdownTrigger,
+} from "@/components/forma-ui/dropdown"
+
+<Dropdown>
+  <DropdownTrigger>Priority</DropdownTrigger>
+  <DropdownContent className="w-[264px]">
+    {items.map((item, index) => (
+      <DropdownItem
+        key={item.id}
+        index={index}
+        selected={selected === item.id}
+        closeOnSelect
+        onSelect={() => setSelected(item.id)}
+      >
+        <span className="flex-1">{item.label}</span>
+        <DropdownCheckbox checked={selected === item.id} />
+      </DropdownItem>
+    ))}
+  </DropdownContent>
+</Dropdown>
+```
+
+## API
+
+### Dropdown
+
+<PropsTable
+  of="Dropdown"
+  rows={[
+    { name: "open", type: "boolean", description: "Controls the open state." },
+    { name: "defaultOpen", type: "boolean", default: "false", description: "Initial state when uncontrolled." },
+    { name: "onOpenChange", type: "(open: boolean) => void", description: "Called when the panel opens or closes." },
+    { name: "corner", type: "number", default: "20", description: "Corner radius in pixels (0–26). Row radii stay concentric automatically." },
+    { name: "stroke", type: "boolean", default: "true", description: "Draws a 1px border ring around the trigger and panel." },
+    { name: "closeOnOutsideClick", type: "boolean", default: "true", description: "Closes the panel when clicking outside." },
+  ]}
+/>
+
+### DropdownTrigger
+
+Also accepts every native `<button>` prop.
+
+<PropsTable
+  of="DropdownTrigger"
+  rows={[
+    { name: "chevron", type: "boolean", default: "true", description: "Shows the rotating chevron indicator." },
+  ]}
+/>
+
+### DropdownContent
+
+<PropsTable
+  of="DropdownContent"
+  rows={[
+    { name: "align", type: "\"start\" | \"end\"", default: "\"start\"", description: "Edge to anchor and unfold from." },
+    { name: "sideOffset", type: "number", default: "10", description: "Gap in pixels between the trigger and panel." },
+    { name: "multiselectable", type: "boolean", description: "Sets aria-multiselectable on the listbox." },
+  ]}
+/>
+
+### DropdownItem
+
+<PropsTable
+  of="DropdownItem"
+  rows={[
+    { name: "selected", type: "boolean", default: "false", description: "Marks the option as selected." },
+    { name: "index", type: "number", default: "0", description: "Row index used for the staggered entrance." },
+    { name: "onSelect", type: "() => void", description: "Runs when the item is activated." },
+    { name: "closeOnSelect", type: "boolean", default: "false", description: "Closes the dropdown after selecting." },
+  ]}
+/>
+
+### DropdownCheckbox
+
+<PropsTable
+  of="DropdownCheckbox"
+  rows={[
+    { name: "checked", type: "boolean", default: "Required", description: "Fills the rounded square and springs in the checkmark." },
+  ]}
+/>
+
+## Accessibility
+
+Arrow Up, Arrow Down, Home and End move focus between enabled items. Escape closes the panel and returns focus to the trigger. Reduced motion turns spring entrances into short fades.

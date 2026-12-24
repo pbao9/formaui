@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "announcement-bar",
+  "title": "Announcement Bar",
+  "description": "A dismissible strip for news at the top of a page.",
+  "dependencies": [
+    "cn",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/announcement-bar/announcement-bar.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { X } from \"lucide-react\"\n\nconst listeners = new Set<() => void>()\n\nfunction subscribe(listener: () => void) {\n  listeners.add(listener)\n  window.addEventListener(\"storage\", listener)\n  return () => {\n    listeners.delete(listener)\n    window.removeEventListener(\"storage\", listener)\n  }\n}\n\nconst memory = new Map<string, string>()\n\nfunction read(key: string) {\n  try {\n    return localStorage.getItem(key) ?? memory.get(key) ?? \"\"\n  } catch {\n    return memory.get(key) ?? \"\"\n  }\n}\n\nfunction write(key: string, value: string) {\n  memory.set(key, value)\n  try {\n    if (value) localStorage.setItem(key, value)\n    else localStorage.removeItem(key)\n  } catch {}\n  listeners.forEach((listener) => listener())\n}\n\nconst key = (id: string) => `announcement:${id}`\n\nexport function restoreAnnouncement(id: string) {\n  write(key(id), \"\")\n}\n\nconst tones = {\n  default: \"bg-muted text-foreground\",\n  primary: \"bg-primary text-primary-foreground\",\n  warning: \"bg-amber-100 text-amber-950 dark:bg-amber-950 dark:text-amber-100\",\n}\n\nexport type AnnouncementBarProps = Omit<React.ComponentProps<\"div\">, \"id\"> & {\n  id: string\n  tone?: keyof typeof tones\n  action?: React.ReactNode\n}\n\nexport function AnnouncementBar({\n  id,\n  tone = \"primary\",\n  action,\n  className,\n  children,\n  ...props\n}: AnnouncementBarProps) {\n  const dismissed = React.useSyncExternalStore(\n    subscribe,\n    () => read(key(id)),\n    () => \"\"\n  )\n  if (dismissed) return null\n\n  return (\n    <div\n      data-slot=\"announcement-bar\"\n      role=\"region\"\n      aria-label=\"Announcement\"\n      className={cn(\"flex w-full items-center gap-3 px-4 py-2 text-sm\", tones[tone], className)}\n      {...props}\n    >\n      <div className=\"flex min-w-0 flex-1 flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center\">\n        <span>{children}</span>\n        {action}\n      </div>\n      <button\n        type=\"button\"\n        aria-label=\"Dismiss announcement\"\n        onClick={() => write(key(id), \"dismissed\")}\n        className=\"grid size-8 shrink-0 cursor-pointer place-items-center rounded-lg hover:bg-black/10 focus-visible:outline-2 focus-visible:outline-current\"\n      >\n        <X className=\"size-4\" />\n      </button>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/announcement-bar.tsx"
+    }
+  ],
+  "categories": [
+    "components"
+  ],
+  "type": "registry:component"
+}

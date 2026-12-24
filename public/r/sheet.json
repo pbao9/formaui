@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sheet",
+  "title": "Sheet",
+  "description": "A panel fixed to any edge of the window.",
+  "dependencies": [
+    "cn",
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/sheet/sheet.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { X } from \"lucide-react\"\nimport { Dialog } from \"radix-ui\"\n\nconst sides = {\n  right: \"inset-y-0 right-0 w-[min(24rem,100vw)] border-l\",\n  left: \"inset-y-0 left-0 w-[min(24rem,100vw)] border-r\",\n  top: \"inset-x-0 top-0 max-h-[80dvh] border-b\",\n  bottom: \"inset-x-0 bottom-0 max-h-[80dvh] rounded-t-2xl border-t\",\n}\n\nexport const Sheet = Dialog.Root\nexport const SheetTrigger = Dialog.Trigger\nexport const SheetClose = Dialog.Close\n\nexport type SheetContentProps = React.ComponentProps<typeof Dialog.Content> & {\n  side?: keyof typeof sides\n}\n\nexport function SheetContent({ side = \"right\", className, children, ...props }: SheetContentProps) {\n  return (\n    <Dialog.Portal>\n      <Dialog.Overlay className=\"fixed inset-0 z-50 bg-[oklch(0.22_0.03_262/0.45)] dark:bg-[oklch(0.08_0.01_260/0.7)]\" />\n      <Dialog.Content\n        data-slot=\"sheet-content\"\n        className={cn(\n          \"fixed z-50 flex flex-col bg-card text-card-foreground shadow-[0_2px_8px_oklch(0.2_0.03_262/0.1),0_32px_72px_-20px_oklch(0.2_0.03_262/0.4)] outline-none\",\n          sides[side],\n          className\n        )}\n        {...props}\n      >\n        {children}\n        <Dialog.Close\n          aria-label=\"Close\"\n          className=\"absolute top-4 right-4 grid size-8 cursor-pointer place-items-center rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\"\n        >\n          <X className=\"size-4\" />\n        </Dialog.Close>\n      </Dialog.Content>\n    </Dialog.Portal>\n  )\n}\n\nexport function SheetHeader({ className, ...props }: React.ComponentProps<\"div\">) {\n  return <div className={cn(\"p-6 pr-14 pb-4\", className)} {...props} />\n}\n\nexport function SheetTitle({ className, ...props }: React.ComponentProps<typeof Dialog.Title>) {\n  return <Dialog.Title className={cn(\"text-lg font-semibold\", className)} {...props} />\n}\n\nexport function SheetDescription({\n  className,\n  ...props\n}: React.ComponentProps<typeof Dialog.Description>) {\n  return (\n    <Dialog.Description\n      className={cn(\"mt-1 text-sm leading-6 text-muted-foreground\", className)}\n      {...props}\n    />\n  )\n}\n\nexport function SheetBody({ className, ...props }: React.ComponentProps<\"div\">) {\n  return <div className={cn(\"min-h-0 flex-1 overflow-y-auto px-6 pb-6\", className)} {...props} />\n}\n\nexport function SheetFooter({ className, ...props }: React.ComponentProps<\"div\">) {\n  return <div className={cn(\"flex justify-end gap-2 border-t bg-muted/50 p-4\", className)} {...props} />\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/sheet.tsx"
+    }
+  ],
+  "categories": [
+    "components"
+  ],
+  "type": "registry:component"
+}

@@ -1,7 +1,7 @@
 ---
 title: Bot Avatars
-description: "Expressive Canvas 2D AI agent avatars in six silhouettes with pointer gaze tracking and natural blinking."
-previewHeight: 500
+description: "Expressive Canvas 2D AI agent avatars in twelve silhouettes with 3D perspective pointer eye tracking, four eye styles, and natural blinking."
+previewHeight: 580
 related: ["thinking-orbs", "voice-ring", "avatar"]
 ---
 
@@ -10,7 +10,7 @@ related: ["thinking-orbs", "voice-ring", "avatar"]
 ```tsx
 import { BotAvatar } from "@/components/forma-ui/bot-avatars"
 
-<BotAvatar type="star" state="default" shading="plastic" size={64} />
+<BotAvatar type="cube" eyeStyle="slanted" state="default" shading="plastic" size={64} />
 ```
 
 ## API
@@ -20,15 +20,16 @@ import { BotAvatar } from "@/components/forma-ui/bot-avatars"
 <PropsTable
   of="BotAvatar"
   rows={[
-    { name: "type", type: '"star" | "flower" | "ghost" | "cloud" | "blob" | "spark"', default: '"star"', description: "Bot silhouette shape." },
+    { name: "type", type: '"cube" | "orb" | "pill" | "hex" | "visor" | "drop" | "star" | "flower" | "ghost" | "cloud" | "blob" | "spark"', default: '"star"', description: "Bot silhouette shape, including minimal eye-tracker forms." },
     { name: "state", type: '"default" | "working" | "sleeping" | "happy" | "thinking"', default: '"default"', description: "Controls eye expression, gaze motion, and idle bobbing." },
+    { name: "eyeStyle", type: '"oval" | "slanted" | "dot" | "square"', default: '"oval"', description: "Eye geometry rendered with 3D perspective foreshortening." },
     { name: "shading", type: '"plastic" | "flat" | "metallic"', default: '"plastic"', description: "Surface lighting style." },
     { name: "size", type: "number", default: "64", description: "Canvas width and height in pixels." },
-    { name: "color", type: "string", description: "Optional hex color override for the bot body." },
+    { name: "color", type: "string", description: "Optional hex color override for the bot body. Eye contrast adapts automatically." },
     { name: "trackPointer", type: "boolean", default: "true", description: "Allows the bot’s eyes to follow the pointer." },
   ]}
 />
 
 ## Accessibility
 
-Renders with `role="img"` and a descriptive `aria-label`, pauses off-screen via `IntersectionObserver`, and disables bobbing motion when `prefers-reduced-motion: reduce` is enabled.
+Renders with `role="img"` and a descriptive `aria-label`, pauses off-screen via `IntersectionObserver`, and disables bobbing and parallax motion when `prefers-reduced-motion: reduce` is enabled.

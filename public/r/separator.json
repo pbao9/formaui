@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "separator",
+  "title": "Separator",
+  "description": "A line between groups, with an optional word in the middle.",
+  "dependencies": [
+    "cn",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/separator/separator.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { Separator as SeparatorPrimitive } from \"radix-ui\"\n\nexport type SeparatorProps = React.ComponentProps<typeof SeparatorPrimitive.Root> & {\n  label?: React.ReactNode\n}\n\nexport function Separator({\n  orientation = \"horizontal\",\n  decorative = true,\n  label,\n  className,\n  ...props\n}: SeparatorProps) {\n  if (label) {\n    return (\n      <div\n        data-slot=\"separator\"\n        className={cn(\n          \"flex w-full items-center gap-3 text-xs text-muted-foreground before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border\",\n          className\n        )}\n      >\n        {label}\n      </div>\n    )\n  }\n\n  return (\n    <SeparatorPrimitive.Root\n      data-slot=\"separator\"\n      orientation={orientation}\n      decorative={decorative}\n      className={cn(\n        \"shrink-0 bg-border\",\n        orientation === \"horizontal\" ? \"h-px w-full\" : \"w-px self-stretch\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/separator.tsx"
+    }
+  ],
+  "categories": [
+    "components"
+  ],
+  "type": "registry:component"
+}

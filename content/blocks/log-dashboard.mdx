@@ -1,0 +1,51 @@
+---
+title: "Log Dashboard"
+description: "Events by level, searchable log entries, a live tail and the error budget."
+previewHeight: 900
+related: ["log-sidebar", "crm-dashboard"]
+---
+
+## Usage
+
+```tsx
+import { LogDashboard } from "@/components/forma-ui/log-dashboard"
+
+<LogDashboard
+  sidebar={{ brand, sections, user, userActions, ...sidebarData }}
+  title="Overview"
+  kpis={kpis}
+  volume={volume}
+  entries={entries}
+  errorBudget={errorBudget}
+  tail={tail}
+/>
+```
+
+`sidebar` takes the props of Log Sidebar, except the ones for its collapsed state, which the page controls. Below 64rem the sidebar becomes a drawer.
+
+The install command includes the sidebar and every component on the page. The demo shows the full data.
+
+## API
+
+### LogDashboard
+
+<PropsTable
+  of="LogDashboard"
+  rows={[
+    { name: "sidebar", type: "LogDashboardProps[\"sidebar\"]", default: "Required", description: "Props for the sidebar." },
+    { name: "title", type: "string", default: "Required", description: "Page heading." },
+    { name: "description", type: "string", description: "Line under the heading, announced when it changes." },
+    { name: "actions", type: "ReactNode", description: "Area next to the heading." },
+    { name: "kpis", type: "Kpi[]", default: "Required", description: "Figures for KPI Cards." },
+    { name: "comparison", type: "string", default: "\"vs previous period\"", description: "Text after each change." },
+    { name: "storageKey", type: "string", description: "Remembers whether the sidebar is collapsed." },
+    { name: "volume", type: "DitherBarChartProps", default: "Required", description: "Events chart." },
+    { name: "entries", type: "LogEntry[]", default: "Required", description: "Searchable log entries." },
+    { name: "errorBudget", type: "GaugeChartProps", default: "Required", description: "Error budget." },
+    { name: "tail", type: "TerminalStreamProps", default: "Required", description: "Live output." },
+  ]}
+/>
+
+## Accessibility
+
+The page starts with a skip link and its content sits in `main`. Tables scroll sideways on small screens and can be reached with the keyboard. Status is always written out, never shown by colour alone.

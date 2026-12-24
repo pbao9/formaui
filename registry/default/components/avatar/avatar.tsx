@@ -10,8 +10,14 @@ const sizes = {
   lg: "size-14 text-lg",
 }
 
+const shapes = {
+  circle: "rounded-full",
+  square: "rounded-[25%]",
+}
+
 const statusColors = {
   online: "bg-emerald-500",
+  busy: "bg-red-500",
   away: "bg-amber-400",
   offline: "bg-neutral-400",
 }
@@ -30,25 +36,35 @@ export type AvatarProps = Omit<React.ComponentProps<typeof AvatarPrimitive.Root>
   src?: string
   size?: keyof typeof sizes
   status?: keyof typeof statusColors
+  shape?: keyof typeof shapes
 }
 
-export function Avatar({ name, src, size = "default", status, className, ...props }: AvatarProps) {
+export function Avatar({
+  name,
+  src,
+  size = "default",
+  status,
+  shape = "circle",
+  className,
+  ...props
+}: AvatarProps) {
   return (
     <AvatarPrimitive.Root
       data-slot="avatar"
       role="img"
       aria-label={status ? `${name}, ${status}` : name}
       className={cn(
-        "relative inline-flex shrink-0 rounded-full bg-secondary font-medium text-secondary-foreground select-none",
+        "relative inline-flex shrink-0 bg-secondary font-medium text-secondary-foreground select-none",
         sizes[size],
+        shapes[shape],
         className
       )}
       {...props}
     >
-      <AvatarPrimitive.Image src={src} alt="" className="size-full rounded-full object-cover" />
+      <AvatarPrimitive.Image src={src} alt="" className="size-full rounded-[inherit] object-cover" />
       <AvatarPrimitive.Fallback
         delayMs={src ? 300 : undefined}
-        className="grid size-full place-items-center rounded-full"
+        className="grid size-full place-items-center rounded-[inherit]"
       >
         {initialsOf(name)}
       </AvatarPrimitive.Fallback>

@@ -1,0 +1,53 @@
+---
+title: "Finance Dashboard"
+description: "Cash, income against expenses, receivables, the operating budget and an invoice."
+previewHeight: 900
+related: ["finance-sidebar", "crm-dashboard"]
+---
+
+## Usage
+
+```tsx
+import { FinanceDashboard } from "@/components/forma-ui/finance-dashboard"
+
+<FinanceDashboard
+  sidebar={{ brand, sections, user, userActions, ...sidebarData }}
+  title="Overview"
+  kpis={kpis}
+  cashflow={cashflow}
+  receivables={receivables}
+  budget={budget}
+  invoice={invoice}
+/>
+```
+
+`sidebar` takes the props of Finance Sidebar, except the ones for its collapsed state, which the page controls. Below 64rem the sidebar becomes a drawer.
+
+The install command includes the sidebar and every component on the page. The demo shows the full data.
+
+## API
+
+### FinanceDashboard
+
+<PropsTable
+  of="FinanceDashboard"
+  rows={[
+    { name: "sidebar", type: "FinanceDashboardProps[\"sidebar\"]", default: "Required", description: "Props for the sidebar." },
+    { name: "title", type: "string", default: "Required", description: "Page heading." },
+    { name: "description", type: "string", description: "Line under the heading, announced when it changes." },
+    { name: "actions", type: "ReactNode", description: "Area next to the heading." },
+    { name: "kpis", type: "Kpi[]", default: "Required", description: "Figures for KPI Cards." },
+    { name: "comparison", type: "string", default: "\"vs previous period\"", description: "Text after each change." },
+    { name: "storageKey", type: "string", description: "Remembers whether the sidebar is collapsed." },
+    { name: "cashflow", type: "DitherBarChartProps", default: "Required", description: "Income and expenses chart." },
+    { name: "receivables", type: "FinanceReceivable[]", default: "Required", description: "Rows of the invoice table." },
+    { name: "budget", type: "BudgetTrackerProps", default: "Required", description: "Operating budget." },
+    { name: "invoice", type: "InvoiceSummaryProps", default: "Required", description: "Invoice in focus." },
+    { name: "currency", type: "string", default: "\"USD\"", description: "ISO 4217 code." },
+    { name: "locale", type: "string", default: "\"en-US\"", description: "Number format." },
+  ]}
+/>
+
+## Accessibility
+
+The page starts with a skip link and its content sits in `main`. Tables scroll sideways on small screens and can be reached with the keyboard. Status is always written out, never shown by colour alone.

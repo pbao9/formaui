@@ -1,7 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { FolderPlus, Inbox, Upload } from "lucide-react"
+import { FolderPlus, Upload } from "lucide-react"
+import { EmptyIllustration } from "@/components/forma-ui/empty-illustration"
 import { EmptyState, type EmptyStateSize, type EmptyStateVariant } from "./empty-state"
 
 export default function EmptyStateDemo() {
@@ -55,7 +56,7 @@ export default function EmptyStateDemo() {
         }
       >
         <EmptyState
-          icon={<Inbox />}
+          illustration={<EmptyIllustration />}
           title="No projects yet"
           description="Create your first workspace to organize components, track releases, and collaborate with your team."
           size={size}

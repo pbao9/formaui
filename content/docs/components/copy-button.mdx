@@ -1,0 +1,34 @@
+---
+title: Copy Button
+description: "Copies a value and says whether it worked."
+previewHeight: 320
+related: ["code-block", "use-copy-to-clipboard"]
+---
+
+## Usage
+
+```tsx
+import { CopyButton } from "@/components/forma-ui/copy-button"
+
+<CopyButton value="ABC-123" />
+<CopyButton value={url}>Copy link</CopyButton>
+```
+
+The icon changes for a moment after copying. Copying needs HTTPS or localhost.
+
+## API
+
+### CopyButton
+
+<PropsTable
+  of="CopyButton"
+  rows={[
+    { name: "value", type: "string", default: "Required", description: "Text put on the clipboard." },
+    { name: "label", type: "string", default: "\"Copy\"", description: "Name of an icon-only button." },
+    { name: "children", type: "ReactNode", description: "Visible text." },
+  ]}
+/>
+
+## Accessibility
+
+The result is announced to screen readers.

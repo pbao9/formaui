@@ -1,0 +1,33 @@
+---
+title: PDF Viewer
+description: "A PDF in the page, with open and download actions."
+previewHeight: 480
+related: ["image", "file-manager"]
+---
+
+## Usage
+
+```tsx
+import { PdfViewer } from "@/components/forma-ui/pdf-viewer"
+
+<PdfViewer src="/invoice.pdf" title="Invoice 1024" />
+```
+
+It uses the browser’s own PDF viewer, so there is nothing to download. Some phone browsers show only the first page or nothing; the two buttons still work. The file must allow being framed.
+
+## API
+
+### PdfViewer
+
+<PropsTable
+  of="PdfViewer"
+  rows={[
+    { name: "src", type: "string", default: "Required", description: "Address of the file." },
+    { name: "title", type: "string", default: "Required", description: "Name shown above it." },
+    { name: "height", type: "number", default: "480", description: "Height of the frame in pixels." },
+  ]}
+/>
+
+## Accessibility
+
+The frame and both actions are named.

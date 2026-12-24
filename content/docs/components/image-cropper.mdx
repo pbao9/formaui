@@ -1,0 +1,34 @@
+---
+title: Image Cropper
+description: "Move and zoom a picture, then cut a square from it."
+previewHeight: 520
+related: ["avatar-upload", "image"]
+---
+
+## Usage
+
+```tsx
+import { ImageCropper } from "@/components/forma-ui/image-cropper"
+
+<ImageCropper src={url} shape="circle" onCrop={(blob) => upload(blob)} />
+```
+
+The result is a square PNG; `circle` only changes the guide. A picture from another domain needs CORS headers.
+
+## API
+
+### ImageCropper
+
+<PropsTable
+  of="ImageCropper"
+  rows={[
+    { name: "src", type: "string", default: "Required", description: "Picture to crop." },
+    { name: "onCrop", type: "(blob: Blob) => void", default: "Required", description: "Receives the PNG." },
+    { name: "shape", type: "\"square\" | \"circle\"", default: "\"square\"", description: "Guide shape." },
+    { name: "size", type: "number", default: "512", description: "Output width and height." },
+  ]}
+/>
+
+## Accessibility
+
+Arrow keys move the picture and the zoom is a native range input.

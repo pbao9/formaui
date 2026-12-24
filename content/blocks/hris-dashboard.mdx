@@ -1,0 +1,51 @@
+---
+title: "HRIS Dashboard"
+description: "Searchable employee records, an org chart, headcount and recent changes."
+previewHeight: 900
+related: ["hris-sidebar", "hrm-dashboard"]
+---
+
+## Usage
+
+```tsx
+import { HrisDashboard } from "@/components/forma-ui/hris-dashboard"
+
+<HrisDashboard
+  sidebar={{ brand, sections, user, userActions, ...sidebarData }}
+  title="Overview"
+  kpis={kpis}
+  employees={employees}
+  organisation={organisation}
+  headcount={headcount}
+  changes={changes}
+/>
+```
+
+`sidebar` takes the props of HRIS Sidebar, except the ones for its collapsed state, which the page controls. Below 64rem the sidebar becomes a drawer.
+
+The install command includes the sidebar and every component on the page. The demo shows the full data.
+
+## API
+
+### HrisDashboard
+
+<PropsTable
+  of="HrisDashboard"
+  rows={[
+    { name: "sidebar", type: "HrisDashboardProps[\"sidebar\"]", default: "Required", description: "Props for the sidebar." },
+    { name: "title", type: "string", default: "Required", description: "Page heading." },
+    { name: "description", type: "string", description: "Line under the heading, announced when it changes." },
+    { name: "actions", type: "ReactNode", description: "Area next to the heading." },
+    { name: "kpis", type: "Kpi[]", default: "Required", description: "Figures for KPI Cards." },
+    { name: "comparison", type: "string", default: "\"vs previous period\"", description: "Text after each change." },
+    { name: "storageKey", type: "string", description: "Remembers whether the sidebar is collapsed." },
+    { name: "employees", type: "HrisEmployee[]", default: "Required", description: "Searchable employee records." },
+    { name: "organisation", type: "OrgChartTreeProps", default: "Required", description: "Org chart." },
+    { name: "headcount", type: "AreaTrendCardProps", default: "Required", description: "Headcount over time." },
+    { name: "changes", type: "AuditLogViewerProps", default: "Required", description: "Recent changes to records." },
+  ]}
+/>
+
+## Accessibility
+
+The page starts with a skip link and its content sits in `main`. Tables scroll sideways on small screens and can be reached with the keyboard. Status is always written out, never shown by colour alone.

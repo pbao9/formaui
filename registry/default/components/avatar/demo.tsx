@@ -17,6 +17,7 @@ export default function AvatarDemo() {
         <Avatar name="Mai Tran" size="lg" status="online" />
         <Avatar name="Jonas Weber" status="away" />
         <Avatar name="Aiko" size="sm" />
+        <Avatar name="Leo Martins" shape="square" status="busy" />
       </div>
       <AvatarGroup people={crew} aria-label="Crew" />
     </div>

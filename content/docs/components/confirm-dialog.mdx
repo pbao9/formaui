@@ -1,0 +1,48 @@
+---
+title: Confirm Dialog
+description: "Ask before acting with one awaited call."
+previewHeight: 520
+related: ["alert-dialog", "toast"]
+---
+
+## Usage
+
+```tsx
+import { useConfirm } from "@/components/forma-ui/confirm-dialog"
+
+const [confirm, dialog] = useConfirm()
+
+async function remove() {
+  if (await confirm({ title: "Delete?", tone: "danger" })) await deleteIt()
+}
+
+return (
+  <>
+    <button onClick={remove}>Delete</button>
+    {dialog}
+  </>
+)
+```
+
+Render `dialog` once in the component that calls `confirm`. The promise resolves to `false` on cancel, Escape, or when another `confirm` replaces it.
+
+## API
+
+### confirm
+
+Options of the `confirm` function.
+
+<PropsTable
+  of="confirm"
+  rows={[
+    { name: "title", type: "string", default: "Required", description: "The question." },
+    { name: "description", type: "string", description: "What happens next." },
+    { name: "confirmLabel", type: "string", default: "\"Confirm\"", description: "Text of the confirm button." },
+    { name: "cancelLabel", type: "string", default: "\"Cancel\"", description: "Text of the cancel button." },
+    { name: "tone", type: "\"info\" | \"success\" | \"warning\" | \"danger\"", default: "\"info\"", description: "Icon and button colour." },
+  ]}
+/>
+
+## Accessibility
+
+Built on Alert Dialog, so it is announced as an alert and focus starts on cancel.

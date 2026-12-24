@@ -1,0 +1,57 @@
+---
+title: Alert Dialog
+description: "A modal that waits for an answer, with a tone icon."
+previewHeight: 520
+related: ["confirm-dialog", "dialog"]
+---
+
+## Usage
+
+```tsx
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
+  AlertDialogFooter, AlertDialogIcon, AlertDialogTitle, AlertDialogTrigger,
+} from "@/components/forma-ui/alert-dialog"
+
+<AlertDialog>
+  <AlertDialogTrigger>Delete</AlertDialogTrigger>
+  <AlertDialogContent>
+    <AlertDialogIcon tone="danger" />
+    <AlertDialogTitle>Delete this project?</AlertDialogTitle>
+    <AlertDialogFooter>
+      <AlertDialogCancel>Cancel</AlertDialogCancel>
+      <AlertDialogAction tone="danger" onClick={remove}>Delete</AlertDialogAction>
+    </AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>
+```
+
+Leave out `AlertDialogCancel` for a success or notice window with a single button.
+
+## API
+
+### AlertDialogIcon
+
+
+
+<PropsTable
+  of="AlertDialogIcon"
+  rows={[
+    { name: "tone", type: "\"info\" | \"success\" | \"warning\" | \"danger\"", default: "\"info\"", description: "Icon and colour." },
+  ]}
+/>
+
+### AlertDialogAction
+
+Also accepts every prop of Radix `AlertDialog.Action`.
+
+<PropsTable
+  of="AlertDialogAction"
+  rows={[
+    { name: "tone", type: "\"default\" | \"danger\"", default: "\"default\"", description: "Colour of the button." },
+  ]}
+/>
+
+## Accessibility
+
+A click on the overlay doesn't close it. Focus starts on the cancel button, and Escape cancels.

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "vietqr-payment",
+  "title": "VietQR Payment",
+  "description": "A bank transfer QR code with copyable details.",
+  "dependencies": [
+    "cn",
+    "lucide-react",
+    "uqr"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/vietqr-payment/vietqr-payment.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { encode } from \"uqr\"\n\nimport { CopyButton } from \"@/components/forma-ui/copy-button\"\nimport { buildVietQr, toTransferNote } from \"@/components/forma-ui/vietqr\"\n\nexport type VietQrPaymentProps = React.ComponentProps<\"div\"> & {\n  bankBin: string\n  bankName: string\n  account: string\n  accountName: string\n  amount?: number\n  note?: string\n}\n\nexport function VietQrPayment({\n  bankBin,\n  bankName,\n  account,\n  accountName,\n  amount,\n  note,\n  className,\n  ...props\n}: VietQrPaymentProps) {\n  const { data, size } = encode(buildVietQr({ bankBin, account, amount, note }), {\n    ecc: \"M\",\n    border: 2,\n  })\n  const path = data\n    .flatMap((row, y) => row.map((dark, x) => (dark ? `M${x} ${y}h1v1h-1z` : \"\")))\n    .join(\"\")\n\n  const rows = [\n    { label: \"Chủ tài khoản\", value: accountName },\n    { label: \"Số tài khoản\", value: account, copy: account },\n    note ? { label: \"Nội dung\", value: toTransferNote(note), copy: toTransferNote(note) } : null,\n  ].filter((row) => row !== null)\n\n  return (\n    <div\n      data-slot=\"vietqr-payment\"\n      className={cn(\n        \"w-full max-w-xs overflow-hidden rounded-3xl border bg-card text-card-foreground shadow-[0_1px_2px_oklch(0.2_0.03_262/0.05),0_8px_24px_-16px_oklch(0.2_0.03_262/0.18)]\",\n        className\n      )}\n      {...props}\n    >\n      <div className=\"flex flex-col items-center gap-3 bg-primary/8 px-5 pt-5 pb-4 text-center\">\n        <p className=\"text-sm font-medium text-muted-foreground\">{bankName}</p>\n        {amount !== undefined && (\n          <div className=\"flex items-center gap-1\">\n            <p className=\"text-3xl font-semibold tracking-tight tabular-nums\">\n              {new Intl.NumberFormat(\"vi-VN\").format(amount)} ₫\n            </p>\n            <CopyButton\n              value={String(amount)}\n              label=\"Sao chép số tiền\"\n              className=\"border-0 bg-transparent\"\n            />\n          </div>\n        )}\n        <svg\n          role=\"img\"\n          aria-label={`Mã VietQR chuyển khoản tới ${accountName}`}\n          viewBox={`0 0 ${size} ${size}`}\n          shapeRendering=\"crispEdges\"\n          className=\"w-full max-w-52 rounded-2xl bg-white p-1 text-black\"\n        >\n          <path d={path} fill=\"currentColor\" />\n        </svg>\n      </div>\n      <dl className=\"divide-y px-5 py-1 text-sm\">\n        {rows.map((row) => (\n          <div key={row.label} className=\"flex min-h-11 items-center gap-2 py-1\">\n            <dt className=\"text-muted-foreground\">{row.label}</dt>\n            <dd className=\"min-w-0 flex-1 text-right font-medium break-words\">{row.value}</dd>\n            {\"copy\" in row && row.copy && (\n              <CopyButton value={row.copy} label={`Sao chép ${row.label.toLowerCase()}`} />\n            )}\n          </div>\n        ))}\n      </dl>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/vietqr-payment.tsx"
+    },
+    {
+      "path": "registry/default/components/vietqr-payment/vietqr.ts",
+      "content": "export type VietQrInput = {\n  bankBin: string\n  account: string\n  amount?: number\n  note?: string\n}\n\nconst field = (id: string, value: string) => `${id}${String(value.length).padStart(2, \"0\")}${value}`\n\nexport function crc16(text: string) {\n  let crc = 0xffff\n  for (const char of text) {\n    crc ^= char.charCodeAt(0) << 8\n    for (let bit = 0; bit < 8; bit++) {\n      crc = ((crc & 0x8000 ? (crc << 1) ^ 0x1021 : crc << 1) & 0xffff) >>> 0\n    }\n  }\n  return crc.toString(16).toUpperCase().padStart(4, \"0\")\n}\n\nexport function toTransferNote(note: string) {\n  return note\n    .normalize(\"NFD\")\n    .replace(/\\p{Diacritic}/gu, \"\")\n    .replace(/đ/g, \"d\")\n    .replace(/Đ/g, \"D\")\n    .replace(/[^a-zA-Z0-9 .,-]/g, \"\")\n    .trim()\n    .slice(0, 25)\n}\n\nexport function buildVietQr({ bankBin, account, amount, note }: VietQrInput) {\n  const beneficiary = field(\"00\", bankBin) + field(\"01\", account)\n  const merchant =\n    field(\"00\", \"A000000727\") + field(\"01\", beneficiary) + field(\"02\", \"QRIBFTTA\")\n  const description = note ? toTransferNote(note) : \"\"\n  const payload = [\n    field(\"00\", \"01\"),\n    field(\"01\", amount ? \"12\" : \"11\"),\n    field(\"38\", merchant),\n    field(\"53\", \"704\"),\n    amount ? field(\"54\", String(Math.round(amount))) : \"\",\n    field(\"58\", \"VN\"),\n    description ? field(\"62\", field(\"08\", description)) : \"\",\n    \"6304\",\n  ].join(\"\")\n  return payload + crc16(payload)\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/vietqr.ts"
+    },
+    {
+      "path": "registry/default/components/copy-button/copy-button.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { Check, Copy, TriangleAlert } from \"lucide-react\"\n\nconst icons = { idle: Copy, copied: Check, failed: TriangleAlert }\n\nexport type CopyButtonProps = Omit<React.ComponentProps<\"button\">, \"value\"> & {\n  value: string\n  label?: string\n}\n\nexport function CopyButton({\n  value,\n  label = \"Copy\",\n  className,\n  children,\n  onClick,\n  ...props\n}: CopyButtonProps) {\n  const [state, setState] = React.useState<keyof typeof icons>(\"idle\")\n  const Icon = icons[state]\n\n  React.useEffect(() => {\n    if (state === \"idle\") return\n    const timer = setTimeout(() => setState(\"idle\"), 1500)\n    return () => clearTimeout(timer)\n  }, [state])\n\n  return (\n    <button\n      type=\"button\"\n      data-slot=\"copy-button\"\n      aria-label={children ? undefined : label}\n      onClick={(event) => {\n        onClick?.(event)\n        Promise.resolve()\n          .then(() => navigator.clipboard.writeText(value))\n          .then(\n            () => setState(\"copied\"),\n            () => setState(\"failed\")\n          )\n      }}\n      className={cn(\n        \"inline-flex h-9 min-w-9 cursor-pointer items-center justify-center gap-2 rounded-lg border border-input bg-card px-2.5 text-sm font-medium hover:bg-accent active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\",\n        className\n      )}\n      {...props}\n    >\n      <Icon aria-hidden className=\"size-4\" />\n      {children}\n      <span aria-live=\"polite\" className=\"sr-only\">\n        {state === \"copied\" ? \"Copied\" : state === \"failed\" ? \"Copy failed\" : \"\"}\n      </span>\n    </button>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/copy-button.tsx"
+    }
+  ],
+  "categories": [
+    "components"
+  ],
+  "type": "registry:component"
+}

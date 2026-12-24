@@ -25,7 +25,7 @@ const bookings = [
   { boat: "Nimbus", skipper: "Thùy Linh", berth: "N02", dates: "18 to 19 June", status: "Confirmed" },
 ]
 
-const layouts = ["classic", "inset", "floating"] as const
+const layouts = ["classic", "inset", "floating", "framed"] as const
 
 export default function DashboardShellDemo() {
   const [activeHref, setActiveHref] = React.useState("#bookings")
@@ -54,7 +54,11 @@ export default function DashboardShellDemo() {
           onCollapsedChange={setCollapsed}
           collapsible={!isDrawer}
           variant={
-            isDrawer || variant === "inset" ? "plain" : variant === "floating" ? "floating" : "solid"
+            isDrawer || variant === "inset" || variant === "framed"
+              ? "plain"
+              : variant === "floating"
+                ? "floating"
+                : "solid"
           }
           className={isDrawer ? "w-full" : undefined}
           onNavigate={(item, event) => {
@@ -71,7 +75,7 @@ export default function DashboardShellDemo() {
       )}
       header={({ openDrawer }) => (
         <DashboardHeader
-          variant={variant === "inset" ? "plain" : "glass"}
+          variant={variant === "inset" || variant === "framed" ? "plain" : "glass"}
           breadcrumbs={[
             { label: "Saltholm Marina", href: "#marina" },
             { label: page?.label ?? "Overview", href: activeHref },

@@ -2,7 +2,7 @@
 title: Empty State
 description: "Clean zero-data state with icon slot, title, description, primary and secondary actions, compact or default sizing, and solid or glass finishes."
 previewHeight: 360
-related: ["alert", "skeleton", "list"]
+related: ["empty-illustration", "alert", "skeleton", "list"]
 ---
 
 ## Usage
@@ -27,6 +27,7 @@ import { EmptyState } from "@/components/forma-ui/empty-state"
   of="EmptyState"
   rows={[
     { name: "icon", type: "React.ReactNode", description: "Optional icon rendered inside the centered badge container." },
+    { name: "illustration", type: "React.ReactNode", description: "A larger picture shown instead of the icon, such as EmptyIllustration." },
     { name: "title", type: "string", required: true, description: "Primary heading describing the empty state." },
     { name: "description", type: "string", description: "Supporting copy explaining what to do next." },
     { name: "primaryAction", type: "EmptyStateAction", description: "Primary button or link action with label, onClick or href, icon, and disabled." },

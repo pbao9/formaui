@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "currency-input",
+  "title": "Currency Input",
+  "description": "A money field that groups digits while you type.",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/currency-input/currency-input.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\nconst maxDigits = 15\n\nexport type CurrencyInputProps = Omit<\n  React.ComponentProps<\"input\">,\n  \"value\" | \"defaultValue\" | \"onChange\" | \"type\"\n> & {\n  value?: number | null\n  defaultValue?: number | null\n  onValueChange?: (value: number | null) => void\n  locale?: string\n  suffix?: string\n}\n\nexport function CurrencyInput({\n  value,\n  defaultValue = null,\n  onValueChange,\n  locale = \"vi-VN\",\n  suffix = \"₫\",\n  name,\n  className,\n  ...props\n}: CurrencyInputProps) {\n  const [internal, setInternal] = React.useState(defaultValue)\n  const amount = value === undefined ? internal : value\n  const format = (next: number | null) =>\n    next === null ? \"\" : new Intl.NumberFormat(locale).format(next)\n\n  const change = (event: React.ChangeEvent<HTMLInputElement>) => {\n    const input = event.target\n    const caret = input.selectionStart ?? input.value.length\n    const digitsBeforeCaret = input.value.slice(0, caret).replace(/\\D/g, \"\").length\n    const digits = input.value.replace(/\\D/g, \"\").slice(0, maxDigits)\n    const next = digits ? Number(digits) : null\n    const text = format(next)\n\n    let position = 0\n    for (let seen = 0; position < text.length && seen < digitsBeforeCaret; position++) {\n      if (/\\d/.test(text[position])) seen++\n    }\n    input.value = text\n    input.setSelectionRange(position, position)\n    setInternal(next)\n    onValueChange?.(next)\n  }\n\n  return (\n    <span\n      data-slot=\"currency-input\"\n      className={cn(\n        \"flex h-11 w-full items-center gap-2 rounded-lg border border-input bg-card px-3 hover:border-foreground/35 focus-within:border-ring has-aria-invalid:border-red-600\",\n        className\n      )}\n    >\n      <input\n        inputMode=\"numeric\"\n        value={format(amount)}\n        onChange={change}\n        className=\"min-w-0 flex-1 bg-transparent text-right text-base tabular-nums outline-none sm:text-sm\"\n        {...props}\n      />\n      {suffix && <span className=\"text-sm text-muted-foreground\">{suffix}</span>}\n      {name && <input type=\"hidden\" name={name} value={amount ?? \"\"} />}\n    </span>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/currency-input.tsx"
+    }
+  ],
+  "categories": [
+    "forms"
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,57 @@
+---
+title: "Fintech Sidebar"
+description: "A dark payments sidebar with a send money button and the available balance."
+previewHeight: 900
+related: ["fintech-dashboard", "crm-sidebar"]
+---
+
+## Usage
+
+```tsx
+import { FintechSidebar } from "@/components/forma-ui/fintech-sidebar"
+
+<FintechSidebar
+  brand={{ name: "Acme", logo: "tabler:hexagons" }}
+  sections={sections}
+  balance={248310.55}
+  user={{ name: "Sara Lind", email: "sara@example.com" }}
+  userActions={[{ label: "Sign out", onSelect: signOut }]}
+  activeHref={pathname}
+/>
+```
+
+The sidebar carries the `dark` class, so it stays dark in both themes.
+
+Icons are [Iconify](https://icon-sets.iconify.design) names such as `solar:home-smile-linear`, or any React element. Iconify loads named icons from its public API in the browser.
+
+## API
+
+### FintechSidebar
+
+Also accepts every prop of a `div`.
+
+<PropsTable
+  of="FintechSidebar"
+  rows={[
+    { name: "sections", type: "NavSection[]", default: "Required", description: "Groups of links." },
+    { name: "balance", type: "number", default: "Required", description: "Money shown above the account." },
+    { name: "balanceLabel", type: "string", default: "\"Available balance\"", description: "Text above the balance." },
+    { name: "currency", type: "string", default: "\"USD\"", description: "ISO 4217 code." },
+    { name: "locale", type: "string", default: "\"en-US\"", description: "Number format." },
+    { name: "onSend", type: "() => void", description: "Adds the send money button." },
+    { name: "brand", type: "{ name, detail?, logo, logoClassName? }", default: "Required", description: "Product mark, name and a second line." },
+    { name: "user", type: "{ name, email, avatar? }", default: "Required", description: "Person shown at the bottom." },
+    { name: "userActions", type: "{ label, icon?, tone?, onSelect }[]", default: "Required", description: "Entries in the account menu." },
+    { name: "activeHref", type: "string", description: "Marks the current page and opens the group that holds it." },
+    { name: "linkComponent", type: "ElementType", default: "\"a\"", description: "Router link to render." },
+    { name: "onNavigate", type: "(item, event) => void", description: "Called when a link is clicked." },
+    { name: "collapsible", type: "boolean", default: "true", description: "Shows the button that shrinks the sidebar." },
+    { name: "collapsed", type: "boolean", description: "Controlled collapsed state." },
+    { name: "defaultCollapsed", type: "boolean", default: "false", description: "Initial state when uncontrolled." },
+    { name: "onCollapsedChange", type: "(collapsed: boolean) => void", description: "Called when the sidebar shrinks or grows." },
+  ]}
+/>
+
+## Accessibility
+
+Links sit in a `nav` and the current page has `aria-current`. While collapsed, labels become tooltips and stay available to screen readers.

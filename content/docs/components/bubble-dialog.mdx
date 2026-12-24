@@ -1,0 +1,73 @@
+---
+title: Bubble Dialog
+description: "A modal that swells, pours or wobbles out of the button that opened it."
+previewHeight: 480
+related: ["bubble-alert-dialog", "glass-dialog", "gooey-notification"]
+---
+
+## Usage
+
+```tsx
+import {
+  BubbleDialog,
+  BubbleDialogClose,
+  BubbleDialogContent,
+  BubbleDialogDescription,
+  BubbleDialogFooter,
+  BubbleDialogTitle,
+  BubbleDialogTrigger,
+} from "@/components/forma-ui/bubble-dialog"
+
+<BubbleDialog>
+  <BubbleDialogTrigger>What’s new</BubbleDialogTrigger>
+  <BubbleDialogContent effect="bubble" finish="glass">
+    <BubbleDialogTitle>Shared boards are here</BubbleDialogTitle>
+    <BubbleDialogDescription>Collect routes and notes in one place.</BubbleDialogDescription>
+    <BubbleDialogFooter>
+      <BubbleDialogClose>Close</BubbleDialogClose>
+    </BubbleDialogFooter>
+  </BubbleDialogContent>
+</BubbleDialog>
+```
+
+The panel grows out of the `BubbleDialogTrigger` that was pressed. Opened from code, it grows from the center of the screen.
+
+## API
+
+### BubbleDialog
+
+<PropsTable
+  of="BubbleDialog"
+  rows={[
+    { name: "open", type: "boolean", description: "Controls the open state. Leave it out to let the component manage itself." },
+    { name: "defaultOpen", type: "boolean", default: "false", description: "Initial state when uncontrolled." },
+    { name: "onOpenChange", type: "(open: boolean) => void", description: "Called when it opens or closes." },
+  ]}
+/>
+
+### BubbleDialogContent
+
+Also accepts every prop of Radix `Dialog.Content`.
+
+<PropsTable
+  of="BubbleDialogContent"
+  rows={[
+    { name: "effect", type: "\"bubble\" | \"gooey\" | \"jelly\"", default: "\"bubble\"", description: "How the panel arrives: swelling out of the trigger, pouring out as liquid, or wobbling into place." },
+    { name: "finish", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Surface of the panel. The gooey effect is always solid." },
+    { name: "showClose", type: "boolean", default: "true", description: "Shows the close button in the corner." },
+    { name: "className", type: "string", description: "Merged with the panel’s own classes. Use it to set the width." },
+  ]}
+/>
+
+### BubbleDialogIcon
+
+<PropsTable
+  of="BubbleDialogIcon"
+  rows={[
+    { name: "tone", type: "\"default\" | \"success\" | \"danger\"", default: "\"default\"", description: "Color of the round icon that pops in." },
+  ]}
+/>
+
+## Accessibility
+
+Built on Radix Dialog. Focus moves in on open, stays inside, and returns to the trigger on close. Escape and a click on the overlay close it. Always include a `BubbleDialogTitle`, since it names the dialog. With reduced motion every effect becomes a fade.

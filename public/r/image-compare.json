@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "image-compare",
+  "title": "Image Compare",
+  "description": "Slide between a before and an after picture.",
+  "dependencies": [
+    "cn",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/components/image-compare/image-compare.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { ChevronsLeftRight } from \"lucide-react\"\n\nexport type ImageCompareProps = React.ComponentProps<\"div\"> & {\n  before: string\n  after: string\n  alt: string\n  defaultPosition?: number\n}\n\nexport function ImageCompare({\n  before,\n  after,\n  alt,\n  defaultPosition = 50,\n  className,\n  ...props\n}: ImageCompareProps) {\n  const [position, setPosition] = React.useState(defaultPosition)\n\n  return (\n    <div\n      data-slot=\"image-compare\"\n      className={cn(\"relative aspect-3/2 w-full overflow-hidden rounded-xl bg-muted\", className)}\n      {...props}\n    >\n      <img src={after} alt={`${alt}, after`} className=\"absolute inset-0 size-full object-cover\" />\n      <img\n        src={before}\n        alt={`${alt}, before`}\n        className=\"absolute inset-0 size-full object-cover\"\n        style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}\n      />\n      {[\"Before\", \"After\"].map((label) => (\n        <span\n          key={label}\n          aria-hidden\n          className={cn(\n            \"pointer-events-none absolute bottom-3 rounded-full bg-black/60 px-2.5 py-1 text-xs font-medium text-white\",\n            label === \"Before\" ? \"left-3\" : \"right-3\"\n          )}\n        >\n          {label}\n        </span>\n      ))}\n      <input\n        type=\"range\"\n        min={0}\n        max={100}\n        value={position}\n        onChange={(event) => setPosition(Number(event.target.value))}\n        aria-label=\"Share of the before picture\"\n        className=\"peer absolute inset-0 z-10 size-full cursor-ew-resize touch-pan-y opacity-0\"\n      />\n      <div\n        aria-hidden\n        className=\"pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white peer-focus-visible:[&>span]:outline-2 peer-focus-visible:[&>span]:outline-ring\"\n        style={{ left: `${position}%` }}\n      >\n        <span className=\"absolute top-1/2 left-1/2 grid size-9 -translate-1/2 place-items-center rounded-full bg-white text-black shadow-md\">\n          <ChevronsLeftRight className=\"size-4\" />\n        </span>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/forma-ui/image-compare.tsx"
+    }
+  ],
+  "categories": [
+    "components"
+  ],
+  "type": "registry:component"
+}

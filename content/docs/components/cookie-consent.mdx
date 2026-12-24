@@ -1,0 +1,34 @@
+---
+title: Cookie Consent
+description: "Ask what may be stored, with accept and reject on equal terms."
+previewHeight: 480
+related: ["announcement-bar", "dialog"]
+---
+
+## Usage
+
+```tsx
+import { CookieConsent } from "@/components/forma-ui/cookie-consent"
+
+<CookieConsent categories={categories} onChange={(choice) => choice.analytics && loadAnalytics()} />
+```
+
+The choice is saved in `localStorage`; `onChange` fires only when the reader chooses, so read the saved value on later visits. It does not block scripts for you, and it is not legal advice.
+
+## API
+
+### CookieConsent
+
+<PropsTable
+  of="CookieConsent"
+  rows={[
+    { name: "categories", type: "{ id; label; description?; required? }[]", default: "Required", description: "What can be allowed." },
+    { name: "onChange", type: "(choice: Record<string, boolean>) => void", description: "The reader chose." },
+    { name: "storageKey", type: "string", default: "\"cookie-consent\"", description: "Where the choice is kept." },
+    { name: "title", type: "string", default: "\"We use cookies\"", description: "Heading." },
+  ]}
+/>
+
+## Accessibility
+
+It does not trap focus or block the page.

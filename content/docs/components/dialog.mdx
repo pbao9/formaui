@@ -1,0 +1,41 @@
+---
+title: Dialog
+description: "A modal window in four sizes that opens and closes instantly."
+previewHeight: 520
+related: ["alert-dialog", "sheet"]
+---
+
+## Usage
+
+```tsx
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/forma-ui/dialog"
+
+<Dialog>
+  <DialogTrigger>Open</DialogTrigger>
+  <DialogContent size="lg">
+    <DialogHeader>
+      <DialogTitle>Edit profile</DialogTitle>
+    </DialogHeader>
+  </DialogContent>
+</Dialog>
+```
+
+`DialogBody` scrolls when the content is taller than the window, while `DialogHeader` and `DialogFooter` stay in place. There is no enter or exit animation.
+
+## API
+
+### DialogContent
+
+Also accepts every prop of Radix `Dialog.Content`. `Dialog` takes the props of Radix `Dialog.Root`.
+
+<PropsTable
+  of="DialogContent"
+  rows={[
+    { name: "size", type: "\"sm\" | \"md\" | \"lg\" | \"full\"", default: "\"md\"", description: "Width of the window." },
+    { name: "showClose", type: "boolean", default: "true", description: "Shows the close button in the corner." },
+  ]}
+/>
+
+## Accessibility
+
+Focus moves in on open, stays inside and returns to the trigger on close. Escape and a click on the overlay close it. Always include a `DialogTitle`.

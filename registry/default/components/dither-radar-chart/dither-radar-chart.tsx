@@ -487,30 +487,32 @@ export function DitherRadarChart({
         </ul>
       </div>
 
-      <table className="sr-only">
-        <caption>{title ?? "Dither Radar Chart data"}</caption>
-        <thead>
-          <tr>
-            <th>Axis</th>
-            {clampedSeries.map((s) => (
-              <th key={s.key}>{s.label}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {axes.map((axis) => (
-            <tr key={axis.key}>
-              <th>{axis.label}</th>
+      <div className="sr-only">
+        <table>
+          <caption>{title ?? "Dither Radar Chart data"}</caption>
+          <thead>
+            <tr>
+              <th>Axis</th>
               {clampedSeries.map((s) => (
-                <td key={s.key}>
-                  {formatValue(s.values[axis.key] ?? 0)}
-                  {unit}
-                </td>
+                <th key={s.key}>{s.label}</th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {axes.map((axis) => (
+              <tr key={axis.key}>
+                <th>{axis.label}</th>
+                {clampedSeries.map((s) => (
+                  <td key={s.key}>
+                    {formatValue(s.values[axis.key] ?? 0)}
+                    {unit}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </figure>
   )
 }

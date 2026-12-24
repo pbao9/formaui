@@ -1,0 +1,32 @@
+---
+title: Kbd
+description: "Keyboard keys and shortcuts."
+previewHeight: 360
+related: ["command-menu", "tooltip"]
+---
+
+## Usage
+
+```tsx
+import { Kbd, KbdGroup } from "@/components/forma-ui/kbd"
+
+<Kbd>Esc</Kbd>
+<KbdGroup keys={["⌘", "K"]} />
+```
+
+It only shows keys. To react to them, use the `use-hotkeys` hook.
+
+## API
+
+### KbdGroup
+
+<PropsTable
+  of="KbdGroup"
+  rows={[
+    { name: "keys", type: "string[]", default: "Required", description: "Keys in order. Each must be unique." },
+  ]}
+/>
+
+## Accessibility
+
+Uses the native `kbd` element.

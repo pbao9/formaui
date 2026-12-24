@@ -8,6 +8,7 @@ const names = registry.items.map((item) => item.name)
 
 assert.equal(new Set(names).size, names.length, "duplicate item names")
 
+const demos = readFileSync("components/component-preview/demos.ts", "utf8")
 const blockCategories = readFileSync("lib/registry/index.ts", "utf8")
   .split("export const blockCategories")[1]
   .split("] as const")[0]
@@ -18,6 +19,12 @@ for (const item of registry.items) {
   for (const field of ["title", "description", "type", "files", "categories"]) {
     assert.ok(item[field]?.length, fail(`missing ${field}`))
   }
+
+  assert.match(
+    demos,
+    new RegExp(`^\\s*"?${item.name}"?: \\(\\) =>`, "m"),
+    fail("demo is not registered in demos.ts")
+  )
 
   const built = read(`public/r/${item.name}.json`)
   const packages = new Set()

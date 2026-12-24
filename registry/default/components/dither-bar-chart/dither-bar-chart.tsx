@@ -425,30 +425,32 @@ export function DitherBarChart({
         ))}
       </ul>
 
-      <table className="sr-only">
-        <caption>{title ?? "Dither Bar Chart data"}</caption>
-        <thead>
-          <tr>
-            <th>Category</th>
-            {series.map((s) => (
-              <th key={s.key}>{s.label}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {data.map((row) => (
-            <tr key={row.label}>
-              <th>{row.label}</th>
+      <div className="sr-only">
+        <table>
+          <caption>{title ?? "Dither Bar Chart data"}</caption>
+          <thead>
+            <tr>
+              <th>Category</th>
               {series.map((s) => (
-                <td key={s.key}>
-                  {formatValue(row.values[s.key] ?? 0)}
-                  {unit}
-                </td>
+                <th key={s.key}>{s.label}</th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {data.map((row) => (
+              <tr key={row.label}>
+                <th>{row.label}</th>
+                {series.map((s) => (
+                  <td key={s.key}>
+                    {formatValue(row.values[s.key] ?? 0)}
+                    {unit}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </figure>
   )
 }

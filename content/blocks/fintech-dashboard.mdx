@@ -1,0 +1,55 @@
+---
+title: "Fintech Dashboard"
+description: "Payment volume, payments to review, a transaction ledger, company cards and spend by category."
+previewHeight: 900
+related: ["fintech-sidebar", "crm-dashboard"]
+---
+
+## Usage
+
+```tsx
+import { FintechDashboard } from "@/components/forma-ui/fintech-dashboard"
+
+<FintechDashboard
+  sidebar={{ brand, sections, user, userActions, ...sidebarData }}
+  title="Overview"
+  kpis={kpis}
+  volume={volume}
+  flagged={flagged}
+  ledger={ledger}
+  cards={cards}
+  spending={spending}
+/>
+```
+
+`sidebar` takes the props of Fintech Sidebar, except the ones for its collapsed state, which the page controls. Below 64rem the sidebar becomes a drawer.
+
+The install command includes the sidebar and every component on the page. The demo shows the full data.
+
+## API
+
+### FintechDashboard
+
+<PropsTable
+  of="FintechDashboard"
+  rows={[
+    { name: "sidebar", type: "FintechDashboardProps[\"sidebar\"]", default: "Required", description: "Props for the sidebar." },
+    { name: "title", type: "string", default: "Required", description: "Page heading." },
+    { name: "description", type: "string", description: "Line under the heading, announced when it changes." },
+    { name: "actions", type: "ReactNode", description: "Area next to the heading." },
+    { name: "kpis", type: "Kpi[]", default: "Required", description: "Figures for KPI Cards." },
+    { name: "comparison", type: "string", default: "\"vs previous period\"", description: "Text after each change." },
+    { name: "storageKey", type: "string", description: "Remembers whether the sidebar is collapsed." },
+    { name: "volume", type: "AreaTrendCardProps", default: "Required", description: "Payment volume chart." },
+    { name: "flagged", type: "FlaggedPayment[]", default: "Required", description: "Payments to review." },
+    { name: "ledger", type: "TransactionLedgerProps", default: "Required", description: "Recent transactions." },
+    { name: "cards", type: "PaymentMethodCardProps", default: "Required", description: "Cards and accounts." },
+    { name: "spending", type: "DitherDonutChartProps", default: "Required", description: "Spend by category." },
+    { name: "currency", type: "string", default: "\"USD\"", description: "ISO 4217 code." },
+    { name: "locale", type: "string", default: "\"en-US\"", description: "Number format." },
+  ]}
+/>
+
+## Accessibility
+
+The page starts with a skip link and its content sits in `main`. Tables scroll sideways on small screens and can be reached with the keyboard. Status is always written out, never shown by colour alone.

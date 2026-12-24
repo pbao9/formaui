@@ -1,0 +1,60 @@
+---
+title: "Grouped Sidebar"
+description: "A workspace switcher, monospaced group headings and a plan card at the bottom."
+previewHeight: 960
+related: ["tree-sidebar", "workspace-sidebar"]
+---
+
+## Usage
+
+```tsx
+import Link from "next/link"
+import { GroupedSidebar } from "@/components/forma-ui/grouped-sidebar"
+
+<GroupedSidebar
+  workspaces={workspaces}
+  workspaceId={workspaceId}
+  onWorkspaceChange={setWorkspaceId}
+  sections={[
+    {
+      label: "Review",
+      items: [{ label: "Goals", href: "/goals", icon: "solar:clipboard-list-linear", badge: 3 }],
+    },
+  ]}
+  activeHref={pathname}
+  linkComponent={Link}
+/>
+```
+
+Icons are [Iconify](https://icon-sets.iconify.design) names such as `solar:home-2-linear`, or any React element. Iconify loads named icons from its public API in the browser. Pass elements, or register the icons with `addCollection`, if your app can’t call it.
+
+## API
+
+### GroupedSidebar
+
+Also accepts every prop of a `div`.
+
+<PropsTable
+  of="GroupedSidebar"
+  rows={[
+    { name: "sections", type: "NavSection[]", default: "Required", description: "Groups of links. Set `collapsible` to let people fold a group." },
+    { name: "workspaces", type: "{ id, name, logo, logoClassName? }[]", default: "Required", description: "Entries in the switcher." },
+    { name: "workspaceId", type: "string", default: "Required", description: "Selected workspace." },
+    { name: "onWorkspaceChange", type: "(id: string) => void", default: "Required", description: "Called when another workspace is chosen." },
+    { name: "support", type: "NavSection", description: "Group pinned above the plan card." },
+    { name: "plan", type: "{ name, badge, icon, iconClassName?, href?, onSelect? }", description: "Card at the bottom." },
+    { name: "collapsible", type: "boolean", default: "true", description: "Shows the button that shrinks the sidebar." },
+    { name: "collapsed", type: "boolean", description: "Controlled collapsed state." },
+    { name: "defaultCollapsed", type: "boolean", default: "false", description: "Initial state when uncontrolled." },
+    { name: "onCollapsedChange", type: "(collapsed: boolean) => void", description: "Called when the sidebar shrinks or grows." },
+    { name: "activeHref", type: "string", description: "Marks the current page and opens the group that holds it." },
+    { name: "linkComponent", type: "ElementType", default: "\"a\"", description: "Router link to render." },
+    { name: "onNavigate", type: "(item, event) => void", description: "Called when a link is clicked." },
+  ]}
+/>
+
+An item takes `label`, `href`, `icon`, `activeIcon`, `iconClassName`, `badge`, `dot` and nested `items`.
+
+## Accessibility
+
+Links sit in a `nav` and the current page has `aria-current`. Groups report `aria-expanded`.

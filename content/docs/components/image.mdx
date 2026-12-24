@@ -1,0 +1,36 @@
+---
+title: Image
+description: "A picture with a fixed ratio, lazy loading and a fallback."
+previewHeight: 420
+related: ["lightbox", "skeleton"]
+---
+
+## Usage
+
+```tsx
+import { Image } from "@/components/forma-ui/image"
+
+<Image src="/cover.jpg" alt="Team at the office" ratio={16 / 9} />
+```
+
+The frame keeps its ratio while the picture loads, so the page doesn’t jump. It takes every prop of an `img`; `className` goes on the outer `figure`.
+
+## API
+
+### Image
+
+<PropsTable
+  of="Image"
+  rows={[
+    { name: "src", type: "string", default: "Required", description: "Address of the picture." },
+    { name: "alt", type: "string", default: "Required", description: "What the picture shows." },
+    { name: "ratio", type: "number", default: "4 / 3", description: "Width divided by height." },
+    { name: "fit", type: "\"cover\" | \"contain\"", default: "\"cover\"", description: "Crop to fill, or show the whole picture." },
+    { name: "caption", type: "ReactNode", description: "Text under the picture." },
+    { name: "fallbackSrc", type: "string", description: "Shown if src fails." },
+  ]}
+/>
+
+## Accessibility
+
+A picture that fails keeps its `alt` text as its accessible name.

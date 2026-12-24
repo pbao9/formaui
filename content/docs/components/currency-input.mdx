@@ -1,0 +1,38 @@
+---
+title: Currency Input
+description: "A money field that groups digits while you type."
+previewHeight: 360
+related: ["input", "vietqr-payment"]
+---
+
+## Usage
+
+```tsx
+import { CurrencyInput } from "@/components/forma-ui/currency-input"
+
+const [amount, setAmount] = useState<number | null>(null)
+
+<CurrencyInput value={amount} onValueChange={setAmount} />
+```
+
+Whole amounts only, which suits VND. With `name`, the plain number is submitted with the form.
+
+## API
+
+### CurrencyInput
+
+<PropsTable
+  of="CurrencyInput"
+  rows={[
+    { name: "value", type: "number | null", description: "Controlled amount." },
+    { name: "defaultValue", type: "number | null", default: "null", description: "Starting amount." },
+    { name: "onValueChange", type: "(value: number | null) => void", description: "Called on each change." },
+    { name: "locale", type: "string", default: "\"vi-VN\"", description: "Digit grouping." },
+    { name: "suffix", type: "string", default: "\"₫\"", description: "Unit after the field." },
+    { name: "name", type: "string", description: "Form field name." },
+  ]}
+/>
+
+## Accessibility
+
+Give it a label. It asks for a numeric keypad on phones.

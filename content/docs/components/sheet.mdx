@@ -1,0 +1,40 @@
+---
+title: Sheet
+description: "A panel fixed to any edge of the window."
+previewHeight: 520
+related: ["dialog", "glass-drawer"]
+---
+
+## Usage
+
+```tsx
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/forma-ui/sheet"
+
+<Sheet>
+  <SheetTrigger>Filters</SheetTrigger>
+  <SheetContent side="right">
+    <SheetHeader>
+      <SheetTitle>Filters</SheetTitle>
+    </SheetHeader>
+  </SheetContent>
+</Sheet>
+```
+
+`SheetBody` scrolls and `SheetFooter` stays at the end. It appears without sliding. For a sliding glass panel, use [Glass Drawer](/docs/components/glass-drawer).
+
+## API
+
+### SheetContent
+
+Also accepts every prop of Radix `Dialog.Content`.
+
+<PropsTable
+  of="SheetContent"
+  rows={[
+    { name: "side", type: "\"right\" | \"left\" | \"top\" | \"bottom\"", default: "\"right\"", description: "Edge the panel is fixed to." },
+  ]}
+/>
+
+## Accessibility
+
+Built on Radix Dialog, so focus is trapped and Escape closes it. Always include a `SheetTitle`.

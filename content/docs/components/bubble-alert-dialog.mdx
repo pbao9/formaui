@@ -1,0 +1,72 @@
+---
+title: Bubble Alert Dialog
+description: "A confirmation that wobbles into place and waits for an answer."
+previewHeight: 420
+related: ["bubble-dialog", "glass-popconfirm"]
+---
+
+## Usage
+
+```tsx
+import {
+  BubbleAlertDialog,
+  BubbleAlertDialogAction,
+  BubbleAlertDialogCancel,
+  BubbleAlertDialogContent,
+  BubbleAlertDialogDescription,
+  BubbleAlertDialogFooter,
+  BubbleAlertDialogTitle,
+  BubbleAlertDialogTrigger,
+} from "@/components/forma-ui/bubble-alert-dialog"
+
+<BubbleAlertDialog>
+  <BubbleAlertDialogTrigger>Delete board</BubbleAlertDialogTrigger>
+  <BubbleAlertDialogContent>
+    <BubbleAlertDialogTitle>Delete this board?</BubbleAlertDialogTitle>
+    <BubbleAlertDialogDescription>This can’t be undone.</BubbleAlertDialogDescription>
+    <BubbleAlertDialogFooter>
+      <BubbleAlertDialogCancel>Keep board</BubbleAlertDialogCancel>
+      <BubbleAlertDialogAction onClick={deleteBoard}>Delete board</BubbleAlertDialogAction>
+    </BubbleAlertDialogFooter>
+  </BubbleAlertDialogContent>
+</BubbleAlertDialog>
+```
+
+## API
+
+### BubbleAlertDialog
+
+<PropsTable
+  of="BubbleAlertDialog"
+  rows={[
+    { name: "open", type: "boolean", description: "Controls the open state. Leave it out to let the component manage itself." },
+    { name: "defaultOpen", type: "boolean", default: "false", description: "Initial state when uncontrolled." },
+    { name: "onOpenChange", type: "(open: boolean) => void", description: "Called when it opens or closes." },
+  ]}
+/>
+
+### BubbleAlertDialogContent
+
+Also accepts every prop of Radix `AlertDialog.Content`.
+
+<PropsTable
+  of="BubbleAlertDialogContent"
+  rows={[
+    { name: "effect", type: "\"bubble\" | \"gooey\" | \"jelly\"", default: "\"jelly\"", description: "How the panel arrives: swelling out of the trigger, pouring out as liquid, or wobbling into place." },
+    { name: "finish", type: "\"solid\" | \"glass\"", default: "\"solid\"", description: "Surface of the panel. The gooey effect is always solid." },
+    { name: "className", type: "string", description: "Merged with the panel’s own classes. Use it to set the width." },
+  ]}
+/>
+
+### BubbleAlertDialogAction
+
+<PropsTable
+  of="BubbleAlertDialogAction"
+  rows={[
+    { name: "tone", type: "\"default\" | \"danger\"", default: "\"danger\"", description: "Red for destructive actions, the primary color otherwise." },
+  ]}
+/>
+
+## Accessibility
+
+Built on Radix Alert Dialog. Focus starts on the cancel button and a click outside doesn’t close it. Escape cancels. Always include a title and a description. With reduced motion every effect becomes a fade.
