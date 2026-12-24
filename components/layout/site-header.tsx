@@ -6,7 +6,7 @@ import { motion, useReducedMotion } from "motion/react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 
-import { GitHubIcon } from "@/components/layout/github-icon"
+import { GitHubStarsButton } from "@/components/layout/github-stars-button"
 import { Logo } from "@/components/layout/logo"
 import { ThemeSwitcher } from "@/components/layout/theme-switcher"
 import { mainNavigation, site } from "@/lib/site"
@@ -82,13 +82,7 @@ export function SiteHeader({ entries }: { entries: SearchEntry[] }) {
                 <span className="hidden pr-4 lg:inline">Search</span>
                 <kbd className="hidden font-sans text-xs lg:inline">⌘K</kbd>
               </button>
-              <a
-                href={site.github}
-                aria-label="Forma UI on GitHub"
-                className="glass-hover hidden size-10 place-items-center rounded-full sm:grid"
-              >
-                <GitHubIcon className="size-4.5" />
-              </a>
+              <GitHubStarsButton />
               <ThemeSwitcher />
             </>
           }
