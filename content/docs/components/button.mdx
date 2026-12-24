@@ -1,7 +1,7 @@
 ---
 title: Button
-description: "Six variants, four sizes and a loading state that keeps its width."
-previewHeight: 440
+description: "Six variants, four sizes, a loading state that keeps its width, and a split button with a dropdown."
+previewHeight: 460
 related: ["glass-button", "input"]
 ---
 
@@ -29,6 +29,29 @@ The `gradient` variant runs from a lighter to a darker shade of your primary col
 </Button>
 ```
 
+### Split button
+
+`SplitButton` pairs a primary action (with an optional `leadingIcon`) and a trailing dropdown trigger separated by a vertical divider.
+
+```tsx
+import { Copy, Download, FileCode2, FileText } from "lucide-react"
+import { SplitButton } from "@/components/forma-ui/button"
+
+<SplitButton
+  variant="outline"
+  leadingIcon={<Copy aria-hidden />}
+  menuLabel="Export format"
+  onClick={copyMarkdown}
+  items={[
+    { id: "md", label: "Copy as Markdown", icon: <FileText />, shortcut: "⌘M" },
+    { id: "tsx", label: "Copy as TSX", icon: <FileCode2 />, shortcut: "⌘C" },
+    { id: "download", label: "Download file", icon: <Download /> },
+  ]}
+>
+  Copy MD
+</SplitButton>
+```
+
 ## API
 
 ### Button
@@ -46,6 +69,25 @@ Also accepts every prop of a `button`.
   ]}
 />
 
+### SplitButton
+
+Also accepts every prop of the primary `button`.
+
+<PropsTable
+  of="SplitButton"
+  rows={[
+    { name: "variant", type: "\"solid\" | \"gradient\" | \"soft\" | \"outline\" | \"ghost\" | \"danger\"", default: "\"solid\"", description: "Surface style shared by both halves." },
+    { name: "size", type: "\"sm\" | \"default\" | \"lg\"", default: "\"default\"", description: "Height and padding." },
+    { name: "leadingIcon", type: "ReactNode", description: "Icon rendered before the label on the main button." },
+    { name: "trailingIcon", type: "ReactNode", default: "<ChevronDown />", description: "Icon rendered inside the dropdown trigger button after the divider." },
+    { name: "items", type: "SplitButtonItem[]", description: "Menu entries shown when clicking the trailing button." },
+    { name: "menuLabel", type: "string", description: "Optional heading inside the dropdown menu." },
+    { name: "menuAlign", type: "\"start\" | \"center\" | \"end\"", default: "\"end\"", description: "Alignment of the dropdown menu relative to the trigger." },
+    { name: "triggerAriaLabel", type: "string", default: "\"More options\"", description: "Accessible label for the dropdown trigger button." },
+    { name: "loading", type: "boolean", default: "false", description: "Shows a spinner on the primary button and ignores clicks." },
+  ]}
+/>
+
 ## Accessibility
 
-While loading, the button keeps its name and focus and reports `aria-busy`. Icon-only buttons need an `aria-label`.
+While loading, the button keeps its name and focus and reports `aria-busy`. Icon-only buttons need an `aria-label`. `SplitButton` exposes two separate keyboard-focusable buttons and manages dropdown focus with Radix DropdownMenu.

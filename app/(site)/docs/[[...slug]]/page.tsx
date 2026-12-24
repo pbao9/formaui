@@ -5,6 +5,7 @@ import { ComponentPreview } from "@/components/component-preview/component-previ
 import { DemoStage } from "@/components/component-preview/demo-stage"
 import { CodeBlock } from "@/components/documentation/code-block"
 import { ComponentNavigation } from "@/components/documentation/component-navigation"
+import { CopyMarkdownButton } from "@/components/documentation/copy-markdown-button"
 import { ItemInstallation } from "@/components/documentation/item-installation"
 import { ItemSource } from "@/components/documentation/item-source"
 import { mdxComponents } from "@/components/documentation/mdx-components"
@@ -57,11 +58,19 @@ export default async function DocsPage({ params }: Props) {
     : toc
 
   const previewHeight = Math.max(page.data.previewHeight + 140, 480)
+  const mdPath = item
+    ? `/md/${item.name}.md`
+    : !slug || slug.length === 0
+      ? "/md/docs.md"
+      : `/md/${slug.join("-")}.md`
 
   return (
     <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_10rem] xl:gap-8">
       <article className="min-w-0 pb-16 lg:pt-10">
-        <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">{page.data.title}</h1>
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">{page.data.title}</h1>
+          <CopyMarkdownButton mdPath={mdPath} className="mt-1" />
+        </div>
         <p className="mt-4 max-w-[60ch] text-lg leading-8 text-pretty text-muted-foreground">
           {page.data.description}
         </p>

@@ -5,6 +5,7 @@ import { notFound } from "next/navigation"
 import { BlocksPage } from "@/components/blocks/blocks-page"
 import { ComponentPreview } from "@/components/component-preview/component-preview"
 import { CodeBlock } from "@/components/documentation/code-block"
+import { CopyMarkdownButton } from "@/components/documentation/copy-markdown-button"
 import { ItemInstallation } from "@/components/documentation/item-installation"
 import { ItemSource } from "@/components/documentation/item-source"
 import { mdxComponents } from "@/components/documentation/mdx-components"
@@ -75,7 +76,10 @@ export default async function BlockPage({ params }: Props) {
           </li>
         </ol>
       </nav>
-      <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">{block.title}</h1>
+      <div className="mt-3 flex flex-wrap items-start justify-between gap-4">
+        <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">{block.title}</h1>
+        <CopyMarkdownButton mdPath={`/md/${block.name}.md`} className="mt-1" />
+      </div>
       <p className="mt-4 max-w-[60ch] text-lg leading-8 text-pretty text-muted-foreground">
         {block.description}
       </p>

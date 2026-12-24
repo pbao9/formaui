@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 
+import { CopyMarkdownButton } from "@/components/documentation/copy-markdown-button"
 import { UnreleasedPage } from "@/components/layout/unreleased-page"
 
 export const metadata: Metadata = {
@@ -11,7 +12,10 @@ export const metadata: Metadata = {
 
 export default function TemplatesPage() {
   return (
-    <UnreleasedPage title="Templates">
+    <UnreleasedPage
+      title="Templates"
+      actions={<CopyMarkdownButton mdPath="/md/templates.md" className="mt-1.5" />}
+    >
       Templates are complete pages and starter projects. None are published yet. They will follow
       once there are blocks to build them with.
     </UnreleasedPage>

@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 import { DemoStage } from "@/components/component-preview/demo-stage"
+import { CopyMarkdownButton } from "@/components/documentation/copy-markdown-button"
 import { categories, getItemsByCategory, itemHref } from "@/lib/registry"
 
 export const metadata: Metadata = {
@@ -18,7 +19,10 @@ export const metadata: Metadata = {
 export default function ComponentsPage() {
   return (
     <div className="mx-auto max-w-6xl px-5 pt-16 pb-16 sm:px-8">
-      <h1 className="text-5xl font-semibold tracking-tight">Components</h1>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <h1 className="text-5xl font-semibold tracking-tight">Components</h1>
+        <CopyMarkdownButton mdPath="/md/components.md" className="mt-1.5" />
+      </div>
       <p className="mt-4 max-w-[56ch] text-lg text-muted-foreground">
         Open one to use the live preview, read the source and copy its install command.
       </p>
