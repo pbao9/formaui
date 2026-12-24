@@ -40,8 +40,12 @@ assert.deepEqual(listed.tools.map((tool) => tool.name).sort(), [
 const search = await callTool("search_components", { query: "glass dock" })
 assert.match(search.content[0].text, /found\.\n- glass-dock /)
 
-const all = await callTool("search_components", { limit: 200 })
-assert.equal(all.content[0].text.match(/^- /gm).length, items.length)
+let total = 0
+for (let offset = 0; offset < items.length; offset += 200) {
+  const part = await callTool("search_components", { limit: 200, offset })
+  total += part.content[0].text.match(/^- /gm).length
+}
+assert.equal(total, items.length)
 
 const unknown = await callTool("get_component", { name: "../registry" })
 assert.equal(unknown.isError, true)
