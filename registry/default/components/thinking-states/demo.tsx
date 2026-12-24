@@ -1,12 +1,12 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The animated preview from designme.dev, rebuilt from the React component: an example of driving it from your own state.
 import { useState } from "react";
 import { ThinkingStates, type ThinkingVariant } from "./thinking-states";
-import { Seg } from "@/components/forma-ui/designme/lib/motion";
-import { Demo } from "@/components/forma-ui/designme/lib/Demo";
-import { useScript } from "@/components/forma-ui/designme/lib/useScript";
+import { Seg } from "@/components/forma-ui/showcase/lib/motion";
+import { Demo } from "@/components/forma-ui/showcase/lib/Demo";
+import { useScript } from "@/components/forma-ui/showcase/lib/useScript";
 
 /* ---------- Thinking states: the agent's steps taking turns, the clock starting again with each new question ---------- */
 const STEPS = ['Thinking', 'Reading 3 files', 'Searching the docs', 'Comparing 2 options', 'Drafting the answer'];
@@ -30,8 +30,8 @@ function ThinkingStatesDemo() {
 
 export default function ThinkingStatesDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <ThinkingStatesDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

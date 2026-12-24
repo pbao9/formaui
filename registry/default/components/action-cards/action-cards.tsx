@@ -1,10 +1,10 @@
 'use client';
 import { useEffect, useRef, type ReactNode } from "react";
-import { cx } from "@/components/forma-ui/designme/lib/cx";
-import { useReducedMotion } from "@/components/forma-ui/designme/lib/hooks";
-import { Icon } from "@/components/forma-ui/designme/lib/icons";
-import "@/components/forma-ui/designme/designme.css";
-import "@/components/forma-ui/designme/theme-bridge.css";
+import { cx } from "@/components/forma-ui/showcase/lib/cx";
+import { useReducedMotion } from "@/components/forma-ui/showcase/lib/hooks";
+import { Icon } from "@/components/forma-ui/showcase/lib/icons";
+import "@/components/forma-ui/showcase/showcase.css";
+import "@/components/forma-ui/showcase/theme-bridge.css";
 import "./action-cards.css";
 
 /** What a card's picture shows: the teams whose commits come in, the deals whose close dates move, or the accounts whose drafts go out */

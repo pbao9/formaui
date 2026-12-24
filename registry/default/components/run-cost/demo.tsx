@@ -1,10 +1,10 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The animated preview from designme.dev, rebuilt from the React component: an example of driving it from your own state.
 import { useEffect, useRef, useState } from "react";
 import { RunCost, type RunCostStatus } from "./run-cost";
-import { useTakeover } from "@/components/forma-ui/designme/lib/useScript";
+import { useTakeover } from "@/components/forma-ui/showcase/lib/useScript";
 
 /* ---------- Run cost: the run starts by itself and burns credits until the cap pauses it; raise the cap to finish ---------- */
 const BUDGET = 2000;
@@ -51,8 +51,8 @@ function RunCostDemo() {
 
 export default function RunCostDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <RunCostDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

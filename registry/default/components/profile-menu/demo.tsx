@@ -1,10 +1,10 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The animated preview from designme.dev, rebuilt from the React component: an example of driving it from your own state.
 import { useRef, useState } from "react";
 import { ProfileMenu, type ProfileMenuTheme, type ProfileMenuWorkspace } from "./profile-menu";
-import { useStory } from "@/components/forma-ui/designme/lib/useScript";
+import { useStory } from "@/components/forma-ui/showcase/lib/useScript";
 
 /* ---------- Profile menu: open it, switch to Acme Labs, then open it again and pick the Dark theme ---------- */
 const WORKSPACES: ProfileMenuWorkspace[] = [
@@ -44,8 +44,8 @@ function ProfileMenuDemo() {
 
 export default function ProfileMenuDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <ProfileMenuDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

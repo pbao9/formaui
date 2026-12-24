@@ -1,9 +1,9 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The animated preview from designme.dev, rebuilt from the React component: an example of driving it from your own state.
 import { useEffect, useRef, useState } from "react";
-import { useStory, useWait } from "@/components/forma-ui/designme/lib/useScript";
+import { useStory, useWait } from "@/components/forma-ui/showcase/lib/useScript";
 import { ToolConnections, type ToolConnectionsTool } from "./tool-connections";
 
 /* ---------- Tools and connections: five tools with their permissions; Test all finds Slack's token expired, Reconnect fixes it ---------- */
@@ -68,8 +68,8 @@ function ToolConnectionsDemo() {
 
 export default function ToolConnectionsDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <ToolConnectionsDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

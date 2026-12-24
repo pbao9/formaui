@@ -1,13 +1,13 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The animated preview from designme.dev, rebuilt from the React component: right-click the reply, ask the agent for a
 // summary, and it streams in under the reply.
 import { useEffect, useRef, useState } from "react";
 import { ContextMenu, type ContextMenuItem } from "./dm-context-menu";
-import { Icon } from "@/components/forma-ui/designme/lib/icons";
-import { useGrow } from "@/components/forma-ui/designme/lib/motion";
-import { useStory, useWait } from "@/components/forma-ui/designme/lib/useScript";
+import { Icon } from "@/components/forma-ui/showcase/lib/icons";
+import { useGrow } from "@/components/forma-ui/showcase/lib/motion";
+import { useStory, useWait } from "@/components/forma-ui/showcase/lib/useScript";
 
 const TEXT = 'Most of the checkout drop-off is on mobile. 61% of the people who leave do it at the address step, where the keyboard covers the Continue button. Moving Continue above the keyboard should win back about 300 orders a week.';
 const ASK: Record<string, [string, 'info' | 'list' | 'edit', string]> = {
@@ -84,8 +84,8 @@ function ContextMenuDemo() {
 
 export default function ContextMenuDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <ContextMenuDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

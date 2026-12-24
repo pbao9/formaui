@@ -1,10 +1,10 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The animated preview from designme.dev, rebuilt from the React component: an example of driving it from your own state.
 import { useRef, useState } from "react";
 import { ResponseVersions } from "./response-versions";
-import { useScript, useTakeover, type Script } from "@/components/forma-ui/designme/lib/useScript";
+import { useScript, useTakeover, type Script } from "@/components/forma-ui/showcase/lib/useScript";
 
 /* ---------- Response versions: the first answer streams in, then one regenerate plays by itself; the arrows page between them ---------- */
 const POOL = [
@@ -53,8 +53,8 @@ function ResponseVersionsDemo() {
 
 export default function ResponseVersionsDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <ResponseVersionsDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

@@ -1,11 +1,11 @@
 'use client';
 import { useEffect, useRef, useState } from "react";
-import { cx } from "@/components/forma-ui/designme/lib/cx";
-import { useCopied } from "@/components/forma-ui/designme/lib/hooks";
-import { Icon } from "@/components/forma-ui/designme/lib/icons";
-import { enter, Fold, Spin, SwapIcon, Tip, useGrow } from "@/components/forma-ui/designme/lib/motion";
-import "@/components/forma-ui/designme/designme.css";
-import "@/components/forma-ui/designme/theme-bridge.css";
+import { cx } from "@/components/forma-ui/showcase/lib/cx";
+import { useCopied } from "@/components/forma-ui/showcase/lib/hooks";
+import { Icon } from "@/components/forma-ui/showcase/lib/icons";
+import { enter, Fold, Spin, SwapIcon, Tip, useGrow } from "@/components/forma-ui/showcase/lib/motion";
+import "@/components/forma-ui/showcase/showcase.css";
+import "@/components/forma-ui/showcase/theme-bridge.css";
 import "./terminal-stream.css";
 
 /** ok is green, bad is red, muted is grey */

@@ -1,12 +1,12 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The animated preview from designme.dev, rebuilt from the React component: an example of driving it from your own state.
 import { useState } from "react";
 import { StepLoader, type StepLoaderGlyph } from "./step-loader";
-import { Seg } from "@/components/forma-ui/designme/lib/motion";
-import { Demo } from "@/components/forma-ui/designme/lib/Demo";
-import { useScript } from "@/components/forma-ui/designme/lib/useScript";
+import { Seg } from "@/components/forma-ui/showcase/lib/motion";
+import { Demo } from "@/components/forma-ui/showcase/lib/Demo";
+import { useScript } from "@/components/forma-ui/showcase/lib/useScript";
 
 /* ---------- Step loader: four named steps, looping ---------- */
 const STEPS = [
@@ -33,8 +33,8 @@ function StepLoaderDemo() {
 
 export default function StepLoaderDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <StepLoaderDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

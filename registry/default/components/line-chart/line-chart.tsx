@@ -1,13 +1,13 @@
 'use client';
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
-import { formatCount } from "@/components/forma-ui/designme/lib/chart";
-import { cx } from "@/components/forma-ui/designme/lib/cx";
-import { useControllable, useIsoLayoutEffect, useReducedMotion } from "@/components/forma-ui/designme/lib/hooks";
-import { Icon } from "@/components/forma-ui/designme/lib/icons";
-import { Seg } from "@/components/forma-ui/designme/lib/motion";
-import { usePopover } from "@/components/forma-ui/designme/lib/popover";
-import "@/components/forma-ui/designme/designme.css";
-import "@/components/forma-ui/designme/theme-bridge.css";
+import { formatCount } from "@/components/forma-ui/showcase/lib/chart";
+import { cx } from "@/components/forma-ui/showcase/lib/cx";
+import { useControllable, useIsoLayoutEffect, useReducedMotion } from "@/components/forma-ui/showcase/lib/hooks";
+import { Icon } from "@/components/forma-ui/showcase/lib/icons";
+import { Seg } from "@/components/forma-ui/showcase/lib/motion";
+import { usePopover } from "@/components/forma-ui/showcase/lib/popover";
+import "@/components/forma-ui/showcase/showcase.css";
+import "@/components/forma-ui/showcase/theme-bridge.css";
 import "./line-chart.css";
 
 export interface LineChartSeries {

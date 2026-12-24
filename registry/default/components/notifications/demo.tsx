@@ -1,10 +1,10 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The animated preview from designme.dev, rebuilt from the React component: an example of driving it from your own state.
 import { useRef, useState } from "react";
 import { Notifications, type NotificationsItem } from "./notifications";
-import { useStory } from "@/components/forma-ui/designme/lib/useScript";
+import { useStory } from "@/components/forma-ui/showcase/lib/useScript";
 
 /* ---------- Notifications: an inbox where two new items arrive while you watch ---------- */
 const START: NotificationsItem[] = [
@@ -37,8 +37,8 @@ function NotificationsDemo() {
 
 export default function NotificationsDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <NotificationsDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

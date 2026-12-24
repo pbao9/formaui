@@ -1,10 +1,10 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The animated preview from designme.dev, rebuilt from the React component: an example of driving it from your own state.
 import { useEffect, useRef, useState } from "react";
 import { TraceView, type TraceSpan } from "./trace-view";
-import { useStory } from "@/components/forma-ui/designme/lib/useScript";
+import { useStory } from "@/components/forma-ui/showcase/lib/useScript";
 
 /* ---------- Trace view: the run streams in, the page fetch runs long and turns amber, and the person opens it ---------- */
 // the run itself is the head (its name, total tokens and time), so its steps are the top-level spans
@@ -55,8 +55,8 @@ function TraceViewDemo() {
 
 export default function TraceViewDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <TraceViewDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

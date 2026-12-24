@@ -1,9 +1,9 @@
 'use client';
 import { useLayoutEffect, cloneElement, isValidElement, useEffect, useRef, useState, type CSSProperties, type FocusEvent, type KeyboardEvent, type PointerEvent, type ReactNode, type Ref, type RefObject } from "react";
 import { createPortal } from "react-dom";
-import { cx } from "@/components/forma-ui/designme/lib/cx";
-import { useIsoLayoutEffect, useReducedMotion } from "@/components/forma-ui/designme/lib/hooks";
-import { Icon } from "@/components/forma-ui/designme/lib/icons";
+import { cx } from "@/components/forma-ui/showcase/lib/cx";
+import { useIsoLayoutEffect, useReducedMotion } from "@/components/forma-ui/showcase/lib/hooks";
+import { Icon } from "@/components/forma-ui/showcase/lib/icons";
 
 /* ---------- status glyphs ---------- */
 /** Four dots turning: the agent is thinking */
@@ -21,7 +21,7 @@ export const Bars = () => <span className="dm-bars3" aria-hidden="true"><i /><i 
 /** A small round dot, coloured by `color` (or currentColor) */
 export const Dot = ({ color }: { color?: string }) => <span className="dm-dot" style={color ? { color } : undefined} aria-hidden="true" />;
 
-/* ---------- motion pieces (designme.dev's trial of 26 Nov; designme.css's "motion pieces" says what each is for) ---------- */
+/* ---------- motion pieces (designme.dev's trial of 26 Nov; showcase.css's "motion pieces" says what each is for) ---------- */
 const still = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 /** A motion token on `el` (without its --dm- prefix): a time in ms or a length in px when `d` is a number, else as written */
 export function mxT<T extends number | string>(el: Element, k: string, d: T): T {

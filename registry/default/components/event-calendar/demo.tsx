@@ -1,10 +1,10 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The animated preview from designme.dev, rebuilt from the React component: an example of driving it from your own state.
 import { useCallback, useRef, useState } from "react";
 import { EventCalendar, type EventCalendarEvent, type EventCalendarPerson, type EventCalendarSuggestion, type EventCalendarTone } from "./event-calendar";
-import { useStory, useWait } from "@/components/forma-ui/designme/lib/useScript";
+import { useStory, useWait } from "@/components/forma-ui/showcase/lib/useScript";
 
 const WEEK = new Date(2026, 9, 19);
 const at = (day: number, hour: number) => new Date(2026, 9, 19 + day, Math.floor(hour), Math.round((hour % 1) * 60));
@@ -60,8 +60,8 @@ function EventCalendarDemo() {
 
 export default function EventCalendarDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <EventCalendarDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

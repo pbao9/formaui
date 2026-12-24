@@ -1,11 +1,11 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The animated preview from designme.dev, rebuilt from the React component: an example of driving it from your own state.
 import { useRef, useState } from "react";
 import { ToolRail, type ToolRailTool } from "./tool-rail";
-import { Demo } from "@/components/forma-ui/designme/lib/Demo";
-import { useStory } from "@/components/forma-ui/designme/lib/useScript";
+import { Demo } from "@/components/forma-ui/showcase/lib/Demo";
+import { useStory } from "@/components/forma-ui/showcase/lib/useScript";
 
 /* ---------- Tool rail: try the pen, a sticky note and a comment, then back to Select ---------- */
 function ToolRailDemo() {
@@ -21,8 +21,8 @@ function ToolRailDemo() {
 
 export default function ToolRailDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <ToolRailDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

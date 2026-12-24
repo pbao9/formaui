@@ -1,11 +1,11 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The animated preview from designme.dev, rebuilt from the React component: an example of driving it from your own state.
 import { useEffect, useRef, useState } from "react";
 import { ParallelAgents, type AgentHandoff, type AgentLane, type LaneTone } from "./parallel-agents";
-import type { IconName } from "@/components/forma-ui/designme/lib/icons";
-import { useScript } from "@/components/forma-ui/designme/lib/useScript";
+import type { IconName } from "@/components/forma-ui/showcase/lib/icons";
+import { useScript } from "@/components/forma-ui/showcase/lib/useScript";
 
 /* ---------- Parallel agents: three agents work in turn, each step filling as it goes, and hand the work along; Pause all holds them ---------- */
 const PLAN: { key: string; name: string; icon: IconName; tone: LaneTone; wait?: string; acts: string[]; log: string[] }[] = [
@@ -66,8 +66,8 @@ function ParallelAgentsDemo() {
 
 export default function ParallelAgentsDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <ParallelAgentsDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

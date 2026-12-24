@@ -1,11 +1,11 @@
 'use client';
 import { Fragment, useEffect, useRef, useState } from "react";
-import { cx } from "@/components/forma-ui/designme/lib/cx";
-import { useControllable, useIsoLayoutEffect } from "@/components/forma-ui/designme/lib/hooks";
-import { Icon } from "@/components/forma-ui/designme/lib/icons";
-import { Fold, growFit, Spin, Swap, SwapIcon, Tip } from "@/components/forma-ui/designme/lib/motion";
-import "@/components/forma-ui/designme/designme.css";
-import "@/components/forma-ui/designme/theme-bridge.css";
+import { cx } from "@/components/forma-ui/showcase/lib/cx";
+import { useControllable, useIsoLayoutEffect } from "@/components/forma-ui/showcase/lib/hooks";
+import { Icon } from "@/components/forma-ui/showcase/lib/icons";
+import { Fold, growFit, Spin, Swap, SwapIcon, Tip } from "@/components/forma-ui/showcase/lib/motion";
+import "@/components/forma-ui/showcase/showcase.css";
+import "@/components/forma-ui/showcase/theme-bridge.css";
 import "./web-search.css";
 
 export interface WebPage {

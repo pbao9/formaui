@@ -1,10 +1,10 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The preview from designme.dev, rebuilt from the React component. Hover, focus or tap a citation to see its source.
 import { useState } from "react";
 import { CitationHoverCard, type CitationHoverCardSource } from "./citation-hover-card";
-import { useScript } from "@/components/forma-ui/designme/lib/useScript";
+import { useScript } from "@/components/forma-ui/showcase/lib/useScript";
 
 const SOURCES: CitationHoverCardSource[] = [
   { mark: 'B', color: 'var(--dm-av-b)', site: 'baymard.com', title: 'Pricing page UX benchmark', meta: 'Read 4 days ago',
@@ -33,8 +33,8 @@ function CitationHoverCardDemo() {
 
 export default function CitationHoverCardDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <CitationHoverCardDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

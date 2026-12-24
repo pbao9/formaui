@@ -1,10 +1,10 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The animated preview from designme.dev, rebuilt from the React component: an example of driving it from your own state.
 import { useRef, useState } from "react";
 import { TerminalStream, type TerminalCommand, type TerminalEdit, type TerminalEntry, type TerminalLine, type TerminalStatus } from "./terminal-stream";
-import { useScript, useStory } from "@/components/forma-ui/designme/lib/useScript";
+import { useScript, useStory } from "@/components/forma-ui/showcase/lib/useScript";
 
 /* ---------- Terminal stream: install, build, a failing test, the agent's fix, and the test passing ---------- */
 const F = (n: string, kb: string) => 'dist/' + n.padEnd(22) + kb.padStart(6) + ' kB';
@@ -81,8 +81,8 @@ function TerminalStreamDemo() {
 
 export default function TerminalStreamDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <TerminalStreamDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

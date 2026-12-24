@@ -1,10 +1,10 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The animated preview from designme.dev, rebuilt from the React component: an example of driving it from your own state.
 import { useRef, useState } from "react";
 import { ModelPicker, type ModelOption } from "./model-picker";
-import { useStory, useWait } from "@/components/forma-ui/designme/lib/useScript";
+import { useStory, useWait } from "@/components/forma-ui/showcase/lib/useScript";
 
 /* ---------- Model picker: ask for Opus, find it at capacity, and take a close match on high thinking ---------- */
 // the same three models and figures as Model compare: tokens a second, and a typical reply's price with no thinking
@@ -67,8 +67,8 @@ function ModelPickerDemo() {
 
 export default function ModelPickerDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <ModelPickerDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

@@ -1,5 +1,5 @@
 // Generated from designme.dev by scripts/sync.mjs. Edit the site, then sync.
-import { cx } from "@/components/forma-ui/designme/lib/cx";
+import { cx } from "@/components/forma-ui/showcase/lib/cx";
 
 export type FlagCode = 'US' | 'GB' | 'DE' | 'FR' | 'NL' | 'IE' | 'IT' | 'JP' | 'CA' | 'SE' | 'AU' | 'ES';
 

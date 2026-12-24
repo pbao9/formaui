@@ -1,10 +1,10 @@
 'use client';
 import { useEffect, useRef, useState } from "react";
-import { cx } from "@/components/forma-ui/designme/lib/cx";
-import { useReducedMotion, useSeconds } from "@/components/forma-ui/designme/lib/hooks";
-import { Swap, SwapIcon } from "@/components/forma-ui/designme/lib/motion";
-import "@/components/forma-ui/designme/designme.css";
-import "@/components/forma-ui/designme/theme-bridge.css";
+import { cx } from "@/components/forma-ui/showcase/lib/cx";
+import { useReducedMotion, useSeconds } from "@/components/forma-ui/showcase/lib/hooks";
+import { Swap, SwapIcon } from "@/components/forma-ui/showcase/lib/motion";
+import "@/components/forma-ui/showcase/showcase.css";
+import "@/components/forma-ui/showcase/theme-bridge.css";
 import "./thinking-states.css";
 
 export type ThinkingVariant = 'orbit' | 'morph' | 'scan' | 'stream' | 'matrix' | 'stack';

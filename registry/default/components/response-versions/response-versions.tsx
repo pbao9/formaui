@@ -1,11 +1,11 @@
 'use client';
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { cx } from "@/components/forma-ui/designme/lib/cx";
-import { useControllable, useCopied, useIsoLayoutEffect, useReducedMotion } from "@/components/forma-ui/designme/lib/hooks";
-import { Icon } from "@/components/forma-ui/designme/lib/icons";
-import { growFit, Swap, SwapIcon, Tip } from "@/components/forma-ui/designme/lib/motion";
-import "@/components/forma-ui/designme/designme.css";
-import "@/components/forma-ui/designme/theme-bridge.css";
+import { cx } from "@/components/forma-ui/showcase/lib/cx";
+import { useControllable, useCopied, useIsoLayoutEffect, useReducedMotion } from "@/components/forma-ui/showcase/lib/hooks";
+import { Icon } from "@/components/forma-ui/showcase/lib/icons";
+import { growFit, Swap, SwapIcon, Tip } from "@/components/forma-ui/showcase/lib/motion";
+import "@/components/forma-ui/showcase/showcase.css";
+import "@/components/forma-ui/showcase/theme-bridge.css";
 import "./response-versions.css";
 
 export interface ResponseVersionsProps {

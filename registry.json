@@ -9715,49 +9715,49 @@
           "target": "@components/forma-ui/delegation-tree.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/brands.tsx",
+          "path": "registry/default/components/showcase/lib/brands.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/brands.tsx"
+          "target": "@components/forma-ui/showcase/lib/brands.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/glide.ts",
+          "path": "registry/default/components/showcase/lib/glide.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/glide.ts"
+          "target": "@components/forma-ui/showcase/lib/glide.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         }
       ]
     },
@@ -9783,44 +9783,44 @@
           "target": "@components/forma-ui/trace-view.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/glide.ts",
+          "path": "registry/default/components/showcase/lib/glide.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/glide.ts"
+          "target": "@components/forma-ui/showcase/lib/glide.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         }
       ]
     },
@@ -9846,39 +9846,39 @@
           "target": "@components/forma-ui/parallel-agents.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         }
       ]
     },
@@ -9904,49 +9904,49 @@
           "target": "@components/forma-ui/permission-gate.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/glide.ts",
+          "path": "registry/default/components/showcase/lib/glide.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/glide.ts"
+          "target": "@components/forma-ui/showcase/lib/glide.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/popover.tsx",
+          "path": "registry/default/components/showcase/lib/popover.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/popover.tsx"
+          "target": "@components/forma-ui/showcase/lib/popover.tsx"
         }
       ]
     },
@@ -9972,39 +9972,39 @@
           "target": "@components/forma-ui/run-cost.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         }
       ]
     },
@@ -10030,44 +10030,44 @@
           "target": "@components/forma-ui/approval-queue.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/glide.ts",
+          "path": "registry/default/components/showcase/lib/glide.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/glide.ts"
+          "target": "@components/forma-ui/showcase/lib/glide.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         }
       ]
     },
@@ -10093,44 +10093,44 @@
           "target": "@components/forma-ui/agent-run-timeline.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/brands.tsx",
+          "path": "registry/default/components/showcase/lib/brands.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/brands.tsx"
+          "target": "@components/forma-ui/showcase/lib/brands.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         }
       ]
     },
@@ -10156,44 +10156,44 @@
           "target": "@components/forma-ui/context-meter.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/glide.ts",
+          "path": "registry/default/components/showcase/lib/glide.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/glide.ts"
+          "target": "@components/forma-ui/showcase/lib/glide.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         }
       ]
     },
@@ -10219,44 +10219,44 @@
           "target": "@components/forma-ui/plan-review.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/glide.ts",
+          "path": "registry/default/components/showcase/lib/glide.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/glide.ts"
+          "target": "@components/forma-ui/showcase/lib/glide.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         }
       ]
     },
@@ -10282,44 +10282,44 @@
           "target": "@components/forma-ui/decision-prompt.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/popover.tsx",
+          "path": "registry/default/components/showcase/lib/popover.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/popover.tsx"
+          "target": "@components/forma-ui/showcase/lib/popover.tsx"
         }
       ]
     },
@@ -10345,39 +10345,39 @@
           "target": "@components/forma-ui/terminal-stream.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         }
       ]
     },
@@ -10403,44 +10403,44 @@
           "target": "@components/forma-ui/inline-text-diff.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/popover.tsx",
+          "path": "registry/default/components/showcase/lib/popover.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/popover.tsx"
+          "target": "@components/forma-ui/showcase/lib/popover.tsx"
         }
       ]
     },
@@ -11221,39 +11221,39 @@
           "target": "@components/forma-ui/terminal-stream.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         }
       ],
       "css": {
@@ -11307,39 +11307,39 @@
           "target": "@components/forma-ui/live-answer.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         }
       ]
     },
@@ -11365,49 +11365,49 @@
           "target": "@components/forma-ui/composer.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/glide.ts",
+          "path": "registry/default/components/showcase/lib/glide.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/glide.ts"
+          "target": "@components/forma-ui/showcase/lib/glide.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/popover.tsx",
+          "path": "registry/default/components/showcase/lib/popover.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/popover.tsx"
+          "target": "@components/forma-ui/showcase/lib/popover.tsx"
         }
       ]
     },
@@ -11433,39 +11433,39 @@
           "target": "@components/forma-ui/answer-action-bar.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         }
       ]
     },
@@ -11491,39 +11491,39 @@
           "target": "@components/forma-ui/response-versions.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         }
       ]
     },
@@ -11549,49 +11549,49 @@
           "target": "@components/forma-ui/model-picker.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/glide.ts",
+          "path": "registry/default/components/showcase/lib/glide.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/glide.ts"
+          "target": "@components/forma-ui/showcase/lib/glide.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/popover.tsx",
+          "path": "registry/default/components/showcase/lib/popover.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/popover.tsx"
+          "target": "@components/forma-ui/showcase/lib/popover.tsx"
         }
       ]
     },
@@ -11617,39 +11617,39 @@
           "target": "@components/forma-ui/attachment-tray.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         }
       ]
     },
@@ -11675,39 +11675,39 @@
           "target": "@components/forma-ui/feedback-sheet.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         }
       ]
     },
@@ -11733,39 +11733,39 @@
           "target": "@components/forma-ui/thinking.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         }
       ]
     },
@@ -11791,39 +11791,39 @@
           "target": "@components/forma-ui/reasoning-trail.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         }
       ]
     },
@@ -11849,39 +11849,39 @@
           "target": "@components/forma-ui/web-search.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         }
       ],
       "css": {
@@ -11945,39 +11945,39 @@
           "target": "@components/forma-ui/agent-toast.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         }
       ]
     },
@@ -12003,39 +12003,39 @@
           "target": "@components/forma-ui/agent-toast.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         }
       ]
     },
@@ -12061,39 +12061,39 @@
           "target": "@components/forma-ui/status-pill.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         }
       ]
     },
@@ -12119,39 +12119,39 @@
           "target": "@components/forma-ui/step-loader.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         }
       ]
     },
@@ -12177,39 +12177,39 @@
           "target": "@components/forma-ui/thinking-states.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         }
       ]
     },
@@ -12235,34 +12235,34 @@
           "target": "@components/forma-ui/action-cards.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         }
       ]
     },
@@ -12288,39 +12288,39 @@
           "target": "@components/forma-ui/citation-hover-card.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         }
       ]
     },
@@ -12346,44 +12346,44 @@
           "target": "@components/forma-ui/source-stack.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/glide.ts",
+          "path": "registry/default/components/showcase/lib/glide.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/glide.ts"
+          "target": "@components/forma-ui/showcase/lib/glide.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         }
       ]
     },
@@ -12409,39 +12409,39 @@
           "target": "@components/forma-ui/tool-rail.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         }
       ]
     },
@@ -12467,39 +12467,39 @@
           "target": "@components/forma-ui/zoom-bar.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         }
       ]
     },
@@ -12525,49 +12525,49 @@
           "target": "@components/forma-ui/run-drawer.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/glide.ts",
+          "path": "registry/default/components/showcase/lib/glide.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/glide.ts"
+          "target": "@components/forma-ui/showcase/lib/glide.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/popover.tsx",
+          "path": "registry/default/components/showcase/lib/popover.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/popover.tsx"
+          "target": "@components/forma-ui/showcase/lib/popover.tsx"
         }
       ]
     },
@@ -12593,44 +12593,44 @@
           "target": "@components/forma-ui/command-palette.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/glide.ts",
+          "path": "registry/default/components/showcase/lib/glide.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/glide.ts"
+          "target": "@components/forma-ui/showcase/lib/glide.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         }
       ],
       "css": {
@@ -12684,49 +12684,49 @@
           "target": "@components/forma-ui/team-memory.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/brands.tsx",
+          "path": "registry/default/components/showcase/lib/brands.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/brands.tsx"
+          "target": "@components/forma-ui/showcase/lib/brands.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/glide.ts",
+          "path": "registry/default/components/showcase/lib/glide.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/glide.ts"
+          "target": "@components/forma-ui/showcase/lib/glide.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         }
       ]
     },
@@ -12752,54 +12752,54 @@
           "target": "@components/forma-ui/tool-connections.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/brands.tsx",
+          "path": "registry/default/components/showcase/lib/brands.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/brands.tsx"
+          "target": "@components/forma-ui/showcase/lib/brands.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/glide.ts",
+          "path": "registry/default/components/showcase/lib/glide.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/glide.ts"
+          "target": "@components/forma-ui/showcase/lib/glide.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/popover.tsx",
+          "path": "registry/default/components/showcase/lib/popover.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/popover.tsx"
+          "target": "@components/forma-ui/showcase/lib/popover.tsx"
         }
       ]
     },
@@ -12825,49 +12825,49 @@
           "target": "@components/forma-ui/knowledge-sources.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/glide.ts",
+          "path": "registry/default/components/showcase/lib/glide.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/glide.ts"
+          "target": "@components/forma-ui/showcase/lib/glide.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/popover.tsx",
+          "path": "registry/default/components/showcase/lib/popover.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/popover.tsx"
+          "target": "@components/forma-ui/showcase/lib/popover.tsx"
         }
       ]
     },
@@ -12893,49 +12893,49 @@
           "target": "@components/forma-ui/recurring-jobs.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/brands.tsx",
+          "path": "registry/default/components/showcase/lib/brands.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/brands.tsx"
+          "target": "@components/forma-ui/showcase/lib/brands.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/popover.tsx",
+          "path": "registry/default/components/showcase/lib/popover.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/popover.tsx"
+          "target": "@components/forma-ui/showcase/lib/popover.tsx"
         }
       ]
     },
@@ -12961,44 +12961,44 @@
           "target": "@components/forma-ui/file-explorer.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/glide.ts",
+          "path": "registry/default/components/showcase/lib/glide.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/glide.ts"
+          "target": "@components/forma-ui/showcase/lib/glide.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         }
       ]
     },
@@ -13024,49 +13024,49 @@
           "target": "@components/forma-ui/line-chart.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/chart.ts",
+          "path": "registry/default/components/showcase/lib/chart.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/chart.ts"
+          "target": "@components/forma-ui/showcase/lib/chart.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/popover.tsx",
+          "path": "registry/default/components/showcase/lib/popover.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/popover.tsx"
+          "target": "@components/forma-ui/showcase/lib/popover.tsx"
         }
       ]
     },
@@ -13092,44 +13092,44 @@
           "target": "@components/forma-ui/health-score.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/glide.ts",
+          "path": "registry/default/components/showcase/lib/glide.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/glide.ts"
+          "target": "@components/forma-ui/showcase/lib/glide.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         }
       ]
     },
@@ -13155,39 +13155,39 @@
           "target": "@components/forma-ui/stat-cards.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         }
       ]
     },
@@ -13213,54 +13213,54 @@
           "target": "@components/forma-ui/dm-date-picker.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/calendar.ts",
+          "path": "registry/default/components/showcase/lib/calendar.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/calendar.ts"
+          "target": "@components/forma-ui/showcase/lib/calendar.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/glide.ts",
+          "path": "registry/default/components/showcase/lib/glide.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/glide.ts"
+          "target": "@components/forma-ui/showcase/lib/glide.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/popover.tsx",
+          "path": "registry/default/components/showcase/lib/popover.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/popover.tsx"
+          "target": "@components/forma-ui/showcase/lib/popover.tsx"
         }
       ]
     },
@@ -13286,39 +13286,39 @@
           "target": "@components/forma-ui/segmented-control.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         }
       ]
     },
@@ -13344,39 +13344,39 @@
           "target": "@components/forma-ui/event-calendar.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         }
       ]
     },
@@ -13402,54 +13402,54 @@
           "target": "@components/forma-ui/meeting-card.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/brands.tsx",
+          "path": "registry/default/components/showcase/lib/brands.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/brands.tsx"
+          "target": "@components/forma-ui/showcase/lib/brands.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/glide.ts",
+          "path": "registry/default/components/showcase/lib/glide.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/glide.ts"
+          "target": "@components/forma-ui/showcase/lib/glide.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/popover.tsx",
+          "path": "registry/default/components/showcase/lib/popover.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/popover.tsx"
+          "target": "@components/forma-ui/showcase/lib/popover.tsx"
         }
       ]
     },
@@ -13475,44 +13475,44 @@
           "target": "@components/forma-ui/dm-tooltip.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/glide.ts",
+          "path": "registry/default/components/showcase/lib/glide.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/glide.ts"
+          "target": "@components/forma-ui/showcase/lib/glide.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         }
       ]
     },
@@ -13538,44 +13538,44 @@
           "target": "@components/forma-ui/search-input.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/glide.ts",
+          "path": "registry/default/components/showcase/lib/glide.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/glide.ts"
+          "target": "@components/forma-ui/showcase/lib/glide.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         }
       ],
       "css": {
@@ -13629,39 +13629,39 @@
           "target": "@components/forma-ui/form.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         }
       ]
     },
@@ -13839,39 +13839,39 @@
           "target": "@components/forma-ui/banner.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         }
       ]
     },
@@ -13897,44 +13897,44 @@
           "target": "@components/forma-ui/comments.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/glide.ts",
+          "path": "registry/default/components/showcase/lib/glide.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/glide.ts"
+          "target": "@components/forma-ui/showcase/lib/glide.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         }
       ]
     },
@@ -13960,44 +13960,44 @@
           "target": "@components/forma-ui/notifications.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/glide.ts",
+          "path": "registry/default/components/showcase/lib/glide.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/glide.ts"
+          "target": "@components/forma-ui/showcase/lib/glide.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         }
       ]
     },
@@ -14023,49 +14023,49 @@
           "target": "@components/forma-ui/profile-menu.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/glide.ts",
+          "path": "registry/default/components/showcase/lib/glide.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/glide.ts"
+          "target": "@components/forma-ui/showcase/lib/glide.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/popover.tsx",
+          "path": "registry/default/components/showcase/lib/popover.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/popover.tsx"
+          "target": "@components/forma-ui/showcase/lib/popover.tsx"
         }
       ]
     },
@@ -14091,39 +14091,39 @@
           "target": "@components/forma-ui/dm-context-menu.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/glide.ts",
+          "path": "registry/default/components/showcase/lib/glide.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/glide.ts"
+          "target": "@components/forma-ui/showcase/lib/glide.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         }
       ]
     },
@@ -14149,39 +14149,39 @@
           "target": "@components/forma-ui/set-limit.css"
         },
         {
-          "path": "registry/default/components/designme/designme.css",
+          "path": "registry/default/components/showcase/showcase.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/designme.css"
+          "target": "@components/forma-ui/showcase/showcase.css"
         },
         {
-          "path": "registry/default/components/designme/theme-bridge.css",
+          "path": "registry/default/components/showcase/theme-bridge.css",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/theme-bridge.css"
+          "target": "@components/forma-ui/showcase/theme-bridge.css"
         },
         {
-          "path": "registry/default/components/designme/lib/cx.ts",
+          "path": "registry/default/components/showcase/lib/cx.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/cx.ts"
+          "target": "@components/forma-ui/showcase/lib/cx.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hits.ts",
+          "path": "registry/default/components/showcase/lib/hits.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hits.ts"
+          "target": "@components/forma-ui/showcase/lib/hits.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/hooks.ts",
+          "path": "registry/default/components/showcase/lib/hooks.ts",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/hooks.ts"
+          "target": "@components/forma-ui/showcase/lib/hooks.ts"
         },
         {
-          "path": "registry/default/components/designme/lib/icons.tsx",
+          "path": "registry/default/components/showcase/lib/icons.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/icons.tsx"
+          "target": "@components/forma-ui/showcase/lib/icons.tsx"
         },
         {
-          "path": "registry/default/components/designme/lib/motion.tsx",
+          "path": "registry/default/components/showcase/lib/motion.tsx",
           "type": "registry:file",
-          "target": "@components/forma-ui/designme/lib/motion.tsx"
+          "target": "@components/forma-ui/showcase/lib/motion.tsx"
         }
       ]
     },

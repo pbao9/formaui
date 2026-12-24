@@ -1,10 +1,10 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The animated preview from designme.dev, rebuilt from the React component: an example of driving it from your own state.
 import { useEffect, useRef, useState } from "react";
 import { PlanReview, type PlanPhase, type PlanReviewStep } from "./plan-review";
-import { useScript, useStory } from "@/components/forma-ui/designme/lib/useScript";
+import { useScript, useStory } from "@/components/forma-ui/showcase/lib/useScript";
 
 /* ---------- Plan review: rewrite a step, approve, and the agent works through a rate limit to the end ---------- */
 const PLAN: [text: string, done: string][] = [
@@ -77,8 +77,8 @@ function PlanReviewDemo() {
 
 export default function PlanReviewDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <PlanReviewDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

@@ -5,7 +5,7 @@ import { useEffect } from "react";
    glides from row to row as the pointer moves, and fades in as the pointer enters the list and out as it leaves. It follows
    the keyboard too: the row with the focus (:focus-visible) and the row the arrows are on (opts.hl, .dm-hl by default). It is
    the list's own ::before (or its ::after when that one is taken), placed by CSS variables (--dm-hg-x, --dm-hg-y, --dm-hg-w,
-   --dm-hg-h and the row's own corners, --dm-hg-r), so it adds no element. Only Studio draws it (designme.css); there the rows'
+   --dm-hg-h and the row's own corners, --dm-hg-r), so it adds no element. Only Studio draws it (showcase.css); there the rows'
    own hover fills give way to it, while a picked row (opts.keep) keeps its stronger fill over it. */
 
 export interface HoverGlideOptions {

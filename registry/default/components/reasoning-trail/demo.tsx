@@ -1,13 +1,13 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The animated preview from designme.dev, rebuilt from the React component: an example of driving it from your own state.
 import { useRef, useState } from "react";
-import { useIsoLayoutEffect } from "@/components/forma-ui/designme/lib/hooks";
+import { useIsoLayoutEffect } from "@/components/forma-ui/showcase/lib/hooks";
 import { ReasoningTrail, type Edit, type PlanStep, type ReasoningTrailProps, type ReasoningTrailView } from "./reasoning-trail";
-import { Seg, type Source } from "@/components/forma-ui/designme/lib/motion";
-import { Demo } from "@/components/forma-ui/designme/lib/Demo";
-import { useScript } from "@/components/forma-ui/designme/lib/useScript";
+import { Seg, type Source } from "@/components/forma-ui/showcase/lib/motion";
+import { Demo } from "@/components/forma-ui/showcase/lib/Demo";
+import { useScript } from "@/components/forma-ui/showcase/lib/useScript";
 
 /* ---------- Reasoning trail: each view fills in as the run makes it, then the trail settles ---------- */
 const VIEWS: ReasoningTrailView[] = ['plan', 'notes', 'sources', 'edits'];
@@ -80,8 +80,8 @@ function ReasoningTrailDemo() {
 
 export default function ReasoningTrailDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <ReasoningTrailDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

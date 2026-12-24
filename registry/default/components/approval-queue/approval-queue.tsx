@@ -1,12 +1,12 @@
 'use client';
 import { useEffect, useRef, useState } from "react";
-import { cx } from "@/components/forma-ui/designme/lib/cx";
-import { useIsoLayoutEffect, useReducedMotion, useSeconds } from "@/components/forma-ui/designme/lib/hooks";
-import { Icon } from "@/components/forma-ui/designme/lib/icons";
-import { avatarInk, enter, Spin, Swap, Tip, useGrow } from "@/components/forma-ui/designme/lib/motion";
-import { useHoverGlide } from "@/components/forma-ui/designme/lib/glide";
-import "@/components/forma-ui/designme/designme.css";
-import "@/components/forma-ui/designme/theme-bridge.css";
+import { cx } from "@/components/forma-ui/showcase/lib/cx";
+import { useIsoLayoutEffect, useReducedMotion, useSeconds } from "@/components/forma-ui/showcase/lib/hooks";
+import { Icon } from "@/components/forma-ui/showcase/lib/icons";
+import { avatarInk, enter, Spin, Swap, Tip, useGrow } from "@/components/forma-ui/showcase/lib/motion";
+import { useHoverGlide } from "@/components/forma-ui/showcase/lib/glide";
+import "@/components/forma-ui/showcase/showcase.css";
+import "@/components/forma-ui/showcase/theme-bridge.css";
 import "./approval-queue.css";
 
 export type InboxGroup = 'needs' | 'running' | 'done';

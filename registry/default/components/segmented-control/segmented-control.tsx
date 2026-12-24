@@ -1,10 +1,10 @@
 'use client';
 import { useId, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
-import { cx } from "@/components/forma-ui/designme/lib/cx";
-import { useControllable, useIsoLayoutEffect } from "@/components/forma-ui/designme/lib/hooks";
-import { Tip } from "@/components/forma-ui/designme/lib/motion";
-import "@/components/forma-ui/designme/designme.css";
-import "@/components/forma-ui/designme/theme-bridge.css";
+import { cx } from "@/components/forma-ui/showcase/lib/cx";
+import { useControllable, useIsoLayoutEffect } from "@/components/forma-ui/showcase/lib/hooks";
+import { Tip } from "@/components/forma-ui/showcase/lib/motion";
+import "@/components/forma-ui/showcase/showcase.css";
+import "@/components/forma-ui/showcase/theme-bridge.css";
 import "./segmented-control.css";
 
 export interface SegmentOption<T extends string = string> {

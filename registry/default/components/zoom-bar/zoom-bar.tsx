@@ -1,11 +1,11 @@
 'use client';
 import { useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
-import { cx } from "@/components/forma-ui/designme/lib/cx";
-import { useControllable } from "@/components/forma-ui/designme/lib/hooks";
-import { Icon } from "@/components/forma-ui/designme/lib/icons";
-import { Tip } from "@/components/forma-ui/designme/lib/motion";
-import "@/components/forma-ui/designme/designme.css";
-import "@/components/forma-ui/designme/theme-bridge.css";
+import { cx } from "@/components/forma-ui/showcase/lib/cx";
+import { useControllable } from "@/components/forma-ui/showcase/lib/hooks";
+import { Icon } from "@/components/forma-ui/showcase/lib/icons";
+import { Tip } from "@/components/forma-ui/showcase/lib/motion";
+import "@/components/forma-ui/showcase/showcase.css";
+import "@/components/forma-ui/showcase/theme-bridge.css";
 import "./zoom-bar.css";
 
 /** The levels Zoom out and Zoom in step through, as the Whiteboard's. 1 is 100% */

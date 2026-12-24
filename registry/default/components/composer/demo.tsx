@@ -1,12 +1,12 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The animated preview from designme.dev, rebuilt from the React component: an example of driving it from your own state.
 import { useEffect, useRef, useState } from "react";
 import { Composer, type ComposerAttachment } from "./composer";
-import { Icon, type IconName } from "@/components/forma-ui/designme/lib/icons";
-import { Think } from "@/components/forma-ui/designme/lib/motion";
-import { useScript, useStory, type Script } from "@/components/forma-ui/designme/lib/useScript";
+import { Icon, type IconName } from "@/components/forma-ui/showcase/lib/icons";
+import { Think } from "@/components/forma-ui/showcase/lib/motion";
+import { useScript, useStory, type Script } from "@/components/forma-ui/showcase/lib/useScript";
 
 /* ---------- Composer: attach a frame that won't open, try again, write the ask, switch to Edit, send and get a reply ---------- */
 const ADDS: Record<string, [IconName, string]> = { file: ['file-text', 'Spacing notes.pdf'], figma: ['figma', 'Pricing / Desktop'], shot: ['image', 'Screenshot 10.42'] };
@@ -101,8 +101,8 @@ function ComposerDemo() {
 
 export default function ComposerDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <ComposerDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

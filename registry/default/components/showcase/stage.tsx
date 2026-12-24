@@ -3,16 +3,16 @@
 import * as React from "react"
 import { RotateCcw } from "lucide-react"
 
-export type DesignmeStyle = "soft" | "blueprint" | "studio"
+export type ShowcaseStyle = "soft" | "blueprint" | "studio"
 
-export function DesignmeStage({
+export function ShowcaseStage({
   children,
   defaultStyle = "soft",
 }: {
   children: React.ReactNode
-  defaultStyle?: DesignmeStyle
+  defaultStyle?: ShowcaseStyle
 }) {
-  const [style, setStyle] = React.useState<DesignmeStyle>(defaultStyle)
+  const [style, setStyle] = React.useState<ShowcaseStyle>(defaultStyle)
   const [runKey, setRunKey] = React.useState(0)
 
   return (

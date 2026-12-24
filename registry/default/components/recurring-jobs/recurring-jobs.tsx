@@ -1,13 +1,13 @@
 'use client';
 import { useRef, useState, type CSSProperties, type FormEvent } from "react";
-import { Brand, type BrandName } from "@/components/forma-ui/designme/lib/brands";
-import { cx } from "@/components/forma-ui/designme/lib/cx";
-import { useControllable, useIsoLayoutEffect, useReducedMotion } from "@/components/forma-ui/designme/lib/hooks";
-import { Icon, type IconName } from "@/components/forma-ui/designme/lib/icons";
-import { avatarInk, enter, Fold, Seg, Spin, Swap, Tip, useGrow } from "@/components/forma-ui/designme/lib/motion";
-import { usePopover } from "@/components/forma-ui/designme/lib/popover";
-import "@/components/forma-ui/designme/designme.css";
-import "@/components/forma-ui/designme/theme-bridge.css";
+import { Brand, type BrandName } from "@/components/forma-ui/showcase/lib/brands";
+import { cx } from "@/components/forma-ui/showcase/lib/cx";
+import { useControllable, useIsoLayoutEffect, useReducedMotion } from "@/components/forma-ui/showcase/lib/hooks";
+import { Icon, type IconName } from "@/components/forma-ui/showcase/lib/icons";
+import { avatarInk, enter, Fold, Seg, Spin, Swap, Tip, useGrow } from "@/components/forma-ui/showcase/lib/motion";
+import { usePopover } from "@/components/forma-ui/showcase/lib/popover";
+import "@/components/forma-ui/showcase/showcase.css";
+import "@/components/forma-ui/showcase/theme-bridge.css";
 import "./recurring-jobs.css";
 
 /** How its last run went. running while it runs now; never before its first run */

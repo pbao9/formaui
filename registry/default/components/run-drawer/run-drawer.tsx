@@ -1,13 +1,13 @@
 'use client';
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { cx } from "@/components/forma-ui/designme/lib/cx";
-import { useControllable, useIsoLayoutEffect, useReducedMotion } from "@/components/forma-ui/designme/lib/hooks";
-import { Icon, type IconName } from "@/components/forma-ui/designme/lib/icons";
-import { Spin, Tip, UTabs } from "@/components/forma-ui/designme/lib/motion";
-import { usePopover } from "@/components/forma-ui/designme/lib/popover";
-import { hoverGlide, useHoverGlide } from "@/components/forma-ui/designme/lib/glide";
-import "@/components/forma-ui/designme/designme.css";
-import "@/components/forma-ui/designme/theme-bridge.css";
+import { cx } from "@/components/forma-ui/showcase/lib/cx";
+import { useControllable, useIsoLayoutEffect, useReducedMotion } from "@/components/forma-ui/showcase/lib/hooks";
+import { Icon, type IconName } from "@/components/forma-ui/showcase/lib/icons";
+import { Spin, Tip, UTabs } from "@/components/forma-ui/showcase/lib/motion";
+import { usePopover } from "@/components/forma-ui/showcase/lib/popover";
+import { hoverGlide, useHoverGlide } from "@/components/forma-ui/showcase/lib/glide";
+import "@/components/forma-ui/showcase/showcase.css";
+import "@/components/forma-ui/showcase/theme-bridge.css";
 import "./run-drawer.css";
 
 /** The kinds of step, each with its colour: the trigger orange, AI steps and their model calls violet, tools teal, app steps

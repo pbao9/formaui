@@ -1,15 +1,15 @@
 'use client';
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
-import { Brand } from "@/components/forma-ui/designme/lib/brands";
-import { cx } from "@/components/forma-ui/designme/lib/cx";
-import { useCopied, useReducedMotion } from "@/components/forma-ui/designme/lib/hooks";
-import { Icon, type IconName } from "@/components/forma-ui/designme/lib/icons";
-import { usePopover } from "@/components/forma-ui/designme/lib/popover";
-import { avatarInk, Swap, Tip } from "@/components/forma-ui/designme/lib/motion";
-import "@/components/forma-ui/designme/designme.css";
-import "@/components/forma-ui/designme/theme-bridge.css";
+import { Brand } from "@/components/forma-ui/showcase/lib/brands";
+import { cx } from "@/components/forma-ui/showcase/lib/cx";
+import { useCopied, useReducedMotion } from "@/components/forma-ui/showcase/lib/hooks";
+import { Icon, type IconName } from "@/components/forma-ui/showcase/lib/icons";
+import { usePopover } from "@/components/forma-ui/showcase/lib/popover";
+import { avatarInk, Swap, Tip } from "@/components/forma-ui/showcase/lib/motion";
+import "@/components/forma-ui/showcase/showcase.css";
+import "@/components/forma-ui/showcase/theme-bridge.css";
 // its menus' rows glide in Studio
-import "@/components/forma-ui/designme/lib/glide";
+import "@/components/forma-ui/showcase/lib/glide";
 import "./meeting-card.css";
 
 export interface MeetingCardAction {

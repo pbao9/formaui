@@ -1,11 +1,11 @@
 'use client';
 import { Fragment, useState, type CSSProperties } from "react";
-import { cx } from "@/components/forma-ui/designme/lib/cx";
-import { useCopied, useSeconds } from "@/components/forma-ui/designme/lib/hooks";
-import { Icon } from "@/components/forma-ui/designme/lib/icons";
-import { avatarInk, enter, Fold, SwapIcon, Think, Tip, useGrow } from "@/components/forma-ui/designme/lib/motion";
-import "@/components/forma-ui/designme/designme.css";
-import "@/components/forma-ui/designme/theme-bridge.css";
+import { cx } from "@/components/forma-ui/showcase/lib/cx";
+import { useCopied, useSeconds } from "@/components/forma-ui/showcase/lib/hooks";
+import { Icon } from "@/components/forma-ui/showcase/lib/icons";
+import { avatarInk, enter, Fold, SwapIcon, Think, Tip, useGrow } from "@/components/forma-ui/showcase/lib/motion";
+import "@/components/forma-ui/showcase/showcase.css";
+import "@/components/forma-ui/showcase/theme-bridge.css";
 import "./live-answer.css";
 
 export interface AnswerSource {

@@ -1,10 +1,10 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The animated preview from designme.dev, rebuilt from the React component: an example of driving it from your own state.
 import { useEffect, useRef, useState } from "react";
 import { DelegationTree, type AgentNode } from "./delegation-tree";
-import { useScript, useStory } from "@/components/forma-ui/designme/lib/useScript";
+import { useScript, useStory } from "@/components/forma-ui/showcase/lib/useScript";
 
 /* ---------- Delegation tree: the orchestrator splits the work between three agents, each agent between its steps. One step fails
    and the orchestrator reroutes it to a retry; the last step waits for a person to approve it ---------- */
@@ -84,8 +84,8 @@ function DelegationTreeDemo() {
 
 export default function DelegationTreeDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <DelegationTreeDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

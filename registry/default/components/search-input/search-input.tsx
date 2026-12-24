@@ -1,12 +1,12 @@
 'use client';
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { cx } from "@/components/forma-ui/designme/lib/cx";
-import { useControllable, useIsoLayoutEffect, useReducedMotion } from "@/components/forma-ui/designme/lib/hooks";
-import { Icon, type IconName } from "@/components/forma-ui/designme/lib/icons";
-import { useReflow } from "@/components/forma-ui/designme/lib/motion";
-import { useHoverGlide } from "@/components/forma-ui/designme/lib/glide";
-import "@/components/forma-ui/designme/designme.css";
-import "@/components/forma-ui/designme/theme-bridge.css";
+import { cx } from "@/components/forma-ui/showcase/lib/cx";
+import { useControllable, useIsoLayoutEffect, useReducedMotion } from "@/components/forma-ui/showcase/lib/hooks";
+import { Icon, type IconName } from "@/components/forma-ui/showcase/lib/icons";
+import { useReflow } from "@/components/forma-ui/showcase/lib/motion";
+import { useHoverGlide } from "@/components/forma-ui/showcase/lib/glide";
+import "@/components/forma-ui/showcase/showcase.css";
+import "@/components/forma-ui/showcase/theme-bridge.css";
 import "./search-input.css";
 
 /** Something the box can find, like a Figma frame or a doc */

@@ -1,11 +1,11 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The animated preview from designme.dev, rebuilt from the React component: an example of driving it from your own state.
 import { useRef, useState } from "react";
 import { PermissionGate, type PermissionScope, type PermissionStatus } from "./permission-gate";
-import { Icon } from "@/components/forma-ui/designme/lib/icons";
-import { useStory, useWait } from "@/components/forma-ui/designme/lib/useScript";
+import { Icon } from "@/components/forma-ui/showcase/lib/icons";
+import { useStory, useWait } from "@/components/forma-ui/showcase/lib/useScript";
 
 /* ---------- Permission gate: hold back the risky scope, allow the rest, and grant it when the agent needs it for one frame ---------- */
 const FIRST: PermissionScope[] = [
@@ -73,8 +73,8 @@ function PermissionGateDemo() {
 
 export default function PermissionGateDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <PermissionGateDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

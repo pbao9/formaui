@@ -1,12 +1,12 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The animated preview from designme.dev, rebuilt from the React component: an example of driving it from your own state.
 import { useRef, useState } from "react";
 import { TeamMemory, type MemoryActivity, type MemoryItem, type MemoryKind } from "./team-memory";
-import type { BrandName } from "@/components/forma-ui/designme/lib/brands";
-import type { IconName } from "@/components/forma-ui/designme/lib/icons";
-import { useStory } from "@/components/forma-ui/designme/lib/useScript";
+import type { BrandName } from "@/components/forma-ui/showcase/lib/brands";
+import type { IconName } from "@/components/forma-ui/showcase/lib/icons";
+import { useStory } from "@/components/forma-ui/showcase/lib/useScript";
 
 const KINDS: MemoryKind[] = [
   { value: 'brand', label: 'Brand', color: 'var(--dm-pl)' },
@@ -57,8 +57,8 @@ function TeamMemoryDemo() {
 
 export default function TeamMemoryDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <TeamMemoryDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

@@ -1,10 +1,10 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The animated preview from designme.dev, rebuilt from the React component: an example of driving it from your own state.
 import { useRef, useState } from "react";
 import { Banner, type BannerArtName, type BannerTone } from "./banner";
-import { useStory } from "@/components/forma-ui/designme/lib/useScript";
+import { useStory } from "@/components/forma-ui/showcase/lib/useScript";
 
 /* ---------- Banner: four announcements one after another, each with its own tone and drawing (the last a warning), then
    the warning is dismissed and brought back with Undo ---------- */
@@ -41,8 +41,8 @@ function BannerDemo() {
 
 export default function BannerDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <BannerDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

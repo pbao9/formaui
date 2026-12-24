@@ -1,14 +1,14 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The animated preview from designme.dev, rebuilt from the React component: an example of driving it from your own state.
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { SegmentedControl } from "./segmented-control";
-import { cx } from "@/components/forma-ui/designme/lib/cx";
-import { Icon } from "@/components/forma-ui/designme/lib/icons";
-import { mxIn, Swap, Tip, useGrow } from "@/components/forma-ui/designme/lib/motion";
-import { useStory } from "@/components/forma-ui/designme/lib/useScript";
-import { useHoverGlide } from "@/components/forma-ui/designme/lib/glide";
+import { cx } from "@/components/forma-ui/showcase/lib/cx";
+import { Icon } from "@/components/forma-ui/showcase/lib/icons";
+import { mxIn, Swap, Tip, useGrow } from "@/components/forma-ui/showcase/lib/motion";
+import { useStory } from "@/components/forma-ui/showcase/lib/useScript";
+import { useHoverGlide } from "@/components/forma-ui/showcase/lib/glide";
 
 /* ---------- Segmented control: a month of a pricing launch, as a calendar or a list ---------- */
 type View = 'list' | 'cal';
@@ -134,8 +134,8 @@ function SegmentedControlDemo() {
 
 export default function SegmentedControlDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <SegmentedControlDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

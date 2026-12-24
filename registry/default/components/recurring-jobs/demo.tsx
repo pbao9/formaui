@@ -1,9 +1,9 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The animated preview from designme.dev, rebuilt from the React component: an example of driving it from your own state.
 import { useRef, useState } from "react";
-import { useStory, useWait } from "@/components/forma-ui/designme/lib/useScript";
+import { useStory, useWait } from "@/components/forma-ui/showcase/lib/useScript";
 import { RecurringJobs, type ScheduledRun } from "./recurring-jobs";
 
 /* ---------- Recurring jobs: run the design QA now, reconnect Figma so the token sync passes, pause the price check ---------- */
@@ -42,8 +42,8 @@ function RecurringJobsDemo() {
 
 export default function RecurringJobsDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <RecurringJobsDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

@@ -1,9 +1,9 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The tooltip card from designme.dev: a toolbar with shortcut tips and two people with a card each.
 import { useRef, useState } from "react";
-import { useScript, useTakeover } from "@/components/forma-ui/designme/lib/useScript";
+import { useScript, useTakeover } from "@/components/forma-ui/showcase/lib/useScript";
 import { Tooltip, type TooltipPerson } from "./dm-tooltip";
 
 const PEOPLE: TooltipPerson[] = [
@@ -34,8 +34,8 @@ function TooltipDemo() {
 
 export default function TooltipDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <TooltipDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

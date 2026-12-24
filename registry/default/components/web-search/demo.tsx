@@ -1,11 +1,11 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The animated preview from designme.dev, rebuilt from the React component: two searches (the first finds nothing and is asked
 // again), six pages read and one blocked, then the answer streams in with its sources.
 import { useEffect, useState } from "react";
 import { WebSearch, type WebPage, type WebQuery } from "./web-search";
-import { useWait } from "@/components/forma-ui/designme/lib/useScript";
+import { useWait } from "@/components/forma-ui/showcase/lib/useScript";
 
 const PLAN: (Omit<WebQuery, 'status' | 'pages'> & { pages?: WebPage[] })[] = [
   { key: 'a', query: 'stripe usage based billing limits 2026 enterprise tier', results: 0, time: '0.6s' },
@@ -45,8 +45,8 @@ function WebSearchDemo() {
 
 export default function WebSearchDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <WebSearchDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

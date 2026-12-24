@@ -1,10 +1,10 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The animated preview from designme.dev, rebuilt from the React component: an example of driving it from your own state.
 import { useRef, useState } from "react";
 import { ApprovalQueue, type InboxRun } from "./approval-queue";
-import { useScript, useStory, useWait } from "@/components/forma-ui/designme/lib/useScript";
+import { useScript, useStory, useWait } from "@/components/forma-ui/showcase/lib/useScript";
 
 /* ---------- Approval queue: approve the publish, retry the failed export, and watch both land in Done ---------- */
 const COLOR: Record<string, string> = { 'Design agent': 'var(--dm-av-l)', 'Build agent': 'var(--dm-av-m)', 'Research agent': 'var(--dm-av-t)', 'Copy agent': 'var(--dm-av-p)', 'QA agent': 'var(--dm-av-b)' };
@@ -50,8 +50,8 @@ function ApprovalQueueDemo() {
 
 export default function ApprovalQueueDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <ApprovalQueueDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

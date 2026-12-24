@@ -1,6 +1,6 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The preview from designme.dev, rebuilt from the React component: active editors on a project, today against yesterday,
 // this week against last week, or this month against last month.
 import { LineChart, type LineChartView } from "./line-chart";
@@ -50,8 +50,8 @@ function LineChartDemo() {
 
 export default function LineChartDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <LineChartDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

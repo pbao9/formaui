@@ -1,10 +1,10 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The animated preview from designme.dev, rebuilt from the React component: an example of driving it from your own state.
 import { useRef, useState } from "react";
 import { InlineTextDiff, type EditDecision, type TextPart } from "./inline-text-diff";
-import { useStory } from "@/components/forma-ui/designme/lib/useScript";
+import { useStory } from "@/components/forma-ui/showcase/lib/useScript";
 
 /* ---------- Inline text diff: accept two edits, read why the agent isn't sure of one and reject it, then accept the rest ---------- */
 const PARTS: TextPart[] = [
@@ -35,8 +35,8 @@ function InlineTextDiffDemo() {
 
 export default function InlineTextDiffDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <InlineTextDiffDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

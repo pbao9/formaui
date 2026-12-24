@@ -1,6 +1,6 @@
 // Generated from designme.dev by scripts/sync.mjs. Edit the site, then sync.
 import type { ReactElement } from "react";
-import { cx } from "@/components/forma-ui/designme/lib/cx";
+import { cx } from "@/components/forma-ui/showcase/lib/cx";
 
 export type BrandName = 'google' | 'github' | 'figma' | 'slack' | 'notion' | 'linear' | 'gmail' | 'drive' | 'meet';
 

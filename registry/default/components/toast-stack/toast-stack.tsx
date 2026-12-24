@@ -1,10 +1,10 @@
 'use client';
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { cx } from "@/components/forma-ui/designme/lib/cx";
-import { useIsoLayoutEffect } from "@/components/forma-ui/designme/lib/hooks";
+import { cx } from "@/components/forma-ui/showcase/lib/cx";
+import { useIsoLayoutEffect } from "@/components/forma-ui/showcase/lib/hooks";
 import { ToastCard, type ToastData, type ToastDismissReason } from "@/components/forma-ui/agent-toast";
-import "@/components/forma-ui/designme/designme.css";
-import "@/components/forma-ui/designme/theme-bridge.css";
+import "@/components/forma-ui/showcase/showcase.css";
+import "@/components/forma-ui/showcase/theme-bridge.css";
 import "./toast-stack.css";
 
 export interface ToastStackProps {

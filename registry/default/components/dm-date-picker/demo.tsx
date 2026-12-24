@@ -1,11 +1,11 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The preview from designme.dev, rebuilt from the React component: the calendar opens, someone types "next friday", and it
 // closes on the day it found.
 import { useRef, useState } from "react";
 import { DatePicker } from "./dm-date-picker";
-import { useStory } from "@/components/forma-ui/designme/lib/useScript";
+import { useStory } from "@/components/forma-ui/showcase/lib/useScript";
 
 /* ---------- Date picker: a field that opens a calendar and reads plain English ---------- */
 // today is the real today, so the calendar opens on this month and "next friday" is the coming Friday
@@ -34,8 +34,8 @@ function DatePickerDemo() {
 
 export default function DatePickerDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <DatePickerDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

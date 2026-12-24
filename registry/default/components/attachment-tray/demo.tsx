@@ -1,9 +1,9 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The animated preview from designme.dev, rebuilt from the React component: an example of driving it from your own state.
 import { useEffect, useRef, useState } from "react";
-import { useStory } from "@/components/forma-ui/designme/lib/useScript";
+import { useStory } from "@/components/forma-ui/showcase/lib/useScript";
 import { AttachmentTray, type Attachment } from "./attachment-tray";
 
 /* ---------- Attachment tray: dropped or picked files upload one by one; sample files show the flow ---------- */
@@ -49,8 +49,8 @@ function AttachmentTrayDemo() {
 
 export default function AttachmentTrayDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <AttachmentTrayDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

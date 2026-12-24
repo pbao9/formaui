@@ -1,10 +1,10 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The animated preview from designme.dev, rebuilt from the React component: an example of driving it from your own state.
 import { useRef, useState } from "react";
 import { AnswerActionBar, type AnswerVersion } from "./answer-action-bar";
-import { useScript, useStory, useWait } from "@/components/forma-ui/designme/lib/useScript";
+import { useScript, useStory, useWait } from "@/components/forma-ui/showcase/lib/useScript";
 
 /* ---------- Answer action bar: listen, hear a wrong number, rate it down, say why, ride out a dropped connection, copy the fix ---------- */
 // the versions a regenerate writes, in turn; $24 to $19 a month saves 21%, so the first one is wrong
@@ -72,8 +72,8 @@ function AnswerActionBarDemo() {
 
 export default function AnswerActionBarDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <AnswerActionBarDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

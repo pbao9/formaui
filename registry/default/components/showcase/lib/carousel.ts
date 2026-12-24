@@ -1,6 +1,6 @@
 'use client';
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent, type RefObject } from "react";
-import { useIsoLayoutEffect, useReducedMotion } from "@/components/forma-ui/designme/lib/hooks";
+import { useIsoLayoutEffect, useReducedMotion } from "@/components/forma-ui/showcase/lib/hooks";
 
 /** Where the track can rest: its scroll position and the first slide in view there */
 export interface CarouselStop { x: number; i: number }

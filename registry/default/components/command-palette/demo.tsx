@@ -1,10 +1,10 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The animated preview from designme.dev, rebuilt from the React component: an example of driving it from your own state.
 import { useRef, useState } from "react";
 import { CommandPalette, type CommandPaletteItem } from "./command-palette";
-import { useStory } from "@/components/forma-ui/designme/lib/useScript";
+import { useStory } from "@/components/forma-ui/showcase/lib/useScript";
 
 const COMMANDS: CommandPaletteItem[] = [
   { group: 'Agent', icon: 'spark', label: 'Audit this page for contrast', keys: ['⌘', 'J'], hint: 'WCAG AA', tone: 'purple' },
@@ -44,8 +44,8 @@ function CommandPaletteDemo() {
 
 export default function CommandPaletteDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <CommandPaletteDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

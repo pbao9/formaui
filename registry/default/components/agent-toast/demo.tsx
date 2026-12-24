@@ -1,11 +1,11 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The animated preview from designme.dev, rebuilt from the React component: an example of driving it from your own state.
 import { useRef, useState } from "react";
 import { DeckGlyph, Toast, type DeckGlyphPhase, type ToastAction, type ToastData, type ToastStep, type ToastStepStatus } from "./agent-toast";
-import { Icon } from "@/components/forma-ui/designme/lib/icons";
-import { useStory, useWait } from "@/components/forma-ui/designme/lib/useScript";
+import { Icon } from "@/components/forma-ui/showcase/lib/icons";
+import { useStory, useWait } from "@/components/forma-ui/showcase/lib/useScript";
 
 /* ---------- Toast: the Job toast. "Make slides" starts a job the agent runs in the background; one toast holds it from start
    to finish. It reads the notes, outlines and drafts twelve slides, and the check stops on slide 7: the toast becomes the
@@ -124,8 +124,8 @@ function ToastDemo() {
 
 export default function ToastDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <ToastDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

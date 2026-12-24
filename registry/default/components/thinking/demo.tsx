@@ -1,10 +1,10 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The animated preview from designme.dev, rebuilt from the React component: an example of driving it from your own state.
 import { useRef, useState } from "react";
 import { Thinking, type ThinkingStep } from "./thinking";
-import { useScript, useStory } from "@/components/forma-ui/designme/lib/useScript";
+import { useScript, useStory } from "@/components/forma-ui/showcase/lib/useScript";
 
 /* ---------- Thinking: each step and what it found; measuring the cards times out once and tries again; then it folds away ---------- */
 export const PRICING_STEPS: { label: string; result: string; ms: number; retry?: string; tip?: string }[] = [
@@ -49,8 +49,8 @@ function ThinkingDemo() {
 
 export default function ThinkingDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <ThinkingDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

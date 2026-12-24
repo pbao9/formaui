@@ -1,14 +1,14 @@
 'use client';
 import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
-import { cx } from "@/components/forma-ui/designme/lib/cx";
-import { useControllable, useIsoLayoutEffect } from "@/components/forma-ui/designme/lib/hooks";
-import { Icon, type IconName } from "@/components/forma-ui/designme/lib/icons";
-import { avatarInk, Fold, Swap, Tip } from "@/components/forma-ui/designme/lib/motion";
-import { usePopover } from "@/components/forma-ui/designme/lib/popover";
-import "@/components/forma-ui/designme/designme.css";
-import "@/components/forma-ui/designme/theme-bridge.css";
+import { cx } from "@/components/forma-ui/showcase/lib/cx";
+import { useControllable, useIsoLayoutEffect } from "@/components/forma-ui/showcase/lib/hooks";
+import { Icon, type IconName } from "@/components/forma-ui/showcase/lib/icons";
+import { avatarInk, Fold, Swap, Tip } from "@/components/forma-ui/showcase/lib/motion";
+import { usePopover } from "@/components/forma-ui/showcase/lib/popover";
+import "@/components/forma-ui/showcase/showcase.css";
+import "@/components/forma-ui/showcase/theme-bridge.css";
 // its menus' rows glide in Studio
-import "@/components/forma-ui/designme/lib/glide";
+import "@/components/forma-ui/showcase/lib/glide";
 import "./profile-menu.css";
 
 /** The colour of a workspace's tile: the avatars' fills (white letters on blue, violet, red and pink). Studio draws every tile grey */

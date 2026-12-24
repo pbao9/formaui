@@ -1,10 +1,10 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The animated preview from designme.dev, rebuilt from the React component: an example of driving it from your own state.
 import { useCallback, useRef, useState } from "react";
 import { Comments, type CommentsEntry, type CommentsPerson } from "./comments";
-import { useStory, useWait } from "@/components/forma-ui/designme/lib/useScript";
+import { useStory, useWait } from "@/components/forma-ui/showcase/lib/useScript";
 
 /* ---------- Comments: Maya asks the agent in the thread; it thinks, writes its answer, then offers to apply it ---------- */
 const AGENT: CommentsPerson = { name: 'Design agent', initials: 'DA', color: 'var(--dm-av-b)', handle: 'agent' };
@@ -65,8 +65,8 @@ function CommentsDemo() {
 
 export default function CommentsDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <CommentsDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

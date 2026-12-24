@@ -1,8 +1,8 @@
 import nextVitals from "eslint-config-next/core-web-vitals"
 import nextTypescript from "eslint-config-next/typescript"
 
-const designmeFiles = [
-  "registry/default/components/designme/**",
+const showcaseFiles = [
+  "registry/default/components/showcase/**",
   "registry/default/components/delegation-tree/**",
   "registry/default/components/trace-view/**",
   "registry/default/components/parallel-agents/**",
@@ -65,7 +65,7 @@ const eslintConfig = [
   ...nextVitals,
   ...nextTypescript,
   {
-    files: designmeFiles,
+    files: showcaseFiles,
     rules: {
       "react-hooks/refs": "off",
       "react-hooks/set-state-in-effect": "off",

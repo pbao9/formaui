@@ -1,12 +1,12 @@
 'use client';
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { cx } from "@/components/forma-ui/designme/lib/cx";
-import { useIsoLayoutEffect, useReducedMotion, useTween } from "@/components/forma-ui/designme/lib/hooks";
-import { Icon, type IconName } from "@/components/forma-ui/designme/lib/icons";
-import { Brand, type BrandName } from "@/components/forma-ui/designme/lib/brands";
-import { enter, Tip } from "@/components/forma-ui/designme/lib/motion";
-import "@/components/forma-ui/designme/designme.css";
-import "@/components/forma-ui/designme/theme-bridge.css";
+import { cx } from "@/components/forma-ui/showcase/lib/cx";
+import { useIsoLayoutEffect, useReducedMotion, useTween } from "@/components/forma-ui/showcase/lib/hooks";
+import { Icon, type IconName } from "@/components/forma-ui/showcase/lib/icons";
+import { Brand, type BrandName } from "@/components/forma-ui/showcase/lib/brands";
+import { enter, Tip } from "@/components/forma-ui/showcase/lib/motion";
+import "@/components/forma-ui/showcase/showcase.css";
+import "@/components/forma-ui/showcase/theme-bridge.css";
 import "./agent-run-timeline.css";
 
 /** What a step is: the model thinking or writing (purple), a tool like a file read or a test run (teal), or an app the agent

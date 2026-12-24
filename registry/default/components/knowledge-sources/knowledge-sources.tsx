@@ -1,15 +1,15 @@
 'use client';
 import { useRef, useState, type CSSProperties, type FormEvent } from "react";
-import { cx } from "@/components/forma-ui/designme/lib/cx";
-import { useControllable, useIsoLayoutEffect } from "@/components/forma-ui/designme/lib/hooks";
-import { Icon, type IconName } from "@/components/forma-ui/designme/lib/icons";
-import { enter, Fold, Swap, Tip, useGrow } from "@/components/forma-ui/designme/lib/motion";
-import { useHoverGlide } from "@/components/forma-ui/designme/lib/glide";
-import { usePopover } from "@/components/forma-ui/designme/lib/popover";
-import "@/components/forma-ui/designme/designme.css";
-import "@/components/forma-ui/designme/theme-bridge.css";
+import { cx } from "@/components/forma-ui/showcase/lib/cx";
+import { useControllable, useIsoLayoutEffect } from "@/components/forma-ui/showcase/lib/hooks";
+import { Icon, type IconName } from "@/components/forma-ui/showcase/lib/icons";
+import { enter, Fold, Swap, Tip, useGrow } from "@/components/forma-ui/showcase/lib/motion";
+import { useHoverGlide } from "@/components/forma-ui/showcase/lib/glide";
+import { usePopover } from "@/components/forma-ui/showcase/lib/popover";
+import "@/components/forma-ui/showcase/showcase.css";
+import "@/components/forma-ui/showcase/theme-bridge.css";
 // its menus' rows glide in Studio
-import "@/components/forma-ui/designme/lib/glide";
+import "@/components/forma-ui/showcase/lib/glide";
 import "./knowledge-sources.css";
 
 /** files: uploaded files, web: a website the agent crawls, folder: a connected folder of docs (Notion, Drive and the like) */

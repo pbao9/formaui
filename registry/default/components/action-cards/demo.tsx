@@ -1,9 +1,9 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The preview from designme.dev, rebuilt from the React component: the Sales CRM forecast's three next steps.
 import { ActionCards } from "./action-cards";
-import { Demo } from "@/components/forma-ui/designme/lib/Demo";
+import { Demo } from "@/components/forma-ui/showcase/lib/Demo";
 
 /* ---------- Action cards: each picture loops by itself, and holds while a mouse rests on the cards ---------- */
 function ActionCardsDemo() {
@@ -13,8 +13,8 @@ function ActionCardsDemo() {
 
 export default function ActionCardsDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <ActionCardsDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

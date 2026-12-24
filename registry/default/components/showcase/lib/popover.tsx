@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent } from "react";
-import { cx } from "@/components/forma-ui/designme/lib/cx";
-import { useControllable, useIsoLayoutEffect } from "@/components/forma-ui/designme/lib/hooks";
+import { cx } from "@/components/forma-ui/showcase/lib/cx";
+import { useControllable, useIsoLayoutEffect } from "@/components/forma-ui/showcase/lib/hooks";
 
 /* how the last thing was done, with a pointer or the keyboard: focus handed back to the trigger after a click shows no ring
    (a mouse or a tap never shows one); after a key it does */

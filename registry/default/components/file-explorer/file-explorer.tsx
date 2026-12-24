@@ -1,12 +1,12 @@
 'use client';
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
-import { cx } from "@/components/forma-ui/designme/lib/cx";
-import { useControllable } from "@/components/forma-ui/designme/lib/hooks";
-import { Icon, type IconName } from "@/components/forma-ui/designme/lib/icons";
-import { enter, Swap, Tip, useGrow, useReflow } from "@/components/forma-ui/designme/lib/motion";
-import { useHoverGlide } from "@/components/forma-ui/designme/lib/glide";
-import "@/components/forma-ui/designme/designme.css";
-import "@/components/forma-ui/designme/theme-bridge.css";
+import { cx } from "@/components/forma-ui/showcase/lib/cx";
+import { useControllable } from "@/components/forma-ui/showcase/lib/hooks";
+import { Icon, type IconName } from "@/components/forma-ui/showcase/lib/icons";
+import { enter, Swap, Tip, useGrow, useReflow } from "@/components/forma-ui/showcase/lib/motion";
+import { useHoverGlide } from "@/components/forma-ui/showcase/lib/glide";
+import "@/components/forma-ui/showcase/showcase.css";
+import "@/components/forma-ui/showcase/theme-bridge.css";
 import "./file-explorer.css";
 
 /** How the agent changed a file: modified, added or deleted */

@@ -1,6 +1,6 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The animated preview from designme.dev, rebuilt from the React component: the numbers roll up and the switch changes the period.
 import { StatCards, type StatCardsPeriod, type StatCardsStat } from "./stat-cards";
 
@@ -29,8 +29,8 @@ function StatCardsDemo() {
 
 export default function StatCardsDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <StatCardsDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

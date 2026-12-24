@@ -1,6 +1,6 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The preview from designme.dev, rebuilt from the React component: the tree opens on the file being worked on.
 import { FileExplorer, type FileExplorerNode } from "./file-explorer";
 
@@ -26,8 +26,8 @@ function FileExplorerDemo() {
 
 export default function FileExplorerDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <FileExplorerDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

@@ -1,14 +1,14 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The animated preview from designme.dev, rebuilt from the React component: three accounts behind a switch. The story plays
 // once: Watch is showing, the person books the check-in the agent suggests and Next step turns green, then they switch to
 // the account at risk. Each account keeps what the agent did for it.
 import { useRef, useState } from "react";
 import { HealthScore, type HealthAccount, type HealthFactor } from "./health-score";
-import { Seg } from "@/components/forma-ui/designme/lib/motion";
-import { Demo } from "@/components/forma-ui/designme/lib/Demo";
-import { useStory, useWait } from "@/components/forma-ui/designme/lib/useScript";
+import { Seg } from "@/components/forma-ui/showcase/lib/motion";
+import { Demo } from "@/components/forma-ui/showcase/lib/Demo";
+import { useStory, useWait } from "@/components/forma-ui/showcase/lib/useScript";
 
 /* today is Mon Nov 9. A factor's points add up to the score: contact 30, deals on time 25, win chance 25, next step 20 */
 type Pick = 'healthy' | 'watch' | 'risk';
@@ -88,8 +88,8 @@ function HealthScoreDemo() {
 
 export default function HealthScoreDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <HealthScoreDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

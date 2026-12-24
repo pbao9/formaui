@@ -1,10 +1,10 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The animated preview from designme.dev, rebuilt from the React component: an example of driving it from your own state.
 import { useEffect, useRef, useState } from "react";
 import { SearchInput, type SearchInputItem, type SearchInputSource } from "./search-input";
-import { useStory } from "@/components/forma-ui/designme/lib/useScript";
+import { useStory } from "@/components/forma-ui/showcase/lib/useScript";
 
 const ITEMS: SearchInputItem[] = [
   { icon: 'figma', label: 'Pricing v4', source: 'Figma' }, { icon: 'figma', label: 'Pricing mobile', source: 'Figma' },
@@ -51,8 +51,8 @@ function SearchInputDemo() {
 
 export default function SearchInputDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <SearchInputDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

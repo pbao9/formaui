@@ -1,9 +1,9 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The animated preview from designme.dev, rebuilt from the React component: an example of driving it from your own state.
 import { useRef, useState } from "react";
-import { useScript, useTakeover, useWait } from "@/components/forma-ui/designme/lib/useScript";
+import { useScript, useTakeover, useWait } from "@/components/forma-ui/showcase/lib/useScript";
 import { Form, type FormField, type FormHandle, type FormValues } from "./form";
 
 const FIELDS: FormField[] = [
@@ -47,8 +47,8 @@ function FormDemo() {
 
 export default function FormDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <FormDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

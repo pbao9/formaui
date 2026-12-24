@@ -1,10 +1,10 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The animated preview from designme.dev, rebuilt from the React component: an example of driving it from your own state.
 import { useRef, useState } from "react";
 import { SetLimit } from "./set-limit";
-import { useStory } from "@/components/forma-ui/designme/lib/useScript";
+import { useStory } from "@/components/forma-ui/showcase/lib/useScript";
 
 /* ---------- Set limit: the cap eases down from $200 to $170, past the forecast, and the warning comes in, unless someone
    drags the cap or types a budget first ---------- */
@@ -26,8 +26,8 @@ function SetLimitDemo() {
 
 export default function SetLimitDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <SetLimitDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

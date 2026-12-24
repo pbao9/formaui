@@ -1,14 +1,14 @@
 'use client';
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { addDays, formatMonth, fromIsoDay, isoDay, monthGrid, moveDay, parseRelativeDay, sameDay, sameMonth, startOfDay, startOfMonth, weekdayNames, type WeekStart } from "@/components/forma-ui/designme/lib/calendar";
-import { cx } from "@/components/forma-ui/designme/lib/cx";
-import { useControllable, useIsoLayoutEffect } from "@/components/forma-ui/designme/lib/hooks";
-import { Icon } from "@/components/forma-ui/designme/lib/icons";
-import { Swap } from "@/components/forma-ui/designme/lib/motion";
-import { useHoverGlide } from "@/components/forma-ui/designme/lib/glide";
-import { usePopover } from "@/components/forma-ui/designme/lib/popover";
-import "@/components/forma-ui/designme/designme.css";
-import "@/components/forma-ui/designme/theme-bridge.css";
+import { addDays, formatMonth, fromIsoDay, isoDay, monthGrid, moveDay, parseRelativeDay, sameDay, sameMonth, startOfDay, startOfMonth, weekdayNames, type WeekStart } from "@/components/forma-ui/showcase/lib/calendar";
+import { cx } from "@/components/forma-ui/showcase/lib/cx";
+import { useControllable, useIsoLayoutEffect } from "@/components/forma-ui/showcase/lib/hooks";
+import { Icon } from "@/components/forma-ui/showcase/lib/icons";
+import { Swap } from "@/components/forma-ui/showcase/lib/motion";
+import { useHoverGlide } from "@/components/forma-ui/showcase/lib/glide";
+import { usePopover } from "@/components/forma-ui/showcase/lib/popover";
+import "@/components/forma-ui/showcase/showcase.css";
+import "@/components/forma-ui/showcase/theme-bridge.css";
 import "./dm-date-picker.css";
 
 /** A quick pick under the text box, like Tomorrow: `days` after today */

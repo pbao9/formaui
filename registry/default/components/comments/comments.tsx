@@ -1,13 +1,13 @@
 'use client';
 import { useId, useState, type KeyboardEvent, type ReactNode } from "react";
-import { cx } from "@/components/forma-ui/designme/lib/cx";
-import { useControllable } from "@/components/forma-ui/designme/lib/hooks";
-import { Icon } from "@/components/forma-ui/designme/lib/icons";
-import { Avatar, avatarInk, enter, Think, Tip, useGrow } from "@/components/forma-ui/designme/lib/motion";
-import "@/components/forma-ui/designme/designme.css";
-import "@/components/forma-ui/designme/theme-bridge.css";
+import { cx } from "@/components/forma-ui/showcase/lib/cx";
+import { useControllable } from "@/components/forma-ui/showcase/lib/hooks";
+import { Icon } from "@/components/forma-ui/showcase/lib/icons";
+import { Avatar, avatarInk, enter, Think, Tip, useGrow } from "@/components/forma-ui/showcase/lib/motion";
+import "@/components/forma-ui/showcase/showcase.css";
+import "@/components/forma-ui/showcase/theme-bridge.css";
 // its menus' rows glide in Studio
-import "@/components/forma-ui/designme/lib/glide";
+import "@/components/forma-ui/showcase/lib/glide";
 import "./comments.css";
 
 export interface CommentsPerson {

@@ -1,9 +1,9 @@
 "use client"
 
-import { DesignmeStage } from "@/components/forma-ui/designme/stage"
+import { ShowcaseStage } from "@/components/forma-ui/showcase/stage"
 // The animated preview from designme.dev, rebuilt from the React component: an example of driving it from your own state.
 import { useCallback, useRef, useState } from "react";
-import { useStory, useWait } from "@/components/forma-ui/designme/lib/useScript";
+import { useStory, useWait } from "@/components/forma-ui/showcase/lib/useScript";
 import { LiveAnswer, type AnswerSource, type AnswerTurn } from "./live-answer";
 
 /* ---------- Live answer: it thinks, streams a cited answer, then offers follow-ups that add turns ---------- */
@@ -63,8 +63,8 @@ function LiveAnswerDemo() {
 
 export default function LiveAnswerDemoWrapper() {
   return (
-    <DesignmeStage>
+    <ShowcaseStage>
       <LiveAnswerDemo />
-    </DesignmeStage>
+    </ShowcaseStage>
   )
 }

@@ -293,8 +293,8 @@
       "@/*": [
         "./*"
       ],
-      "@/components/forma-ui/designme/*": [
-        "./registry/default/components/designme/*"
+      "@/components/forma-ui/showcase/*": [
+        "./registry/default/components/showcase/*"
       ],
       "@/components/forma-ui/agent-toast": [
         "./registry/default/components/agent-toast/agent-toast"
